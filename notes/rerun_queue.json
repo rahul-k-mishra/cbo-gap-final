@@ -143,13 +143,22 @@
       "ledger": "N46"
     }
   ],
-  "status": "READY",
+  "status": "LAUNCHING",
   "index": 0,
   "attempt": 1,
   "resume_dirs": [],
-  "job": "",
-  "args": "",
-  "data_dirs": [],
+  "job": "dtref-x-gate1-a1",
+  "args": "--mode gate --rows CONC,PROBEARM,ONSET --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-arch-s0of4-a1-kaggle-20261024-020220,runs/rerun-arch-s1of4-a1-kaggle-20261024-133226,runs/rerun-arch-s2of4-a1-kaggle-20261024-160215,runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238 --workers 4 --budget-mb 12000.0",
+  "data_dirs": [
+    "runs/rerun-plan-20261028-212945",
+    "runs/costprobe2-s0-kaggle-20261010-103952",
+    "runs/costprobe2-s1-kaggle-20261011-101343",
+    "runs/rerun-arch-s0of4-a1-kaggle-20261024-020220",
+    "runs/rerun-arch-s1of4-a1-kaggle-20261024-133226",
+    "runs/rerun-arch-s2of4-a1-kaggle-20261024-160215",
+    "runs/rerun-cal-s0of2-a1-kaggle-20261025-003238",
+    "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238"
+  ],
   "anomaly": null,
   "halt_reason": "",
   "kernel_check": null,
@@ -163,6 +172,15 @@
       "attempt": 1,
       "job": "",
       "note": "notes/queues/dtref.json; previous state archived to notes/queue-archive/20261130-154237-c5-done.json; N46 DTREF queue: gate, drill (shard 0, stop-after 150), shards 0 to 9 of 10"
+    },
+    {
+      "at": "2026-11-30T15:43:17+05:30",
+      "run": "46397862624.1",
+      "event": "intent",
+      "item": "gate-dtref",
+      "attempt": 1,
+      "job": "dtref-x-gate1-a1",
+      "note": "resume none"
     }
   ],
   "definition": {
