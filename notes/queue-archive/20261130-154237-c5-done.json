@@ -1,0 +1,6385 @@
+{
+  "schema": 2,
+  "kaggle_user": "ericsom",
+  "profiles": {
+    "c5": {
+      "family": "c5",
+      "workers": 4,
+      "timing": [
+        "runs/jinfprobe-s0of3-a1-kaggle-20261031-210629",
+        "runs/jinfprobe-s1of3-a1-kaggle-20261031-233459",
+        "runs/jinfprobe-s2of3-a1-kaggle-20261101-015818"
+      ],
+      "beta_table": "runs/calprec2-finalize-20261023-112503",
+      "rerun_plan": "runs/rerun-plan-20261023-112643",
+      "drill_stop_after": 150.0,
+      "expect": {
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "c5run_sha256": "3c6a569ffea662626f4a67ae8618a42c7db17cd6e2e033d9aa547bf1433cc959",
+        "jinfprobe_sha256": "7b9d6e7fee022fa695d9d9d322e751c17b32de0c05f3bd934c818e93aca8dc7f",
+        "c5price_sha256": "10688bff2f0d846dea5060d8440e8966c18c9975c2eba4450025e022b85e9a24",
+        "calprec2_sha256": "3947d7ba86a55eeced69a4ab6694d841a2c6695a6b1eaf1ee55fd14f980e511a",
+        "costprobe2_sha256": "ea5cb2e1d50e393abbbd91e688f850023effa6ac38a4f05e6b63af02b849f64b",
+        "rerunlib_sha256": "31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430"
+      }
+    }
+  },
+  "max_attempts": 5,
+  "max_file_mb": 50,
+  "queue": [
+    {
+      "id": "smoke-c5",
+      "profile": "c5",
+      "kind": "smoke",
+      "set": "x",
+      "ledger": "N45"
+    },
+    {
+      "id": "drill-c5",
+      "profile": "c5",
+      "kind": "drill",
+      "set": "x",
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s0of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 0,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s1of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 1,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s2of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 2,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s3of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 3,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s4of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 4,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s5of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 5,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s6of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 6,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s7of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 7,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s8of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 8,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s9of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 9,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s10of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 10,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s11of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 11,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s12of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 12,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s13of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 13,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s14of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 14,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s15of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 15,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s16of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 16,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s17of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 17,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s18of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 18,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s19of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 19,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s20of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 20,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s21of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 21,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s22of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 22,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s23of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 23,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s24of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 24,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s25of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 25,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s26of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 26,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s27of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 27,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s28of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 28,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s29of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 29,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s30of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 30,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s31of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 31,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s32of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 32,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s33of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 33,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s34of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 34,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s35of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 35,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s36of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 36,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s37of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 37,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s38of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 38,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s39of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 39,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s40of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 40,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s41of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 41,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s42of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 42,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s43of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 43,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s44of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 44,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s45of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 45,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s46of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 46,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s47of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 47,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s48of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 48,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s49of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 49,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s50of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 50,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s51of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 51,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s52of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 52,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s53of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 53,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s54of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 54,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s55of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 55,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s56of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 56,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s57of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 57,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s58of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 58,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s59of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 59,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s60of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 60,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s61of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 61,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s62of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 62,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s63of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 63,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s64of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 64,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s65of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 65,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s66of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 66,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s67of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 67,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s68of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 68,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s69of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 69,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s70of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 70,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s71of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 71,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s72of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 72,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s73of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 73,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s74of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 74,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s75of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 75,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s76of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 76,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s77of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 77,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s78of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 78,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s79of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 79,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s80of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 80,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s81of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 81,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s82of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 82,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s83of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 83,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s84of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 84,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s85of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 85,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s86of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 86,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s87of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 87,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s88of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 88,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s89of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 89,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s90of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 90,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s91of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 91,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s92of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 92,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s93of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 93,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s94of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 94,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s95of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 95,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s96of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 96,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s97of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 97,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s98of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 98,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s99of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 99,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s100of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 100,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s101of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 101,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s102of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 102,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s103of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 103,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s104of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 104,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s105of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 105,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s106of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 106,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s107of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 107,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s108of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 108,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s109of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 109,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s110of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 110,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s111of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 111,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s112of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 112,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s113of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 113,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s114of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 114,
+      "nshards": 116,
+      "ledger": "N45"
+    },
+    {
+      "id": "c5-s115of116",
+      "profile": "c5",
+      "kind": "shard",
+      "set": "x",
+      "shard": 115,
+      "nshards": 116,
+      "ledger": "N45"
+    }
+  ],
+  "status": "DONE",
+  "index": 118,
+  "attempt": 1,
+  "resume_dirs": [],
+  "job": "",
+  "args": "",
+  "data_dirs": [],
+  "anomaly": null,
+  "halt_reason": "",
+  "kernel_check": null,
+  "attempts": {
+    "smoke-c5": [
+      {
+        "attempt": 1,
+        "job": "c5-x-smoke-a1",
+        "folder": "runs/c5-x-smoke-a1-kaggle-20261101-040241",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 4,
+        "d_smoke": "PASS",
+        "resume_dirs": [],
+        "fetched_run": "41248632453.1",
+        "fetched_at": "2026-11-01T04:02:43+05:30"
+      }
+    ],
+    "drill-c5": [
+      {
+        "attempt": 1,
+        "job": "c5-x-drill-a1",
+        "folder": "runs/c5-x-drill-a1-kaggle-20261101-042033",
+        "kaggle_status": "ERROR",
+        "runner_exit": 5,
+        "completed": 4,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41249938636.1",
+        "fetched_at": "2026-11-01T04:20:34+05:30"
+      },
+      {
+        "attempt": 2,
+        "job": "c5-x-drill-a2",
+        "folder": "runs/c5-x-drill-a2-kaggle-20261101-043921",
+        "kaggle_status": "ERROR",
+        "runner_exit": 5,
+        "completed": 4,
+        "d_smoke": null,
+        "resume_dirs": [
+          "runs/c5-x-drill-a1-kaggle-20261101-042033"
+        ],
+        "fetched_run": "41251288695.1",
+        "fetched_at": "2026-11-01T04:39:23+05:30"
+      },
+      {
+        "attempt": 3,
+        "job": "c5-x-drill-a3",
+        "folder": "runs/c5-x-drill-a3-kaggle-20261101-045823",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 4,
+        "d_smoke": null,
+        "resume_dirs": [
+          "runs/c5-x-drill-a1-kaggle-20261101-042033",
+          "runs/c5-x-drill-a2-kaggle-20261101-043921"
+        ],
+        "fetched_run": "41252642933.1",
+        "fetched_at": "2026-11-01T04:58:25+05:30"
+      }
+    ],
+    "c5-s0of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s0of116-a1",
+        "folder": "runs/c5-x-s0of116-a1-kaggle-20261101-082059",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41266807636.1",
+        "fetched_at": "2026-11-01T08:21:00+05:30"
+      }
+    ],
+    "c5-s1of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s1of116-a1",
+        "folder": "runs/c5-x-s1of116-a1-kaggle-20261101-114309",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41279903581.1",
+        "fetched_at": "2026-11-01T11:43:11+05:30"
+      }
+    ],
+    "c5-s2of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s2of116-a1",
+        "folder": "runs/c5-x-s2of116-a1-kaggle-20261101-145049",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41292707152.1",
+        "fetched_at": "2026-11-01T14:50:50+05:30"
+      }
+    ],
+    "c5-s3of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s3of116-a1",
+        "folder": "runs/c5-x-s3of116-a1-kaggle-20261101-182815",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41308942382.1",
+        "fetched_at": "2026-11-01T18:28:17+05:30"
+      }
+    ],
+    "c5-s4of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s4of116-a1",
+        "folder": "runs/c5-x-s4of116-a1-kaggle-20261101-215027",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41325796064.1",
+        "fetched_at": "2026-11-01T21:50:29+05:30"
+      }
+    ],
+    "c5-s5of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s5of116-a1",
+        "folder": "runs/c5-x-s5of116-a1-kaggle-20261102-011302",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41343099049.1",
+        "fetched_at": "2026-11-02T01:13:03+05:30"
+      }
+    ],
+    "c5-s6of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s6of116-a1",
+        "folder": "runs/c5-x-s6of116-a1-kaggle-20261102-045123",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41361679744.1",
+        "fetched_at": "2026-11-02T04:51:24+05:30"
+      }
+    ],
+    "c5-s7of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s7of116-a1",
+        "folder": "runs/c5-x-s7of116-a1-kaggle-20261102-081451",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41379325459.1",
+        "fetched_at": "2026-11-02T08:14:53+05:30"
+      }
+    ],
+    "c5-s8of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s8of116-a1",
+        "folder": "runs/c5-x-s8of116-a1-kaggle-20261102-115257",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41399507607.1",
+        "fetched_at": "2026-11-02T11:52:58+05:30"
+      }
+    ],
+    "c5-s9of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s9of116-a1",
+        "folder": "runs/c5-x-s9of116-a1-kaggle-20261102-153142",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41425350076.1",
+        "fetched_at": "2026-11-02T15:31:44+05:30"
+      }
+    ],
+    "c5-s10of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s10of116-a1",
+        "folder": "runs/c5-x-s10of116-a1-kaggle-20261102-191053",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41455018998.1",
+        "fetched_at": "2026-11-02T19:10:54+05:30"
+      }
+    ],
+    "c5-s11of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s11of116-a1",
+        "folder": "runs/c5-x-s11of116-a1-kaggle-20261102-225216",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41490471447.1",
+        "fetched_at": "2026-11-02T22:52:17+05:30"
+      }
+    ],
+    "c5-s12of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s12of116-a1",
+        "folder": "runs/c5-x-s12of116-a1-kaggle-20261103-023156",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41524475794.1",
+        "fetched_at": "2026-11-03T02:31:58+05:30"
+      }
+    ],
+    "c5-s13of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s13of116-a1",
+        "folder": "runs/c5-x-s13of116-a1-kaggle-20261103-061045",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41554516690.1",
+        "fetched_at": "2026-11-03T06:10:46+05:30"
+      }
+    ],
+    "c5-s14of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s14of116-a1",
+        "folder": "runs/c5-x-s14of116-a1-kaggle-20261103-225657",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41684226499.1",
+        "fetched_at": "2026-11-03T22:56:59+05:30"
+      }
+    ],
+    "c5-s15of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s15of116-a1",
+        "folder": "runs/c5-x-s15of116-a1-kaggle-20261104-022852",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41717411179.1",
+        "fetched_at": "2026-11-04T02:28:54+05:30"
+      }
+    ],
+    "c5-s16of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s16of116-a1",
+        "folder": "runs/c5-x-s16of116-a1-kaggle-20261104-055545",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41746699623.1",
+        "fetched_at": "2026-11-04T05:55:47+05:30"
+      }
+    ],
+    "c5-s17of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s17of116-a1",
+        "folder": "runs/c5-x-s17of116-a1-kaggle-20261104-093356",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41770849788.1",
+        "fetched_at": "2026-11-04T09:33:57+05:30"
+      }
+    ],
+    "c5-s18of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s18of116-a1",
+        "folder": "runs/c5-x-s18of116-a1-kaggle-20261104-131155",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41794039335.1",
+        "fetched_at": "2026-11-04T13:11:56+05:30"
+      }
+    ],
+    "c5-s19of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s19of116-a1",
+        "folder": "runs/c5-x-s19of116-a1-kaggle-20261104-163520",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41818471685.1",
+        "fetched_at": "2026-11-04T16:35:21+05:30"
+      }
+    ],
+    "c5-s20of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s20of116-a1",
+        "folder": "runs/c5-x-s20of116-a1-kaggle-20261104-195841",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41847881766.1",
+        "fetched_at": "2026-11-04T19:58:43+05:30"
+      }
+    ],
+    "c5-s21of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s21of116-a1",
+        "folder": "runs/c5-x-s21of116-a1-kaggle-20261104-232301",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41881326439.1",
+        "fetched_at": "2026-11-04T23:23:02+05:30"
+      }
+    ],
+    "c5-s22of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s22of116-a1",
+        "folder": "runs/c5-x-s22of116-a1-kaggle-20261105-012855",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41902107910.1",
+        "fetched_at": "2026-11-05T01:28:56+05:30"
+      }
+    ],
+    "c5-s23of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s23of116-a1",
+        "folder": "runs/c5-x-s23of116-a1-kaggle-20261105-050736",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41935152418.1",
+        "fetched_at": "2026-11-05T05:07:37+05:30"
+      }
+    ],
+    "c5-s24of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s24of116-a1",
+        "folder": "runs/c5-x-s24of116-a1-kaggle-20261105-083044",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41958799645.1",
+        "fetched_at": "2026-11-05T08:30:45+05:30"
+      }
+    ],
+    "c5-s25of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s25of116-a1",
+        "folder": "runs/c5-x-s25of116-a1-kaggle-20261105-115354",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41980083040.1",
+        "fetched_at": "2026-11-05T11:53:56+05:30"
+      }
+    ],
+    "c5-s26of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s26of116-a1",
+        "folder": "runs/c5-x-s26of116-a1-kaggle-20261105-140014",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "41994915738.1",
+        "fetched_at": "2026-11-05T14:00:15+05:30"
+      }
+    ],
+    "c5-s27of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s27of116-a1",
+        "folder": "runs/c5-x-s27of116-a1-kaggle-20261105-173754",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42024503416.1",
+        "fetched_at": "2026-11-05T17:37:55+05:30"
+      }
+    ],
+    "c5-s28of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s28of116-a1",
+        "folder": "runs/c5-x-s28of116-a1-kaggle-20261105-192826",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42040478995.1",
+        "fetched_at": "2026-11-05T19:28:28+05:30"
+      }
+    ],
+    "c5-s29of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s29of116-a1",
+        "folder": "runs/c5-x-s29of116-a1-kaggle-20261105-225226",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42073901792.1",
+        "fetched_at": "2026-11-05T22:52:28+05:30"
+      }
+    ],
+    "c5-s30of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s30of116-a1",
+        "folder": "runs/c5-x-s30of116-a1-kaggle-20261106-021524",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42106173442.1",
+        "fetched_at": "2026-11-06T02:15:25+05:30"
+      }
+    ],
+    "c5-s31of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s31of116-a1",
+        "folder": "runs/c5-x-s31of116-a1-kaggle-20261106-081656",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42152460985.1",
+        "fetched_at": "2026-11-06T08:16:57+05:30"
+      }
+    ],
+    "c5-s32of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s32of116-a1",
+        "folder": "runs/c5-x-s32of116-a1-kaggle-20261106-113932",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42172626824.1",
+        "fetched_at": "2026-11-06T11:39:33+05:30"
+      }
+    ],
+    "c5-s33of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s33of116-a1",
+        "folder": "runs/c5-x-s33of116-a1-kaggle-20261106-150232",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42195788918.1",
+        "fetched_at": "2026-11-06T15:02:33+05:30"
+      }
+    ],
+    "c5-s34of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s34of116-a1",
+        "folder": "runs/c5-x-s34of116-a1-kaggle-20261106-182523",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42221325441.1",
+        "fetched_at": "2026-11-06T18:25:25+05:30"
+      }
+    ],
+    "c5-s35of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s35of116-a1",
+        "folder": "runs/c5-x-s35of116-a1-kaggle-20261106-214801",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42251014487.1",
+        "fetched_at": "2026-11-06T21:48:02+05:30"
+      }
+    ],
+    "c5-s36of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s36of116-a1",
+        "folder": "runs/c5-x-s36of116-a1-kaggle-20261107-011127",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42281779533.1",
+        "fetched_at": "2026-11-07T01:11:28+05:30"
+      }
+    ],
+    "c5-s37of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s37of116-a1",
+        "folder": "runs/c5-x-s37of116-a1-kaggle-20261107-044918",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42311053818.1",
+        "fetched_at": "2026-11-07T04:49:20+05:30"
+      }
+    ],
+    "c5-s38of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s38of116-a1",
+        "folder": "runs/c5-x-s38of116-a1-kaggle-20261107-082731",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42331688601.1",
+        "fetched_at": "2026-11-07T08:27:33+05:30"
+      }
+    ],
+    "c5-s39of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s39of116-a1",
+        "folder": "runs/c5-x-s39of116-a1-kaggle-20261107-120536",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42347683212.1",
+        "fetched_at": "2026-11-07T12:05:38+05:30"
+      }
+    ],
+    "c5-s40of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s40of116-a1",
+        "folder": "runs/c5-x-s40of116-a1-kaggle-20261107-152806",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42361898922.1",
+        "fetched_at": "2026-11-07T15:28:07+05:30"
+      }
+    ],
+    "c5-s41of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s41of116-a1",
+        "folder": "runs/c5-x-s41of116-a1-kaggle-20261107-185022",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42376466619.1",
+        "fetched_at": "2026-11-07T18:50:24+05:30"
+      }
+    ],
+    "c5-s42of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s42of116-a1",
+        "folder": "runs/c5-x-s42of116-a1-kaggle-20261107-205534",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42386294014.1",
+        "fetched_at": "2026-11-07T20:55:36+05:30"
+      }
+    ],
+    "c5-s43of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s43of116-a1",
+        "folder": "runs/c5-x-s43of116-a1-kaggle-20261108-003329",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42404299623.1",
+        "fetched_at": "2026-11-08T00:33:31+05:30"
+      }
+    ],
+    "c5-s44of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s44of116-a1",
+        "folder": "runs/c5-x-s44of116-a1-kaggle-20261108-035602",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42420559423.1",
+        "fetched_at": "2026-11-08T03:56:04+05:30"
+      }
+    ],
+    "c5-s45of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s45of116-a1",
+        "folder": "runs/c5-x-s45of116-a1-kaggle-20261108-071802",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42435779767.1",
+        "fetched_at": "2026-11-08T07:18:03+05:30"
+      }
+    ],
+    "c5-s46of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s46of116-a1",
+        "folder": "runs/c5-x-s46of116-a1-kaggle-20261108-104110",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42449738682.1",
+        "fetched_at": "2026-11-08T10:41:11+05:30"
+      }
+    ],
+    "c5-s47of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s47of116-a1",
+        "folder": "runs/c5-x-s47of116-a1-kaggle-20261108-134856",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42462378120.1",
+        "fetched_at": "2026-11-08T13:48:57+05:30"
+      }
+    ],
+    "c5-s48of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s48of116-a1",
+        "folder": "runs/c5-x-s48of116-a1-kaggle-20261108-171124",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42476823394.1",
+        "fetched_at": "2026-11-08T17:11:26+05:30"
+      }
+    ],
+    "c5-s49of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s49of116-a1",
+        "folder": "runs/c5-x-s49of116-a1-kaggle-20261108-190135",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42485344076.1",
+        "fetched_at": "2026-11-08T19:01:37+05:30"
+      }
+    ],
+    "c5-s50of116": [
+      {
+        "attempt": 2,
+        "job": "c5-x-s50of116-a2",
+        "folder": "runs/c5-x-s50of116-a2-kaggle-20261109-002345",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42512237308.1",
+        "fetched_at": "2026-11-09T00:23:46+05:30"
+      }
+    ],
+    "c5-s51of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s51of116-a1",
+        "folder": "runs/c5-x-s51of116-a1-kaggle-20261109-034558",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42529337737.1",
+        "fetched_at": "2026-11-09T03:46:00+05:30"
+      }
+    ],
+    "c5-s52of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s52of116-a1",
+        "folder": "runs/c5-x-s52of116-a1-kaggle-20261109-070834",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42546606978.1",
+        "fetched_at": "2026-11-09T07:08:36+05:30"
+      }
+    ],
+    "c5-s53of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s53of116-a1",
+        "folder": "runs/c5-x-s53of116-a1-kaggle-20261109-103149",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42564918714.1",
+        "fetched_at": "2026-11-09T10:31:50+05:30"
+      }
+    ],
+    "c5-s54of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s54of116-a1",
+        "folder": "runs/c5-x-s54of116-a1-kaggle-20261109-123741",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42577279349.1",
+        "fetched_at": "2026-11-09T12:37:42+05:30"
+      }
+    ],
+    "c5-s55of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s55of116-a1",
+        "folder": "runs/c5-x-s55of116-a1-kaggle-20261109-154603",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42599579671.1",
+        "fetched_at": "2026-11-09T15:46:05+05:30"
+      }
+    ],
+    "c5-s56of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s56of116-a1",
+        "folder": "runs/c5-x-s56of116-a1-kaggle-20261109-185336",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42625028260.1",
+        "fetched_at": "2026-11-09T18:53:37+05:30"
+      }
+    ],
+    "c5-s57of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s57of116-a1",
+        "folder": "runs/c5-x-s57of116-a1-kaggle-20261109-231801",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42668057943.1",
+        "fetched_at": "2026-11-09T23:18:02+05:30"
+      }
+    ],
+    "c5-s58of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s58of116-a1",
+        "folder": "runs/c5-x-s58of116-a1-kaggle-20261110-024257",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42700319774.1",
+        "fetched_at": "2026-11-10T02:42:58+05:30"
+      }
+    ],
+    "c5-s59of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s59of116-a1",
+        "folder": "runs/c5-x-s59of116-a1-kaggle-20261110-060536",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42729430969.1",
+        "fetched_at": "2026-11-10T06:05:37+05:30"
+      }
+    ],
+    "c5-s60of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s60of116-a1",
+        "folder": "runs/c5-x-s60of116-a1-kaggle-20261110-081134",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42744455647.1",
+        "fetched_at": "2026-11-10T08:11:36+05:30"
+      }
+    ],
+    "c5-s61of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s61of116-a1",
+        "folder": "runs/c5-x-s61of116-a1-kaggle-20261110-114934",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42767711221.1",
+        "fetched_at": "2026-11-10T11:49:35+05:30"
+      }
+    ],
+    "c5-s62of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s62of116-a1",
+        "folder": "runs/c5-x-s62of116-a1-kaggle-20261110-145702",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42790762597.1",
+        "fetched_at": "2026-11-10T14:57:03+05:30"
+      }
+    ],
+    "c5-s63of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s63of116-a1",
+        "folder": "runs/c5-x-s63of116-a1-kaggle-20261110-182042",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42819159274.1",
+        "fetched_at": "2026-11-10T18:20:43+05:30"
+      }
+    ],
+    "c5-s64of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s64of116-a1",
+        "folder": "runs/c5-x-s64of116-a1-kaggle-20261110-214352",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42852372480.1",
+        "fetched_at": "2026-11-10T21:43:53+05:30"
+      }
+    ],
+    "c5-s65of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s65of116-a1",
+        "folder": "runs/c5-x-s65of116-a1-kaggle-20261111-010659",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42886995824.1",
+        "fetched_at": "2026-11-11T01:07:00+05:30"
+      }
+    ],
+    "c5-s66of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s66of116-a1",
+        "folder": "runs/c5-x-s66of116-a1-kaggle-20261111-041429",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42917253414.1",
+        "fetched_at": "2026-11-11T04:14:31+05:30"
+      }
+    ],
+    "c5-s67of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s67of116-a1",
+        "folder": "runs/c5-x-s67of116-a1-kaggle-20261111-073734",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42943765901.1",
+        "fetched_at": "2026-11-11T07:37:35+05:30"
+      }
+    ],
+    "c5-s68of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s68of116-a1",
+        "folder": "runs/c5-x-s68of116-a1-kaggle-20261111-110028",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42966150230.1",
+        "fetched_at": "2026-11-11T11:00:29+05:30"
+      }
+    ],
+    "c5-s69of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s69of116-a1",
+        "folder": "runs/c5-x-s69of116-a1-kaggle-20261111-140729",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "42988470522.1",
+        "fetched_at": "2026-11-11T14:07:30+05:30"
+      }
+    ],
+    "c5-s70of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s70of116-a1",
+        "folder": "runs/c5-x-s70of116-a1-kaggle-20261111-174555",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43018782172.1",
+        "fetched_at": "2026-11-11T17:45:57+05:30"
+      }
+    ],
+    "c5-s71of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s71of116-a1",
+        "folder": "runs/c5-x-s71of116-a1-kaggle-20261111-210850",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43050367297.1",
+        "fetched_at": "2026-11-11T21:08:52+05:30"
+      }
+    ],
+    "c5-s72of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s72of116-a1",
+        "folder": "runs/c5-x-s72of116-a1-kaggle-20261112-004658",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43085675780.1",
+        "fetched_at": "2026-11-12T00:46:59+05:30"
+      }
+    ],
+    "c5-s73of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s73of116-a1",
+        "folder": "runs/c5-x-s73of116-a1-kaggle-20261112-101144",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43156440230.1",
+        "fetched_at": "2026-11-12T10:11:46+05:30"
+      }
+    ],
+    "c5-s74of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s74of116-a1",
+        "folder": "runs/c5-x-s74of116-a1-kaggle-20261112-121738",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 39,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43170591223.1",
+        "fetched_at": "2026-11-12T12:17:39+05:30"
+      }
+    ],
+    "c5-s75of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s75of116-a1",
+        "folder": "runs/c5-x-s75of116-a1-kaggle-20261112-155533",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 39,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43200188111.1",
+        "fetched_at": "2026-11-12T15:55:34+05:30"
+      }
+    ],
+    "c5-s76of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s76of116-a1",
+        "folder": "runs/c5-x-s76of116-a1-kaggle-20261112-191912",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43230888987.1",
+        "fetched_at": "2026-11-12T19:19:12+05:30"
+      }
+    ],
+    "c5-s77of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s77of116-a1",
+        "folder": "runs/c5-x-s77of116-a1-kaggle-20261112-225946",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43269960238.1",
+        "fetched_at": "2026-11-12T22:59:47+05:30"
+      }
+    ],
+    "c5-s78of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s78of116-a1",
+        "folder": "runs/c5-x-s78of116-a1-kaggle-20261113-022229",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43304533524.1",
+        "fetched_at": "2026-11-13T02:22:30+05:30"
+      }
+    ],
+    "c5-s79of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s79of116-a1",
+        "folder": "runs/c5-x-s79of116-a1-kaggle-20261113-042826",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43324693217.1",
+        "fetched_at": "2026-11-13T04:28:27+05:30"
+      }
+    ],
+    "c5-s80of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s80of116-a1",
+        "folder": "runs/c5-x-s80of116-a1-kaggle-20261113-082218",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43355082440.1",
+        "fetched_at": "2026-11-13T08:22:19+05:30"
+      }
+    ],
+    "c5-s81of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s81of116-a1",
+        "folder": "runs/c5-x-s81of116-a1-kaggle-20261113-121611",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43380954753.1",
+        "fetched_at": "2026-11-13T12:16:12+05:30"
+      }
+    ],
+    "c5-s82of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s82of116-a1",
+        "folder": "runs/c5-x-s82of116-a1-kaggle-20261113-152345",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43404893590.1",
+        "fetched_at": "2026-11-13T15:23:46+05:30"
+      }
+    ],
+    "c5-s83of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s83of116-a1",
+        "folder": "runs/c5-x-s83of116-a1-kaggle-20261113-184705",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43432285049.1",
+        "fetched_at": "2026-11-13T18:47:06+05:30"
+      }
+    ],
+    "c5-s84of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s84of116-a1",
+        "folder": "runs/c5-x-s84of116-a1-kaggle-20261113-222545",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43467576857.1",
+        "fetched_at": "2026-11-13T22:25:47+05:30"
+      }
+    ],
+    "c5-s85of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s85of116-a1",
+        "folder": "runs/c5-x-s85of116-a1-kaggle-20261114-014930",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43500438509.1",
+        "fetched_at": "2026-11-14T01:49:31+05:30"
+      }
+    ],
+    "c5-s86of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s86of116-a1",
+        "folder": "runs/c5-x-s86of116-a1-kaggle-20261114-054417",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43532761053.1",
+        "fetched_at": "2026-11-14T05:44:18+05:30"
+      }
+    ],
+    "c5-s87of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s87of116-a1",
+        "folder": "runs/c5-x-s87of116-a1-kaggle-20261114-090759",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43552602879.1",
+        "fetched_at": "2026-11-14T09:08:00+05:30"
+      }
+    ],
+    "c5-s88of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s88of116-a1",
+        "folder": "runs/c5-x-s88of116-a1-kaggle-20261114-123105",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43569036497.1",
+        "fetched_at": "2026-11-14T12:31:06+05:30"
+      }
+    ],
+    "c5-s89of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s89of116-a1",
+        "folder": "runs/c5-x-s89of116-a1-kaggle-20261114-155414",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43585087597.1",
+        "fetched_at": "2026-11-14T15:54:15+05:30"
+      }
+    ],
+    "c5-s90of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s90of116-a1",
+        "folder": "runs/c5-x-s90of116-a1-kaggle-20261114-175958",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43595084778.1",
+        "fetched_at": "2026-11-14T17:59:59+05:30"
+      }
+    ],
+    "c5-s91of116": [
+      {
+        "attempt": 2,
+        "job": "c5-x-s91of116-a2",
+        "folder": "runs/c5-x-s91of116-a2-kaggle-20261115-050732",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43654148347.1",
+        "fetched_at": "2026-11-15T05:07:33+05:30"
+      }
+    ],
+    "c5-s92of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s92of116-a1",
+        "folder": "runs/c5-x-s92of116-a1-kaggle-20261115-082958",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43670289302.1",
+        "fetched_at": "2026-11-15T08:29:59+05:30"
+      }
+    ],
+    "c5-s93of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s93of116-a1",
+        "folder": "runs/c5-x-s93of116-a1-kaggle-20261115-115611",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43685396477.1",
+        "fetched_at": "2026-11-15T11:56:12+05:30"
+      }
+    ],
+    "c5-s94of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s94of116-a1",
+        "folder": "runs/c5-x-s94of116-a1-kaggle-20261115-151834",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43700989545.1",
+        "fetched_at": "2026-11-15T15:18:35+05:30"
+      }
+    ],
+    "c5-s95of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s95of116-a1",
+        "folder": "runs/c5-x-s95of116-a1-kaggle-20261115-184023",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43717561740.1",
+        "fetched_at": "2026-11-15T18:40:24+05:30"
+      }
+    ],
+    "c5-s96of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s96of116-a1",
+        "folder": "runs/c5-x-s96of116-a1-kaggle-20261115-220236",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43736011382.1",
+        "fetched_at": "2026-11-15T22:02:37+05:30"
+      }
+    ],
+    "c5-s97of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s97of116-a1",
+        "folder": "runs/c5-x-s97of116-a1-kaggle-20261116-013952",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43756450357.1",
+        "fetched_at": "2026-11-16T01:39:52+05:30"
+      }
+    ],
+    "c5-s98of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s98of116-a1",
+        "folder": "runs/c5-x-s98of116-a1-kaggle-20261116-051829",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43776747133.1",
+        "fetched_at": "2026-11-16T05:18:29+05:30"
+      }
+    ],
+    "c5-s99of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s99of116-a1",
+        "folder": "runs/c5-x-s99of116-a1-kaggle-20261116-084117",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43796602394.1",
+        "fetched_at": "2026-11-16T08:41:18+05:30"
+      }
+    ],
+    "c5-s100of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s100of116-a1",
+        "folder": "runs/c5-x-s100of116-a1-kaggle-20261116-085820",
+        "kaggle_status": "ERROR",
+        "runner_exit": null,
+        "completed": null,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "43798355321.1",
+        "fetched_at": "2026-11-16T08:58:21+05:30"
+      },
+      {
+        "attempt": 2,
+        "job": "c5-x-s100of116-a2",
+        "folder": "runs/c5-x-s100of116-a2-kaggle-20261123-231852",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45231596083.1",
+        "fetched_at": "2026-11-23T23:18:53+05:30"
+      }
+    ],
+    "c5-s101of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s101of116-a1",
+        "folder": "runs/c5-x-s101of116-a1-kaggle-20261124-024208",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45267162588.1",
+        "fetched_at": "2026-11-24T02:42:09+05:30"
+      }
+    ],
+    "c5-s102of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s102of116-a1",
+        "folder": "runs/c5-x-s102of116-a1-kaggle-20261124-060451",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45298263492.1",
+        "fetched_at": "2026-11-24T06:04:52+05:30"
+      }
+    ],
+    "c5-s103of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s103of116-a1",
+        "folder": "runs/c5-x-s103of116-a1-kaggle-20261124-092807",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45323042333.1",
+        "fetched_at": "2026-11-24T09:28:09+05:30"
+      }
+    ],
+    "c5-s104of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s104of116-a1",
+        "folder": "runs/c5-x-s104of116-a1-kaggle-20261124-125132",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45347304872.1",
+        "fetched_at": "2026-11-24T12:51:33+05:30"
+      }
+    ],
+    "c5-s105of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s105of116-a1",
+        "folder": "runs/c5-x-s105of116-a1-kaggle-20261124-161442",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45377622130.1",
+        "fetched_at": "2026-11-24T16:14:44+05:30"
+      }
+    ],
+    "c5-s106of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s106of116-a1",
+        "folder": "runs/c5-x-s106of116-a1-kaggle-20261124-180423",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45394730285.1",
+        "fetched_at": "2026-11-24T18:04:24+05:30"
+      }
+    ],
+    "c5-s107of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s107of116-a1",
+        "folder": "runs/c5-x-s107of116-a1-kaggle-20261124-211215",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45428510860.1",
+        "fetched_at": "2026-11-24T21:12:15+05:30"
+      }
+    ],
+    "c5-s108of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s108of116-a1",
+        "folder": "runs/c5-x-s108of116-a1-kaggle-20261125-003550",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45466465638.1",
+        "fetched_at": "2026-11-25T00:35:51+05:30"
+      }
+    ],
+    "c5-s109of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s109of116-a1",
+        "folder": "runs/c5-x-s109of116-a1-kaggle-20261125-022632",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45485891808.1",
+        "fetched_at": "2026-11-25T02:26:33+05:30"
+      }
+    ],
+    "c5-s110of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s110of116-a1",
+        "folder": "runs/c5-x-s110of116-a1-kaggle-20261125-054949",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45517183477.1",
+        "fetched_at": "2026-11-25T05:49:50+05:30"
+      }
+    ],
+    "c5-s111of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s111of116-a1",
+        "folder": "runs/c5-x-s111of116-a1-kaggle-20261125-091328",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45541863362.1",
+        "fetched_at": "2026-11-25T09:13:29+05:30"
+      }
+    ],
+    "c5-s112of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s112of116-a1",
+        "folder": "runs/c5-x-s112of116-a1-kaggle-20261125-111922",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45556156591.1",
+        "fetched_at": "2026-11-25T11:19:23+05:30"
+      }
+    ],
+    "c5-s113of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s113of116-a1",
+        "folder": "runs/c5-x-s113of116-a1-kaggle-20261125-145749",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 37,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45585546900.1",
+        "fetched_at": "2026-11-25T14:57:50+05:30"
+      }
+    ],
+    "c5-s114of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s114of116-a1",
+        "folder": "runs/c5-x-s114of116-a1-kaggle-20261125-170333",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45605500379.1",
+        "fetched_at": "2026-11-25T17:03:35+05:30"
+      }
+    ],
+    "c5-s115of116": [
+      {
+        "attempt": 1,
+        "job": "c5-x-s115of116-a1",
+        "folder": "runs/c5-x-s115of116-a1-kaggle-20261125-202538",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 38,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "45639338574.1",
+        "fetched_at": "2026-11-25T20:25:39+05:30"
+      }
+    ]
+  },
+  "history": [
+    {
+      "at": "2026-11-01T03:45:34+05:30",
+      "run": "manual",
+      "event": "load",
+      "item": "smoke-c5",
+      "attempt": 1,
+      "job": "",
+      "note": "notes/queues/c5.json; previous state archived to notes/queue-archive/20261101-034534-sizetest-e1-done.json; N45: C5, smoke, drill, 116 shards"
+    },
+    {
+      "at": "2026-11-01T03:45:58+05:30",
+      "run": "41247372397.1",
+      "event": "intent",
+      "item": "smoke-c5",
+      "attempt": 1,
+      "job": "c5-x-smoke-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T03:47:19+05:30",
+      "run": "41247372397.1",
+      "event": "launched",
+      "item": "smoke-c5",
+      "attempt": 1,
+      "job": "c5-x-smoke-a1",
+      "note": "logs/kgrun-c5-x-smoke-a1.log"
+    },
+    {
+      "at": "2026-11-01T04:02:43+05:30",
+      "run": "41248632453.1",
+      "event": "fetched",
+      "item": "drill-c5",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-smoke-a1-kaggle-20261101-040241: runner exit 0, D-SMOKE PASS; now READY"
+    },
+    {
+      "at": "2026-11-01T04:04:02+05:30",
+      "run": "41248739610.1",
+      "event": "intent",
+      "item": "drill-c5",
+      "attempt": 1,
+      "job": "c5-x-drill-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T04:05:12+05:30",
+      "run": "41248739610.1",
+      "event": "launched",
+      "item": "drill-c5",
+      "attempt": 1,
+      "job": "c5-x-drill-a1",
+      "note": "logs/kgrun-c5-x-drill-a1.log"
+    },
+    {
+      "at": "2026-11-01T04:20:34+05:30",
+      "run": "41249938636.1",
+      "event": "fetched",
+      "item": "drill-c5",
+      "attempt": 2,
+      "job": "",
+      "note": "runs/c5-x-drill-a1-kaggle-20261101-042033: runner exit 5 (G-STOP), completed 4; next attempt resumes; now READY"
+    },
+    {
+      "at": "2026-11-01T04:21:57+05:30",
+      "run": "41250038907.1",
+      "event": "intent",
+      "item": "drill-c5",
+      "attempt": 2,
+      "job": "c5-x-drill-a2",
+      "note": "resume runs/c5-x-drill-a1-kaggle-20261101-042033"
+    },
+    {
+      "at": "2026-11-01T04:23:57+05:30",
+      "run": "41250038907.1",
+      "event": "launched",
+      "item": "drill-c5",
+      "attempt": 2,
+      "job": "c5-x-drill-a2",
+      "note": "logs/kgrun-c5-x-drill-a2.log"
+    },
+    {
+      "at": "2026-11-01T04:39:23+05:30",
+      "run": "41251288695.1",
+      "event": "fetched",
+      "item": "drill-c5",
+      "attempt": 3,
+      "job": "",
+      "note": "runs/c5-x-drill-a2-kaggle-20261101-043921: runner exit 5 (G-STOP), completed 4; next attempt resumes; now READY"
+    },
+    {
+      "at": "2026-11-01T04:40:48+05:30",
+      "run": "41251396989.1",
+      "event": "intent",
+      "item": "drill-c5",
+      "attempt": 3,
+      "job": "c5-x-drill-a3",
+      "note": "resume runs/c5-x-drill-a1-kaggle-20261101-042033,runs/c5-x-drill-a2-kaggle-20261101-043921"
+    },
+    {
+      "at": "2026-11-01T04:42:56+05:30",
+      "run": "41251396989.1",
+      "event": "launched",
+      "item": "drill-c5",
+      "attempt": 3,
+      "job": "c5-x-drill-a3",
+      "note": "logs/kgrun-c5-x-drill-a3.log"
+    },
+    {
+      "at": "2026-11-01T04:58:25+05:30",
+      "run": "41252642933.1",
+      "event": "fetched",
+      "item": "c5-s0of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-drill-a3-kaggle-20261101-045823: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-01T04:59:49+05:30",
+      "run": "41252740277.1",
+      "event": "intent",
+      "item": "c5-s0of116",
+      "attempt": 1,
+      "job": "c5-x-s0of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T05:01:10+05:30",
+      "run": "41252740277.1",
+      "event": "launched",
+      "item": "c5-s0of116",
+      "attempt": 1,
+      "job": "c5-x-s0of116-a1",
+      "note": "logs/kgrun-c5-x-s0of116-a1.log"
+    },
+    {
+      "at": "2026-11-01T08:21:00+05:30",
+      "run": "41266807636.1",
+      "event": "fetched",
+      "item": "c5-s1of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s0of116-a1-kaggle-20261101-082059: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-01T08:22:26+05:30",
+      "run": "41266898510.1",
+      "event": "intent",
+      "item": "c5-s1of116",
+      "attempt": 1,
+      "job": "c5-x-s1of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T08:23:15+05:30",
+      "run": "41266898510.1",
+      "event": "launched",
+      "item": "c5-s1of116",
+      "attempt": 1,
+      "job": "c5-x-s1of116-a1",
+      "note": "logs/kgrun-c5-x-s1of116-a1.log"
+    },
+    {
+      "at": "2026-11-01T11:43:11+05:30",
+      "run": "41279903581.1",
+      "event": "fetched",
+      "item": "c5-s2of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s1of116-a1-kaggle-20261101-114309: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-01T11:44:35+05:30",
+      "run": "41280000632.1",
+      "event": "intent",
+      "item": "c5-s2of116",
+      "attempt": 1,
+      "job": "c5-x-s2of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T11:46:03+05:30",
+      "run": "41280000632.1",
+      "event": "launched",
+      "item": "c5-s2of116",
+      "attempt": 1,
+      "job": "c5-x-s2of116-a1",
+      "note": "logs/kgrun-c5-x-s2of116-a1.log"
+    },
+    {
+      "at": "2026-11-01T14:50:50+05:30",
+      "run": "41292707152.1",
+      "event": "fetched",
+      "item": "c5-s3of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s2of116-a1-kaggle-20261101-145049: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-01T14:52:12+05:30",
+      "run": "41292818580.1",
+      "event": "intent",
+      "item": "c5-s3of116",
+      "attempt": 1,
+      "job": "c5-x-s3of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T14:53:03+05:30",
+      "run": "41292818580.1",
+      "event": "launched",
+      "item": "c5-s3of116",
+      "attempt": 1,
+      "job": "c5-x-s3of116-a1",
+      "note": "logs/kgrun-c5-x-s3of116-a1.log"
+    },
+    {
+      "at": "2026-11-01T18:28:17+05:30",
+      "run": "41308942382.1",
+      "event": "fetched",
+      "item": "c5-s4of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s3of116-a1-kaggle-20261101-182815: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-01T18:29:42+05:30",
+      "run": "41309056075.1",
+      "event": "intent",
+      "item": "c5-s4of116",
+      "attempt": 1,
+      "job": "c5-x-s4of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T18:30:32+05:30",
+      "run": "41309056075.1",
+      "event": "launched",
+      "item": "c5-s4of116",
+      "attempt": 1,
+      "job": "c5-x-s4of116-a1",
+      "note": "logs/kgrun-c5-x-s4of116-a1.log"
+    },
+    {
+      "at": "2026-11-01T21:50:29+05:30",
+      "run": "41325796064.1",
+      "event": "fetched",
+      "item": "c5-s5of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s4of116-a1-kaggle-20261101-215027: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-01T21:51:49+05:30",
+      "run": "41325922141.1",
+      "event": "intent",
+      "item": "c5-s5of116",
+      "attempt": 1,
+      "job": "c5-x-s5of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-01T21:52:57+05:30",
+      "run": "41325922141.1",
+      "event": "launched",
+      "item": "c5-s5of116",
+      "attempt": 1,
+      "job": "c5-x-s5of116-a1",
+      "note": "logs/kgrun-c5-x-s5of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T01:13:03+05:30",
+      "run": "41343099049.1",
+      "event": "fetched",
+      "item": "c5-s6of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s5of116-a1-kaggle-20261102-011302: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T01:14:30+05:30",
+      "run": "41343215486.1",
+      "event": "intent",
+      "item": "c5-s6of116",
+      "attempt": 1,
+      "job": "c5-x-s6of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T01:15:59+05:30",
+      "run": "41343215486.1",
+      "event": "launched",
+      "item": "c5-s6of116",
+      "attempt": 1,
+      "job": "c5-x-s6of116-a1",
+      "note": "logs/kgrun-c5-x-s6of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T04:51:24+05:30",
+      "run": "41361679744.1",
+      "event": "fetched",
+      "item": "c5-s7of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s6of116-a1-kaggle-20261102-045123: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T04:52:52+05:30",
+      "run": "41361796154.1",
+      "event": "intent",
+      "item": "c5-s7of116",
+      "attempt": 1,
+      "job": "c5-x-s7of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T04:54:20+05:30",
+      "run": "41361796154.1",
+      "event": "launched",
+      "item": "c5-s7of116",
+      "attempt": 1,
+      "job": "c5-x-s7of116-a1",
+      "note": "logs/kgrun-c5-x-s7of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T08:14:53+05:30",
+      "run": "41379325459.1",
+      "event": "fetched",
+      "item": "c5-s8of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s7of116-a1-kaggle-20261102-081451: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T08:16:15+05:30",
+      "run": "41379454327.1",
+      "event": "intent",
+      "item": "c5-s8of116",
+      "attempt": 1,
+      "job": "c5-x-s8of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T08:17:21+05:30",
+      "run": "41379454327.1",
+      "event": "launched",
+      "item": "c5-s8of116",
+      "attempt": 1,
+      "job": "c5-x-s8of116-a1",
+      "note": "logs/kgrun-c5-x-s8of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T11:52:58+05:30",
+      "run": "41399507607.1",
+      "event": "fetched",
+      "item": "c5-s9of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s8of116-a1-kaggle-20261102-115257: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T11:54:23+05:30",
+      "run": "41399659196.1",
+      "event": "intent",
+      "item": "c5-s9of116",
+      "attempt": 1,
+      "job": "c5-x-s9of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T11:55:49+05:30",
+      "run": "41399659196.1",
+      "event": "launched",
+      "item": "c5-s9of116",
+      "attempt": 1,
+      "job": "c5-x-s9of116-a1",
+      "note": "logs/kgrun-c5-x-s9of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T15:31:44+05:30",
+      "run": "41425350076.1",
+      "event": "fetched",
+      "item": "c5-s10of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s9of116-a1-kaggle-20261102-153142: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T15:33:34+05:30",
+      "run": "41425580395.1",
+      "event": "intent",
+      "item": "c5-s10of116",
+      "attempt": 1,
+      "job": "c5-x-s10of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T15:34:44+05:30",
+      "run": "41425580395.1",
+      "event": "launched",
+      "item": "c5-s10of116",
+      "attempt": 1,
+      "job": "c5-x-s10of116-a1",
+      "note": "logs/kgrun-c5-x-s10of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T19:10:54+05:30",
+      "run": "41455018998.1",
+      "event": "fetched",
+      "item": "c5-s11of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s10of116-a1-kaggle-20261102-191053: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T19:12:26+05:30",
+      "run": "41455223579.1",
+      "event": "intent",
+      "item": "c5-s11of116",
+      "attempt": 1,
+      "job": "c5-x-s11of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T19:13:38+05:30",
+      "run": "41455223579.1",
+      "event": "launched",
+      "item": "c5-s11of116",
+      "attempt": 1,
+      "job": "c5-x-s11of116-a1",
+      "note": "logs/kgrun-c5-x-s11of116-a1.log"
+    },
+    {
+      "at": "2026-11-02T22:52:17+05:30",
+      "run": "41490471447.1",
+      "event": "fetched",
+      "item": "c5-s12of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s11of116-a1-kaggle-20261102-225216: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-02T22:53:58+05:30",
+      "run": "41490699142.1",
+      "event": "intent",
+      "item": "c5-s12of116",
+      "attempt": 1,
+      "job": "c5-x-s12of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-02T22:55:29+05:30",
+      "run": "41490699142.1",
+      "event": "launched",
+      "item": "c5-s12of116",
+      "attempt": 1,
+      "job": "c5-x-s12of116-a1",
+      "note": "logs/kgrun-c5-x-s12of116-a1.log"
+    },
+    {
+      "at": "2026-11-03T02:31:58+05:30",
+      "run": "41524475794.1",
+      "event": "fetched",
+      "item": "c5-s13of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s12of116-a1-kaggle-20261103-023156: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-03T02:33:24+05:30",
+      "run": "41524758980.1",
+      "event": "intent",
+      "item": "c5-s13of116",
+      "attempt": 1,
+      "job": "c5-x-s13of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-03T02:34:38+05:30",
+      "run": "41524758980.1",
+      "event": "launched",
+      "item": "c5-s13of116",
+      "attempt": 1,
+      "job": "c5-x-s13of116-a1",
+      "note": "logs/kgrun-c5-x-s13of116-a1.log"
+    },
+    {
+      "at": "2026-11-03T06:10:46+05:30",
+      "run": "41554516690.1",
+      "event": "halt",
+      "item": "c5-s13of116",
+      "attempt": 1,
+      "job": "c5-x-s13of116-a1",
+      "note": "R1: header of runs/c5-x-s13of116-a1-kaggle-20261103-061045: python 3.13.18, expected 3.13.15"
+    },
+    {
+      "at": "2026-11-03T19:30:03+05:30",
+      "run": "manual",
+      "event": "set-python",
+      "item": "c5-s13of116",
+      "attempt": 1,
+      "job": "c5-x-s13of116-a1",
+      "note": "profile c5 expect python 3.13.15 -> 3.13.18; bitcmp logs/c5bitcmp-s12-py31318-20261103.log sha256 df1b97c59538e24d29f66d61f64857949987d8adc2979cbbc2c911792fad4335; detcheck runs/detcheck-py31318-kaggle-20261103-143512/cbo-detcheck-py31318.log sha256 afe3b0ee8a8344ce15d44f5a00855023010cdd2c4533c518005fb8878c93eae9; N45 IMAGE SPLIT: c5bitcmp IDENTICAL 37/37, detcheck PASS on 3.13.18"
+    },
+    {
+      "at": "2026-11-03T19:32:50+05:30",
+      "run": "manual",
+      "event": "release-next-item",
+      "item": "c5-s14of116",
+      "attempt": 1,
+      "job": "",
+      "note": "N45: shard 13 verified under 3.13.18; continue at shard 14"
+    },
+    {
+      "at": "2026-11-03T19:33:13+05:30",
+      "run": "41649865497.1",
+      "event": "intent",
+      "item": "c5-s14of116",
+      "attempt": 1,
+      "job": "c5-x-s14of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-03T19:34:57+05:30",
+      "run": "41649865497.1",
+      "event": "launched",
+      "item": "c5-s14of116",
+      "attempt": 1,
+      "job": "c5-x-s14of116-a1",
+      "note": "logs/kgrun-c5-x-s14of116-a1.log"
+    },
+    {
+      "at": "2026-11-03T22:56:59+05:30",
+      "run": "41684226499.1",
+      "event": "fetched",
+      "item": "c5-s15of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s14of116-a1-kaggle-20261103-225657: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-03T22:58:35+05:30",
+      "run": "41684523911.1",
+      "event": "intent",
+      "item": "c5-s15of116",
+      "attempt": 1,
+      "job": "c5-x-s15of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-03T23:00:43+05:30",
+      "run": "41684523911.1",
+      "event": "launched",
+      "item": "c5-s15of116",
+      "attempt": 1,
+      "job": "c5-x-s15of116-a1",
+      "note": "logs/kgrun-c5-x-s15of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T02:28:54+05:30",
+      "run": "41717411179.1",
+      "event": "fetched",
+      "item": "c5-s16of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s15of116-a1-kaggle-20261104-022852: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T02:30:48+05:30",
+      "run": "41717713079.1",
+      "event": "intent",
+      "item": "c5-s16of116",
+      "attempt": 1,
+      "job": "c5-x-s16of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T02:32:27+05:30",
+      "run": "41717713079.1",
+      "event": "launched",
+      "item": "c5-s16of116",
+      "attempt": 1,
+      "job": "c5-x-s16of116-a1",
+      "note": "logs/kgrun-c5-x-s16of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T05:55:47+05:30",
+      "run": "41746699623.1",
+      "event": "fetched",
+      "item": "c5-s17of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s16of116-a1-kaggle-20261104-055545: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T05:57:16+05:30",
+      "run": "41746878612.1",
+      "event": "intent",
+      "item": "c5-s17of116",
+      "attempt": 1,
+      "job": "c5-x-s17of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T05:58:34+05:30",
+      "run": "41746878612.1",
+      "event": "launched",
+      "item": "c5-s17of116",
+      "attempt": 1,
+      "job": "c5-x-s17of116-a1",
+      "note": "logs/kgrun-c5-x-s17of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T09:33:57+05:30",
+      "run": "41770849788.1",
+      "event": "fetched",
+      "item": "c5-s18of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s17of116-a1-kaggle-20261104-093356: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T09:35:20+05:30",
+      "run": "41771006979.1",
+      "event": "intent",
+      "item": "c5-s18of116",
+      "attempt": 1,
+      "job": "c5-x-s18of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T09:36:31+05:30",
+      "run": "41771006979.1",
+      "event": "launched",
+      "item": "c5-s18of116",
+      "attempt": 1,
+      "job": "c5-x-s18of116-a1",
+      "note": "logs/kgrun-c5-x-s18of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T13:11:56+05:30",
+      "run": "41794039335.1",
+      "event": "fetched",
+      "item": "c5-s19of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s18of116-a1-kaggle-20261104-131155: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T13:13:19+05:30",
+      "run": "41794198359.1",
+      "event": "intent",
+      "item": "c5-s19of116",
+      "attempt": 1,
+      "job": "c5-x-s19of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T13:14:48+05:30",
+      "run": "41794198359.1",
+      "event": "launched",
+      "item": "c5-s19of116",
+      "attempt": 1,
+      "job": "c5-x-s19of116-a1",
+      "note": "logs/kgrun-c5-x-s19of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T16:35:21+05:30",
+      "run": "41818471685.1",
+      "event": "fetched",
+      "item": "c5-s20of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s19of116-a1-kaggle-20261104-163520: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T16:37:12+05:30",
+      "run": "41818685277.1",
+      "event": "intent",
+      "item": "c5-s20of116",
+      "attempt": 1,
+      "job": "c5-x-s20of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T16:38:34+05:30",
+      "run": "41818685277.1",
+      "event": "launched",
+      "item": "c5-s20of116",
+      "attempt": 1,
+      "job": "c5-x-s20of116-a1",
+      "note": "logs/kgrun-c5-x-s20of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T19:58:43+05:30",
+      "run": "41847881766.1",
+      "event": "fetched",
+      "item": "c5-s21of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s20of116-a1-kaggle-20261104-195841: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T20:00:11+05:30",
+      "run": "41848116198.1",
+      "event": "intent",
+      "item": "c5-s21of116",
+      "attempt": 1,
+      "job": "c5-x-s21of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T20:01:45+05:30",
+      "run": "41848116198.1",
+      "event": "launched",
+      "item": "c5-s21of116",
+      "attempt": 1,
+      "job": "c5-x-s21of116-a1",
+      "note": "logs/kgrun-c5-x-s21of116-a1.log"
+    },
+    {
+      "at": "2026-11-04T23:23:02+05:30",
+      "run": "41881326439.1",
+      "event": "fetched",
+      "item": "c5-s22of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s21of116-a1-kaggle-20261104-232301: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-04T23:24:31+05:30",
+      "run": "41881561554.1",
+      "event": "intent",
+      "item": "c5-s22of116",
+      "attempt": 1,
+      "job": "c5-x-s22of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-04T23:25:40+05:30",
+      "run": "41881561554.1",
+      "event": "launched",
+      "item": "c5-s22of116",
+      "attempt": 1,
+      "job": "c5-x-s22of116-a1",
+      "note": "logs/kgrun-c5-x-s22of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T01:28:56+05:30",
+      "run": "41902107910.1",
+      "event": "fetched",
+      "item": "c5-s23of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s22of116-a1-kaggle-20261105-012855: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T01:30:26+05:30",
+      "run": "41902328594.1",
+      "event": "intent",
+      "item": "c5-s23of116",
+      "attempt": 1,
+      "job": "c5-x-s23of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T01:31:59+05:30",
+      "run": "41902328594.1",
+      "event": "launched",
+      "item": "c5-s23of116",
+      "attempt": 1,
+      "job": "c5-x-s23of116-a1",
+      "note": "logs/kgrun-c5-x-s23of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T05:07:37+05:30",
+      "run": "41935152418.1",
+      "event": "fetched",
+      "item": "c5-s24of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s23of116-a1-kaggle-20261105-050736: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T05:09:01+05:30",
+      "run": "41935338217.1",
+      "event": "intent",
+      "item": "c5-s24of116",
+      "attempt": 1,
+      "job": "c5-x-s24of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T05:10:37+05:30",
+      "run": "41935338217.1",
+      "event": "launched",
+      "item": "c5-s24of116",
+      "attempt": 1,
+      "job": "c5-x-s24of116-a1",
+      "note": "logs/kgrun-c5-x-s24of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T08:30:45+05:30",
+      "run": "41958799645.1",
+      "event": "fetched",
+      "item": "c5-s25of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s24of116-a1-kaggle-20261105-083044: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T08:32:24+05:30",
+      "run": "41958975601.1",
+      "event": "intent",
+      "item": "c5-s25of116",
+      "attempt": 1,
+      "job": "c5-x-s25of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T08:33:14+05:30",
+      "run": "41958975601.1",
+      "event": "launched",
+      "item": "c5-s25of116",
+      "attempt": 1,
+      "job": "c5-x-s25of116-a1",
+      "note": "logs/kgrun-c5-x-s25of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T11:53:56+05:30",
+      "run": "41980083040.1",
+      "event": "fetched",
+      "item": "c5-s26of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s25of116-a1-kaggle-20261105-115354: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T11:55:27+05:30",
+      "run": "41980261099.1",
+      "event": "intent",
+      "item": "c5-s26of116",
+      "attempt": 1,
+      "job": "c5-x-s26of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T11:57:00+05:30",
+      "run": "41980261099.1",
+      "event": "launched",
+      "item": "c5-s26of116",
+      "attempt": 1,
+      "job": "c5-x-s26of116-a1",
+      "note": "logs/kgrun-c5-x-s26of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T14:00:15+05:30",
+      "run": "41994915738.1",
+      "event": "fetched",
+      "item": "c5-s27of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s26of116-a1-kaggle-20261105-140014: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T14:01:38+05:30",
+      "run": "41995104442.1",
+      "event": "intent",
+      "item": "c5-s27of116",
+      "attempt": 1,
+      "job": "c5-x-s27of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T14:02:51+05:30",
+      "run": "41995104442.1",
+      "event": "launched",
+      "item": "c5-s27of116",
+      "attempt": 1,
+      "job": "c5-x-s27of116-a1",
+      "note": "logs/kgrun-c5-x-s27of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T17:37:55+05:30",
+      "run": "42024503416.1",
+      "event": "fetched",
+      "item": "c5-s28of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s27of116-a1-kaggle-20261105-173754: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T17:39:17+05:30",
+      "run": "42024691422.1",
+      "event": "intent",
+      "item": "c5-s28of116",
+      "attempt": 1,
+      "job": "c5-x-s28of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T17:40:30+05:30",
+      "run": "42024691422.1",
+      "event": "launched",
+      "item": "c5-s28of116",
+      "attempt": 1,
+      "job": "c5-x-s28of116-a1",
+      "note": "logs/kgrun-c5-x-s28of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T19:28:28+05:30",
+      "run": "42040478995.1",
+      "event": "fetched",
+      "item": "c5-s29of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s28of116-a1-kaggle-20261105-192826: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T19:29:59+05:30",
+      "run": "42040705214.1",
+      "event": "intent",
+      "item": "c5-s29of116",
+      "attempt": 1,
+      "job": "c5-x-s29of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T19:31:38+05:30",
+      "run": "42040705214.1",
+      "event": "launched",
+      "item": "c5-s29of116",
+      "attempt": 1,
+      "job": "c5-x-s29of116-a1",
+      "note": "logs/kgrun-c5-x-s29of116-a1.log"
+    },
+    {
+      "at": "2026-11-05T22:52:28+05:30",
+      "run": "42073901792.1",
+      "event": "fetched",
+      "item": "c5-s30of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s29of116-a1-kaggle-20261105-225226: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-05T22:53:56+05:30",
+      "run": "42074164202.1",
+      "event": "intent",
+      "item": "c5-s30of116",
+      "attempt": 1,
+      "job": "c5-x-s30of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-05T22:54:51+05:30",
+      "run": "42074164202.1",
+      "event": "launched",
+      "item": "c5-s30of116",
+      "attempt": 1,
+      "job": "c5-x-s30of116-a1",
+      "note": "logs/kgrun-c5-x-s30of116-a1.log"
+    },
+    {
+      "at": "2026-11-06T02:15:25+05:30",
+      "run": "42106173442.1",
+      "event": "fetched",
+      "item": "c5-s31of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s30of116-a1-kaggle-20261106-021524: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-06T02:17:12+05:30",
+      "run": "42106498212.1",
+      "event": "intent",
+      "item": "c5-s31of116",
+      "attempt": 1,
+      "job": "c5-x-s31of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-06T02:18:48+05:30",
+      "run": "42106498212.1",
+      "event": "launched",
+      "item": "c5-s31of116",
+      "attempt": 1,
+      "job": "c5-x-s31of116-a1",
+      "note": "logs/kgrun-c5-x-s31of116-a1.log"
+    },
+    {
+      "at": "2026-11-06T08:16:57+05:30",
+      "run": "42152460985.1",
+      "event": "fetched",
+      "item": "c5-s32of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s31of116-a1-kaggle-20261106-081656: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-06T08:18:20+05:30",
+      "run": "42152600334.1",
+      "event": "intent",
+      "item": "c5-s32of116",
+      "attempt": 1,
+      "job": "c5-x-s32of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-06T08:19:19+05:30",
+      "run": "42152600334.1",
+      "event": "launched",
+      "item": "c5-s32of116",
+      "attempt": 1,
+      "job": "c5-x-s32of116-a1",
+      "note": "logs/kgrun-c5-x-s32of116-a1.log"
+    },
+    {
+      "at": "2026-11-06T11:39:33+05:30",
+      "run": "42172626824.1",
+      "event": "fetched",
+      "item": "c5-s33of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s32of116-a1-kaggle-20261106-113932: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-06T11:41:06+05:30",
+      "run": "42172790295.1",
+      "event": "intent",
+      "item": "c5-s33of116",
+      "attempt": 1,
+      "job": "c5-x-s33of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-06T11:42:38+05:30",
+      "run": "42172790295.1",
+      "event": "launched",
+      "item": "c5-s33of116",
+      "attempt": 1,
+      "job": "c5-x-s33of116-a1",
+      "note": "logs/kgrun-c5-x-s33of116-a1.log"
+    },
+    {
+      "at": "2026-11-06T15:02:33+05:30",
+      "run": "42195788918.1",
+      "event": "fetched",
+      "item": "c5-s34of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s33of116-a1-kaggle-20261106-150232: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-06T15:03:58+05:30",
+      "run": "42195969942.1",
+      "event": "intent",
+      "item": "c5-s34of116",
+      "attempt": 1,
+      "job": "c5-x-s34of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-06T15:05:22+05:30",
+      "run": "42195969942.1",
+      "event": "launched",
+      "item": "c5-s34of116",
+      "attempt": 1,
+      "job": "c5-x-s34of116-a1",
+      "note": "logs/kgrun-c5-x-s34of116-a1.log"
+    },
+    {
+      "at": "2026-11-06T18:25:25+05:30",
+      "run": "42221325441.1",
+      "event": "fetched",
+      "item": "c5-s35of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s34of116-a1-kaggle-20261106-182523: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-06T18:26:50+05:30",
+      "run": "42221506777.1",
+      "event": "intent",
+      "item": "c5-s35of116",
+      "attempt": 1,
+      "job": "c5-x-s35of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-06T18:27:58+05:30",
+      "run": "42221506777.1",
+      "event": "launched",
+      "item": "c5-s35of116",
+      "attempt": 1,
+      "job": "c5-x-s35of116-a1",
+      "note": "logs/kgrun-c5-x-s35of116-a1.log"
+    },
+    {
+      "at": "2026-11-06T21:48:02+05:30",
+      "run": "42251014487.1",
+      "event": "fetched",
+      "item": "c5-s36of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s35of116-a1-kaggle-20261106-214801: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-06T21:49:28+05:30",
+      "run": "42251239403.1",
+      "event": "intent",
+      "item": "c5-s36of116",
+      "attempt": 1,
+      "job": "c5-x-s36of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-06T21:51:01+05:30",
+      "run": "42251239403.1",
+      "event": "launched",
+      "item": "c5-s36of116",
+      "attempt": 1,
+      "job": "c5-x-s36of116-a1",
+      "note": "logs/kgrun-c5-x-s36of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T01:11:28+05:30",
+      "run": "42281779533.1",
+      "event": "fetched",
+      "item": "c5-s37of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s36of116-a1-kaggle-20261107-011127: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T01:12:50+05:30",
+      "run": "42281993649.1",
+      "event": "intent",
+      "item": "c5-s37of116",
+      "attempt": 1,
+      "job": "c5-x-s37of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T01:14:00+05:30",
+      "run": "42281993649.1",
+      "event": "launched",
+      "item": "c5-s37of116",
+      "attempt": 1,
+      "job": "c5-x-s37of116-a1",
+      "note": "logs/kgrun-c5-x-s37of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T04:49:20+05:30",
+      "run": "42311053818.1",
+      "event": "fetched",
+      "item": "c5-s38of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s37of116-a1-kaggle-20261107-044918: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T04:50:46+05:30",
+      "run": "42311221979.1",
+      "event": "intent",
+      "item": "c5-s38of116",
+      "attempt": 1,
+      "job": "c5-x-s38of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T04:52:22+05:30",
+      "run": "42311221979.1",
+      "event": "launched",
+      "item": "c5-s38of116",
+      "attempt": 1,
+      "job": "c5-x-s38of116-a1",
+      "note": "logs/kgrun-c5-x-s38of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T08:27:33+05:30",
+      "run": "42331688601.1",
+      "event": "fetched",
+      "item": "c5-s39of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s38of116-a1-kaggle-20261107-082731: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T08:29:01+05:30",
+      "run": "42331793607.1",
+      "event": "intent",
+      "item": "c5-s39of116",
+      "attempt": 1,
+      "job": "c5-x-s39of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T08:29:54+05:30",
+      "run": "42331793607.1",
+      "event": "launched",
+      "item": "c5-s39of116",
+      "attempt": 1,
+      "job": "c5-x-s39of116-a1",
+      "note": "logs/kgrun-c5-x-s39of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T12:05:38+05:30",
+      "run": "42347683212.1",
+      "event": "fetched",
+      "item": "c5-s40of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s39of116-a1-kaggle-20261107-120536: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T12:06:59+05:30",
+      "run": "42347780874.1",
+      "event": "intent",
+      "item": "c5-s40of116",
+      "attempt": 1,
+      "job": "c5-x-s40of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T12:08:12+05:30",
+      "run": "42347780874.1",
+      "event": "launched",
+      "item": "c5-s40of116",
+      "attempt": 1,
+      "job": "c5-x-s40of116-a1",
+      "note": "logs/kgrun-c5-x-s40of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T15:28:07+05:30",
+      "run": "42361898922.1",
+      "event": "fetched",
+      "item": "c5-s41of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s40of116-a1-kaggle-20261107-152806: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T15:29:28+05:30",
+      "run": "42361986099.1",
+      "event": "intent",
+      "item": "c5-s41of116",
+      "attempt": 1,
+      "job": "c5-x-s41of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T15:30:22+05:30",
+      "run": "42361986099.1",
+      "event": "launched",
+      "item": "c5-s41of116",
+      "attempt": 1,
+      "job": "c5-x-s41of116-a1",
+      "note": "logs/kgrun-c5-x-s41of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T18:50:24+05:30",
+      "run": "42376466619.1",
+      "event": "fetched",
+      "item": "c5-s42of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s41of116-a1-kaggle-20261107-185022: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T18:51:48+05:30",
+      "run": "42376588585.1",
+      "event": "intent",
+      "item": "c5-s42of116",
+      "attempt": 1,
+      "job": "c5-x-s42of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T18:52:35+05:30",
+      "run": "42376588585.1",
+      "event": "launched",
+      "item": "c5-s42of116",
+      "attempt": 1,
+      "job": "c5-x-s42of116-a1",
+      "note": "logs/kgrun-c5-x-s42of116-a1.log"
+    },
+    {
+      "at": "2026-11-07T20:55:36+05:30",
+      "run": "42386294014.1",
+      "event": "fetched",
+      "item": "c5-s43of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s42of116-a1-kaggle-20261107-205534: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-07T20:57:02+05:30",
+      "run": "42386403645.1",
+      "event": "intent",
+      "item": "c5-s43of116",
+      "attempt": 1,
+      "job": "c5-x-s43of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-07T20:58:17+05:30",
+      "run": "42386403645.1",
+      "event": "launched",
+      "item": "c5-s43of116",
+      "attempt": 1,
+      "job": "c5-x-s43of116-a1",
+      "note": "logs/kgrun-c5-x-s43of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T00:33:31+05:30",
+      "run": "42404299623.1",
+      "event": "fetched",
+      "item": "c5-s44of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s43of116-a1-kaggle-20261108-003329: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T00:34:56+05:30",
+      "run": "42404416934.1",
+      "event": "intent",
+      "item": "c5-s44of116",
+      "attempt": 1,
+      "job": "c5-x-s44of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T00:36:15+05:30",
+      "run": "42404416934.1",
+      "event": "launched",
+      "item": "c5-s44of116",
+      "attempt": 1,
+      "job": "c5-x-s44of116-a1",
+      "note": "logs/kgrun-c5-x-s44of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T03:56:04+05:30",
+      "run": "42420559423.1",
+      "event": "fetched",
+      "item": "c5-s45of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s44of116-a1-kaggle-20261108-035602: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T03:57:29+05:30",
+      "run": "42420669062.1",
+      "event": "intent",
+      "item": "c5-s45of116",
+      "attempt": 1,
+      "job": "c5-x-s45of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T03:58:21+05:30",
+      "run": "42420669062.1",
+      "event": "launched",
+      "item": "c5-s45of116",
+      "attempt": 1,
+      "job": "c5-x-s45of116-a1",
+      "note": "logs/kgrun-c5-x-s45of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T07:18:03+05:30",
+      "run": "42435779767.1",
+      "event": "fetched",
+      "item": "c5-s46of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s45of116-a1-kaggle-20261108-071802: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T07:19:29+05:30",
+      "run": "42435879614.1",
+      "event": "intent",
+      "item": "c5-s46of116",
+      "attempt": 1,
+      "job": "c5-x-s46of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T07:21:09+05:30",
+      "run": "42435879614.1",
+      "event": "launched",
+      "item": "c5-s46of116",
+      "attempt": 1,
+      "job": "c5-x-s46of116-a1",
+      "note": "logs/kgrun-c5-x-s46of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T10:41:11+05:30",
+      "run": "42449738682.1",
+      "event": "fetched",
+      "item": "c5-s47of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s46of116-a1-kaggle-20261108-104110: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T10:42:34+05:30",
+      "run": "42449838091.1",
+      "event": "intent",
+      "item": "c5-s47of116",
+      "attempt": 1,
+      "job": "c5-x-s47of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T10:43:45+05:30",
+      "run": "42449838091.1",
+      "event": "launched",
+      "item": "c5-s47of116",
+      "attempt": 1,
+      "job": "c5-x-s47of116-a1",
+      "note": "logs/kgrun-c5-x-s47of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T13:48:57+05:30",
+      "run": "42462378120.1",
+      "event": "fetched",
+      "item": "c5-s48of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s47of116-a1-kaggle-20261108-134856: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T13:50:23+05:30",
+      "run": "42462476441.1",
+      "event": "intent",
+      "item": "c5-s48of116",
+      "attempt": 1,
+      "job": "c5-x-s48of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T13:51:37+05:30",
+      "run": "42462476441.1",
+      "event": "launched",
+      "item": "c5-s48of116",
+      "attempt": 1,
+      "job": "c5-x-s48of116-a1",
+      "note": "logs/kgrun-c5-x-s48of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T17:11:26+05:30",
+      "run": "42476823394.1",
+      "event": "fetched",
+      "item": "c5-s49of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s48of116-a1-kaggle-20261108-171124: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T17:12:49+05:30",
+      "run": "42476924578.1",
+      "event": "intent",
+      "item": "c5-s49of116",
+      "attempt": 1,
+      "job": "c5-x-s49of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T17:14:01+05:30",
+      "run": "42476924578.1",
+      "event": "launched",
+      "item": "c5-s49of116",
+      "attempt": 1,
+      "job": "c5-x-s49of116-a1",
+      "note": "logs/kgrun-c5-x-s49of116-a1.log"
+    },
+    {
+      "at": "2026-11-08T19:01:37+05:30",
+      "run": "42485344076.1",
+      "event": "fetched",
+      "item": "c5-s50of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s49of116-a1-kaggle-20261108-190135: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-08T19:03:01+05:30",
+      "run": "42485462617.1",
+      "event": "intent",
+      "item": "c5-s50of116",
+      "attempt": 1,
+      "job": "c5-x-s50of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T19:03:55+05:30",
+      "run": "42485462617.1",
+      "event": "halt",
+      "item": "c5-s50of116",
+      "attempt": 1,
+      "job": "c5-x-s50of116-a1",
+      "note": "kgrun launch exit 1; whether the kernel was pushed is not known: check kgrun status by hand before any release"
+    },
+    {
+      "at": "2026-11-08T19:47:30+05:30",
+      "run": "manual",
+      "event": "kernel-check",
+      "item": "c5-s50of116",
+      "attempt": 1,
+      "job": "c5-x-s50of116-a1",
+      "note": "c5-x-s50of116-a1 ABSENT by hand: kaggle kernels status at 19:50 IST, 45 min after the halt: cbo-c5-x-s50of116-a1 denied (kernels.get), never created; kgrun log shows 400 on CreateDatasetVersion during the dataset upload, before the kernel push (K7). Relaunch as attempt 2"
+    },
+    {
+      "at": "2026-11-08T19:47:30+05:30",
+      "run": "manual",
+      "event": "release-next-attempt",
+      "item": "c5-s50of116",
+      "attempt": 2,
+      "job": "",
+      "note": "kaggle kernels status at 19:50 IST, 45 min after the halt: cbo-c5-x-s50of116-a1 denied (kernels.get), never created; kgrun log shows 400 on CreateDatasetVersion during the dataset upload, before the kernel push (K7). Relaunch as attempt 2"
+    },
+    {
+      "at": "2026-11-08T19:47:50+05:30",
+      "run": "42489081548.1",
+      "event": "intent",
+      "item": "c5-s50of116",
+      "attempt": 2,
+      "job": "c5-x-s50of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-08T19:49:03+05:30",
+      "run": "42489081548.1",
+      "event": "launched",
+      "item": "c5-s50of116",
+      "attempt": 2,
+      "job": "c5-x-s50of116-a2",
+      "note": "logs/kgrun-c5-x-s50of116-a2.log"
+    },
+    {
+      "at": "2026-11-09T00:23:46+05:30",
+      "run": "42512237308.1",
+      "event": "fetched",
+      "item": "c5-s51of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s50of116-a2-kaggle-20261109-002345: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T00:25:19+05:30",
+      "run": "42512347231.1",
+      "event": "intent",
+      "item": "c5-s51of116",
+      "attempt": 1,
+      "job": "c5-x-s51of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T00:26:12+05:30",
+      "run": "42512347231.1",
+      "event": "launched",
+      "item": "c5-s51of116",
+      "attempt": 1,
+      "job": "c5-x-s51of116-a1",
+      "note": "logs/kgrun-c5-x-s51of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T03:46:00+05:30",
+      "run": "42529337737.1",
+      "event": "fetched",
+      "item": "c5-s52of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s51of116-a1-kaggle-20261109-034558: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T03:47:23+05:30",
+      "run": "42529460589.1",
+      "event": "intent",
+      "item": "c5-s52of116",
+      "attempt": 1,
+      "job": "c5-x-s52of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T03:48:35+05:30",
+      "run": "42529460589.1",
+      "event": "launched",
+      "item": "c5-s52of116",
+      "attempt": 1,
+      "job": "c5-x-s52of116-a1",
+      "note": "logs/kgrun-c5-x-s52of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T07:08:36+05:30",
+      "run": "42546606978.1",
+      "event": "fetched",
+      "item": "c5-s53of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s52of116-a1-kaggle-20261109-070834: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T07:10:00+05:30",
+      "run": "42546731387.1",
+      "event": "intent",
+      "item": "c5-s53of116",
+      "attempt": 1,
+      "job": "c5-x-s53of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T07:11:40+05:30",
+      "run": "42546731387.1",
+      "event": "launched",
+      "item": "c5-s53of116",
+      "attempt": 1,
+      "job": "c5-x-s53of116-a1",
+      "note": "logs/kgrun-c5-x-s53of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T10:31:50+05:30",
+      "run": "42564918714.1",
+      "event": "fetched",
+      "item": "c5-s54of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s53of116-a1-kaggle-20261109-103149: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T10:33:17+05:30",
+      "run": "42565042141.1",
+      "event": "intent",
+      "item": "c5-s54of116",
+      "attempt": 1,
+      "job": "c5-x-s54of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T10:34:50+05:30",
+      "run": "42565042141.1",
+      "event": "launched",
+      "item": "c5-s54of116",
+      "attempt": 1,
+      "job": "c5-x-s54of116-a1",
+      "note": "logs/kgrun-c5-x-s54of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T12:37:42+05:30",
+      "run": "42577279349.1",
+      "event": "fetched",
+      "item": "c5-s55of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s54of116-a1-kaggle-20261109-123741: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T12:39:08+05:30",
+      "run": "42577435076.1",
+      "event": "intent",
+      "item": "c5-s55of116",
+      "attempt": 1,
+      "job": "c5-x-s55of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T12:40:01+05:30",
+      "run": "42577435076.1",
+      "event": "launched",
+      "item": "c5-s55of116",
+      "attempt": 1,
+      "job": "c5-x-s55of116-a1",
+      "note": "logs/kgrun-c5-x-s55of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T15:46:05+05:30",
+      "run": "42599579671.1",
+      "event": "fetched",
+      "item": "c5-s56of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s55of116-a1-kaggle-20261109-154603: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T15:47:33+05:30",
+      "run": "42599762243.1",
+      "event": "intent",
+      "item": "c5-s56of116",
+      "attempt": 1,
+      "job": "c5-x-s56of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T15:49:00+05:30",
+      "run": "42599762243.1",
+      "event": "launched",
+      "item": "c5-s56of116",
+      "attempt": 1,
+      "job": "c5-x-s56of116-a1",
+      "note": "logs/kgrun-c5-x-s56of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T18:53:37+05:30",
+      "run": "42625028260.1",
+      "event": "fetched",
+      "item": "c5-s57of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s56of116-a1-kaggle-20261109-185336: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T18:55:02+05:30",
+      "run": "42625233352.1",
+      "event": "intent",
+      "item": "c5-s57of116",
+      "attempt": 1,
+      "job": "c5-x-s57of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T18:56:17+05:30",
+      "run": "42625233352.1",
+      "event": "launched",
+      "item": "c5-s57of116",
+      "attempt": 1,
+      "job": "c5-x-s57of116-a1",
+      "note": "logs/kgrun-c5-x-s57of116-a1.log"
+    },
+    {
+      "at": "2026-11-09T23:18:02+05:30",
+      "run": "42668057943.1",
+      "event": "fetched",
+      "item": "c5-s58of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s57of116-a1-kaggle-20261109-231801: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-09T23:19:31+05:30",
+      "run": "42668297796.1",
+      "event": "intent",
+      "item": "c5-s58of116",
+      "attempt": 1,
+      "job": "c5-x-s58of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-09T23:21:08+05:30",
+      "run": "42668297796.1",
+      "event": "launched",
+      "item": "c5-s58of116",
+      "attempt": 1,
+      "job": "c5-x-s58of116-a1",
+      "note": "logs/kgrun-c5-x-s58of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T02:42:58+05:30",
+      "run": "42700319774.1",
+      "event": "fetched",
+      "item": "c5-s59of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s58of116-a1-kaggle-20261110-024257: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T02:44:23+05:30",
+      "run": "42700543115.1",
+      "event": "intent",
+      "item": "c5-s59of116",
+      "attempt": 1,
+      "job": "c5-x-s59of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T02:45:34+05:30",
+      "run": "42700543115.1",
+      "event": "launched",
+      "item": "c5-s59of116",
+      "attempt": 1,
+      "job": "c5-x-s59of116-a1",
+      "note": "logs/kgrun-c5-x-s59of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T06:05:37+05:30",
+      "run": "42729430969.1",
+      "event": "fetched",
+      "item": "c5-s60of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s59of116-a1-kaggle-20261110-060536: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T06:07:10+05:30",
+      "run": "42729621020.1",
+      "event": "intent",
+      "item": "c5-s60of116",
+      "attempt": 1,
+      "job": "c5-x-s60of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T06:08:22+05:30",
+      "run": "42729621020.1",
+      "event": "launched",
+      "item": "c5-s60of116",
+      "attempt": 1,
+      "job": "c5-x-s60of116-a1",
+      "note": "logs/kgrun-c5-x-s60of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T08:11:36+05:30",
+      "run": "42744455647.1",
+      "event": "fetched",
+      "item": "c5-s61of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s60of116-a1-kaggle-20261110-081134: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T08:13:04+05:30",
+      "run": "42744605858.1",
+      "event": "intent",
+      "item": "c5-s61of116",
+      "attempt": 1,
+      "job": "c5-x-s61of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T08:14:01+05:30",
+      "run": "42744605858.1",
+      "event": "launched",
+      "item": "c5-s61of116",
+      "attempt": 1,
+      "job": "c5-x-s61of116-a1",
+      "note": "logs/kgrun-c5-x-s61of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T11:49:35+05:30",
+      "run": "42767711221.1",
+      "event": "fetched",
+      "item": "c5-s62of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s61of116-a1-kaggle-20261110-114934: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T11:51:05+05:30",
+      "run": "42767870480.1",
+      "event": "intent",
+      "item": "c5-s62of116",
+      "attempt": 1,
+      "job": "c5-x-s62of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T11:52:18+05:30",
+      "run": "42767870480.1",
+      "event": "launched",
+      "item": "c5-s62of116",
+      "attempt": 1,
+      "job": "c5-x-s62of116-a1",
+      "note": "logs/kgrun-c5-x-s62of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T14:57:03+05:30",
+      "run": "42790762597.1",
+      "event": "fetched",
+      "item": "c5-s63of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s62of116-a1-kaggle-20261110-145702: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T14:58:33+05:30",
+      "run": "42790956759.1",
+      "event": "intent",
+      "item": "c5-s63of116",
+      "attempt": 1,
+      "job": "c5-x-s63of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T15:00:06+05:30",
+      "run": "42790956759.1",
+      "event": "launched",
+      "item": "c5-s63of116",
+      "attempt": 1,
+      "job": "c5-x-s63of116-a1",
+      "note": "logs/kgrun-c5-x-s63of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T18:20:43+05:30",
+      "run": "42819159274.1",
+      "event": "fetched",
+      "item": "c5-s64of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s63of116-a1-kaggle-20261110-182042: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T18:22:06+05:30",
+      "run": "42819360336.1",
+      "event": "intent",
+      "item": "c5-s64of116",
+      "attempt": 1,
+      "job": "c5-x-s64of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T18:23:17+05:30",
+      "run": "42819360336.1",
+      "event": "launched",
+      "item": "c5-s64of116",
+      "attempt": 1,
+      "job": "c5-x-s64of116-a1",
+      "note": "logs/kgrun-c5-x-s64of116-a1.log"
+    },
+    {
+      "at": "2026-11-10T21:43:53+05:30",
+      "run": "42852372480.1",
+      "event": "fetched",
+      "item": "c5-s65of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s64of116-a1-kaggle-20261110-214352: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-10T21:45:18+05:30",
+      "run": "42852612827.1",
+      "event": "intent",
+      "item": "c5-s65of116",
+      "attempt": 1,
+      "job": "c5-x-s65of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-10T21:46:31+05:30",
+      "run": "42852612827.1",
+      "event": "launched",
+      "item": "c5-s65of116",
+      "attempt": 1,
+      "job": "c5-x-s65of116-a1",
+      "note": "logs/kgrun-c5-x-s65of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T01:07:00+05:30",
+      "run": "42886995824.1",
+      "event": "fetched",
+      "item": "c5-s66of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s65of116-a1-kaggle-20261111-010659: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T01:08:27+05:30",
+      "run": "42887220812.1",
+      "event": "intent",
+      "item": "c5-s66of116",
+      "attempt": 1,
+      "job": "c5-x-s66of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T01:09:41+05:30",
+      "run": "42887220812.1",
+      "event": "launched",
+      "item": "c5-s66of116",
+      "attempt": 1,
+      "job": "c5-x-s66of116-a1",
+      "note": "logs/kgrun-c5-x-s66of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T04:14:31+05:30",
+      "run": "42917253414.1",
+      "event": "fetched",
+      "item": "c5-s67of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s66of116-a1-kaggle-20261111-041429: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T04:15:56+05:30",
+      "run": "42917472978.1",
+      "event": "intent",
+      "item": "c5-s67of116",
+      "attempt": 1,
+      "job": "c5-x-s67of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T04:17:21+05:30",
+      "run": "42917472978.1",
+      "event": "launched",
+      "item": "c5-s67of116",
+      "attempt": 1,
+      "job": "c5-x-s67of116-a1",
+      "note": "logs/kgrun-c5-x-s67of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T07:37:35+05:30",
+      "run": "42943765901.1",
+      "event": "fetched",
+      "item": "c5-s68of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s67of116-a1-kaggle-20261111-073734: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T07:39:07+05:30",
+      "run": "42943945406.1",
+      "event": "intent",
+      "item": "c5-s68of116",
+      "attempt": 1,
+      "job": "c5-x-s68of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T07:40:01+05:30",
+      "run": "42943945406.1",
+      "event": "launched",
+      "item": "c5-s68of116",
+      "attempt": 1,
+      "job": "c5-x-s68of116-a1",
+      "note": "logs/kgrun-c5-x-s68of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T11:00:29+05:30",
+      "run": "42966150230.1",
+      "event": "fetched",
+      "item": "c5-s69of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s68of116-a1-kaggle-20261111-110028: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T11:01:57+05:30",
+      "run": "42966321922.1",
+      "event": "intent",
+      "item": "c5-s69of116",
+      "attempt": 1,
+      "job": "c5-x-s69of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T11:02:51+05:30",
+      "run": "42966321922.1",
+      "event": "launched",
+      "item": "c5-s69of116",
+      "attempt": 1,
+      "job": "c5-x-s69of116-a1",
+      "note": "logs/kgrun-c5-x-s69of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T14:07:30+05:30",
+      "run": "42988470522.1",
+      "event": "fetched",
+      "item": "c5-s70of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s69of116-a1-kaggle-20261111-140729: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T14:08:53+05:30",
+      "run": "42988654801.1",
+      "event": "intent",
+      "item": "c5-s70of116",
+      "attempt": 1,
+      "job": "c5-x-s70of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T14:10:17+05:30",
+      "run": "42988654801.1",
+      "event": "launched",
+      "item": "c5-s70of116",
+      "attempt": 1,
+      "job": "c5-x-s70of116-a1",
+      "note": "logs/kgrun-c5-x-s70of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T17:45:57+05:30",
+      "run": "43018782172.1",
+      "event": "fetched",
+      "item": "c5-s71of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s70of116-a1-kaggle-20261111-174555: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T17:47:29+05:30",
+      "run": "43018990214.1",
+      "event": "intent",
+      "item": "c5-s71of116",
+      "attempt": 1,
+      "job": "c5-x-s71of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T17:48:24+05:30",
+      "run": "43018990214.1",
+      "event": "launched",
+      "item": "c5-s71of116",
+      "attempt": 1,
+      "job": "c5-x-s71of116-a1",
+      "note": "logs/kgrun-c5-x-s71of116-a1.log"
+    },
+    {
+      "at": "2026-11-11T21:08:52+05:30",
+      "run": "43050367297.1",
+      "event": "fetched",
+      "item": "c5-s72of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s71of116-a1-kaggle-20261111-210850: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-11T21:10:18+05:30",
+      "run": "43050615173.1",
+      "event": "intent",
+      "item": "c5-s72of116",
+      "attempt": 1,
+      "job": "c5-x-s72of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-11T21:11:12+05:30",
+      "run": "43050615173.1",
+      "event": "launched",
+      "item": "c5-s72of116",
+      "attempt": 1,
+      "job": "c5-x-s72of116-a1",
+      "note": "logs/kgrun-c5-x-s72of116-a1.log"
+    },
+    {
+      "at": "2026-11-12T00:46:59+05:30",
+      "run": "43085675780.1",
+      "event": "fetched",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s72of116-a1-kaggle-20261112-004658: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-12T00:48:26+05:30",
+      "run": "43085897042.1",
+      "event": "intent",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "c5-x-s73of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-12T00:50:01+05:30",
+      "run": "43085897042.1",
+      "event": "launched",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "c5-x-s73of116-a1",
+      "note": "logs/kgrun-c5-x-s73of116-a1.log"
+    },
+    {
+      "at": "2026-11-12T01:20:53+05:30",
+      "run": "43090925877.1",
+      "event": "anomaly",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "c5-x-s73of116-a1",
+      "note": "status-unknown: denied, and the control calprec2-long-s25of26-a1 was denied too: Cannot access kernel 'ericsom/cbo-calprec2-long-s25of26-a1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private."
+    },
+    {
+      "at": "2026-11-12T01:36:21+05:30",
+      "run": "43093288463.1",
+      "event": "halt",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "c5-x-s73of116-a1",
+      "note": "the same anomaly twice for c5-x-s73of116-a1 (status-unknown): first denied, and the control calprec2-long-s25of26-a1 was denied too: Cannot access kernel 'ericsom/cbo-calprec2-long-s25of26-a1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private. in run 43090925877.1, now denied, and the control calprec2-long-s25of26-a1 was denied too: Cannot access kernel 'ericsom/cbo-calprec2-long-s25of26-a1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private."
+    },
+    {
+      "at": "2026-11-12T10:09:33+05:30",
+      "run": "manual",
+      "event": "kernel-check",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "c5-x-s73of116-a1",
+      "note": "c5-x-s73of116-a1 COMPLETE (FINISHED): K10: first OAuth check from Actions"
+    },
+    {
+      "at": "2026-11-12T10:11:22+05:30",
+      "run": "manual",
+      "event": "release-repoll",
+      "item": "c5-s73of116",
+      "attempt": 1,
+      "job": "c5-x-s73of116-a1",
+      "note": "K10: Actions now authenticates with OAuth credentials; kernel check records c5-x-s73of116-a1 COMPLETE; repoll to fetch it"
+    },
+    {
+      "at": "2026-11-12T10:11:46+05:30",
+      "run": "43156440230.1",
+      "event": "fetched",
+      "item": "c5-s74of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s73of116-a1-kaggle-20261112-101144: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-12T10:13:13+05:30",
+      "run": "43156585422.1",
+      "event": "intent",
+      "item": "c5-s74of116",
+      "attempt": 1,
+      "job": "c5-x-s74of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-12T10:14:35+05:30",
+      "run": "43156585422.1",
+      "event": "launched",
+      "item": "c5-s74of116",
+      "attempt": 1,
+      "job": "c5-x-s74of116-a1",
+      "note": "logs/kgrun-c5-x-s74of116-a1.log"
+    },
+    {
+      "at": "2026-11-12T12:17:39+05:30",
+      "run": "43170591223.1",
+      "event": "fetched",
+      "item": "c5-s75of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s74of116-a1-kaggle-20261112-121738: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-12T12:19:05+05:30",
+      "run": "43170751197.1",
+      "event": "intent",
+      "item": "c5-s75of116",
+      "attempt": 1,
+      "job": "c5-x-s75of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-12T12:19:58+05:30",
+      "run": "43170751197.1",
+      "event": "launched",
+      "item": "c5-s75of116",
+      "attempt": 1,
+      "job": "c5-x-s75of116-a1",
+      "note": "logs/kgrun-c5-x-s75of116-a1.log"
+    },
+    {
+      "at": "2026-11-12T15:55:34+05:30",
+      "run": "43200188111.1",
+      "event": "fetched",
+      "item": "c5-s76of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s75of116-a1-kaggle-20261112-155533: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-12T15:56:56+05:30",
+      "run": "43200414350.1",
+      "event": "intent",
+      "item": "c5-s76of116",
+      "attempt": 1,
+      "job": "c5-x-s76of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-12T15:58:18+05:30",
+      "run": "43200414350.1",
+      "event": "launched",
+      "item": "c5-s76of116",
+      "attempt": 1,
+      "job": "c5-x-s76of116-a1",
+      "note": "logs/kgrun-c5-x-s76of116-a1.log"
+    },
+    {
+      "at": "2026-11-12T19:19:12+05:30",
+      "run": "43230888987.1",
+      "event": "fetched",
+      "item": "c5-s77of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s76of116-a1-kaggle-20261112-191912: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-12T19:20:33+05:30",
+      "run": "43231120185.1",
+      "event": "intent",
+      "item": "c5-s77of116",
+      "attempt": 1,
+      "job": "c5-x-s77of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-12T19:21:45+05:30",
+      "run": "43231120185.1",
+      "event": "launched",
+      "item": "c5-s77of116",
+      "attempt": 1,
+      "job": "c5-x-s77of116-a1",
+      "note": "logs/kgrun-c5-x-s77of116-a1.log"
+    },
+    {
+      "at": "2026-11-12T22:59:47+05:30",
+      "run": "43269960238.1",
+      "event": "fetched",
+      "item": "c5-s78of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s77of116-a1-kaggle-20261112-225946: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-12T23:01:12+05:30",
+      "run": "43270227364.1",
+      "event": "intent",
+      "item": "c5-s78of116",
+      "attempt": 1,
+      "job": "c5-x-s78of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-12T23:02:07+05:30",
+      "run": "43270227364.1",
+      "event": "launched",
+      "item": "c5-s78of116",
+      "attempt": 1,
+      "job": "c5-x-s78of116-a1",
+      "note": "logs/kgrun-c5-x-s78of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T02:22:30+05:30",
+      "run": "43304533524.1",
+      "event": "fetched",
+      "item": "c5-s79of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s78of116-a1-kaggle-20261113-022229: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T02:23:54+05:30",
+      "run": "43304772752.1",
+      "event": "intent",
+      "item": "c5-s79of116",
+      "attempt": 1,
+      "job": "c5-x-s79of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T02:24:50+05:30",
+      "run": "43304772752.1",
+      "event": "launched",
+      "item": "c5-s79of116",
+      "attempt": 1,
+      "job": "c5-x-s79of116-a1",
+      "note": "logs/kgrun-c5-x-s79of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T04:28:27+05:30",
+      "run": "43324693217.1",
+      "event": "fetched",
+      "item": "c5-s80of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s79of116-a1-kaggle-20261113-042826: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T04:29:54+05:30",
+      "run": "43324900593.1",
+      "event": "intent",
+      "item": "c5-s80of116",
+      "attempt": 1,
+      "job": "c5-x-s80of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T04:30:50+05:30",
+      "run": "43324900593.1",
+      "event": "launched",
+      "item": "c5-s80of116",
+      "attempt": 1,
+      "job": "c5-x-s80of116-a1",
+      "note": "logs/kgrun-c5-x-s80of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T08:22:19+05:30",
+      "run": "43355082440.1",
+      "event": "fetched",
+      "item": "c5-s81of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s80of116-a1-kaggle-20261113-082218: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T08:23:42+05:30",
+      "run": "43355235659.1",
+      "event": "intent",
+      "item": "c5-s81of116",
+      "attempt": 1,
+      "job": "c5-x-s81of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T08:24:52+05:30",
+      "run": "43355235659.1",
+      "event": "launched",
+      "item": "c5-s81of116",
+      "attempt": 1,
+      "job": "c5-x-s81of116-a1",
+      "note": "logs/kgrun-c5-x-s81of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T12:16:12+05:30",
+      "run": "43380954753.1",
+      "event": "fetched",
+      "item": "c5-s82of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s81of116-a1-kaggle-20261113-121611: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T12:17:34+05:30",
+      "run": "43381124879.1",
+      "event": "intent",
+      "item": "c5-s82of116",
+      "attempt": 1,
+      "job": "c5-x-s82of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T12:18:46+05:30",
+      "run": "43381124879.1",
+      "event": "launched",
+      "item": "c5-s82of116",
+      "attempt": 1,
+      "job": "c5-x-s82of116-a1",
+      "note": "logs/kgrun-c5-x-s82of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T15:23:46+05:30",
+      "run": "43404893590.1",
+      "event": "fetched",
+      "item": "c5-s83of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s82of116-a1-kaggle-20261113-152345: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T15:25:11+05:30",
+      "run": "43405068433.1",
+      "event": "intent",
+      "item": "c5-s83of116",
+      "attempt": 1,
+      "job": "c5-x-s83of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T15:26:21+05:30",
+      "run": "43405068433.1",
+      "event": "launched",
+      "item": "c5-s83of116",
+      "attempt": 1,
+      "job": "c5-x-s83of116-a1",
+      "note": "logs/kgrun-c5-x-s83of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T18:47:06+05:30",
+      "run": "43432285049.1",
+      "event": "fetched",
+      "item": "c5-s84of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s83of116-a1-kaggle-20261113-184705: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T18:48:29+05:30",
+      "run": "43432494444.1",
+      "event": "intent",
+      "item": "c5-s84of116",
+      "attempt": 1,
+      "job": "c5-x-s84of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T18:49:23+05:30",
+      "run": "43432494444.1",
+      "event": "launched",
+      "item": "c5-s84of116",
+      "attempt": 1,
+      "job": "c5-x-s84of116-a1",
+      "note": "logs/kgrun-c5-x-s84of116-a1.log"
+    },
+    {
+      "at": "2026-11-13T22:25:47+05:30",
+      "run": "43467576857.1",
+      "event": "fetched",
+      "item": "c5-s85of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s84of116-a1-kaggle-20261113-222545: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-13T22:27:15+05:30",
+      "run": "43467811777.1",
+      "event": "intent",
+      "item": "c5-s85of116",
+      "attempt": 1,
+      "job": "c5-x-s85of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-13T22:28:26+05:30",
+      "run": "43467811777.1",
+      "event": "launched",
+      "item": "c5-s85of116",
+      "attempt": 1,
+      "job": "c5-x-s85of116-a1",
+      "note": "logs/kgrun-c5-x-s85of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T01:49:31+05:30",
+      "run": "43500438509.1",
+      "event": "fetched",
+      "item": "c5-s86of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s85of116-a1-kaggle-20261114-014930: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-14T01:51:09+05:30",
+      "run": "43500666124.1",
+      "event": "intent",
+      "item": "c5-s86of116",
+      "attempt": 1,
+      "job": "c5-x-s86of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T01:52:45+05:30",
+      "run": "43500666124.1",
+      "event": "launched",
+      "item": "c5-s86of116",
+      "attempt": 1,
+      "job": "c5-x-s86of116-a1",
+      "note": "logs/kgrun-c5-x-s86of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T05:44:18+05:30",
+      "run": "43532761053.1",
+      "event": "fetched",
+      "item": "c5-s87of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s86of116-a1-kaggle-20261114-054417: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-14T05:45:43+05:30",
+      "run": "43532940674.1",
+      "event": "intent",
+      "item": "c5-s87of116",
+      "attempt": 1,
+      "job": "c5-x-s87of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T05:47:08+05:30",
+      "run": "43532940674.1",
+      "event": "launched",
+      "item": "c5-s87of116",
+      "attempt": 1,
+      "job": "c5-x-s87of116-a1",
+      "note": "logs/kgrun-c5-x-s87of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T09:08:00+05:30",
+      "run": "43552602879.1",
+      "event": "fetched",
+      "item": "c5-s88of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s87of116-a1-kaggle-20261114-090759: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-14T09:09:20+05:30",
+      "run": "43552721916.1",
+      "event": "intent",
+      "item": "c5-s88of116",
+      "attempt": 1,
+      "job": "c5-x-s88of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T09:10:32+05:30",
+      "run": "43552721916.1",
+      "event": "launched",
+      "item": "c5-s88of116",
+      "attempt": 1,
+      "job": "c5-x-s88of116-a1",
+      "note": "logs/kgrun-c5-x-s88of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T12:31:06+05:30",
+      "run": "43569036497.1",
+      "event": "fetched",
+      "item": "c5-s89of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s88of116-a1-kaggle-20261114-123105: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-14T12:32:39+05:30",
+      "run": "43569167666.1",
+      "event": "intent",
+      "item": "c5-s89of116",
+      "attempt": 1,
+      "job": "c5-x-s89of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T12:34:10+05:30",
+      "run": "43569167666.1",
+      "event": "launched",
+      "item": "c5-s89of116",
+      "attempt": 1,
+      "job": "c5-x-s89of116-a1",
+      "note": "logs/kgrun-c5-x-s89of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T15:54:15+05:30",
+      "run": "43585087597.1",
+      "event": "fetched",
+      "item": "c5-s90of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s89of116-a1-kaggle-20261114-155414: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-14T15:55:46+05:30",
+      "run": "43585202448.1",
+      "event": "intent",
+      "item": "c5-s90of116",
+      "attempt": 1,
+      "job": "c5-x-s90of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T15:56:34+05:30",
+      "run": "43585202448.1",
+      "event": "launched",
+      "item": "c5-s90of116",
+      "attempt": 1,
+      "job": "c5-x-s90of116-a1",
+      "note": "logs/kgrun-c5-x-s90of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T17:59:59+05:30",
+      "run": "43595084778.1",
+      "event": "fetched",
+      "item": "c5-s91of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s90of116-a1-kaggle-20261114-175958: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-14T18:01:30+05:30",
+      "run": "43595215894.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 1,
+      "job": "c5-x-s91of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T18:02:19+05:30",
+      "run": "43595215894.1",
+      "event": "launched",
+      "item": "c5-s91of116",
+      "attempt": 1,
+      "job": "c5-x-s91of116-a1",
+      "note": "logs/kgrun-c5-x-s91of116-a1.log"
+    },
+    {
+      "at": "2026-11-14T18:17:45+05:30",
+      "run": "43596528057.1",
+      "event": "anomaly",
+      "item": "c5-s91of116",
+      "attempt": 1,
+      "job": "c5-x-s91of116-a1",
+      "note": "status-unknown: no status line and no denial for ericsom/cbo-c5-x-s91of116-a1; kaggle replied: 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus"
+    },
+    {
+      "at": "2026-11-14T18:33:09+05:30",
+      "run": "43597769714.1",
+      "event": "halt",
+      "item": "c5-s91of116",
+      "attempt": 1,
+      "job": "c5-x-s91of116-a1",
+      "note": "the same anomaly twice for c5-x-s91of116-a1 (status-unknown): first no status line and no denial for ericsom/cbo-c5-x-s91of116-a1; kaggle replied: 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus in run 43596528057.1, now no status line and no denial for ericsom/cbo-c5-x-s91of116-a1; kaggle replied: 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus"
+    },
+    {
+      "at": "2026-11-14T23:42:48+05:30",
+      "run": "manual",
+      "event": "kernel-check",
+      "item": "c5-s91of116",
+      "attempt": 1,
+      "job": "c5-x-s91of116-a1",
+      "note": "c5-x-s91of116-a1 ABSENT by hand: K12: a1 never ran (push refused at 5-session cap, kgrun exit 0); GetKernel 403, GetKernelSessionStatus 404 at 22:39 IST; s90 COMPLETE on same credential"
+    },
+    {
+      "at": "2026-11-14T23:42:48+05:30",
+      "run": "manual",
+      "event": "release-next-attempt",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "",
+      "note": "K12: a1 never ran (push refused at 5-session cap, kgrun exit 0); GetKernel 403, GetKernelSessionStatus 404 at 22:39 IST; s90 COMPLETE on same credential"
+    },
+    {
+      "at": "2026-11-14T23:43:12+05:30",
+      "run": "43625330229.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T23:43:17+05:30",
+      "run": "43625330229.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2.log; refusal 1; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-14T23:58:38+05:30",
+      "run": "43626774020.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-14T23:58:41+05:30",
+      "run": "43626774020.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try2.log; refusal 2; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T00:14:02+05:30",
+      "run": "43628210754.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T00:14:07+05:30",
+      "run": "43628210754.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try3.log; refusal 3; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T00:29:39+05:30",
+      "run": "43629583228.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T00:29:42+05:30",
+      "run": "43629583228.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try4.log; refusal 4; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T00:45:10+05:30",
+      "run": "43631029143.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T00:45:15+05:30",
+      "run": "43631029143.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try5.log; refusal 5; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T01:00:36+05:30",
+      "run": "43632437837.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T01:00:40+05:30",
+      "run": "43632437837.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try6.log; refusal 6; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T01:16:11+05:30",
+      "run": "43633833381.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T01:16:14+05:30",
+      "run": "43633833381.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try7.log; refusal 7; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T01:31:42+05:30",
+      "run": "43635221881.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T01:31:47+05:30",
+      "run": "43635221881.1",
+      "event": "capacity",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "log logs/kgrun-c5-x-s91of116-a2-try8.log; refusal 8; Kernel push error: Maximum batch CPU session count of 5 reached."
+    },
+    {
+      "at": "2026-11-15T01:47:11+05:30",
+      "run": "43636645672.1",
+      "event": "intent",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T01:47:15+05:30",
+      "run": "43636645672.1",
+      "event": "launched",
+      "item": "c5-s91of116",
+      "attempt": 2,
+      "job": "c5-x-s91of116-a2",
+      "note": "logs/kgrun-c5-x-s91of116-a2-try9.log"
+    },
+    {
+      "at": "2026-11-15T05:07:33+05:30",
+      "run": "43654148347.1",
+      "event": "fetched",
+      "item": "c5-s92of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s91of116-a2-kaggle-20261115-050732: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-15T05:09:04+05:30",
+      "run": "43654257387.1",
+      "event": "intent",
+      "item": "c5-s92of116",
+      "attempt": 1,
+      "job": "c5-x-s92of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T05:09:08+05:30",
+      "run": "43654257387.1",
+      "event": "launched",
+      "item": "c5-s92of116",
+      "attempt": 1,
+      "job": "c5-x-s92of116-a1",
+      "note": "logs/kgrun-c5-x-s92of116-a1.log"
+    },
+    {
+      "at": "2026-11-15T08:29:59+05:30",
+      "run": "43670289302.1",
+      "event": "fetched",
+      "item": "c5-s93of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s92of116-a1-kaggle-20261115-082958: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-15T08:31:26+05:30",
+      "run": "43670402564.1",
+      "event": "intent",
+      "item": "c5-s93of116",
+      "attempt": 1,
+      "job": "c5-x-s93of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T08:31:32+05:30",
+      "run": "43670402564.1",
+      "event": "launched",
+      "item": "c5-s93of116",
+      "attempt": 1,
+      "job": "c5-x-s93of116-a1",
+      "note": "logs/kgrun-c5-x-s93of116-a1.log"
+    },
+    {
+      "at": "2026-11-15T11:56:12+05:30",
+      "run": "43685396477.1",
+      "event": "fetched",
+      "item": "c5-s94of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s93of116-a1-kaggle-20261115-115611: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-15T11:57:41+05:30",
+      "run": "43685504231.1",
+      "event": "intent",
+      "item": "c5-s94of116",
+      "attempt": 1,
+      "job": "c5-x-s94of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T11:57:46+05:30",
+      "run": "43685504231.1",
+      "event": "launched",
+      "item": "c5-s94of116",
+      "attempt": 1,
+      "job": "c5-x-s94of116-a1",
+      "note": "logs/kgrun-c5-x-s94of116-a1.log"
+    },
+    {
+      "at": "2026-11-15T15:18:35+05:30",
+      "run": "43700989545.1",
+      "event": "fetched",
+      "item": "c5-s95of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s94of116-a1-kaggle-20261115-151834: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-15T15:20:03+05:30",
+      "run": "43701100692.1",
+      "event": "intent",
+      "item": "c5-s95of116",
+      "attempt": 1,
+      "job": "c5-x-s95of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T15:20:07+05:30",
+      "run": "43701100692.1",
+      "event": "launched",
+      "item": "c5-s95of116",
+      "attempt": 1,
+      "job": "c5-x-s95of116-a1",
+      "note": "logs/kgrun-c5-x-s95of116-a1.log"
+    },
+    {
+      "at": "2026-11-15T18:40:24+05:30",
+      "run": "43717561740.1",
+      "event": "fetched",
+      "item": "c5-s96of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s95of116-a1-kaggle-20261115-184023: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-15T18:41:51+05:30",
+      "run": "43717698615.1",
+      "event": "intent",
+      "item": "c5-s96of116",
+      "attempt": 1,
+      "job": "c5-x-s96of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T18:41:57+05:30",
+      "run": "43717698615.1",
+      "event": "launched",
+      "item": "c5-s96of116",
+      "attempt": 1,
+      "job": "c5-x-s96of116-a1",
+      "note": "logs/kgrun-c5-x-s96of116-a1.log"
+    },
+    {
+      "at": "2026-11-15T22:02:37+05:30",
+      "run": "43736011382.1",
+      "event": "fetched",
+      "item": "c5-s97of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s96of116-a1-kaggle-20261115-220236: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-15T22:04:02+05:30",
+      "run": "43736164039.1",
+      "event": "intent",
+      "item": "c5-s97of116",
+      "attempt": 1,
+      "job": "c5-x-s97of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-15T22:04:07+05:30",
+      "run": "43736164039.1",
+      "event": "launched",
+      "item": "c5-s97of116",
+      "attempt": 1,
+      "job": "c5-x-s97of116-a1",
+      "note": "logs/kgrun-c5-x-s97of116-a1.log"
+    },
+    {
+      "at": "2026-11-16T01:39:52+05:30",
+      "run": "43756450357.1",
+      "event": "fetched",
+      "item": "c5-s98of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s97of116-a1-kaggle-20261116-013952: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-16T01:41:21+05:30",
+      "run": "43756592597.1",
+      "event": "intent",
+      "item": "c5-s98of116",
+      "attempt": 1,
+      "job": "c5-x-s98of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-16T01:41:25+05:30",
+      "run": "43756592597.1",
+      "event": "launched",
+      "item": "c5-s98of116",
+      "attempt": 1,
+      "job": "c5-x-s98of116-a1",
+      "note": "logs/kgrun-c5-x-s98of116-a1.log"
+    },
+    {
+      "at": "2026-11-16T05:18:29+05:30",
+      "run": "43776747133.1",
+      "event": "fetched",
+      "item": "c5-s99of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s98of116-a1-kaggle-20261116-051829: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-16T05:19:59+05:30",
+      "run": "43776883688.1",
+      "event": "intent",
+      "item": "c5-s99of116",
+      "attempt": 1,
+      "job": "c5-x-s99of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-16T05:20:03+05:30",
+      "run": "43776883688.1",
+      "event": "launched",
+      "item": "c5-s99of116",
+      "attempt": 1,
+      "job": "c5-x-s99of116-a1",
+      "note": "logs/kgrun-c5-x-s99of116-a1.log"
+    },
+    {
+      "at": "2026-11-16T08:41:18+05:30",
+      "run": "43796602394.1",
+      "event": "fetched",
+      "item": "c5-s100of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s99of116-a1-kaggle-20261116-084117: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-16T08:42:54+05:30",
+      "run": "43796751466.1",
+      "event": "intent",
+      "item": "c5-s100of116",
+      "attempt": 1,
+      "job": "c5-x-s100of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-16T08:42:58+05:30",
+      "run": "43796751466.1",
+      "event": "launched",
+      "item": "c5-s100of116",
+      "attempt": 1,
+      "job": "c5-x-s100of116-a1",
+      "note": "logs/kgrun-c5-x-s100of116-a1.log"
+    },
+    {
+      "at": "2026-11-16T08:58:21+05:30",
+      "run": "43798355321.1",
+      "event": "halt",
+      "item": "c5-s100of116",
+      "attempt": 1,
+      "job": "c5-x-s100of116-a1",
+      "note": "R2: no 'kgrun runner: exit code' line in runs/c5-x-s100of116-a1-kaggle-20261116-085820 (killed, cap, pre-emption or cancelled)"
+    },
+    {
+      "at": "2026-11-23T19:56:29+05:30",
+      "run": "manual",
+      "event": "kernel-check",
+      "item": "c5-s100of116",
+      "attempt": 1,
+      "job": "c5-x-s100of116-a1",
+      "note": "c5-x-s100of116-a1 ABSENT by hand: R2 halt: s100-a1 crashed 2 s in with PermissionError on /kaggle/input/datasets/ericsom/cbo-gap-archive (Kaggle status ERROR), not killed or capped. s99-a1 ran to exit 0 on the identical dataset version 183 and the same candidate-2 path 17 min earlier. Treated as a transient Kaggle mount fault; attempt 2."
+    },
+    {
+      "at": "2026-11-23T19:56:29+05:30",
+      "run": "manual",
+      "event": "release-next-attempt",
+      "item": "c5-s100of116",
+      "attempt": 2,
+      "job": "",
+      "note": "R2 halt: s100-a1 crashed 2 s in with PermissionError on /kaggle/input/datasets/ericsom/cbo-gap-archive (Kaggle status ERROR), not killed or capped. s99-a1 ran to exit 0 on the identical dataset version 183 and the same candidate-2 path 17 min earlier. Treated as a transient Kaggle mount fault; attempt 2."
+    },
+    {
+      "at": "2026-11-23T19:56:54+05:30",
+      "run": "45194239673.1",
+      "event": "intent",
+      "item": "c5-s100of116",
+      "attempt": 2,
+      "job": "c5-x-s100of116-a2",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-23T19:56:59+05:30",
+      "run": "45194239673.1",
+      "event": "launched",
+      "item": "c5-s100of116",
+      "attempt": 2,
+      "job": "c5-x-s100of116-a2",
+      "note": "logs/kgrun-c5-x-s100of116-a2.log"
+    },
+    {
+      "at": "2026-11-23T23:18:53+05:30",
+      "run": "45231596083.1",
+      "event": "fetched",
+      "item": "c5-s101of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s100of116-a2-kaggle-20261123-231852: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-23T23:20:27+05:30",
+      "run": "45231880160.1",
+      "event": "intent",
+      "item": "c5-s101of116",
+      "attempt": 1,
+      "job": "c5-x-s101of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-23T23:20:31+05:30",
+      "run": "45231880160.1",
+      "event": "launched",
+      "item": "c5-s101of116",
+      "attempt": 1,
+      "job": "c5-x-s101of116-a1",
+      "note": "logs/kgrun-c5-x-s101of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T02:42:09+05:30",
+      "run": "45267162588.1",
+      "event": "fetched",
+      "item": "c5-s102of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s101of116-a1-kaggle-20261124-024208: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T02:43:44+05:30",
+      "run": "45267406682.1",
+      "event": "intent",
+      "item": "c5-s102of116",
+      "attempt": 1,
+      "job": "c5-x-s102of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T02:43:48+05:30",
+      "run": "45267406682.1",
+      "event": "launched",
+      "item": "c5-s102of116",
+      "attempt": 1,
+      "job": "c5-x-s102of116-a1",
+      "note": "logs/kgrun-c5-x-s102of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T06:04:52+05:30",
+      "run": "45298263492.1",
+      "event": "fetched",
+      "item": "c5-s103of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s102of116-a1-kaggle-20261124-060451: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T06:06:22+05:30",
+      "run": "45298455761.1",
+      "event": "intent",
+      "item": "c5-s103of116",
+      "attempt": 1,
+      "job": "c5-x-s103of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T06:06:26+05:30",
+      "run": "45298455761.1",
+      "event": "launched",
+      "item": "c5-s103of116",
+      "attempt": 1,
+      "job": "c5-x-s103of116-a1",
+      "note": "logs/kgrun-c5-x-s103of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T09:28:09+05:30",
+      "run": "45323042333.1",
+      "event": "fetched",
+      "item": "c5-s104of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s103of116-a1-kaggle-20261124-092807: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T09:29:43+05:30",
+      "run": "45323209244.1",
+      "event": "intent",
+      "item": "c5-s104of116",
+      "attempt": 1,
+      "job": "c5-x-s104of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T09:29:49+05:30",
+      "run": "45323209244.1",
+      "event": "launched",
+      "item": "c5-s104of116",
+      "attempt": 1,
+      "job": "c5-x-s104of116-a1",
+      "note": "logs/kgrun-c5-x-s104of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T12:51:33+05:30",
+      "run": "45347304872.1",
+      "event": "fetched",
+      "item": "c5-s105of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s104of116-a1-kaggle-20261124-125132: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T12:53:12+05:30",
+      "run": "45347515489.1",
+      "event": "intent",
+      "item": "c5-s105of116",
+      "attempt": 1,
+      "job": "c5-x-s105of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T12:53:17+05:30",
+      "run": "45347515489.1",
+      "event": "launched",
+      "item": "c5-s105of116",
+      "attempt": 1,
+      "job": "c5-x-s105of116-a1",
+      "note": "logs/kgrun-c5-x-s105of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T16:14:44+05:30",
+      "run": "45377622130.1",
+      "event": "fetched",
+      "item": "c5-s106of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s105of116-a1-kaggle-20261124-161442: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T16:16:17+05:30",
+      "run": "45377841968.1",
+      "event": "intent",
+      "item": "c5-s106of116",
+      "attempt": 1,
+      "job": "c5-x-s106of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T16:16:21+05:30",
+      "run": "45377841968.1",
+      "event": "launched",
+      "item": "c5-s106of116",
+      "attempt": 1,
+      "job": "c5-x-s106of116-a1",
+      "note": "logs/kgrun-c5-x-s106of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T18:04:24+05:30",
+      "run": "45394730285.1",
+      "event": "fetched",
+      "item": "c5-s107of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s106of116-a1-kaggle-20261124-180423: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T18:05:52+05:30",
+      "run": "45394991091.1",
+      "event": "intent",
+      "item": "c5-s107of116",
+      "attempt": 1,
+      "job": "c5-x-s107of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T18:05:58+05:30",
+      "run": "45394991091.1",
+      "event": "launched",
+      "item": "c5-s107of116",
+      "attempt": 1,
+      "job": "c5-x-s107of116-a1",
+      "note": "logs/kgrun-c5-x-s107of116-a1.log"
+    },
+    {
+      "at": "2026-11-24T21:12:15+05:30",
+      "run": "45428510860.1",
+      "event": "fetched",
+      "item": "c5-s108of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s107of116-a1-kaggle-20261124-211215: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-24T21:13:43+05:30",
+      "run": "45428777577.1",
+      "event": "intent",
+      "item": "c5-s108of116",
+      "attempt": 1,
+      "job": "c5-x-s108of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-24T21:13:49+05:30",
+      "run": "45428777577.1",
+      "event": "launched",
+      "item": "c5-s108of116",
+      "attempt": 1,
+      "job": "c5-x-s108of116-a1",
+      "note": "logs/kgrun-c5-x-s108of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T00:35:51+05:30",
+      "run": "45466465638.1",
+      "event": "fetched",
+      "item": "c5-s109of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s108of116-a1-kaggle-20261125-003550: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T00:37:19+05:30",
+      "run": "45466765846.1",
+      "event": "intent",
+      "item": "c5-s109of116",
+      "attempt": 1,
+      "job": "c5-x-s109of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T00:37:24+05:30",
+      "run": "45466765846.1",
+      "event": "launched",
+      "item": "c5-s109of116",
+      "attempt": 1,
+      "job": "c5-x-s109of116-a1",
+      "note": "logs/kgrun-c5-x-s109of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T02:26:33+05:30",
+      "run": "45485891808.1",
+      "event": "fetched",
+      "item": "c5-s110of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s109of116-a1-kaggle-20261125-022632: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T02:28:04+05:30",
+      "run": "45486163543.1",
+      "event": "intent",
+      "item": "c5-s110of116",
+      "attempt": 1,
+      "job": "c5-x-s110of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T02:28:11+05:30",
+      "run": "45486163543.1",
+      "event": "launched",
+      "item": "c5-s110of116",
+      "attempt": 1,
+      "job": "c5-x-s110of116-a1",
+      "note": "logs/kgrun-c5-x-s110of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T05:49:50+05:30",
+      "run": "45517183477.1",
+      "event": "fetched",
+      "item": "c5-s111of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s110of116-a1-kaggle-20261125-054949: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T05:51:28+05:30",
+      "run": "45517378542.1",
+      "event": "intent",
+      "item": "c5-s111of116",
+      "attempt": 1,
+      "job": "c5-x-s111of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T05:51:33+05:30",
+      "run": "45517378542.1",
+      "event": "launched",
+      "item": "c5-s111of116",
+      "attempt": 1,
+      "job": "c5-x-s111of116-a1",
+      "note": "logs/kgrun-c5-x-s111of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T09:13:29+05:30",
+      "run": "45541863362.1",
+      "event": "fetched",
+      "item": "c5-s112of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s111of116-a1-kaggle-20261125-091328: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T09:15:00+05:30",
+      "run": "45542054057.1",
+      "event": "intent",
+      "item": "c5-s112of116",
+      "attempt": 1,
+      "job": "c5-x-s112of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T09:15:05+05:30",
+      "run": "45542054057.1",
+      "event": "launched",
+      "item": "c5-s112of116",
+      "attempt": 1,
+      "job": "c5-x-s112of116-a1",
+      "note": "logs/kgrun-c5-x-s112of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T11:19:23+05:30",
+      "run": "45556156591.1",
+      "event": "fetched",
+      "item": "c5-s113of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s112of116-a1-kaggle-20261125-111922: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T11:20:58+05:30",
+      "run": "45556342189.1",
+      "event": "intent",
+      "item": "c5-s113of116",
+      "attempt": 1,
+      "job": "c5-x-s113of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T11:21:03+05:30",
+      "run": "45556342189.1",
+      "event": "launched",
+      "item": "c5-s113of116",
+      "attempt": 1,
+      "job": "c5-x-s113of116-a1",
+      "note": "logs/kgrun-c5-x-s113of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T14:57:50+05:30",
+      "run": "45585546900.1",
+      "event": "fetched",
+      "item": "c5-s114of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s113of116-a1-kaggle-20261125-145749: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T14:59:22+05:30",
+      "run": "45585809331.1",
+      "event": "intent",
+      "item": "c5-s114of116",
+      "attempt": 1,
+      "job": "c5-x-s114of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T14:59:29+05:30",
+      "run": "45585809331.1",
+      "event": "launched",
+      "item": "c5-s114of116",
+      "attempt": 1,
+      "job": "c5-x-s114of116-a1",
+      "note": "logs/kgrun-c5-x-s114of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T17:03:35+05:30",
+      "run": "45605500379.1",
+      "event": "fetched",
+      "item": "c5-s115of116",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s114of116-a1-kaggle-20261125-170333: runner exit 0; now READY"
+    },
+    {
+      "at": "2026-11-25T17:05:07+05:30",
+      "run": "45605723860.1",
+      "event": "intent",
+      "item": "c5-s115of116",
+      "attempt": 1,
+      "job": "c5-x-s115of116-a1",
+      "note": "resume none"
+    },
+    {
+      "at": "2026-11-25T17:05:12+05:30",
+      "run": "45605723860.1",
+      "event": "launched",
+      "item": "c5-s115of116",
+      "attempt": 1,
+      "job": "c5-x-s115of116-a1",
+      "note": "logs/kgrun-c5-x-s115of116-a1.log"
+    },
+    {
+      "at": "2026-11-25T20:25:39+05:30",
+      "run": "45639338574.1",
+      "event": "fetched",
+      "item": "",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/c5-x-s115of116-a1-kaggle-20261125-202538: runner exit 0; now DONE"
+    }
+  ],
+  "definition": {
+    "name": "c5",
+    "path": "notes/queues/c5.json",
+    "sha256": "0cb9093d8768cd22afed560aadf3ca69e1089fc8ab0b77438c887236955bfeeb",
+    "archived_previous": "notes/queue-archive/20261101-034534-sizetest-e1-done.json"
+  }
+}
