@@ -1,0 +1,240 @@
+
+====================================================================================================
+CBO-GAP dtref_analysis  (ledger N46: DTREF, the pre-registered analysis)  writes nothing
+====================================================================================================
+  python   3.12.3
+  numpy    2.5.3
+  platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+  workers  4
+  dtref_analysis.py sha256 db5c7e91f7075c6ff2410b244dbdf4044a66d8c75ca68836f77db06f9386e8c0
+  dtref.py          sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+  rerun_analysis.py sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  c5_analysis.py    sha256 55e7e517a6740042b012ab5cefb7ef12c728a315ab6dca57131481bb05117ce9
+  rerunlib.py       sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+  rerun.py          sha256 52864b4240b4bf0c4e4ef1fabeae1a4ac7ad3342991188e3a487dd1bb55dacbd
+  rows     CONC,PROBEARM,ONSET
+  plan     rerun-plan-20261028-212945
+  timing   costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343
+  delta 0.01  B 10000  intervals: 95% percentile (2.5, 97.5); FLAG above 1% non-finite
+  bootstrap indices: rerun_analysis.boot_idx(rerunlib.boot_key(cell, owner), n kept), kind 71
+  null fixture: NF 12000  seeds SeedSequence((20261128, 102, ...))  laws normal,t3,lognormal  n 12,15  29 shapes (corrected families, N46)
+    shape  0 cell    C1               k  1  w (+1.0000)
+    shape  1 unit    D2/all           k  1  w (+1.0000, -1.0000)
+    shape  2 unit    D2/one           k  1  w (+1.0000, -1.0000)
+    shape  3 unit    CON4/all         k  1  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape  4 unit    CON4/one         k  1  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape  5 unit    TMM6/all         k  1  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape  6 unit    TMM6/one         k  1  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape  7 unit    RGd/all          k  1  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape  8 unit    RGd/one          k  1  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape  9 unit    RGt/all          k  1  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 10 unit    RGt/one          k  1  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 11 unit    RGdt/all         k  1  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+    shape 12 unit    RGdt/one         k  1  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+    shape 13 pooled  D2/all k3        k  3  w (+1.0000, -1.0000)
+    shape 14 pooled  D2/one k3        k  3  w (+1.0000, -1.0000)
+    shape 15 pooled  D2/all k6        k  6  w (+1.0000, -1.0000)
+    shape 16 pooled  D2/one k6        k  6  w (+1.0000, -1.0000)
+    shape 17 pooled  D2/all k12       k 12  w (+1.0000, -1.0000)
+    shape 18 pooled  D2/one k12       k 12  w (+1.0000, -1.0000)
+    shape 19 pooled  CON4/all k12     k 12  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape 20 pooled  CON4/one k12     k 12  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape 21 pooled  TMM6/all k12     k 12  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape 22 pooled  TMM6/one k12     k 12  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape 23 pooled  RGd/all k12      k 12  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape 24 pooled  RGd/one k12      k 12  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape 25 pooled  RGt/all k12      k 12  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 26 pooled  RGt/one k12      k 12  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 27 pooled  RGdt/all k12     k 12  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+    shape 28 pooled  RGdt/one k12     k 12  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+
+====================================================================================================
+NULL FIXTURE  (synthetic; run first, every time)  B 10000  NF 12000 per row  delta 0.01
+====================================================================================================
+  block      family  shape              n law            s     mu     STABLE  SHIFTED UNRESOLVED no verdict
+  BOUNDARY   cell    C1                12 normal     0.005   0.01     0.0407   0.0462     0.9132    0.0000
+  BOUNDARY   cell    C1                12 t3         0.005   0.01     0.0511   0.0472     0.9018    0.0000
+  BOUNDARY   cell    C1                12 lognormal  0.005   0.01     0.1290   0.0148     0.8562    0.0000
+  BOUNDARY   cell    C1                15 normal     0.005   0.01     0.0388   0.0423     0.9189    0.0000
+  BOUNDARY   cell    C1                15 t3         0.005   0.01     0.0426   0.0432     0.9142    0.0000
+  BOUNDARY   cell    C1                15 lognormal  0.005   0.01     0.1165   0.0139     0.8696    0.0000
+  BOUNDARY   unit    D2/all            12 normal     0.005   0.01     0.0364   0.0376     0.9260    0.0000
+  BOUNDARY   unit    D2/all            12 t3         0.005   0.01     0.0396   0.0438     0.9166    0.0000
+  BOUNDARY   unit    D2/all            12 lognormal  0.005   0.01     0.0440   0.0429     0.9131    0.0000
+  BOUNDARY   unit    D2/all            15 normal     0.005   0.01     0.0348   0.0340     0.9313    0.0000
+  BOUNDARY   unit    D2/all            15 t3         0.005   0.01     0.0398   0.0362     0.9240    0.0000
+  BOUNDARY   unit    D2/all            15 lognormal  0.005   0.01     0.0404   0.0418     0.9177    0.0000
+  BOUNDARY   unit    D2/one            12 t3         0.005   0.01     0.0362   0.0387     0.9250    0.0000
+  BOUNDARY   unit    D2/one            12 lognormal  0.005   0.01     0.0559   0.0265     0.9176    0.0000
+  BOUNDARY   unit    D2/one            15 t3         0.005   0.01     0.0345   0.0356     0.9299    0.0000
+  BOUNDARY   unit    D2/one            15 lognormal  0.005   0.01     0.0507   0.0250     0.9243    0.0000
+  BOUNDARY   unit    CON4/all          12 normal     0.005   0.01     0.0321   0.0335     0.9344    0.0000
+  BOUNDARY   unit    CON4/all          12 t3         0.005   0.01     0.0343   0.0392     0.9265    0.0000
+  BOUNDARY   unit    CON4/all          12 lognormal  0.005   0.01     0.0372   0.0366     0.9262    0.0000
+  BOUNDARY   unit    CON4/all          15 normal     0.005   0.01     0.0335   0.0307     0.9358    0.0000
+  BOUNDARY   unit    CON4/all          15 t3         0.005   0.01     0.0347   0.0377     0.9276    0.0000
+  BOUNDARY   unit    CON4/all          15 lognormal  0.005   0.01     0.0362   0.0379     0.9258    0.0000
+  BOUNDARY   unit    CON4/one          12 t3         0.005   0.01     0.0360   0.0349     0.9291    0.0000
+  BOUNDARY   unit    CON4/one          12 lognormal  0.005   0.01     0.0411   0.0292     0.9297    0.0000
+  BOUNDARY   unit    CON4/one          15 t3         0.005   0.01     0.0321   0.0325     0.9354    0.0000
+  BOUNDARY   unit    CON4/one          15 lognormal  0.005   0.01     0.0361   0.0297     0.9342    0.0000
+  BOUNDARY   unit    TMM6/all          12 normal     0.005   0.01     0.0340   0.0321     0.9339    0.0000
+  BOUNDARY   unit    TMM6/all          12 t3         0.005   0.01     0.0387   0.0351     0.9262    0.0000
+  BOUNDARY   unit    TMM6/all          12 lognormal  0.005   0.01     0.0355   0.0382     0.9263    0.0000
+  BOUNDARY   unit    TMM6/all          15 normal     0.005   0.01     0.0349   0.0311     0.9340    0.0000
+  BOUNDARY   unit    TMM6/all          15 t3         0.005   0.01     0.0365   0.0346     0.9289    0.0000
+  BOUNDARY   unit    TMM6/all          15 lognormal  0.005   0.01     0.0351   0.0360     0.9289    0.0000
+  BOUNDARY   unit    TMM6/one          12 t3         0.005   0.01     0.0343   0.0368     0.9289    0.0000
+  BOUNDARY   unit    TMM6/one          12 lognormal  0.005   0.01     0.0444   0.0277     0.9279    0.0000
+  BOUNDARY   unit    TMM6/one          15 t3         0.005   0.01     0.0319   0.0319     0.9362    0.0000
+  BOUNDARY   unit    TMM6/one          15 lognormal  0.005   0.01     0.0411   0.0248     0.9341    0.0000
+  BOUNDARY   unit    RGd/all           12 normal     0.005   0.01     0.0343   0.0352     0.9305    0.0000
+  BOUNDARY   unit    RGd/all           12 t3         0.005   0.01     0.0345   0.0367     0.9287    0.0000
+  BOUNDARY   unit    RGd/all           12 lognormal  0.005   0.01     0.0406   0.0339     0.9255    0.0000
+  BOUNDARY   unit    RGd/all           15 normal     0.005   0.01     0.0328   0.0326     0.9346    0.0000
+  BOUNDARY   unit    RGd/all           15 t3         0.005   0.01     0.0319   0.0348     0.9333    0.0000
+  BOUNDARY   unit    RGd/all           15 lognormal  0.005   0.01     0.0412   0.0312     0.9276    0.0000
+  BOUNDARY   unit    RGd/one           12 t3         0.005   0.01     0.0359   0.0325     0.9316    0.0000
+  BOUNDARY   unit    RGd/one           12 lognormal  0.005   0.01     0.0476   0.0286     0.9238    0.0000
+  BOUNDARY   unit    RGd/one           15 t3         0.005   0.01     0.0302   0.0323     0.9375    0.0000
+  BOUNDARY   unit    RGd/one           15 lognormal  0.005   0.01     0.0449   0.0248     0.9303    0.0000
+  BOUNDARY   unit    RGt/all           12 normal     0.005   0.01     0.0325   0.0338     0.9337    0.0000
+  BOUNDARY   unit    RGt/all           12 t3         0.005   0.01     0.0335   0.0376     0.9289    0.0000
+  BOUNDARY   unit    RGt/all           12 lognormal  0.005   0.01     0.0406   0.0353     0.9241    0.0000
+  BOUNDARY   unit    RGt/all           15 normal     0.005   0.01     0.0333   0.0343     0.9323    0.0000
+  BOUNDARY   unit    RGt/all           15 t3         0.005   0.01     0.0340   0.0363     0.9297    0.0000
+  BOUNDARY   unit    RGt/all           15 lognormal  0.005   0.01     0.0403   0.0316     0.9282    0.0000
+  BOUNDARY   unit    RGt/one           12 t3         0.005   0.01     0.0336   0.0362     0.9302    0.0000
+  BOUNDARY   unit    RGt/one           12 lognormal  0.005   0.01     0.0439   0.0257     0.9304    0.0000
+  BOUNDARY   unit    RGt/one           15 t3         0.005   0.01     0.0319   0.0317     0.9364    0.0000
+  BOUNDARY   unit    RGt/one           15 lognormal  0.005   0.01     0.0377   0.0274     0.9349    0.0000
+  BOUNDARY   unit    RGdt/all          12 normal     0.005   0.01     0.0350   0.0338     0.9313    0.0000
+  BOUNDARY   unit    RGdt/all          12 t3         0.005   0.01     0.0354   0.0403     0.9243    0.0000
+  BOUNDARY   unit    RGdt/all          12 lognormal  0.005   0.01     0.0372   0.0392     0.9237    0.0000
+  BOUNDARY   unit    RGdt/all          15 normal     0.005   0.01     0.0301   0.0332     0.9367    0.0000
+  BOUNDARY   unit    RGdt/all          15 t3         0.005   0.01     0.0342   0.0344     0.9314    0.0000
+  BOUNDARY   unit    RGdt/all          15 lognormal  0.005   0.01     0.0367   0.0342     0.9292    0.0000
+  BOUNDARY   unit    RGdt/one          12 t3         0.005   0.01     0.0326   0.0341     0.9333    0.0000
+  BOUNDARY   unit    RGdt/one          12 lognormal  0.005   0.01     0.0420   0.0274     0.9306    0.0000
+  BOUNDARY   unit    RGdt/one          15 t3         0.005   0.01     0.0328   0.0323     0.9348    0.0000
+  BOUNDARY   unit    RGdt/one          15 lognormal  0.005   0.01     0.0381   0.0243     0.9376    0.0000
+  BOUNDARY   pooled  D2/all k3         12 normal     0.005   0.01     0.0337   0.0329     0.9334    0.0000
+  BOUNDARY   pooled  D2/all k3         12 t3         0.005   0.01     0.0339   0.0377     0.9283    0.0000
+  BOUNDARY   pooled  D2/all k3         12 lognormal  0.005   0.01     0.0362   0.0398     0.9240    0.0000
+  BOUNDARY   pooled  D2/all k3         15 normal     0.005   0.01     0.0339   0.0297     0.9364    0.0000
+  BOUNDARY   pooled  D2/all k3         15 t3         0.005   0.01     0.0333   0.0356     0.9312    0.0000
+  BOUNDARY   pooled  D2/all k3         15 lognormal  0.005   0.01     0.0370   0.0362     0.9267    0.0000
+  BOUNDARY   pooled  D2/one k3         12 t3         0.005   0.01     0.0322   0.0324     0.9354    0.0000
+  BOUNDARY   pooled  D2/one k3         12 lognormal  0.005   0.01     0.0447   0.0238     0.9315    0.0000
+  BOUNDARY   pooled  D2/one k3         15 t3         0.005   0.01     0.0317   0.0297     0.9386    0.0000
+  BOUNDARY   pooled  D2/one k3         15 lognormal  0.005   0.01     0.0456   0.0253     0.9292    0.0000
+  BOUNDARY   pooled  D2/all k6         12 normal     0.005   0.01     0.0285   0.0286     0.9429    0.0000
+  BOUNDARY   pooled  D2/all k6         12 t3         0.005   0.01     0.0318   0.0333     0.9349    0.0000
+  BOUNDARY   pooled  D2/all k6         12 lognormal  0.005   0.01     0.0333   0.0336     0.9332    0.0000
+  BOUNDARY   pooled  D2/all k6         15 normal     0.005   0.01     0.0305   0.0313     0.9382    0.0000
+  BOUNDARY   pooled  D2/all k6         15 t3         0.005   0.01     0.0294   0.0322     0.9384    0.0000
+  BOUNDARY   pooled  D2/all k6         15 lognormal  0.005   0.01     0.0307   0.0341     0.9353    0.0000
+  BOUNDARY   pooled  D2/one k6         12 t3         0.005   0.01     0.0348   0.0345     0.9307    0.0000
+  BOUNDARY   pooled  D2/one k6         12 lognormal  0.005   0.01     0.0412   0.0259     0.9329    0.0000
+  BOUNDARY   pooled  D2/one k6         15 t3         0.005   0.01     0.0321   0.0319     0.9360    0.0000
+  BOUNDARY   pooled  D2/one k6         15 lognormal  0.005   0.01     0.0367   0.0245     0.9388    0.0000
+  BOUNDARY   pooled  D2/all k12        12 normal     0.005   0.01     0.0318   0.0313     0.9369    0.0000
+  BOUNDARY   pooled  D2/all k12        12 t3         0.005   0.01     0.0332   0.0328     0.9341    0.0000
+  BOUNDARY   pooled  D2/all k12        12 lognormal  0.005   0.01     0.0338   0.0319     0.9343    0.0000
+  BOUNDARY   pooled  D2/all k12        15 normal     0.005   0.01     0.0282   0.0292     0.9427    0.0000
+  BOUNDARY   pooled  D2/all k12        15 t3         0.005   0.01     0.0328   0.0294     0.9378    0.0000
+  BOUNDARY   pooled  D2/all k12        15 lognormal  0.005   0.01     0.0315   0.0302     0.9383    0.0000
+  BOUNDARY   pooled  D2/one k12        12 t3         0.005   0.01     0.0302   0.0296     0.9403    0.0000
+  BOUNDARY   pooled  D2/one k12        12 lognormal  0.005   0.01     0.0387   0.0250     0.9363    0.0000
+  BOUNDARY   pooled  D2/one k12        15 t3         0.005   0.01     0.0299   0.0314     0.9387    0.0000
+  BOUNDARY   pooled  D2/one k12        15 lognormal  0.005   0.01     0.0378   0.0256     0.9366    0.0000
+  BOUNDARY   pooled  CON4/all k12      12 normal     0.005   0.01     0.0296   0.0297     0.9407    0.0000
+  BOUNDARY   pooled  CON4/all k12      12 t3         0.005   0.01     0.0321   0.0331     0.9348    0.0000
+  BOUNDARY   pooled  CON4/all k12      12 lognormal  0.005   0.01     0.0328   0.0323     0.9350    0.0000
+  BOUNDARY   pooled  CON4/all k12      15 normal     0.005   0.01     0.0278   0.0299     0.9423    0.0000
+  BOUNDARY   pooled  CON4/all k12      15 t3         0.005   0.01     0.0307   0.0316     0.9377    0.0000
+  BOUNDARY   pooled  CON4/all k12      15 lognormal  0.005   0.01     0.0279   0.0320     0.9401    0.0000
+  BOUNDARY   pooled  CON4/one k12      12 t3         0.005   0.01     0.0324   0.0319     0.9357    0.0000
+  BOUNDARY   pooled  CON4/one k12      12 lognormal  0.005   0.01     0.0313   0.0298     0.9388    0.0000
+  BOUNDARY   pooled  CON4/one k12      15 t3         0.005   0.01     0.0305   0.0307     0.9387    0.0000
+  BOUNDARY   pooled  CON4/one k12      15 lognormal  0.005   0.01     0.0309   0.0277     0.9414    0.0000
+  BOUNDARY   pooled  TMM6/all k12      12 normal     0.005   0.01     0.0282   0.0317     0.9402    0.0000
+  BOUNDARY   pooled  TMM6/all k12      12 t3         0.005   0.01     0.0312   0.0328     0.9360    0.0000
+  BOUNDARY   pooled  TMM6/all k12      12 lognormal  0.005   0.01     0.0333   0.0328     0.9339    0.0000
+  BOUNDARY   pooled  TMM6/all k12      15 normal     0.005   0.01     0.0300   0.0281     0.9419    0.0000
+  BOUNDARY   pooled  TMM6/all k12      15 t3         0.005   0.01     0.0285   0.0322     0.9393    0.0000
+  BOUNDARY   pooled  TMM6/all k12      15 lognormal  0.005   0.01     0.0302   0.0307     0.9392    0.0000
+  BOUNDARY   pooled  TMM6/one k12      12 t3         0.005   0.01     0.0348   0.0301     0.9352    0.0000
+  BOUNDARY   pooled  TMM6/one k12      12 lognormal  0.005   0.01     0.0372   0.0277     0.9351    0.0000
+  BOUNDARY   pooled  TMM6/one k12      15 t3         0.005   0.01     0.0275   0.0272     0.9453    0.0000
+  BOUNDARY   pooled  TMM6/one k12      15 lognormal  0.005   0.01     0.0302   0.0294     0.9404    0.0000
+  BOUNDARY   pooled  RGd/all k12       12 normal     0.005   0.01     0.0310   0.0335     0.9355    0.0000
+  BOUNDARY   pooled  RGd/all k12       12 t3         0.005   0.01     0.0308   0.0336     0.9356    0.0000
+  BOUNDARY   pooled  RGd/all k12       12 lognormal  0.005   0.01     0.0325   0.0310     0.9365    0.0000
+  BOUNDARY   pooled  RGd/all k12       15 normal     0.005   0.01     0.0325   0.0297     0.9378    0.0000
+  BOUNDARY   pooled  RGd/all k12       15 t3         0.005   0.01     0.0312   0.0321     0.9367    0.0000
+  BOUNDARY   pooled  RGd/all k12       15 lognormal  0.005   0.01     0.0323   0.0276     0.9402    0.0000
+  BOUNDARY   pooled  RGd/one k12       12 t3         0.005   0.01     0.0321   0.0281     0.9398    0.0000
+  BOUNDARY   pooled  RGd/one k12       12 lognormal  0.005   0.01     0.0353   0.0283     0.9364    0.0000
+  BOUNDARY   pooled  RGd/one k12       15 t3         0.005   0.01     0.0321   0.0287     0.9393    0.0000
+  BOUNDARY   pooled  RGd/one k12       15 lognormal  0.005   0.01     0.0328   0.0240     0.9433    0.0000
+  BOUNDARY   pooled  RGt/all k12       12 normal     0.005   0.01     0.0297   0.0309     0.9393    0.0000
+  BOUNDARY   pooled  RGt/all k12       12 t3         0.005   0.01     0.0334   0.0288     0.9378    0.0000
+  BOUNDARY   pooled  RGt/all k12       12 lognormal  0.005   0.01     0.0339   0.0285     0.9376    0.0000
+  BOUNDARY   pooled  RGt/all k12       15 normal     0.005   0.01     0.0306   0.0293     0.9401    0.0000
+  BOUNDARY   pooled  RGt/all k12       15 t3         0.005   0.01     0.0285   0.0313     0.9402    0.0000
+  BOUNDARY   pooled  RGt/all k12       15 lognormal  0.005   0.01     0.0323   0.0295     0.9382    0.0000
+  BOUNDARY   pooled  RGt/one k12       12 t3         0.005   0.01     0.0309   0.0313     0.9377    0.0000
+  BOUNDARY   pooled  RGt/one k12       12 lognormal  0.005   0.01     0.0347   0.0295     0.9358    0.0000
+  BOUNDARY   pooled  RGt/one k12       15 t3         0.005   0.01     0.0285   0.0287     0.9428    0.0000
+  BOUNDARY   pooled  RGt/one k12       15 lognormal  0.005   0.01     0.0322   0.0256     0.9423    0.0000
+  BOUNDARY   pooled  RGdt/all k12      12 normal     0.005   0.01     0.0301   0.0283     0.9417    0.0000
+  BOUNDARY   pooled  RGdt/all k12      12 t3         0.005   0.01     0.0333   0.0311     0.9357    0.0000
+  BOUNDARY   pooled  RGdt/all k12      12 lognormal  0.005   0.01     0.0291   0.0328     0.9382    0.0000
+  BOUNDARY   pooled  RGdt/all k12      15 normal     0.005   0.01     0.0283   0.0272     0.9444    0.0000
+  BOUNDARY   pooled  RGdt/all k12      15 t3         0.005   0.01     0.0293   0.0299     0.9407    0.0000
+  BOUNDARY   pooled  RGdt/all k12      15 lognormal  0.005   0.01     0.0343   0.0272     0.9384    0.0000
+  BOUNDARY   pooled  RGdt/one k12      12 t3         0.005   0.01     0.0314   0.0313     0.9373    0.0000
+  BOUNDARY   pooled  RGdt/one k12      12 lognormal  0.005   0.01     0.0333   0.0272     0.9395    0.0000
+  BOUNDARY   pooled  RGdt/one k12      15 t3         0.005   0.01     0.0300   0.0283     0.9417    0.0000
+  BOUNDARY   pooled  RGdt/one k12      15 lognormal  0.005   0.01     0.0303   0.0259     0.9437    0.0000
+  NO EFFECT  cell    C1                12 normal     0.005    0.0     1.0000   0.0000     0.0000    0.0000
+  NO EFFECT  cell    C1                12 normal      0.02    0.0     0.0847   0.0006     0.9147    0.0000
+  NO EFFECT  cell    C1                15 normal     0.005    0.0     1.0000   0.0000     0.0000    0.0000
+  NO EFFECT  cell    C1                15 normal      0.02    0.0     0.1474   0.0004     0.8522    0.0000
+  NO EFFECT  unit    D2/all            12 normal     0.005    0.0     0.9958   0.0000     0.0043    0.0000
+  NO EFFECT  unit    D2/all            12 normal      0.02    0.0     0.0009   0.0032     0.9959    0.0000
+  NO EFFECT  unit    D2/all            15 normal     0.005    0.0     0.9997   0.0000     0.0003    0.0000
+  NO EFFECT  unit    D2/all            15 normal      0.02    0.0     0.0011   0.0025     0.9964    0.0000
+  NO EFFECT  pooled  D2/all k12        12 normal     0.005    0.0     1.0000   0.0000     0.0000    0.0000
+  NO EFFECT  pooled  D2/all k12        12 normal      0.02    0.0     0.9825   0.0000     0.0175    0.0000
+  NO EFFECT  pooled  D2/all k12        15 normal     0.005    0.0     1.0000   0.0000     0.0000    0.0000
+  NO EFFECT  pooled  D2/all k12        15 normal      0.02    0.0     0.9952   0.0000     0.0047    0.0000
+  PLANTED    cell    C1                12 normal     0.005   0.02     0.0000   0.9999     0.0001    0.0000
+  PLANTED    cell    C1                12 normal      0.02   0.02     0.0002   0.4657     0.5342    0.0000
+  PLANTED    cell    C1                15 normal     0.005   0.02     0.0000   1.0000     0.0000    0.0000
+  PLANTED    cell    C1                15 normal      0.02   0.02     0.0003   0.5414     0.4582    0.0000
+  PLANTED    unit    D2/all            12 normal     0.005   0.02     0.0000   0.9982     0.0018    0.0000
+  PLANTED    unit    D2/all            12 normal      0.02   0.02     0.0000   0.2782     0.7218    0.0000
+  PLANTED    unit    D2/all            15 normal     0.005   0.02     0.0000   0.9995     0.0005    0.0000
+  PLANTED    unit    D2/all            15 normal      0.02   0.02     0.0001   0.3139     0.6860    0.0000
+  PLANTED    pooled  D2/all k12        12 normal     0.005   0.02     0.0000   1.0000     0.0000    0.0000
+  PLANTED    pooled  D2/all k12        12 normal      0.02   0.02     0.0000   0.9906     0.0094    0.0000
+  PLANTED    pooled  D2/all k12        15 normal     0.005   0.02     0.0000   1.0000     0.0000    0.0000
+  PLANTED    pooled  D2/all k12        15 normal      0.02   0.02     0.0000   0.9975     0.0025    0.0000
+
+  RULE: r = largest rate over the rows that are a null for the criterion in the family;
+  r <= 0.025 used; 0.025 < r <= 0.05 used with 'null rate r'; r > 0.05 NOT USED
+  NULL RATE STABLE   family cell    r 0.1290 over 10 null rows: NOT USED as a verdict
+  NULL RATE STABLE   family unit    r 0.0559 over 64 null rows: NOT USED as a verdict
+  NULL RATE STABLE   family pooled  r 0.0456 over 84 null rows: used, with 'null rate 0.0456'
+  NULL RATE SHIFTED  family cell    r 0.0472 over 10 null rows: used, with 'null rate 0.0472'
+  NULL RATE SHIFTED  family unit    r 0.0438 over 64 null rows: used, with 'null rate 0.0438'
+  NULL RATE SHIFTED  family pooled  r 0.0398 over 84 null rows: used, with 'null rate 0.0398'
+
+  power (reported, decides nothing): NO EFFECT rows' STABLE rate and PLANTED rows' SHIFTED rate are
+  in the table above; 24 rows
+
+====================================================================================================
+dtref_analysis --null-only done, exit 0
+====================================================================================================

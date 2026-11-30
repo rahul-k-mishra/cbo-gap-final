@@ -6468,6 +6468,26 @@ instruction of 2026-10-15.
     NF 12000 once, after he has seen that table; options (a) interval,
     (b) delta, (c) realizations, (d) estimand, (e) descriptions only are
     held until then. No rule changed.
+  CORRECTED FIXTURE RUN (Rahul, 2026-11-30; script sha256 db5c7e91...,
+  logs/dtref-analysis-null-fam-20261128.log at NF 400 and
+  logs/dtref-analysis-null-nf12000-20261128.log at NF 12000; numbers
+  copied from them; no decision taken).
+  - NF 400: NULL RATE STABLE cell 0.1175, unit 0.0675, pooled 0.0675;
+    SHIFTED cell 0.0600, unit 0.0550, pooled 0.0525 (all NOT USED). The
+    14 C1 rows equal the first log's (1, 1) rows exactly, as the
+    pre-handover check required.
+  - NF 12000: STABLE cell 0.1290 (NOT USED), unit 0.0559 (NOT USED),
+    pooled 0.0456 (used, rate printed); SHIFTED cell 0.0472, unit 0.0438,
+    pooled 0.0398 (used, rate printed).
+  - Unit STABLE's 0.0559 is BOUNDARY D2/one n 12 lognormal (a two-cell
+    contrast, lognormal cell minus normal cell: unequal laws, skew not
+    cancelled); D2/one n 15 lognormal is 0.0507, the only other unit row
+    above 0.05; one unit row lies in [0.045, 0.05], RGd/one n 12
+    lognormal 0.0476. D2/one t3 0.0362 and 0.0345; D2/all 0.0348 to
+    0.0440.
+  - Cell STABLE at NF 12000 by law: normal 0.0407 (n 12) and 0.0388
+    (n 15); t3 0.0511 and 0.0426; lognormal 0.1290 and 0.1165, whose
+    SHIFTED rates are 0.0148 and 0.0139.
   REMAINING before the first DTREF job, as of this entry: (1) C5 done:
   done. (2) the scope: decided; the queue definition waits for (6).
   (3) rerunq.py taught dtref: done in this commit. (4) dtref_analysis.py
