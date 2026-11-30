@@ -6488,22 +6488,106 @@ instruction of 2026-10-15.
   - Cell STABLE at NF 12000 by law: normal 0.0407 (n 12) and 0.0388
     (n 15); t3 0.0511 and 0.0426; lognormal 0.1290 and 0.1165, whose
     SHIFTED rates are 0.0148 and 0.0139.
+  READING OF THE NF 12000 TABLE (Rahul, 2026-11-30, with the SE
+  distances he ran from the committed log): unit STABLE's 0.0559 is one
+  row, D2/one n 12 lognormal (+2.81 SE at its own rate, +2.97 at 0.05);
+  its n 15 twin 0.0507 is +0.35 SE; RGd/one n 12 lognormal 0.0476 is
+  -1.23 SE. Everything above the ceiling anywhere is lognormal, a stress
+  law fitted to nothing; so the Delta distribution is to be measured
+  before any option (a) to (e) is chosen. Cell arms: with lognormal
+  dropped the cell maximum is t3 n 12, 0.0511, over the ceiling under the
+  rule as written; cell STABLE is out under the percentile interval
+  whatever the measurement says, and could return only under option (a),
+  and only if its fixture says so.
+  DRILL MEASUREMENT: CHECKED, DOES NOT WORK (Claude, 2026-11-30; the idea
+  was Rahul's, recorded so that nobody proposes it again). Reader check on
+  the committed plan with dtref.py's own assignment at 10 shards: the
+  scope has 468 cell-and-diffusion units (288 of M 15, 180 of M 12).
+  dtref.py deals tasks in order of decreasing cost to the least-loaded
+  shard, and a cell's tasks cost about the same, so each cell is spread
+  over all ten shards. Shard 0 touches all 468 units with one to three
+  realizations each at L2; 412 of the 468 have no realization at both
+  levels. One to three values give no within-unit spread, so nothing can
+  be standardised and no shape read; differences of pairs are symmetric
+  by construction and cannot show skew. The drill (shard 0, --stop-after
+  150 s, 4 workers) starts about 4 tasks, the costliest L2 tasks, from
+  different units. Neither the drill nor any single shard measures the
+  Delta distribution. Only the complete set of shards contains whole
+  cells.
+  SHAPE MEASUREMENT (pre-registered 2026-11-30, approved by Rahul,
+  committed before any DTREF shard is fetched; scripts/dtref_shape.py,
+  sha256 in the commit that adds it; writes nothing). Its docstring is
+  the rule; in brief:
+  - Data: all ten shards (A1 complete, exit 7 otherwise), admitted exactly
+    as dtref_analysis.py admits them (its readers imported). Per unit
+    (cell, diffusion, window) and level l in (1, 2): the Deltas D_r =
+    S_r(l) - S_r(0) over the realizations kept at every level; sample
+    skewness g1 and excess kurtosis g2 on the standardised Deltas; units
+    with n < 8 or zero spread excluded and counted. Sets by (level,
+    window, design n 15 or 12), m <= 8.
+  - Statistics per set: T1 median |g1|; T2 fraction of units with |g1|
+    above the 97.5th percentile of |g1| under t3 at that n; K median g2.
+    Nothing else about the Deltas is printed: no mean, interval, location
+    or per-unit value.
+  - Reference: each fixture law (dtref_analysis.noise: normal, t3,
+    lognormal 0.75), 2000 synthetic sets with the set's unit sizes, seed
+    kind 104; envelope percentile 100 (1 - 0.05 / m).
+  - Rule, per set: SYMMETRIC if T1, T2, K are at or below t3's envelope,
+    POWER (lognormal sets called symmetric) <= 0.05 and excluded <= 5%;
+    SKEWED BEYOND if T1 or T2 is above lognormal's envelope; otherwise
+    LOGNORMAL STAYS. Overall: the worst set.
+  - Consequences: SYMMETRIC, lognormal is dropped from the null fixture
+    and the rates are reread from
+    logs/dtref-analysis-null-nf12000-20261128.log without the lognormal
+    rows (read from that log: STABLE cell 0.0511, unit 0.0398, pooled
+    0.0348; SHIFTED cell 0.0472, unit 0.0438, pooled 0.0377). LOGNORMAL
+    STAYS, option (a) or (d). SKEWED BEYOND, no STABLE verdict usable until
+    a fixture law at least as skewed is run, plus (a) or (d).
+  - LIMITATION OF THE RULE (Rahul's instruction: a limitation, not a
+    footnote). At n 12 and 15 the sampling distribution of g1 under t3 is
+    wide, so the t3 envelope is generous: a skew smaller than lognormal
+    0.75's but large enough to lift fixture rows above the 0.05 ceiling
+    could pass as SYMMETRIC, and POWER covers lognormal 0.75 only.
+    SYMMETRIC means "consistent with the fixture's symmetric laws", not
+    "unskewed", and the law is chosen after the rows exist (mechanically,
+    by a rule fixed before). Any manuscript sentence resting on a
+    SYMMETRIC outcome must say all of this.
+  - Checks by Claude before handover (no project number): the worked
+    example (g1 1.1547, g2 -0.6667 for 0, 0, 0, 1) reproduced; --selftest
+    on synthetic units: normal and t3 sets SYMMETRIC, lognormal 0.75 sets
+    LOGNORMAL STAYS, exit 0; unit grouping on synthetic slopes counts a
+    shared computation once and excludes n 5 and zero-spread units; the
+    whole script on dtref_analysis's synthetic file fixture: clean exit 0,
+    a missing task exit 7 (A1), a B-RUN trajectory excluded and the run
+    exit 0.
+  QUEUE DEFINITION (2026-11-30, Rahul's instruction; the shards do not
+  depend on the shape decision): notes/queues/dtref.json, profile dtref
+  (rows CONC,PROBEARM,ONSET; plan rerun-plan-20261028-212945 with its
+  rerun_plan.csv sha256; the two costprobe2 timing folders; the five
+  committed folders; workers 4; budget_mb 12000; nshards 10; drill shard
+  0, stop-after 150; expect python 3.13.18, numpy 2.1.3); items gate
+  (gate_no 1), drill, shards 0 to 9 of 10; set x; ledger N46. Checked by
+  Claude in memory against rerunq.py (validate_definition, folder_ok on
+  all eight folders, a state built as load builds it passes validate,
+  job_spec for the gate, the drill and shards 0 and 9 gives the intended
+  names and arguments). Not loaded: Rahul loads it.
   REMAINING before the first DTREF job, as of this entry: (1) C5 done:
   done. (2) the scope: decided; the queue definition waits for (6).
   (3) rerunq.py taught dtref: done in this commit. (4) dtref_analysis.py
-  written: done; null fixture corrected (NULL FIXTURE FAMILIES); its
-  NF 400 table on the corrected construction, then NF 12000 once, then
-  Rahul's decision on cell arms and options (a) to (e), before the
-  definition. (5) the gate on
+  written: done; null fixture corrected and measured at NF 400 and
+  12000; the fixture law waits for SHAPE MEASUREMENT on all ten shards,
+  then Rahul's decision on options (a) to (e), before dtref_analysis.py
+  is run on real rows. (5) the gate on
   Kaggle, PASS: open; it is the queue's first item. (6) NEW: the plan run
-  of the corrected dtref.py: done, 10 shards; then notes/queues/dtref.json
-  with that count (held until (4)), committed, then "rerunq.py load".
+  of the corrected dtref.py: done, 10 shards; notes/queues/dtref.json
+  committed 2026-11-30; "rerunq.py load" by Rahul.
   STATUS: framing DECIDED and APPROVED; scope DECIDED (CONC, PROBEARM,
   ONSET, 2026-11-28); SCOPE CELLS defect fixed (K2); laptop pre-check
   done, branch (i); queue decisions rule 22, IMG and drill taken; rerunq
   dtref family and dtref_analysis.py written; replan done (10 shards);
-  null fixture families defect fixed, corrected table pending;
-  definition, load and the Kaggle gate pending; OPEN.
+  null fixture families defect fixed and measured; shape measurement
+  pre-registered (dtref_shape.py); definition committed; load and the
+  Kaggle gate pending; OPEN.
 
 ## Checked and found sound
 
