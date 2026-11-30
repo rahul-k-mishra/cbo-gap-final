@@ -143,26 +143,33 @@
       "ledger": "N46"
     }
   ],
-  "status": "RUNNING",
-  "index": 0,
+  "status": "READY",
+  "index": 1,
   "attempt": 1,
   "resume_dirs": [],
-  "job": "dtref-x-gate1-a1",
-  "args": "--mode gate --rows CONC,PROBEARM,ONSET --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-arch-s0of4-a1-kaggle-20261024-020220,runs/rerun-arch-s1of4-a1-kaggle-20261024-133226,runs/rerun-arch-s2of4-a1-kaggle-20261024-160215,runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238 --workers 4 --budget-mb 12000.0",
-  "data_dirs": [
-    "runs/rerun-plan-20261028-212945",
-    "runs/costprobe2-s0-kaggle-20261010-103952",
-    "runs/costprobe2-s1-kaggle-20261011-101343",
-    "runs/rerun-arch-s0of4-a1-kaggle-20261024-020220",
-    "runs/rerun-arch-s1of4-a1-kaggle-20261024-133226",
-    "runs/rerun-arch-s2of4-a1-kaggle-20261024-160215",
-    "runs/rerun-cal-s0of2-a1-kaggle-20261025-003238",
-    "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238"
-  ],
+  "job": "",
+  "args": "",
+  "data_dirs": [],
   "anomaly": null,
   "halt_reason": "",
   "kernel_check": null,
-  "attempts": {},
+  "attempts": {
+    "gate-dtref": [
+      {
+        "attempt": 1,
+        "job": "dtref-x-gate1-a1",
+        "folder": "runs/dtref-x-gate1-a1-kaggle-20261130-160013",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": null,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "46400542002.1",
+        "fetched_at": "2026-11-30T16:00:15+05:30",
+        "accepted": true
+      }
+    ]
+  },
   "history": [
     {
       "at": "2026-11-30T15:42:37+05:30",
@@ -190,6 +197,15 @@
       "attempt": 1,
       "job": "dtref-x-gate1-a1",
       "note": "logs/kgrun-dtref-x-gate1-a1.log"
+    },
+    {
+      "at": "2026-11-30T16:00:15+05:30",
+      "run": "46400542002.1",
+      "event": "fetched",
+      "item": "drill-dtref",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/dtref-x-gate1-a1-kaggle-20261130-160013: runner exit 0, GATE PASS (GV); now READY"
     }
   ],
   "definition": {

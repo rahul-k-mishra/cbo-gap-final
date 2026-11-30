@@ -1,0 +1,48 @@
+==============================================================================
+rerunq tick  run 46400542002.1  2026-11-30T16:00:11+05:30
+  python 3.12.16
+  state file notes/rerun_queue.json
+  state RUNNING  item 0  attempt 1  job dtref-x-gate1-a1
+  definition notes/queues/dtref.json (sha256 077d8134951ab58c1ea12fd759d2c9d69a0d4888e9633bea46f2c0fd53df9908)
+  profile dtref [dtref]  rows CONC,PROBEARM,ONSET  plan runs/rerun-plan-20261028-212945 (rerun_plan.csv 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)  timing runs/costprobe2-s0-kaggle-20261010-103952, runs/costprobe2-s1-kaggle-20261011-101343  committed runs/rerun-arch-s0of4-a1-kaggle-20261024-020220, runs/rerun-arch-s1of4-a1-kaggle-20261024-133226, runs/rerun-arch-s2of4-a1-kaggle-20261024-160215, runs/rerun-cal-s0of2-a1-kaggle-20261025-003238, runs/rerun-cal-s1of2-a1-kaggle-20261025-050238  budget 12000.0 MB  nshards 10  drill shard 0 stop-after 150.0  workers 4
+    expect python 3.13.18 numpy 2.1.3; dtref_sha256 98ae0843; rerun_sha256 52864b42; rerunlib_sha256 31f4b360; costprobe2_sha256 ea5cb2e1; calprec2_sha256 3947d7ba
+  kaggle user ericsom  max attempts 5  max file 50 MB
+  L4 control kernel ericsom/cbo-calprec2-long-s25of26-a1  K1 ABSENT gap 30 min
+==============================================================================
+POLL  dtref-x-gate1-a1
+  $ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/cbo-gap-final/cbo-gap-final/scripts/kgrun.py status --job dtref-x-gate1-a1 --user ericsom
+  kgrun exit code 0
+    | ==============================================================================
+    | kgrun  action status  job dtref-x-gate1-a1  dataset ericsom/cbo-gap-archive
+    |   repository /home/runner/work/cbo-gap-final/cbo-gap-final
+    | ==============================================================================
+    |   $ kaggle kernels status ericsom/cbo-dtref-x-gate1-a1
+    | Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+    | ericsom/cbo-dtref-x-gate1-a1 has status "KernelWorkerStatus.COMPLETE"
+    | ==============================================================================
+  kaggle status of ericsom/cbo-dtref-x-gate1-a1: COMPLETE  (judged: ericsom/cbo-dtref-x-gate1-a1 has status "KernelWorkerStatus.COMPLETE")
+FETCH  dtref-x-gate1-a1 (kaggle status COMPLETE)
+  $ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/cbo-gap-final/cbo-gap-final/scripts/kgrun.py fetch --job dtref-x-gate1-a1 --user ericsom
+  kgrun exit code 0  (console: logs/kgrun-dtref-x-gate1-a1-fetch.log)
+    | ==============================================================================
+    | kgrun  action fetch  job dtref-x-gate1-a1  dataset ericsom/cbo-gap-archive
+    |   repository /home/runner/work/cbo-gap-final/cbo-gap-final
+    | ==============================================================================
+    | FETCH OUTPUT into /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013
+    |   $ kaggle kernels output ericsom/cbo-dtref-x-gate1-a1 -p /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013
+    | Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+    | Output file downloaded to /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013/dtref-gate-20261130-101458/dtref_gate.csv
+    | Output file downloaded to /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013/dtref-gate-20261130-101458/dtref_gate_verdict.csv
+    | Output file downloaded to /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013/dtref-gate-20261130-101458/dtref_params.csv
+    | Output file downloaded to /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013/dtref-gate-20261130-101458/dtref_real.csv
+    | Kernel log downloaded to /home/runner/work/cbo-gap-final/cbo-gap-final/runs/dtref-x-gate1-a1-kaggle-20261130-160013/cbo-dtref-x-gate1-a1.log 
+    |   5 files, manifest written to sha256.txt
+    |     cdfa0e718646df28be31b9e1d8ffd4dc8d6d78e4f65ac75964480a171c6999c4  cbo-dtref-x-gate1-a1.log
+    |     56ae4d18684442b71ed4e03318286448a1fda30afaef532f4a58372855965040  dtref-gate-20261130-101458/dtref_gate.csv
+    |     5e252cb74504515c49ff0609b971b5d5333c9c1fdb8bb8a07346a44952ff41a7  dtref-gate-20261130-101458/dtref_gate_verdict.csv
+    |     f088cd5cfc2e2ac261ea54088e88053614220eea4888f250ee97824c111ad346  dtref-gate-20261130-101458/dtref_params.csv
+    |     8725b60d8141f4f5a56745c3d8f9c7a4c7a4a781cfd2c13c9e9b16e1c8ebd0ef  dtref-gate-20261130-101458/dtref_real.csv
+    | ==============================================================================
+  runs/dtref-x-gate1-a1-kaggle-20261130-160013: manifest verified, 5 files
+  runner exit 0  python 3.13.18  numpy 2.1.3  mode gate  run dir /kaggle/working/dtref-gate-20261130-101458  D-SMOKE None  completed None
+  runner exit 0, GATE PASS (GV); state now READY
