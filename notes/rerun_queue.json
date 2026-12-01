@@ -143,23 +143,13 @@
       "ledger": "N46"
     }
   ],
-  "status": "RUNNING",
-  "index": 9,
+  "status": "READY",
+  "index": 10,
   "attempt": 1,
   "resume_dirs": [],
-  "job": "dtref-x-s7of10-a1",
-  "args": "--mode run --rows CONC,PROBEARM,ONSET --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-arch-s0of4-a1-kaggle-20261024-020220,runs/rerun-arch-s1of4-a1-kaggle-20261024-133226,runs/rerun-arch-s2of4-a1-kaggle-20261024-160215,runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238 --workers 4 --budget-mb 12000.0 --gate runs/dtref-x-gate1-a1-kaggle-20261130-160013 --shard 7 --nshards 10",
-  "data_dirs": [
-    "runs/rerun-plan-20261028-212945",
-    "runs/costprobe2-s0-kaggle-20261010-103952",
-    "runs/costprobe2-s1-kaggle-20261011-101343",
-    "runs/rerun-arch-s0of4-a1-kaggle-20261024-020220",
-    "runs/rerun-arch-s1of4-a1-kaggle-20261024-133226",
-    "runs/rerun-arch-s2of4-a1-kaggle-20261024-160215",
-    "runs/rerun-cal-s0of2-a1-kaggle-20261025-003238",
-    "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238",
-    "runs/dtref-x-gate1-a1-kaggle-20261130-160013"
-  ],
+  "job": "",
+  "args": "",
+  "data_dirs": [],
   "anomaly": null,
   "halt_reason": "",
   "kernel_check": null,
@@ -310,6 +300,21 @@
         "resume_dirs": [],
         "fetched_run": "46688916032.1",
         "fetched_at": "2026-12-01T21:45:43+05:30",
+        "accepted": true
+      }
+    ],
+    "dtref-s7of10": [
+      {
+        "attempt": 1,
+        "job": "dtref-x-s7of10-a1",
+        "folder": "runs/dtref-x-s7of10-a1-kaggle-20261202-021122",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 1296,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "46740410288.1",
+        "fetched_at": "2026-12-02T02:11:23+05:30",
         "accepted": true
       }
     ]
@@ -611,6 +616,15 @@
       "attempt": 1,
       "job": "dtref-x-s7of10-a1",
       "note": "logs/kgrun-dtref-x-s7of10-a1.log"
+    },
+    {
+      "at": "2026-12-02T02:11:23+05:30",
+      "run": "46740410288.1",
+      "event": "fetched",
+      "item": "dtref-s8of10",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/dtref-x-s7of10-a1-kaggle-20261202-021122: runner exit 0; now READY"
     }
   ],
   "definition": {
