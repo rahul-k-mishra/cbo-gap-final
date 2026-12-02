@@ -6721,7 +6721,118 @@ instruction of 2026-10-15.
   MEASUREMENT SYMMETRIC; lognormal dropped; usable verdicts unit and
   pooled STABLE, SHIFTED in all three families, cell STABLE NOT USED;
   dtref_analysis.py real-run fixture fixed; the real analysis run
-  pending (Rahul); OPEN.
+  pending (Rahul); OPEN. [Superseded by REREAD below.]
+  REREAD (2026-12-02, second change of the day; Rahul's question before
+  the real run: "Tell me whether that redraw is necessary"; decided by
+  Claude under the standing decision rule; Rahul: "Go ahead").
+  - What was registered. The SHAPE MEASUREMENT consequence (committed
+    f81738c, 2026-11-30) says that under SYMMETRIC "the rates are reread
+    from logs/dtref-analysis-null-nf12000-20261128.log without the
+    lognormal rows". It says reread. It does not say redraw.
+  - What the previous change did. The fix above (sha256 e1cb1e4f...)
+    made a real run REDRAW all 112 normal and t3 rows at NF 12000 and
+    compare six r values with that log. That full redraw was Claude's
+    addition to the registered procedure. It was never part of it. On
+    the laptop it would have taken an estimated 20 to 40 hours (Rahul's
+    estimate, from about two hours for 170 rows at NF 400) before any
+    data row was read.
+  - What this change does (scripts/dtref_analysis.py, new sha256
+    944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4).
+    A real run now does the registered reread,
+    and adds identity checks and a spot redraw, both Claude's
+    additions (dtref_analysis.py docstring, FIXTURE LAW FOR THE REAL
+    RUN, R1 to R6):
+    R1 the log is committed, unmodified and has sha256 5b9e60e0...;
+    R2 the log's header shows dtref_analysis.py db5c7e91... (commit
+       9e683c0), the five imported modules equal to the running ones,
+       python and numpy equal to the running ones, the platform equal
+       except for the kernel release, and the delta, fixture and 29
+       shape lines equal to this script's. Between 9e683c0 and this
+       version the fixture's path changed only by the laws filter (it
+       skips rows; seeds are keyed by the law's index in the unchanged
+       NULL_LAWS);
+    R3 its 170 table rows are parsed in this script's job order, each
+       row's text reproduced;
+    R4 the RULE on the 170 parsed rows reproduces the log's own eight
+       RULE and NULL RATE lines, string for string (a check on the
+       parser and the RULE code);
+    R5 the registered reread: lognormal rows dropped (112 kept, all
+       printed), the RULE applied, the six r values compared with the
+       values fixed on 2026-11-30 (FIXTURE CHECK). A status that the
+       4-decimal printing leaves ambiguous (r within 0.00005 of 0.025
+       or 0.05) is exit 2;
+    R6 spot redraw: every row whose printed rate equals its family's r
+       is redrawn at NF 12000 with its seeds. All four printed rates
+       must equal the log's.
+  - So the record cannot be misread: NOTHING THAT WAS REGISTERED IS
+    DROPPED OR RELAXED. The registered step is R5, and it runs in full.
+    The full 112-row redraw that was removed had been an unregistered
+    addition. Its only content beyond R1 to R5 was a check that this
+    machine reproduces the rows. R6 keeps that check for the rows that
+    set r, which are the only rows the verdicts depend on. A failure
+    to reproduce would come from the environment, not from one row,
+    so the setter rows would show it. The full redraw stays available
+    as "--null-only --nf 12000" if it is ever wanted. Correction to
+    Rahul's summary of 2026-12-02 ("the reread plus the six-row spot
+    redraw is what was registered"): only the reread was registered. R1
+    to R4 and R6 are additions, and R6 is the lighter of the two
+    additions. The real-run header now says what was done.
+  - Why the kernel release is exempt in R2: it does not enter user-space
+    arithmetic, and R6 tests this machine's execution directly. The
+    system, machine and libc parts of the platform string must still
+    match.
+  - Found while writing R6 (no new number; read from the committed
+    log): pooled STABLE r 0.0348 is printed by two rows, BOUNDARY D2/one
+    k6 n 12 t3 and BOUNDARY TMM6/one k12 n 12 t3. The NULL RATES REREAD
+    entry above names only the first. Both are setter rows, so R6
+    redraws 6 rows: C1 n 12 t3 (sets both cell r), D2/all n 12 t3,
+    D2/all n 15 t3, D2/all k3 n 12 t3, D2/one k6 n 12 t3 and TMM6/one
+    k12 n 12 t3. The values of r and the statuses are unchanged. Their
+    wall time is not known until Rahul's run prints it.
+  - RULE 5 DEFECT IN THE REAL-RUN HEADER (fixed in this commit). The
+    version of e1cb1e4f... printed the --nf default in its header:
+    "null fixture: NF 400 ... laws normal,t3,lognormal". So a real
+    run's header misreported its own fixture as NF 400 over three laws,
+    while the run drew NF 12000 over normal and t3 (only the next
+    line, "real run: fixture NF 12000 laws normal,t3", said so).
+    logs/dtref-analysis-real-20261202.log carries that header. A real
+    run's header now reads "null fixture (real run): REREAD from
+    <log> (sha256 5b9e60e0...; NF 12000 over normal,t3,lognormal),
+    laws normal,t3 kept, lognormal rows dropped; SPOT REDRAW at NF
+    12000 of the rows that set r; ...". --null-only and --selftest
+    print the same line as before.
+  - The killed attempt. logs/dtref-analysis-real-20261202.log (71 lines,
+    committed in this commit as the record of the attempt) is the real
+    run of e1cb1e4f... that Rahul started on 2026-12-02 and killed
+    (parent and 4 workers) inside the NF 12000 fixture, after this
+    question was answered. The fixture prints nothing until it
+    completes, so the log ends at the NULL FIXTURE header. No rate, no
+    row and no verdict was printed. It is committed rather than left
+    untracked because nothing is hidden, and because it is the evidence
+    of the header defect above.
+  - Checks by Claude before handover (no project number; the rates
+    shown are the committed log's own). R1 to R5 run on the committed
+    log, with run_jobs stubbed for R6: R1 to R4 PASS, 112 of 170 kept,
+    the six r values equal to the FIXTURE CHECK values. R6 with the
+    stub returning the log's counts: 6 of 6 equal. With one count
+    changed: exit 2. Tampered copies in the scratchpad, each exit 2 at
+    the intended check: wrong pin (R1); numpy, dtref_analysis.py hash,
+    a shape weight, libc, machine (R2); two rows swapped, a row
+    dropped, a row added (R3); the lognormal maximum changed, a NULL
+    RATE line changed (R4); a t3 row raised above r (FIXTURE CHECK). A
+    different kernel release only: passes R2. main on the real path
+    (redraw stubbed, row reading stubbed): the new header, R1 to R6
+    PASS, control reaches row reading; with --nf: exit 2. --null-only
+    --nf 2: output identical to HEAD's apart from the script's own
+    sha256 line, exit 0. --selftest --nf 2: both versions were stopped
+    by the check's 1200 s timeout before finishing. The 7781 lines both
+    printed (header, fixture, selftest through ONSET at L1) are
+    identical apart from the sha256 line. The selftest code after the
+    fixture is unchanged by this commit. A complete selftest of this
+    version has not been run.
+  STATUS (2026-12-02, REREAD): as the STATUS above, with the real-run
+  fixture now the registered reread (R5), identity checks R1 to R4 and
+  the spot redraw R6; the real analysis run pending (Rahul); OPEN.
 
 ## Checked and found sound
 

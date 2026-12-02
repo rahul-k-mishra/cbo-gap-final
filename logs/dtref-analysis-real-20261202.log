@@ -1,0 +1,71 @@
+
+====================================================================================================
+CBO-GAP dtref_analysis  (ledger N46: DTREF, the pre-registered analysis)  writes nothing
+====================================================================================================
+  python   3.12.3
+  numpy    2.5.3
+  platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+  workers  4
+  dtref_analysis.py sha256 e1cb1e4f6132704bb785f4858bf57e11688ea4b5a5fb24e4f3744ce2590c1bbd
+  dtref.py          sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+  rerun_analysis.py sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  c5_analysis.py    sha256 55e7e517a6740042b012ab5cefb7ef12c728a315ab6dca57131481bb05117ce9
+  rerunlib.py       sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+  rerun.py          sha256 52864b4240b4bf0c4e4ef1fabeae1a4ac7ad3342991188e3a487dd1bb55dacbd
+  rows     CONC,PROBEARM,ONSET
+  plan     rerun-plan-20261028-212945
+  timing   costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343
+  delta 0.01  B 10000  intervals: 95% percentile (2.5, 97.5); FLAG above 1% non-finite
+  bootstrap indices: rerun_analysis.boot_idx(rerunlib.boot_key(cell, owner), n kept), kind 71
+  null fixture: NF 400  seeds SeedSequence((20261128, 102, ...))  laws normal,t3,lognormal  n 12,15  29 shapes (corrected families, N46)
+    shape  0 cell    C1               k  1  w (+1.0000)
+    shape  1 unit    D2/all           k  1  w (+1.0000, -1.0000)
+    shape  2 unit    D2/one           k  1  w (+1.0000, -1.0000)
+    shape  3 unit    CON4/all         k  1  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape  4 unit    CON4/one         k  1  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape  5 unit    TMM6/all         k  1  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape  6 unit    TMM6/one         k  1  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape  7 unit    RGd/all          k  1  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape  8 unit    RGd/one          k  1  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape  9 unit    RGt/all          k  1  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 10 unit    RGt/one          k  1  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 11 unit    RGdt/all         k  1  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+    shape 12 unit    RGdt/one         k  1  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+    shape 13 pooled  D2/all k3        k  3  w (+1.0000, -1.0000)
+    shape 14 pooled  D2/one k3        k  3  w (+1.0000, -1.0000)
+    shape 15 pooled  D2/all k6        k  6  w (+1.0000, -1.0000)
+    shape 16 pooled  D2/one k6        k  6  w (+1.0000, -1.0000)
+    shape 17 pooled  D2/all k12       k 12  w (+1.0000, -1.0000)
+    shape 18 pooled  D2/one k12       k 12  w (+1.0000, -1.0000)
+    shape 19 pooled  CON4/all k12     k 12  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape 20 pooled  CON4/one k12     k 12  w (+1.0000, -1.0000, -1.0000, +1.0000)
+    shape 21 pooled  TMM6/all k12     k 12  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape 22 pooled  TMM6/one k12     k 12  w (+1.0000, -1.0000, -0.5000, +0.5000, -0.5000, +0.5000)
+    shape 23 pooled  RGd/all k12      k 12  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape 24 pooled  RGd/one k12      k 12  w (-0.8545, -0.3733, +0.3153, -0.2873, -0.1255, +0.1060, +0.1418, +0.0619, -0.0523, +1.0000, +0.4368, -0.3689)
+    shape 25 pooled  RGt/all k12      k 12  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 26 pooled  RGt/one k12      k 12  w (-0.8885, -0.1115, +1.0000, -0.4725, -0.0593, +0.5318, -0.1578, -0.0198, +0.1776, +0.4716, +0.0592, -0.5308)
+    shape 27 pooled  RGdt/all k12     k 12  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+    shape 28 pooled  RGdt/one k12     k 12  w (+0.7592, +0.0953, -0.8545, +0.2552, +0.0320, -0.2873, -0.1260, -0.0158, +0.1418, -0.8885, -0.1115, +1.0000)
+  dtref    runs/dtref-x-s0of10-a1-kaggle-20261130-204833
+  dtref    runs/dtref-x-s1of10-a1-kaggle-20261201-005745
+  dtref    runs/dtref-x-s2of10-a1-kaggle-20261201-045139
+  dtref    runs/dtref-x-s3of10-a1-kaggle-20261201-091715
+  dtref    runs/dtref-x-s4of10-a1-kaggle-20261201-131115
+  dtref    runs/dtref-x-s5of10-a1-kaggle-20261201-173603
+  dtref    runs/dtref-x-s6of10-a1-kaggle-20261201-214541
+  dtref    runs/dtref-x-s7of10-a1-kaggle-20261202-021122
+  dtref    runs/dtref-x-s8of10-a1-kaggle-20261202-063639
+  dtref    runs/dtref-x-s9of10-a1-kaggle-20261202-104704
+  gate     runs/dtref-x-gate1-a1-kaggle-20261130-160013
+  rerun    runs/rerun-arch-s0of4-a1-kaggle-20261024-020220
+  rerun    runs/rerun-arch-s1of4-a1-kaggle-20261024-133226
+  rerun    runs/rerun-arch-s2of4-a1-kaggle-20261024-160215
+  rerun    runs/rerun-arch-s3of4-a1-kaggle-20261024-200233
+  rerun    runs/rerun-cal-s0of2-a1-kaggle-20261025-003238
+  rerun    runs/rerun-cal-s1of2-a1-kaggle-20261025-050238
+  real run: fixture NF 12000 laws normal,t3 (N46 SHAPE MEASUREMENT OUTCOME SYMMETRIC, logs/dtref-shape-20261202-2.log); r must equal logs/dtref-analysis-null-nf12000-20261128.log without lognormal
+
+====================================================================================================
+NULL FIXTURE  (synthetic; run first, every time)  B 10000  NF 12000 per row  delta 0.01  laws normal,t3
+====================================================================================================

@@ -185,7 +185,9 @@ THE CRITERION (N46, approved 2026-11-03; dtref.py docstring)
   firing above nominal, N45), so the rates are MEASURED, every run, before
   any verdict:
 
-NULL FIXTURE AND THE RULE IT FEEDS (run first, every time; N40 commitment)
+NULL FIXTURE AND THE RULE IT FEEDS (run first, every time; N40 commitment;
+  a real run rereads its NF 12000 rows from a committed log and redraws
+  the rows that set r: FIXTURE LAW FOR THE REAL RUN)
   Synthetic quantities, nothing read from any run. A cell holds n
   per-realization Deltas, Delta_r = m + s e_r, e_r of unit variance from
   one of three laws: normal; Student t with 3 degrees of freedom scaled
@@ -276,18 +278,93 @@ FIXTURE LAW FOR THE REAL RUN (added 2026-12-02, ledger N46, SHAPE
   from logs/dtref-analysis-null-nf12000-20261128.log without the
   lognormal rows. The script as first written would instead have run
   NF 400 over all three laws on a real run (rates up to 0.1175: every
-  family NOT USED). So a real run now:
-  - runs the fixture at NF 12000 over the laws normal and t3 only. A
-    row's seed is keyed by the law's index in NULL_LAWS (unchanged:
-    normal 0, t3 1, lognormal 2), so every row drawn is the row of that
-    log with the same draws; lognormal rows are not drawn;
-  - applies the RULE above, unchanged, to those rows;
-  - checks the six r values, printed to 4 decimals, against the values
-    read from that log without the lognormal rows (N46, SHAPE
-    MEASUREMENT, Consequences): STABLE cell 0.0511, unit 0.0398, pooled
-    0.0348; SHIFTED cell 0.0472, unit 0.0438, pooled 0.0377. Any
-    difference is exit 2 before any row is read: the fixture is not the
-    one the decision was taken on (another NumPy, another script).
+  family NOT USED).
+  REREAD, NOT REDRAWN (revised 2026-12-02, second change of the day,
+  ledger N46, REREAD). The version of 2026-12-02 (sha256 e1cb1e4f...)
+  redrew all 112 normal and t3 rows at NF 12000 (Rahul's estimate: 20
+  to 40 hours on the laptop) and compared six r values. That full
+  redraw was Claude's addition; the registered consequence says
+  "reread". The registered step is R5 below. R1 to R4 (identity
+  checks) and R6 (a spot redraw, kept as an execution check) are
+  Claude's additions. Nothing that was registered is dropped. A real
+  run now, before any run folder is read:
+  R1 LOG IDENTITY. logs/dtref-analysis-null-nf12000-20261128.log is
+     tracked by git, unchanged against HEAD, and has sha256
+     VERDICT_SOURCE_SHA256 (5b9e60e0...). Else exit 2.
+  R2 SAME FIXTURE CODE AND ENVIRONMENT. The log's header must show:
+     dtref_analysis.py sha256 VERDICT_SOURCE_SCRIPT (db5c7e91..., the
+     version committed in 9e683c0; between it and this version the
+     fixture's path changed only by the laws filter, which skips rows
+     and does not change a seed); dtref.py, rerun_analysis.py,
+     c5_analysis.py, rerunlib.py and rerun.py sha256 equal to the files
+     running now; python and numpy equal to the running ones; platform
+     equal except for the kernel release (the log's string must begin
+     with the running string's part before the release and end with its
+     part after it: system, machine, libc); the "delta ... B ..." line,
+     the "null fixture: NF 12000 ..." line and the 29 shape lines equal,
+     character for character, to what this script prints for NF 12000
+     over the three laws. Any difference is exit 2. Why the kernel
+     release is exempt: it does not enter user-space arithmetic, and R6
+     checks this machine's execution directly.
+     Worked example: log python 3.12.3, running 3.12.3: equal. Log
+     platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39, running
+     Linux-7.0.0-44-generic-x86_64-with-glibc2.39: prefix "Linux-" and
+     suffix "-x86_64-with-glibc2.39" both match, PASS (the release is
+     printed). Running numpy 2.5.4: exit 2.
+  R3 TABLE PARSE. The 170 table rows must follow the table header in the
+     order this script builds its jobs for NF 12000 over the three laws.
+     Each row must begin with the text this script prints for that job
+     (block, family, shape, n, law, s, mu), and its four rates must be
+     re-formatted to the same text. A missing, extra or reordered row is
+     exit 2.
+     Worked example: job 0 is BOUNDARY C1 n 12 normal s 0.005 mu 0.01.
+     The log's first row begins "  BOUNDARY   cell    C1                12
+     normal     0.005   0.01   " and its rates are 0.0407 0.0462 0.9132
+     0.0000: parsed.
+  R4 PARSER CHECK. The RULE applied to the 170 parsed rows must reproduce
+     the log's own eight RULE and NULL RATE lines, string for string (for
+     example "NULL RATE STABLE   family cell    r 0.1290 over 10 null
+     rows: NOT USED as a verdict"). Otherwise exit 2: the parser or the
+     RULE code is not what produced the log.
+  R5 REREAD AND FIXTURE CHECK. The lognormal rows are dropped (58 of
+     170; 112 kept, printed). The RULE, unchanged, is applied to them;
+     its six r values must equal the values read from that log without
+     the lognormal rows (N46, SHAPE MEASUREMENT, Consequences): STABLE
+     cell 0.0511, unit 0.0398, pooled 0.0348; SHIFTED cell 0.0472, unit
+     0.0438, pooled 0.0377. Any difference is exit 2. The rates are
+     printed to 4 decimals, so a true r could lie up to 0.00005 either
+     side of what was printed. If the status at r - 0.00005 and at
+     r + 0.00005 differs (r within 0.00005 of 0.025 or 0.05), the
+     status cannot be read and the run exits 2.
+     Worked example: r 0.0511: status "not used" at both 0.05105 and
+     0.05115, readable. A printed r of 0.0500 would give "flagged" at
+     0.04995 and "not used" at 0.05005: exit 2.
+  R6 SPOT REDRAW (execution check). Every kept row whose printed rate
+     equals its family's r for that criterion is a setter row. Ties are
+     all included. On the committed log that gives 6 rows: pooled STABLE
+     0.0348 is printed both by D2/one k6 and by TMM6/one k12, n 12 t3,
+     a tie at 4 decimals that N46's reread of 2026-12-02 did not
+     list. C1 n 12 t3 sets both cell r. Each setter row is
+     redrawn at NF 12000 with its seeds, unchanged. All four of its
+     printed rates (STABLE, SHIFTED, UNRESOLVED, no verdict) must equal
+     the log's text. Any difference is exit 2 ("this machine does not
+     reproduce the rows the decision rests on"). Wall time is printed.
+     Worked example: setter BOUNDARY cell C1 n 12 t3 sets both STABLE
+     cell 0.0511 and SHIFTED cell 0.0472. It is redrawn once; log text
+     "0.0511 0.0472 0.9018 0.0000", redrawn "0.0511 0.0472 0.9018
+     0.0000": equal.
+  NULL RATE (R1 to R6): deterministic. The hash, string and git
+  comparisons are exact, and the redraw is seeded and keyed by job, so
+  none of these checks fires by chance. A difference means a different
+  file, script or environment, or a machine that does not reproduce the
+  rows.
+  The RULE's status from R5 is what every verdict reads. --null-only and
+  --selftest draw as before (NF 400 default, three laws), so the
+  committed fixture logs can still be reproduced. The header of a real
+  run states that the fixture is reread and spot-redrawn. Before this
+  revision the header printed the --nf default line ("NF 400 ... laws
+  normal,t3,lognormal"), which misreported the fixture a real run used
+  (rule 5 defect, ledger N46, REREAD).
   Worked example: r STABLE unit 0.0398 is in (0.025, 0.05], so a unit
   STABLE verdict prints "STABLE (null rate 0.0398)"; r STABLE cell 0.0511
   is above 0.05, so a cell arm whose interval meets STABLE prints "not
@@ -364,6 +441,7 @@ import math                                                     # noqa: E402
 import multiprocessing                                          # noqa: E402
 import platform                                                 # noqa: E402
 import sys                                                      # noqa: E402
+import time                                                     # noqa: E402
 
 import numpy as np                                              # noqa: E402
 
@@ -394,6 +472,9 @@ NULL_LAWS = ("normal", "t3", "lognormal")
 VERDICT_NF = 12000
 VERDICT_LAWS = ("normal", "t3")
 VERDICT_SOURCE = "logs/dtref-analysis-null-nf12000-20261128.log"
+VERDICT_SOURCE_SHA256 = "5b9e60e038b8df03db0dc704d5d8d3a73d3e047a869c5a2dfe9aa23a2f33fbcf"
+VERDICT_SOURCE_SCRIPT = "db5c7e91f7075c6ff2410b244dbdf4044a66d8c75ca68836f77db06f9386e8c0"
+RATE_HALF_ULP = 0.00005
 VERDICT_EXPECT = (("STABLE", "cell", "0.0511"), ("STABLE", "unit", "0.0398"), ("STABLE", "pooled", "0.0348"),
                   ("SHIFTED", "cell", "0.0472"), ("SHIFTED", "unit", "0.0438"), ("SHIFTED", "pooled", "0.0377"))
 LAW_MODES = ("all", "one")
@@ -526,9 +607,13 @@ def family_of_shape(si, fam):
     return SHAPES[si][1] == fam
 
 
-def null_fixture(workers, nf=NF, laws=NULL_LAWS):
-    hdr("NULL FIXTURE  (synthetic; run first, every time)  B {}  NF {} per row  delta {}  laws {}".format(
-        B, nf, DELTA, ",".join(laws)))
+BLOCK_NAMES = {0: "BOUNDARY", 1: "NO EFFECT", 2: "PLANTED"}
+TABLE_HEAD = "  {:<10} {:<7} {:<16} {:>3} {:<9} {:>6} {:>6}   {:>8} {:>8} {:>10} {:>9}".format(
+    "block", "family", "shape", "n", "law", "s", "mu", "STABLE", "SHIFTED", "UNRESOLVED", "no verdict")
+
+
+def fixture_jobs(nf, laws):
+    """The fixture's job tuples, in table order (unchanged from the version that wrote VERDICT_SOURCE)."""
     jobs = []
     for si in range(len(SHAPES)):
         for n in NULL_NS:
@@ -544,44 +629,252 @@ def null_fixture(workers, nf=NF, laws=NULL_LAWS):
             for n in NULL_NS:
                 for sidx, s in ((0, 0.005), (1, 0.02)):
                     jobs.append((blk, si, n, 0, sidx, s, midx, mu, nf))
-    pool = multiprocessing.Pool(processes=workers)
-    try:
-        res = dict(pool.map(null_task, jobs, chunksize=1))
-    finally:
-        pool.close()
-        pool.join()
-    names = {0: "BOUNDARY", 1: "NO EFFECT", 2: "PLANTED"}
-    say("  {:<10} {:<7} {:<16} {:>3} {:<9} {:>6} {:>6}   {:>8} {:>8} {:>10} {:>9}".format(
-        "block", "family", "shape", "n", "law", "s", "mu", "STABLE", "SHIFTED", "UNRESOLVED", "no verdict"))
-    rows = []
-    for a in jobs:
-        cnt = res[a]
-        blk, si, n, li, _sidx, s, _midx, mu, _nf = a
-        rs = cnt["STABLE"] / float(nf)
-        rh = cnt["SHIFTED"] / float(nf)
-        rows.append((blk, si, rs, rh))
-        say("  {:<10} {:<7} {:<16} {:>3} {:<9} {:>6} {:>6}   {:>8.4f} {:>8.4f} {:>10.4f} {:>9.4f}".format(
-            names[blk], SHAPES[si][1], shape_label(si), n, NULL_LAWS[li], s, mu, rs, rh,
-            cnt["UNRESOLVED"] / float(nf), cnt[None] / float(nf)))
-    status = {}
-    say("\n  RULE: r = largest rate over the rows that are a null for the criterion in the family;")
-    say("  r <= {} used; {} < r <= {} used with 'null rate r'; r > {} NOT USED".format(
-        NOMINAL, NOMINAL, FLAG_RATE, FLAG_RATE))
+    return jobs
+
+
+def row_prefix(a):
+    blk, si, n, li, _sidx, s, _midx, mu, _nf = a
+    return "  {:<10} {:<7} {:<16} {:>3} {:<9} {:>6} {:>6}   ".format(
+        BLOCK_NAMES[blk], SHAPES[si][1], shape_label(si), n, NULL_LAWS[li], s, mu)
+
+
+def rate_text(rs, rh, ru, rn):
+    return "{:>8.4f} {:>8.4f} {:>10.4f} {:>9.4f}".format(rs, rh, ru, rn)
+
+
+def status_of(r):
+    return "used" if r <= NOMINAL else ("flagged" if r <= FLAG_RATE else "not used")
+
+
+def apply_rule(rows, half_ulp=0.0):
+    """The RULE on rows (job, rs, rh). Returns (status, lines, setters); prints nothing.
+
+    status[(crit, fam)] = (st, r); lines are the RULE and NULL RATE lines as printed; setters[(crit, fam)]
+    the jobs whose rate equals r. half_ulp > 0 (rates read from a 4-decimal log): the status must be the
+    same at r - half_ulp and r + half_ulp, else Stop 2 (R5)."""
+    status, setters = {}, {}
+    lines = ["  RULE: r = largest rate over the rows that are a null for the criterion in the family;",
+             "  r <= {} used; {} < r <= {} used with 'null rate r'; r > {} NOT USED".format(
+                 NOMINAL, NOMINAL, FLAG_RATE, FLAG_RATE)]
     for crit in ("STABLE", "SHIFTED"):
         for fam in ("cell", "unit", "pooled"):
             if crit == "STABLE":
-                rr = [x[2] for x in rows if x[0] in (0, 2) and family_of_shape(x[1], fam)]
+                rr = [(x[0], x[1]) for x in rows if x[0][0] in (0, 2) and family_of_shape(x[0][1], fam)]
             else:
-                rr = [x[3] for x in rows if x[0] in (0, 1) and family_of_shape(x[1], fam)]
-            r = max(rr)
-            st = "used" if r <= NOMINAL else ("flagged" if r <= FLAG_RATE else "not used")
+                rr = [(x[0], x[2]) for x in rows if x[0][0] in (0, 1) and family_of_shape(x[0][1], fam)]
+            r = max(v for _a, v in rr)
+            st = status_of(r)
+            if half_ulp > 0 and status_of(r - half_ulp) != status_of(r + half_ulp):
+                raise Stop(2, "R5: {} {} r {:.4f} is within {} of a RULE threshold; its status cannot be read "
+                              "from 4 decimals".format(crit, fam, r, half_ulp))
             status[(crit, fam)] = (st, r)
-            say("  NULL RATE {:<8} family {:<7} r {:.4f} over {:>2} null rows: {}".format(
+            setters[(crit, fam)] = [a for a, v in rr if v == r]
+            lines.append("  NULL RATE {:<8} family {:<7} r {:.4f} over {:>2} null rows: {}".format(
                 crit, fam, r, len(rr), {"used": "used", "flagged": "used, with 'null rate {:.4f}'".format(r),
                                         "not used": "NOT USED as a verdict"}[st]))
-    pw = [(names[x[0]], SHAPES[x[1]], x[2], x[3]) for x in rows if x[0] in (1, 2)]
+    return status, lines, setters
+
+
+def run_jobs(jobs, workers):
+    pool = multiprocessing.Pool(processes=workers)
+    try:
+        return dict(pool.map(null_task, jobs, chunksize=1))
+    finally:
+        pool.close()
+        pool.join()
+
+
+def rates_of(cnt, nf):
+    return (cnt["STABLE"] / float(nf), cnt["SHIFTED"] / float(nf), cnt["UNRESOLVED"] / float(nf),
+            cnt[None] / float(nf))
+
+
+def null_fixture(workers, nf=NF, laws=NULL_LAWS):
+    hdr("NULL FIXTURE  (synthetic; run first, every time)  B {}  NF {} per row  delta {}  laws {}".format(
+        B, nf, DELTA, ",".join(laws)))
+    jobs = fixture_jobs(nf, laws)
+    res = run_jobs(jobs, workers)
+    say(TABLE_HEAD)
+    rows = []
+    for a in jobs:
+        rs, rh, ru, rn = rates_of(res[a], nf)
+        rows.append((a, rs, rh))
+        say(row_prefix(a) + rate_text(rs, rh, ru, rn))
+    status, lines, _setters = apply_rule(rows)
+    say()
+    for ln in lines:
+        say(ln)
+    pw = [x for x in rows if x[0][0] in (1, 2)]
     say("\n  power (reported, decides nothing): NO EFFECT rows' STABLE rate and PLANTED rows' SHIFTED rate are")
     say("  in the table above; {} rows".format(len(pw)))
+    return status
+
+
+def fixture_param_line(nf, laws):
+    return "  null fixture: NF {}  seeds SeedSequence(({}, {}, ...))  laws {}  n {}  {} shapes (corrected " \
+           "families, N46)".format(nf, NULL_SEED[0], NULL_SEED[1], ",".join(laws),
+                                   ",".join(str(x) for x in NULL_NS), len(SHAPES))
+
+
+def shape_lines():
+    return ["    shape {:>2} {:<7} {:<16} k {:>2}  w ({})".format(
+        si, fam, shape_label(si), k, ", ".join("{:+.4f}".format(x) for x in w))
+        for si, (nm, fam, w, md, k) in enumerate(SHAPES)]
+
+
+def delta_line():
+    return "  delta {}  B {}  intervals: 95% percentile (2.5, 97.5); FLAG above {:.0%} non-finite".format(
+        DELTA, B, FLAG_FRAC)
+
+
+def module_hashes():
+    return (("dtref_analysis.py", os.path.abspath(__file__)), ("dtref.py", D.__file__),
+            ("rerun_analysis.py", RA.__file__), ("c5_analysis.py", C5A.__file__),
+            ("rerunlib.py", rl.__file__), ("rerun.py", RR.__file__))
+
+
+def reread_fixture(workers, root=None, source=VERDICT_SOURCE, source_sha=VERDICT_SOURCE_SHA256,
+                   source_script=VERDICT_SOURCE_SCRIPT, expect=VERDICT_EXPECT):
+    """FIXTURE LAW FOR THE REAL RUN, R1 to R6 (docstring). Returns the RULE's status from R5."""
+    root = ROOT if root is None else root
+    hdr("NULL FIXTURE REREAD  (real run; FIXTURE LAW FOR THE REAL RUN, R1 to R6)  source {}".format(source))
+    # R1
+    if root == ROOT:
+        why = C5A._committed_unmodified(source)
+        if why:
+            raise Stop(2, "R1: " + why)
+    path = os.path.join(root, source)
+    got_sha = D.sha256_of(path)
+    if got_sha != source_sha:
+        raise Stop(2, "R1: {} sha256 {} is not the pinned {}".format(source, got_sha, source_sha))
+    say("  R1 PASS  {} committed, unmodified, sha256 {}".format(source, got_sha))
+    with io.open(path, "r", encoding="ascii", newline="") as fh:
+        lines = [x.rstrip("\r") for x in fh.read().split("\n")]
+    # R2
+    starts = [i for i, x in enumerate(lines) if x.startswith("NULL FIXTURE  (synthetic")]
+    if len(starts) != 1:
+        raise Stop(2, "R2: {} has {} NULL FIXTURE table headers, expected 1".format(source, len(starts)))
+    head = lines[:starts[0]]
+    probs = []
+
+    def one_line(prefix):
+        hit = [x for x in head if x.startswith(prefix)]
+        if len(hit) != 1:
+            probs.append("header has {} lines beginning {!r}, expected 1".format(len(hit), prefix.strip()))
+            return None
+        return hit[0][len(prefix):]
+
+    py, npv, plat = one_line("  python   "), one_line("  numpy    "), one_line("  platform ")
+    if py is not None and py != platform.python_version():
+        probs.append("python: log {}, running {}".format(py, platform.python_version()))
+    if npv is not None and npv != np.__version__:
+        probs.append("numpy: log {}, running {}".format(npv, np.__version__))
+    run_plat, rel = platform.platform(), platform.release()
+    if plat is not None:
+        if rel and rel in run_plat:
+            pre, post = run_plat[:run_plat.index(rel)], run_plat[run_plat.index(rel) + len(rel):]
+            if not (plat.startswith(pre) and plat.endswith(post)):
+                probs.append("platform: log {}, running {} (differs beyond the kernel release)".format(
+                    plat, run_plat))
+        elif plat != run_plat:
+            probs.append("platform: log {}, running {}".format(plat, run_plat))
+    for label, mpath in module_hashes():
+        want = source_script if label == "dtref_analysis.py" else D.sha256_of(mpath)
+        got = one_line("  {:<17} sha256 ".format(label))
+        if got is not None and got != want:
+            probs.append("{} sha256: log {}, required {}".format(label, got, want))
+    for want in [delta_line(), fixture_param_line(VERDICT_NF, NULL_LAWS)] + shape_lines():
+        if head.count(want) != 1:
+            probs.append("header line not found exactly once: {!r}".format(want.strip()))
+    for p in probs:
+        say("  R2 FAIL " + p)
+    if probs:
+        raise Stop(2, "R2: {} was not written by the same fixture code in this environment".format(source))
+    say("  R2 PASS  python {}, numpy {}; platform log {} / running {}; dtref_analysis.py {}... (9e683c0); five "
+        "imported modules equal; delta, fixture and 29 shape lines equal".format(
+            py, npv, plat, run_plat, source_script[:8]))
+    # R3
+    i = starts[0] + 1
+    while i < len(lines) and lines[i].startswith("="):
+        i += 1
+    if i >= len(lines) or lines[i] != TABLE_HEAD:
+        raise Stop(2, "R3: the table header of {} is not this script's".format(source))
+    jobs = fixture_jobs(VERDICT_NF, NULL_LAWS)
+    parsed, text = [], {}
+    for k, a in enumerate(jobs):
+        ln = lines[i + 1 + k] if i + 1 + k < len(lines) else ""
+        pre = row_prefix(a)
+        if not ln.startswith(pre):
+            raise Stop(2, "R3: table row {} of {} is {!r}; expected it to begin {!r}".format(k, source, ln, pre))
+        tok = ln[len(pre):].split()
+        try:
+            vals = [float(x) for x in tok]
+        except ValueError:
+            vals = []
+        if len(vals) != 4 or rate_text(*vals) != ln[len(pre):]:
+            raise Stop(2, "R3: table row {} of {}: rates {!r} do not parse".format(k, source, ln[len(pre):]))
+        parsed.append((a, vals[0], vals[1]))
+        text[a] = ln[len(pre):]
+    after = lines[i + 1 + len(jobs)] if i + 1 + len(jobs) < len(lines) else None
+    if after != "":
+        raise Stop(2, "R3: {} has more than {} table rows, or no blank line after them".format(source, len(jobs)))
+    say("  R3 PASS  {} table rows parsed, in job order, every row's text reproduced".format(len(jobs)))
+    # R4
+    _st, rule_lines, _s = apply_rule(parsed)
+    j = i + 1 + len(jobs) + 1
+    logged = lines[j:j + len(rule_lines)]
+    if logged != rule_lines:
+        for want, got in zip(rule_lines, logged + [""] * len(rule_lines)):
+            if want != got:
+                say("  R4 FAIL  log {!r}  computed {!r}".format(got, want))
+        raise Stop(2, "R4: the RULE on the parsed rows does not reproduce {}'s RULE lines".format(source))
+    say("  R4 PASS  the RULE on the {} parsed rows reproduces the log's {} RULE and NULL RATE lines".format(
+        len(parsed), len(rule_lines)))
+    # R5
+    kept = [x for x in parsed if NULL_LAWS[x[0][3]] in VERDICT_LAWS]
+    say("\n  R5  rows kept (laws {}): {} of {}; lognormal rows dropped: {}".format(
+        ",".join(VERDICT_LAWS), len(kept), len(parsed), len(parsed) - len(kept)))
+    say(TABLE_HEAD)
+    for x in kept:
+        say(row_prefix(x[0]) + text[x[0]])
+    status, rule_lines, setters = apply_rule(kept, RATE_HALF_ULP)
+    say()
+    for ln in rule_lines:
+        say(ln)
+    hdr("FIXTURE CHECK  r against {} without the lognormal rows".format(source))
+    bad_r = []
+    for crit, fam, want_r in expect:
+        got = "{:.4f}".format(status[(crit, fam)][1])
+        say("  {:<8} {:<7} expected {}  got {}  {}".format(crit, fam, want_r, got,
+                                                          "equal" if got == want_r else "DIFFERENT"))
+        if got != want_r:
+            bad_r.append("{} {}".format(crit, fam))
+    if bad_r:
+        raise Stop(2, "FIXTURE CHECK: r differs from {} for {}; this is not the fixture the law decision was "
+                      "taken on; no row read".format(source, ", ".join(bad_r)))
+    say("  FIXTURE CHECK PASS  6 of 6 equal")
+    # R6
+    spot = [a for a in jobs if any(a in v for v in setters.values())]
+    hdr("R6  SPOT REDRAW  the {} rows that set r, at NF {} with their seeds".format(len(spot), VERDICT_NF))
+    for key in sorted(setters):
+        for a in setters[key]:
+            say("  setter {:<8} {:<7} r {:.4f}: {}".format(key[0], key[1], status[key][1], row_prefix(a).strip()))
+    t0 = time.time()
+    res = run_jobs(spot, workers)
+    wall = time.time() - t0
+    say(TABLE_HEAD)
+    diff = []
+    for a in spot:
+        got = rate_text(*rates_of(res[a], a[8]))
+        same = got == text[a]
+        say(row_prefix(a) + got + "   log " + text[a].strip() + ("  equal" if same else "  DIFFERENT"))
+        if not same:
+            diff.append(row_prefix(a).strip())
+    say("  spot redraw wall time {:.0f} s, {} workers".format(wall, workers))
+    if diff:
+        raise Stop(2, "R6: this machine does not reproduce the rows the decision rests on: {}; no row "
+                      "read".format("; ".join(diff)))
+    say("  R6 PASS  {} of {} setter rows reproduced, every rate equal".format(len(spot), len(spot)))
     return status
 
 
@@ -1142,23 +1435,25 @@ def main():
     say("  numpy    {}".format(np.__version__))
     say("  platform {}".format(platform.platform()))
     say("  workers  {}".format(a.workers))
-    for label, path in (("dtref_analysis.py", os.path.abspath(__file__)), ("dtref.py", D.__file__),
-                        ("rerun_analysis.py", RA.__file__), ("c5_analysis.py", C5A.__file__),
-                        ("rerunlib.py", rl.__file__), ("rerun.py", RR.__file__)):
+    for label, path in module_hashes():
         say("  {:<17} sha256 {}".format(label, D.sha256_of(path)))
     say("  rows     {}".format(",".join(rows)))
     say("  plan     {}".format(D.base(a.plan)))
     say("  timing   {}".format(",".join(D.base(x) for x in a.timing)))
-    say("  delta {}  B {}  intervals: 95% percentile (2.5, 97.5); FLAG above {:.0%} non-finite".format(
-        DELTA, B, FLAG_FRAC))
+    say(delta_line())
     say("  bootstrap indices: rerun_analysis.boot_idx(rerunlib.boot_key(cell, owner), n kept), kind {}".format(
         rl.KIND_BOOT))
-    say("  null fixture: NF {}  seeds SeedSequence(({}, {}, ...))  laws {}  n {}  {} shapes (corrected "
-        "families, N46)".format(a.nf, NULL_SEED[0], NULL_SEED[1], ",".join(NULL_LAWS),
-                                ",".join(str(x) for x in NULL_NS), len(SHAPES)))
-    for si, (nm, fam, w, md, k) in enumerate(SHAPES):
-        say("    shape {:>2} {:<7} {:<16} k {:>2}  w ({})".format(
-            si, fam, shape_label(si), k, ", ".join("{:+.4f}".format(x) for x in w)))
+    real = not (a.null_only or a.selftest)
+    if real:
+        say("  null fixture (real run): REREAD from {} (sha256 {}...; NF {} over {}), laws {} kept, "
+            "lognormal rows dropped; SPOT REDRAW at NF {} of the rows that set r; seeds SeedSequence(({}, {}, "
+            "...))  n {}  {} shapes (corrected families, N46); FIXTURE LAW FOR THE REAL RUN, R1 to R6".format(
+                VERDICT_SOURCE, VERDICT_SOURCE_SHA256[:8], VERDICT_NF, ",".join(NULL_LAWS), ",".join(VERDICT_LAWS),
+                VERDICT_NF, NULL_SEED[0], NULL_SEED[1], ",".join(str(x) for x in NULL_NS), len(SHAPES)))
+    else:
+        say(fixture_param_line(a.nf, NULL_LAWS))
+    for ln in shape_lines():
+        say(ln)
     for f in a.dtref:
         say("  dtref    {}".format(f))
     for f in a.gate:
@@ -1167,29 +1462,15 @@ def main():
         say("  rerun    {}".format(f))
     for f in a.py_detcheck:
         say("  py-detcheck {}".format(f))
-    real = not (a.null_only or a.selftest)
     if real and a.nf != NF:
         raise Stop(2, "--nf is for --null-only or --selftest; a real run's fixture is NF {} over {} (FIXTURE LAW "
                       "FOR THE REAL RUN)".format(VERDICT_NF, ",".join(VERDICT_LAWS)))
     if real and not (a.dtref and a.rerun and a.gate):
         raise Stop(2, "--dtref, --rerun and --gate are required (or --null-only / --selftest)")
     if real:
-        say("  real run: fixture NF {} laws {} (N46 SHAPE MEASUREMENT OUTCOME SYMMETRIC, "
-            "logs/dtref-shape-20261202-2.log); r must equal {} without lognormal".format(
-                VERDICT_NF, ",".join(VERDICT_LAWS), VERDICT_SOURCE))
-        status = null_fixture(a.workers, VERDICT_NF, VERDICT_LAWS)
-        hdr("FIXTURE CHECK  r against {} without the lognormal rows".format(VERDICT_SOURCE))
-        bad_r = []
-        for crit, fam, want_r in VERDICT_EXPECT:
-            got = "{:.4f}".format(status[(crit, fam)][1])
-            say("  {:<8} {:<7} expected {}  got {}  {}".format(crit, fam, want_r, got,
-                                                              "equal" if got == want_r else "DIFFERENT"))
-            if got != want_r:
-                bad_r.append("{} {}".format(crit, fam))
-        if bad_r:
-            raise Stop(2, "FIXTURE CHECK: r differs from {} for {}; this is not the fixture the law decision was "
-                          "taken on; no row read".format(VERDICT_SOURCE, ", ".join(bad_r)))
-        say("  FIXTURE CHECK PASS  6 of 6 equal")
+        say("  real run: fixture law normal,t3 (N46 SHAPE MEASUREMENT OUTCOME SYMMETRIC, "
+            "logs/dtref-shape-20261202-2.log); rates reread from {}, setter rows redrawn".format(VERDICT_SOURCE))
+        status = reread_fixture(a.workers)
     else:
         status = null_fixture(a.workers, a.nf)
     if a.null_only:
