@@ -7328,7 +7328,82 @@ instruction of 2026-10-15.
     it is exploratory (rule 10). The pooled verdict stays UNRESOLVED.
   STATUS (2026-12-02, DTREF PRECISION RUN): precision run recorded; width
   explanation withdrawn; H supported (exploratory); the reading for the
-  manuscript not decided; no manuscript text. OPEN.
+  manuscript not decided; no manuscript text. OPEN. [Superseded by the STATUS after
+  DTREF SPREAD below.]
+  CORRECTIONS TO RAHUL'S SUMMARY OF THE PRECISION RUN (Rahul's
+  instruction, 2026-12-02: "record the three corrections ..., since my
+  version is what I would otherwise carry forward"). Each is checked
+  against logs/dtref-precision-20261202.log and was already stated in the
+  entry above; they are listed here together so they are carried forward
+  in their corrected form.
+  (1) Attribution. Rahul's summary called "mostly precision" his own
+      reading and Claude's version the hedged one. The width explanation
+      ("mostly precision, not shift") was Claude's, in the reply of
+      2026-12-02. It is the explanation the precision run contradicts.
+  (2) Scope of C > A. The summary said "C outnumbers A at every ONSET
+      level and kind". It holds for cells and units only. Pooled ONSET has
+      A at or above C: L1 A 27, C 21; L2 A 26, C 24.
+  (3) Direction of the other removals in PART P. The summary said "every
+      other removal moves hi by +0.00009 to +0.00267, all upward". One
+      moves it down: rastrigin/mix-0.1, hi change -0.00038. The other
+      removals' changes run from -0.00038 to +0.00267. The reading of H is
+      unaffected, because every removal other than rastrigin/centred
+      leaves hi at or above 0.01.
+  DTREF SPREAD (2026-12-02; Rahul's instruction "Write the per-realization
+  spread script"; scripts/dtref_spread.py, sha256
+  32cd1a43f20ed305e8354c64a45e22715561cb9d0bc825a208eae0957875379c;
+  writes nothing).
+  - Where the question came from. Claude's own reading of the precision
+    run (reply of 2026-12-02) argued, from interval widths alone, that
+    individual Rastrigin realizations' fitted slopes change under
+    refinement by more than 0.01 even where the mean change is
+    unresolved. That was an inference, not a printed number. The script
+    was written to answer it by printing the per-realization Deltas'
+    magnitudes. It changes no verdict: the STABLE, SHIFTED and UNRESOLVED
+    verdicts recorded above stand whatever it prints. It adds no
+    criterion.
+  - Inference, fixed in the docstring before the code (Rahul asked
+    whether the spread licenses the per-realization statement and what
+    assumption it needs). Licensed with no assumption (I1): when
+    |Delta_r| > 0.01, "realization r's fitted slope differs between dt'
+    and dt 0.01 by more than 0.01" is a computed fact about that
+    realization. Both slopes are deterministic functions of its errors,
+    and B-RUN verified the same start and coarse path. The count k is
+    exact. The width route Claude used (I2) proves less: the population
+    SD of a cell arm's Deltas exceeds 0.01 only if some |Delta_r| > 0.01,
+    but the converse fails and a wide interval does not guarantee SD0 >
+    0.01. So the script prints k directly instead of inferring it.
+    "Under refinement" means on a finer sampling of the same Brownian
+    path (bridge normals from an independent keyed stream), never "due
+    to the step size alone". Not licensed: (N1) a change of the cell's
+    mean slope; (N2) a rate for the cell beyond the realizations computed,
+    which needs the ASSUMPTION that realizations are independent draws
+    from one distribution per cell arm (true by construction of the
+    keyed seeds, still an assumption about what the sample represents)
+    and an interval the script does not print; (N3) a discretisation bias
+    as opposed to pathwise sensitivity on a multimodal objective; (N4)
+    continuous time; (N5) any attribution of differences between rows or
+    objectives.
+  - Statistics fixed before the code: S1 per cell arm (W-full, L1, L2):
+    n, k, k+, k-, median and max |Delta_r|, SD0, SD1, mean. S2 aggregates
+    per (row, level, objective) and, for ONSET, per (level, objective,
+    diffusion): arms, N, K, K+, K-, arms with k >= 1, arms with SD0 > 0.01,
+    median of the arms' median |Delta_r|. |Delta_r| = 0.01 counts as not
+    more.
+  - Gates: G1 is dtref_precision.gate_i, imported (3308 record lines equal
+    to the committed real-run log, sha256 pinned). G2: every cell arm's
+    mean Delta equals, as a float, the point of its gated record, with
+    label and kept count equal.
+  - Checks by Claude before handover (no project number): --selftest
+    (synthetic E, mu 0.02): exit 0; G2 PASS on 936 cell arms; S1 and S2
+    printed, nearly every synthetic Delta above 0.01, as a planted shift
+    of 0.02 implies. G2 with a point, a label, a kept count or an arm
+    count altered: exit 2 each. The docstring's worked examples (k 2 with
+    one of each sign; SD0 0.0052 with k 1; |Delta| = 0.01 not counted)
+    reproduce. Missing --dtref: exit 2.
+  STATUS (2026-12-02, DTREF SPREAD): script written and checked; the run
+  is pending (Rahul); the reading for the manuscript not decided; no
+  manuscript text. OPEN.
 
 ## Checked and found sound
 
