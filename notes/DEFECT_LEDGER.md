@@ -6832,7 +6832,250 @@ instruction of 2026-10-15.
     version has not been run.
   STATUS (2026-12-02, REREAD): as the STATUS above, with the real-run
   fixture now the registered reread (R5), identity checks R1 to R4 and
-  the spot redraw R6; the real analysis run pending (Rahul); OPEN.
+  the spot redraw R6; the real analysis run pending (Rahul); OPEN. [Superseded by
+  the STATUS after DTREF REAL ANALYSIS RUN below.]
+  DTREF REAL ANALYSIS RUN (Rahul, laptop, 2026-12-02;
+  logs/dtref-analysis-real-20261202-2.log, 4227 lines, exit 0 as Rahul
+  reported, sha256
+  531812edaf1ecc36f9e931e0f90212420129b828f21db49fa7b4acc34d29c38e;
+  read under rule 18 by Claude: the header's dtref_analysis.py sha256
+  944cfb20... is the version committed in b1f35ba, and the five imported
+  modules' hashes are those of the committed files. The lines below are
+  copied from the log by a script, not retyped. Nothing is interpreted in
+  this entry: Claude's reading is in the reply of 2026-12-02 and is not
+  recorded here until Rahul has read it.)
+  - Window roles (rerun_analysis.py ITEM 2). W-full is the primary window.
+    W-ge (J x tau_0 >= 1) is printed only where it drops a grid point,
+    that is at tau_0 0.01, and is a sensitivity line. At tau_0 0.5 and
+    0.1 the two windows are the same grid.
+  - Mapping to the abstract's quantities (SCOPE DECIDED, 2026-11-28). CONC
+    c1 d40-d2 pooled: 0.054 and 0.059 (tau_0 0.5 and 0.1, W-full = W-ge)
+    and 0.078 (tau_0 0.01, W-ge). CONC REGF b_dtau pooled: +0.0305 (W-full)
+    and +0.0073 (W-ge). PROBEARM c1 d40-d2 pooled, W-full: 0.030, 0.099,
+    0.553. ONSET severity S(1,3) trend per doubling of d, pooled:
+    isotropic +0.144 and anisotropic -0.002. ONSET J4: "nine of ten",
+    already withdrawn (N39, Rahul's decision of 2026-10-28). The abstract's
+    numbers are round-1 values; each DTREF Delta is measured on the
+    rerun's dt 0.01 quantity (L0), not on the round-1 value.
+    Header (lines 5 to 15):
+      python   3.12.3
+      numpy    2.5.3
+      platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+      workers  4
+      dtref_analysis.py sha256 944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4
+      dtref.py          sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+      rerun_analysis.py sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+      c5_analysis.py    sha256 55e7e517a6740042b012ab5cefb7ef12c728a315ab6dca57131481bb05117ce9
+      rerunlib.py       sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+      rerun.py          sha256 52864b4240b4bf0c4e4ef1fabeae1a4ac7ad3342991188e3a487dd1bb55dacbd
+      rows     CONC,PROBEARM,ONSET
+    R1 to R4 (lines 72 to 75):
+      R1 PASS  logs/dtref-analysis-null-nf12000-20261128.log committed, unmodified, sha256 5b9e60e038b8df03db0dc704d5d8d3a73d3e047a869c5a2dfe9aa23a2f33fbcf
+      R2 PASS  python 3.12.3, numpy 2.5.3; platform log Linux-7.0.0-43-generic-x86_64-with-glibc2.39 / running Linux-7.0.0-43-generic-x86_64-with-glibc2.39; dtref_analysis.py db5c7e91... (9e683c0); five imported modules equal; delta, fixture and 29 shape lines equal
+      R3 PASS  170 table rows parsed, in job order, every row's text reproduced
+      R4 PASS  the RULE on the 170 parsed rows reproduces the log's 8 RULE and NULL RATE lines
+    R5 null rates and FIXTURE CHECK:
+      NULL RATE STABLE   family cell    r 0.0511 over  8 null rows: NOT USED as a verdict
+      NULL RATE STABLE   family unit    r 0.0398 over 40 null rows: used, with 'null rate 0.0398'
+      NULL RATE STABLE   family pooled  r 0.0348 over 52 null rows: used, with 'null rate 0.0348'
+      NULL RATE SHIFTED  family cell    r 0.0472 over  8 null rows: used, with 'null rate 0.0472'
+      NULL RATE SHIFTED  family unit    r 0.0438 over 40 null rows: used, with 'null rate 0.0438'
+      NULL RATE SHIFTED  family pooled  r 0.0377 over 52 null rows: used, with 'null rate 0.0377'
+      STABLE   cell    expected 0.0511  got 0.0511  equal
+      STABLE   unit    expected 0.0398  got 0.0398  equal
+      STABLE   pooled  expected 0.0348  got 0.0348  equal
+      SHIFTED  cell    expected 0.0472  got 0.0472  equal
+      SHIFTED  unit    expected 0.0438  got 0.0438  equal
+      SHIFTED  pooled  expected 0.0377  got 0.0377  equal
+      FIXTURE CHECK PASS  6 of 6 equal
+    R6:
+      BOUNDARY   cell    C1                12 t3         0.005   0.01     0.0511   0.0472     0.9018    0.0000   log 0.0511   0.0472     0.9018    0.0000  equal
+      BOUNDARY   unit    D2/all            12 t3         0.005   0.01     0.0396   0.0438     0.9166    0.0000   log 0.0396   0.0438     0.9166    0.0000  equal
+      BOUNDARY   unit    D2/all            15 t3         0.005   0.01     0.0398   0.0362     0.9240    0.0000   log 0.0398   0.0362     0.9240    0.0000  equal
+      BOUNDARY   pooled  D2/all k3         12 t3         0.005   0.01     0.0339   0.0377     0.9283    0.0000   log 0.0339   0.0377     0.9283    0.0000  equal
+      BOUNDARY   pooled  D2/one k6         12 t3         0.005   0.01     0.0348   0.0345     0.9307    0.0000   log 0.0348   0.0345     0.9307    0.0000  equal
+      BOUNDARY   pooled  TMM6/one k12      12 t3         0.005   0.01     0.0348   0.0301     0.9352    0.0000   log 0.0348   0.0301     0.9352    0.0000  equal
+      spot redraw wall time 2388 s, 4 workers
+      R6 PASS  6 of 6 setter rows reproduced, every rate equal
+    Admission:
+      plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+      walls 331 units from costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343
+      dtref-x-gate1-a1-kaggle-20261130-160013: GATE PASS, python 3.13.18, numpy 2.1.3, 34 gate rows, modules mechanism,regimemap
+      dtref-x-s0of10-a1-kaggle-20261130-204833: shard 0 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+      dtref-x-s1of10-a1-kaggle-20261201-005745: shard 1 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+      dtref-x-s2of10-a1-kaggle-20261201-045139: shard 2 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1297 complete rows
+      dtref-x-s3of10-a1-kaggle-20261201-091715: shard 3 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1297 complete rows
+      dtref-x-s4of10-a1-kaggle-20261201-131115: shard 4 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+      dtref-x-s5of10-a1-kaggle-20261201-173603: shard 5 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+      dtref-x-s6of10-a1-kaggle-20261201-214541: shard 6 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+      dtref-x-s7of10-a1-kaggle-20261202-021122: shard 7 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+      dtref-x-s8of10-a1-kaggle-20261202-063639: shard 8 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1295 complete rows
+      dtref-x-s9of10-a1-kaggle-20261202-104704: shard 9 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1295 complete rows
+      python 3.13.18: 10 folder(s), shards 0,1,2,3,4,5,6,7,8,9
+      A0-PY PASS  one interpreter, python 3.13.18
+      rerun-arch-s0of4-a1-kaggle-20261024-020220: 1083 scope rows
+      rerun-arch-s1of4-a1-kaggle-20261024-133226: 1083 scope rows
+      rerun-arch-s2of4-a1-kaggle-20261024-160215: 1077 scope rows
+      rerun-arch-s3of4-a1-kaggle-20261024-200233: 1077 scope rows
+      rerun-cal-s0of2-a1-kaggle-20261025-003238: 1080 scope rows
+      rerun-cal-s1of2-a1-kaggle-20261025-050238: 1080 scope rows
+      L0 environments (env column): python 3.13.15 numpy 2.1.3 (6480 rows)
+      L0 ADMISSION: every gate used recorded A2 PASS (W0 = the committed row, string for string, on its image)
+    A1 and B-RUN:
+      CONC      trajectories  2160  L0 present  2160  DTREF tasks  4320 of  4320  complete
+      PROBEARM  trajectories  2160  L0 present  2160  DTREF tasks  4320 of  4320  complete
+      ONSET     trajectories  2160  L0 present  2160  DTREF tasks  4320 of  4320  complete
+      CONC      trajectories excluded by B-RUN: 0
+      PROBEARM  trajectories excluded by B-RUN: 0
+      ONSET     trajectories excluded by B-RUN: 0
+      474 cell-window instances, 474 distinct computations, 4 workers
+    COUNTS (lines 3670 to 3701), as printed:
+      lev  row       kind    window       STABLE  SHIFTED  UNRESOLVED  not used  no verdict  total
+      L1   CONC      cell    primary           0        0          16       128           0    144
+      L1   CONC      cell    sensitivity       0        0          13        35           0     48
+      L1   CONC      pooled  primary          25        0           1         0           0     26
+      L1   CONC      pooled  sensitivity       7        0           8         0           0     15
+      L1   CONC      unit    primary         183        0          57         0           0    240
+      L1   CONC      unit    sensitivity     101        0          55         0           0    156
+      L1   PROBEARM  cell    primary           0        0          16       128           0    144
+      L1   PROBEARM  cell    sensitivity       0        0          15        33           0     48
+      L1   PROBEARM  pooled  primary          22        0           4         0           0     26
+      L1   PROBEARM  pooled  sensitivity       6        0           9         0           0     15
+      L1   PROBEARM  unit    primary         175        0          65         0           0    240
+      L1   PROBEARM  unit    sensitivity      86        0          70         0           0    156
+      L1   ONSET     cell    primary           0        4         124        52           0    180
+      L1   ONSET     pooled  primary           2        1          51         0           0     54
+      L1   ONSET     unit    primary          17        7         138         0           0    162
+      L2   CONC      cell    primary           0        0          20       124           0    144
+      L2   CONC      cell    sensitivity       0        0          13        35           0     48
+      L2   CONC      pooled  primary          25        0           1         0           0     26
+      L2   CONC      pooled  sensitivity       7        0           8         0           0     15
+      L2   CONC      unit    primary         168        0          72         0           0    240
+      L2   CONC      unit    sensitivity      95        0          61         0           0    156
+      L2   PROBEARM  cell    primary           0        1          19       124           0    144
+      L2   PROBEARM  cell    sensitivity       0        0          18        30           0     48
+      L2   PROBEARM  pooled  primary          19        0           7         0           0     26
+      L2   PROBEARM  pooled  sensitivity       6        0           9         0           0     15
+      L2   PROBEARM  unit    primary         172        5          63         0           0    240
+      L2   PROBEARM  unit    sensitivity      80        0          76         0           0    156
+      L2   ONSET     cell    primary           0        6         129        45           0    180
+      L2   ONSET     pooled  primary           2        0          52         0           0     54
+      L2   ONSET     unit    primary           9        2         151         0           0    162
+      'not used': the criterion that fired has a null rate above 0.05 (RULE); 'no verdict': FLAG or no finite interval
+    Every SHIFTED verdict (26 lines; the COUNTS SHIFTED column sums to the same), as printed:
+      L1 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d10|centred|tau=0.1|r=3.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.04759 [-0.08162, -0.01348] SHIFTED (null rate 0.0472)
+      L1 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d20|centred|tau=0.1|r=1.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.05234 [-0.08141, -0.02416] SHIFTED (null rate 0.0472)
+      L1 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d20|centred|tau=0.1|r=2.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.03103 [-0.04656, -0.01450] SHIFTED (null rate 0.0472)
+      L1 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d40|centred|tau=0.1|r=3.0|Jinf50000|T1.0 cell    anisotropic M 12 of 12 W-full primary     -0.05981 [-0.10257, -0.01694] SHIFTED (null rate 0.0472)
+      L1 ONSET     c3 aniso-iso               d=10 r=1.0 tau0=0.1                unit    rastrigin              W-full primary     -0.03681 [-0.05717, -0.01493] SHIFTED (null rate 0.0438)
+      L1 ONSET     c3 aniso-iso               d=10 r=1.5 tau0=0.1                unit    rastrigin              W-full primary     -0.05698 [-0.09714, -0.01598] SHIFTED (null rate 0.0438)
+      L1 ONSET     c3 aniso-iso               d=10 r=3.0 tau0=0.1                unit    rastrigin              W-full primary     +0.05527 [+0.01359, +0.09828] SHIFTED (null rate 0.0438)
+      L1 ONSET     c3 aniso-iso               d=20 r=1.0 tau0=0.1                unit    rastrigin              W-full primary     +0.07116 [+0.02247, +0.11960] SHIFTED (null rate 0.0438)
+      L1 ONSET     c3 aniso-iso               d=80 r=2.0 tau0=0.1                unit    rastrigin              W-full primary     -0.07686 [-0.10884, -0.04347] SHIFTED (null rate 0.0438)
+      L1 ONSET     c3 aniso-iso               d=80 r=2.0 tau0=0.1                pooled  mean of 3 units        W-full primary     -0.02789 [-0.04310, -0.01271] SHIFTED (null rate 0.0377)  k 3 sd_units +0.0425 I2 0.8723
+      L1 ONSET     severity S(1,3)            isotropic d=10                     unit    rastrigin              W-full primary     -0.05968 [-0.09970, -0.01882] SHIFTED (null rate 0.0438)
+      L1 ONSET     severity S(0.75,3) boundary-spanning anisotropic d=40                   unit    rastrigin              W-full primary     -0.07811 [-0.13202, -0.02392] SHIFTED (null rate 0.0438)
+      L2 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.01|Jinf50000|T1.0 cell    none M 15 of 15        W-full primary     +0.08136 [+0.01966, +0.14027] SHIFTED (null rate 0.0472)
+      L2 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d5|centred|tau=0.1|r=0.75|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.03072 [-0.05129, -0.01197] SHIFTED (null rate 0.0472)
+      L2 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d10|centred|tau=0.1|r=0.75|Jinf50000|T1.0 cell    anisotropic M 12 of 12 W-full primary     -0.03225 [-0.05395, -0.01247] SHIFTED (null rate 0.0472)
+      L2 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d10|centred|tau=0.1|r=2.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.04262 [-0.06479, -0.01982] SHIFTED (null rate 0.0472)
+      L2 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d20|centred|tau=0.1|r=1.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.03895 [-0.06521, -0.01197] SHIFTED (null rate 0.0472)
+      L2 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d20|centred|tau=0.1|r=2.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.06877 [-0.08809, -0.04697] SHIFTED (null rate 0.0472)
+      L2 ONSET     cell Delta                 ONSET|regimemap|rastrigin|d20|centred|tau=0.1|r=3.0|Jinf50000|T1.0 cell    isotropic M 12 of 12   W-full primary     -0.05520 [-0.08509, -0.02489] SHIFTED (null rate 0.0472)
+      L2 PROBEARM  c1 dimension d40-d2        tau0=0.01                          unit    rastrigin/centred      W-full primary     +0.08119 [+0.01197, +0.14832] SHIFTED (null rate 0.0438)
+      L2 PROBEARM  c2 target 0.01-0.5         d=40                               unit    rastrigin/centred      W-full primary     +0.08120 [+0.01971, +0.14030] SHIFTED (null rate 0.0438)
+      L2 PROBEARM  CON(0.01, 0.5) = contrast 7 change = d40-d2                    unit    rastrigin/centred      W-full primary     +0.08122 [+0.01193, +0.14871] SHIFTED (null rate 0.0438)
+      L2 PROBEARM  CON(0.01, 0.1)             change = d40-d2                    unit    rastrigin/centred      W-full primary     +0.09920 [+0.02539, +0.17133] SHIFTED (null rate 0.0438)
+      L2 PROBEARM  TMM                        change(0.01) - mean(change(0.5), change(0.1)) unit    rastrigin/centred      W-full primary     +0.09021 [+0.01967, +0.15844] SHIFTED (null rate 0.0438)
+      L2 ONSET     c3 aniso-iso               d=80 r=2.0 tau0=0.1                unit    rastrigin              W-full primary     -0.09404 [-0.15978, -0.02004] SHIFTED (null rate 0.0438)
+      L2 ONSET     severity S(1,3)            isotropic d=10                     unit    rastrigin              W-full primary     -0.05519 [-0.09764, -0.01054] SHIFTED (null rate 0.0438)
+    Lines behind the abstract's quoted quantities, as printed:
+     CONC and PROBEARM c1 dimension d40-d2, pooled:
+      L1 CONC      c1 dimension d40-d2        tau0=0.5                           pooled  mean of 12 units       W-full primary     +0.00007 [-0.00037, +0.00051] STABLE (null rate 0.0348)  k 12 sd_units +0.0008 I2 0.3616
+      L1 CONC      c1 dimension d40-d2        tau0=0.1                           pooled  mean of 12 units       W-full primary     -0.00151 [-0.00369, +0.00089] STABLE (null rate 0.0348)  k 12 sd_units +0.0054 I2 0.3523
+      L1 CONC      c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-full primary     -0.00011 [-0.00607, +0.00628] STABLE (null rate 0.0348)  k 12 sd_units +0.0143 I2 0.4348
+      L1 CONC      c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-ge   sensitivity -0.00863 [-0.02332, +0.00578] UNRESOLVED  k 12 sd_units +0.0194 I2 0.4209
+      L1 PROBEARM  c1 dimension d40-d2        tau0=0.5                           pooled  mean of 12 units       W-full primary     -0.00053 [-0.00107, +0.00001] STABLE (null rate 0.0348)  k 12 sd_units +0.0007 I2 0.3446
+      L1 PROBEARM  c1 dimension d40-d2        tau0=0.1                           pooled  mean of 12 units       W-full primary     -0.00205 [-0.00454, +0.00035] STABLE (null rate 0.0348)  k 12 sd_units +0.0087 I2 0.0560
+      L1 PROBEARM  c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-full primary     +0.00042 [-0.00842, +0.00875] STABLE (null rate 0.0348)  k 12 sd_units +0.0136 I2 0.0000
+      L1 PROBEARM  c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-ge   sensitivity -0.01398 [-0.03014, +0.00181] UNRESOLVED  k 12 sd_units +0.0340 I2 0.2491
+      L2 CONC      c1 dimension d40-d2        tau0=0.5                           pooled  mean of 12 units       W-full primary     -0.00000 [-0.00058, +0.00056] STABLE (null rate 0.0348)  k 12 sd_units +0.0009 I2 0.0770
+      L2 CONC      c1 dimension d40-d2        tau0=0.1                           pooled  mean of 12 units       W-full primary     -0.00163 [-0.00410, +0.00113] STABLE (null rate 0.0348)  k 12 sd_units +0.0081 I2 0.5781
+      L2 CONC      c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-full primary     -0.00214 [-0.00806, +0.00423] STABLE (null rate 0.0348)  k 12 sd_units +0.0165 I2 0.2771
+      L2 CONC      c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-ge   sensitivity -0.00950 [-0.02385, +0.00477] UNRESOLVED  k 12 sd_units +0.0214 I2 0.3324
+      L2 PROBEARM  c1 dimension d40-d2        tau0=0.5                           pooled  mean of 12 units       W-full primary     -0.00049 [-0.00110, +0.00012] STABLE (null rate 0.0348)  k 12 sd_units +0.0011 I2 0.4204
+      L2 PROBEARM  c1 dimension d40-d2        tau0=0.1                           pooled  mean of 12 units       W-full primary     -0.00085 [-0.00371, +0.00204] STABLE (null rate 0.0348)  k 12 sd_units +0.0068 I2 0.1327
+      L2 PROBEARM  c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-full primary     +0.00570 [-0.00390, +0.01481] UNRESOLVED  k 12 sd_units +0.0260 I2 0.1088
+      L2 PROBEARM  c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-ge   sensitivity +0.00317 [-0.01641, +0.02294] UNRESOLVED  k 12 sd_units +0.0371 I2 0.3324
+     REGF b_dtau, pooled:
+      L1 CONC      REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-full primary     -0.00000 [-0.00079, +0.00082] STABLE (null rate 0.0348)  k 12 sd_units +0.0018 I2 0.4236
+      L1 CONC      REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-ge   sensitivity -0.00111 [-0.00304, +0.00083] STABLE (null rate 0.0348)  k 12 sd_units +0.0025 I2 0.4648
+      L1 PROBEARM  REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-full primary     +0.00017 [-0.00096, +0.00125] STABLE (null rate 0.0348)  k 12 sd_units +0.0019 I2 0.0000
+      L1 PROBEARM  REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-ge   sensitivity -0.00161 [-0.00373, +0.00048] STABLE (null rate 0.0348)  k 12 sd_units +0.0043 I2 0.1815
+      L2 CONC      REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-full primary     -0.00024 [-0.00101, +0.00056] STABLE (null rate 0.0348)  k 12 sd_units +0.0021 I2 0.3326
+      L2 CONC      REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-ge   sensitivity -0.00118 [-0.00305, +0.00066] STABLE (null rate 0.0348)  k 12 sd_units +0.0028 I2 0.3377
+      L2 PROBEARM  REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-full primary     +0.00094 [-0.00031, +0.00214] STABLE (null rate 0.0348)  k 12 sd_units +0.0038 I2 0.1987
+      L2 PROBEARM  REGF b_dtau                4 d x 3 tau0                       pooled  mean of 12 units       W-ge   sensitivity +0.00069 [-0.00185, +0.00329] STABLE (null rate 0.0348)  k 12 sd_units +0.0050 I2 0.3008
+     ONSET severity S(1,3) trend per doubling of d, pooled (DTREF):
+      L1 ONSET     severity S(1,3) trend per doubling of d isotropic                          pooled  mean of 3 units        W-full primary     +0.00222 [-0.00443, +0.00875] STABLE (null rate 0.0348)  k 3 sd_units +0.0084 I2 0.6186
+      L1 ONSET     severity S(1,3) trend per doubling of d anisotropic                        pooled  mean of 3 units        W-full primary     -0.00501 [-0.01618, +0.00611] UNRESOLVED  k 3 sd_units +0.0158 I2 0.5016
+      L2 ONSET     severity S(1,3) trend per doubling of d isotropic                          pooled  mean of 3 units        W-full primary     +0.00415 [-0.00166, +0.00990] STABLE (null rate 0.0348)  k 3 sd_units +0.0121 I2 0.7518
+      L2 ONSET     severity S(1,3) trend per doubling of d anisotropic                        pooled  mean of 3 units        W-full primary     +0.00489 [-0.00574, +0.01533] UNRESOLVED  k 3 sd_units +0.0014 I2 0.0000
+     ONSET severity S(1,3) trend, pooled, per-level description:
+      L0 ONSET     severity S(1,3) trend per  isotropic                          pooled  mean of 3 units        W-full +0.1292 [+0.1148, +0.1432] description, no verdict
+      L0 ONSET     severity S(1,3) trend per  anisotropic                        pooled  mean of 3 units        W-full -0.0078 [-0.0330, +0.0165] description, no verdict
+      L1 ONSET     severity S(1,3) trend per  isotropic                          pooled  mean of 3 units        W-full +0.1314 [+0.1164, +0.1461] description, no verdict
+      L1 ONSET     severity S(1,3) trend per  anisotropic                        pooled  mean of 3 units        W-full -0.0128 [-0.0374, +0.0109] description, no verdict
+      L2 ONSET     severity S(1,3) trend per  isotropic                          pooled  mean of 3 units        W-full +0.1334 [+0.1191, +0.1472] description, no verdict
+      L2 ONSET     severity S(1,3) trend per  anisotropic                        pooled  mean of 3 units        W-full -0.0029 [-0.0274, +0.0213] description, no verdict
+     ONSET J4 per level (description, no verdict):
+      J4 objective isotropic   8 of 15 intervals contain 1
+      J4 objective anisotropic 14 of 15 intervals contain 1
+      J4 objective both        22 of 30 intervals contain 1
+      J4 pooled    isotropic   2 of 5 intervals contain 1
+      J4 pooled    anisotropic 4 of 5 intervals contain 1
+      J4 pooled    both        6 of 10 intervals contain 1
+      J4 objective isotropic   10 of 15 intervals contain 1
+      J4 objective anisotropic 14 of 15 intervals contain 1
+      J4 objective both        24 of 30 intervals contain 1
+      J4 pooled    isotropic   2 of 5 intervals contain 1
+      J4 pooled    anisotropic 4 of 5 intervals contain 1
+      J4 pooled    both        6 of 10 intervals contain 1
+      J4 objective isotropic   9 of 15 intervals contain 1
+      J4 objective anisotropic 15 of 15 intervals contain 1
+      J4 objective both        24 of 30 intervals contain 1
+      J4 pooled    isotropic   2 of 5 intervals contain 1
+      J4 pooled    anisotropic 5 of 5 intervals contain 1
+      J4 pooled    both        7 of 10 intervals contain 1
+    Other pooled primaries not STABLE in CONC and PROBEARM, as printed:
+      L1 CONC      c4 law mix-0.1-centred     d=2 tau0=0.01                      pooled  mean of 6 units        W-full primary     +0.01669 [+0.00661, +0.02769] UNRESOLVED  k 6 sd_units +0.0148 I2 0.6357
+      L1 PROBEARM  c4 law mix-0.1-centred     d=2 tau0=0.01                      pooled  mean of 6 units        W-full primary     -0.00346 [-0.01904, +0.01099] UNRESOLVED  k 6 sd_units +0.0077 I2 0.0000
+      L1 PROBEARM  c4 law mix-0.1-centred     d=40 tau0=0.01                     pooled  mean of 6 units        W-full primary     -0.00556 [-0.01448, +0.00316] UNRESOLVED  k 6 sd_units +0.0103 I2 0.0000
+      L1 PROBEARM  CON(0.01, 0.1)             change = d40-d2                    pooled  mean of 12 units       W-full primary     +0.00247 [-0.00660, +0.01112] UNRESOLVED  k 12 sd_units +0.0208 I2 0.0920
+      L1 PROBEARM  TMM                        change(0.01) - mean(change(0.5), change(0.1)) pooled  mean of 12 units       W-full primary     +0.00171 [-0.00718, +0.01009] UNRESOLVED  k 12 sd_units +0.0171 I2 0.0000
+      L2 CONC      c4 law mix-0.1-centred     d=2 tau0=0.01                      pooled  mean of 6 units        W-full primary     +0.01437 [+0.00364, +0.02613] UNRESOLVED  k 6 sd_units +0.0132 I2 0.2304
+      L2 PROBEARM  c1 dimension d40-d2        tau0=0.01                          pooled  mean of 12 units       W-full primary     +0.00570 [-0.00390, +0.01481] UNRESOLVED  k 12 sd_units +0.0260 I2 0.1088
+      L2 PROBEARM  c2 target 0.01-0.5         d=40                               pooled  mean of 12 units       W-full primary     +0.00792 [+0.00241, +0.01315] UNRESOLVED  k 12 sd_units +0.0233 I2 0.0790
+      L2 PROBEARM  c4 law mix-0.1-centred     d=2 tau0=0.01                      pooled  mean of 6 units        W-full primary     -0.00372 [-0.02075, +0.01107] UNRESOLVED  k 6 sd_units +0.0083 I2 0.0000
+      L2 PROBEARM  c4 law mix-0.1-centred     d=40 tau0=0.01                     pooled  mean of 6 units        W-full primary     -0.01306 [-0.02353, -0.00213] UNRESOLVED  k 6 sd_units +0.0287 I2 0.2300
+      L2 PROBEARM  CON(0.01, 0.5) = contrast 7 change = d40-d2                    pooled  mean of 12 units       W-full primary     +0.00619 [-0.00345, +0.01535] UNRESOLVED  k 12 sd_units +0.0260 I2 0.1599
+      L2 PROBEARM  CON(0.01, 0.1)             change = d40-d2                    pooled  mean of 12 units       W-full primary     +0.00654 [-0.00343, +0.01609] UNRESOLVED  k 12 sd_units +0.0319 I2 0.3820
+      L2 PROBEARM  TMM                        change(0.01) - mean(change(0.5), change(0.1)) pooled  mean of 12 units       W-full primary     +0.00637 [-0.00327, +0.01556] UNRESOLVED  k 12 sd_units +0.0289 I2 0.2977
+    The PROBEARM cell behind the L2 SHIFTED units, both levels, as printed:
+      L1 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.01|Jinf50000|T1.0 cell    none M 15 of 15        W-full primary     +0.02270 [-0.02636, +0.07137] UNRESOLVED
+      L1 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.01|Jinf50000|T1.0 cell    none M 15 of 15        W-ge   sensitivity -0.03019 [-0.13098, +0.07080] UNRESOLVED
+      L2 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.01|Jinf50000|T1.0 cell    none M 15 of 15        W-full primary     +0.08136 [+0.01966, +0.14027] SHIFTED (null rate 0.0472)
+      L2 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.01|Jinf50000|T1.0 cell    none M 15 of 15        W-ge   sensitivity +0.08322 [-0.03869, +0.20913] UNRESOLVED
+     and the cells it is contrasted with at L2:
+      L2 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d2|centred|tau=0.01|Jinf50000|T1.0 cell    none M 15 of 15        W-full primary     +0.00017 [-0.02936, +0.03398] UNRESOLVED
+      L2 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.5|Jinf50000|T1.0 cell    none M 15 of 15        W-full primary     +0.00016 [-0.00216, +0.00253] not used (null rate 0.0511; criterion STABLE)
+      L2 PROBEARM  cell Delta                 PROBEARM|mechanism|rastrigin|d40|centred|tau=0.1|Jinf50000|T1.0 cell    none M 15 of 15        W-full primary     -0.02235 [-0.04611, +0.00043] UNRESOLVED
+    Final line:
+      dtref_analysis done, exit 0  (nothing written)
+
+  STATUS (2026-12-02, REAL RUN): the DTREF analysis has run, exit 0, and
+  is recorded above as printed. Its reading for the manuscript is not yet
+  decided. No manuscript text has been written from it. OPEN.
 
 ## Checked and found sound
 
