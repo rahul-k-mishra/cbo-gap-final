@@ -7075,7 +7075,59 @@ instruction of 2026-10-15.
 
   STATUS (2026-12-02, REAL RUN): the DTREF analysis has run, exit 0, and
   is recorded above as printed. Its reading for the manuscript is not yet
-  decided. No manuscript text has been written from it. OPEN.
+  decided. No manuscript text has been written from it. OPEN. [Superseded by the STATUS after
+  DTREF PRECISION below.]
+  DTREF PRECISION (2026-12-02; Rahul's instruction "Write the ONSET
+  precision and PROBEARM leave-one-out script"; scripts/dtref_precision.py,
+  sha256 132248c131168e1936c29e7a62519f886985ab7f2a77336d81a25c3dd46987b5;
+  writes nothing).
+  - Where the question came from. Claude's reading of the real run (reply
+    of 2026-12-02, not recorded as a decision) said two things it could
+    not show from the log: that ONSET's UNRESOLVED verdicts are mostly a
+    matter of interval width rather than of estimates beyond the margin;
+    and, as a hypothesis H, that the SHIFTED Rastrigin/centred unit lifts
+    the upper end of PROBEARM's pooled c1 d40-d2 change at tau_0 0.01, L2,
+    past 0.01. The script was written to answer those two questions. It
+    was not written to change any verdict, and it cannot: the STABLE,
+    SHIFTED and UNRESOLVED verdicts recorded above stand whatever it
+    prints. It adds no criterion for the paper.
+  - Fixed in the docstring before the code was written (rule 5): gate I,
+    O1 (width W = hi - lo against the 0.02 band, quartiles, and W15 = W x
+    sqrt(12/15), the 1/sqrt(n) approximation, stated as one), O2 (the
+    UNRESOLVED split into A: estimate inside, interval wider than the band;
+    B: estimate inside, narrow, crossing a bound; C: estimate beyond the
+    margin), O3 (split by objective), with how the counts are read: as
+    counts only, with no threshold turning them into "width" or
+    "substance". A does not say the change is inside the band; C does not
+    say the change is real. PART P: the leave-one-unit-out of the target,
+    and the reading of H stated before any run: SUPPORTS H (only removing
+    Rastrigin/centred brings hi below 0.01), SUPPORTS H ONLY IN PART
+    (other removals do too; named), DOES NOT SUPPORT H (removing it leaves
+    hi at or above 0.01), H DOES NOT APPLY (hi of T already below 0.01;
+    added during the pre-run checks, when the synthetic fixture produced
+    that case and the rule had no branch for it; on the committed run
+    hi(T) is +0.01481, so it cannot arise there). A pooled mean without
+    a unit is a different estimand: never reported as the pooled change,
+    never given a verdict. P2 prints the same leave-one-out for the other
+    four pooled quantities containing the shifted cell, with no reading.
+  - GATE I. Every number printed comes from a recomputation through
+    dtref_analysis.py's own readers and dtref_level, imported, not
+    retyped. Its 3308 L1 and L2 record lines must equal the committed
+    log's, line for line, or exit 2. The log's sha256 is pinned
+    (531812ed...).
+  - Checks by Claude before handover (no project number): --selftest
+    (synthetic E, mu 0.02): exit 0, 3308 record lines captured (as many
+    as the real log holds), every section printed. The first selftest
+    found a defect (the patched DStats called itself: RecursionError),
+    fixed before handover. Gate I on the real log's own lines: PASS. One
+    line changed, one missing, one extra: exit 2 each. The reading of H on
+    synthetic units: each of its four branches produced as designed. A
+    missing target: exit 2. The O2 worked examples classify as the
+    docstring says (|p| = delta counts as inside). Missing --dtref:
+    exit 2.
+  STATUS (2026-12-02, DTREF PRECISION): script written and checked; the
+  run is pending (Rahul); the reading of the real run for the manuscript
+  is not decided; no manuscript text. OPEN.
 
 ## Checked and found sound
 
