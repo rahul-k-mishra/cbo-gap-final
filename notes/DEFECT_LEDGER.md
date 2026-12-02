@@ -7502,7 +7502,119 @@ instruction of 2026-10-15.
   301).
   STATUS (2026-12-02, DTREF SPREAD RUN): spread run recorded; Claude's
   final DTREF reading given in the reply of 2026-12-02, not yet recorded
-  as decided; no manuscript text. OPEN.
+  as decided; no manuscript text. OPEN. [Superseded by the STATUS after
+  DTREF READING DECIDED below.]
+  DTREF READING DECIDED (Rahul, 2026-12-02: "Record this reading in N46 as
+  decided"). Every number below is from logs/dtref-spread-20261202.log
+  (S2) or from the entries above; none is computed here.
+  CORRECTIONS TO RAHUL'S READING OF THE SPREAD RUN (recorded so the
+  corrected form is carried forward; his CONC/PROBEARM transposition is
+  the CORRECTION in DTREF SPREAD RUN above: his CONC figures 249 / 277,
+  rastrigin 140, griewank 37, rosenbrock 50, ackley 9, sphere 3 at L1 are
+  PROBEARM's; CONC is 200 / 245, rastrigin 126 / 143, griewank 28 / 42,
+  rosenbrock 33 / 42, levy 6 / 8, ackley 5 / 5, sphere 2 / 5).
+  (1) "Routinely in ONSET, rarely in CONC and PROBEARM outside Rastrigin;
+      a computed fact, no assumption." The counts are computed facts about
+      the realizations run (I1). "Routinely" and "rarely" turn them into
+      rates, which needs N2's assumption and an interval not printed: say
+      "of the realizations computed". "Rarely outside Rastrigin" is wrong
+      for Rosenbrock and Griewank: PROBEARM K 50 / 54 and 37 / 44 of 360,
+      CONC L2 42 and 42. Accurate: far more often on Rastrigin, also on
+      Rosenbrock and Griewank, seldom on Sphere, Ackley and Levy.
+  (2) "The changes split evenly in sign, which is why the means stay near
+      zero; real movement that cancels in the mean, not an estimator
+      defect." Not even for Rastrigin: ONSET K+ 256 against K- 346 at L1,
+      244 against 375 at L2 (Ackley 176 / 182 and 200 / 187; Sphere 160 /
+      130 and 179 / 147), consistent with every SHIFTED ONSET cell being
+      negative. "Means stay near zero" contradicts the precision run: for
+      ONSET cells and units C exceeds A, so most UNRESOLVED points lie
+      beyond 0.01; cancellation in the mean is not established. "Not an
+      estimator defect" holds narrowly: SD0 exceeds 0.01 in 138 and 143 of
+      180 ONSET arms, and in all 60 Rastrigin arms at both levels, so the
+      wide intervals are what that per-realization spread implies.
+  (3) "At tau_0 0.01 the counts rise sharply even in CONC; tau_0 0.5
+      mostly zero." No printed aggregate splits by tau_0. The pattern is
+      visible by inspection of CONC's S1 lines but no log prints a count
+      by tau_0, so the paper cannot state it with numbers (rule 2).
+      Decided: not used; the one CONC quantity it would explain (0.078,
+      tau_0 0.01, W-ge) is already reported as UNRESOLVED.
+  THE READING
+  - The verdicts stand, and the pooled STABLE verdicts mean what they
+    meant. Every reported slope is a cell mean over realizations, and
+    contrasts and trends are built from those means. STABLE bounds the
+    change of that averaged quantity, and the per-realization spread is
+    already inside its bootstrap interval. The CONC dimension contrasts
+    at tau_0 0.5 and 0.1, both interactions, and the pooled ONSET
+    isotropic severity trend changed by less than 0.01 under halving and
+    quartering the step, as recorded.
+  - What STABLE may not be read as: "the slopes are insensitive to the
+    step". On Rastrigin many individual realizations' fitted slopes
+    change by more than 0.01 (CONC K 126 and 143 of 360; ONSET 602 and 619
+    of 720). The pooled isotropic trend is stable as an average over three
+    objectives, five dimensions and the realizations. Its Rastrigin unit
+    rests on cells in which 300 and 301 of 360 realizations moved by more
+    than 0.01; this sharpens the severity-trend caveat.
+  - New statements the paper may make, as description: under refinement,
+    individual realizations' fitted slopes change by more than 0.01, most
+    of all on Rastrigin and in ONSET, even where the mean change is
+    bounded within 0.01 (CONC) or unresolved (ONSET). Counts of the
+    realizations computed; neither a rate (N2) nor a bias (N3). Part of
+    the between-realization spread of fitted slopes at dt 0.01, the
+    paper's noise scale, reflects how each realization responds to
+    discretization, most visibly on Rastrigin; this cannot be separated
+    or quantified from what was run.
+  - Unchanged: "nine of ten" stays withdrawn; the anisotropic trend, CONC
+    0.078 and PROBEARM's tau_0 0.01 change at L2 stay UNRESOLVED and say
+    so wherever quoted; PROBEARM's leave-one-out stays exploratory; the
+    fixture-law timing and t3 limitations go with every STABLE sentence.
+  - Measurement: none remains within the current scope. A tighter bound
+    on the UNRESOLVED quantities (more realizations per cell) and the
+    separation of pathwise sensitivity from bias (a further level) go in
+    the limitations section; neither would change the direction of a
+    claim. The REOPENING CONDITION stands: a number from any row outside
+    CONC, PROBEARM and ONSET in the new abstract needs DTREF first.
+  RESULT 4 SOURCE CHECK (Rahul's instruction 2026-12-02: "find which rows
+  its cell-level verdicts draw on; read the manuscript and the ledger,
+  don't infer"). Read by Claude in manuscript/sn-article.tex and this
+  ledger; no number computed.
+  - As printed (round 1). Abstract, line 40: "admissible cells fail the
+    operational criterion and non-admissible ones pass it". The criterion
+    (line 66): rate-consistent at tolerance 0.15 when the upper end of a
+    bootstrap 95% interval for the fitted slope is at most -0.85. Its
+    cell verdicts come from two places. Line 547: "the 30 admissible
+    cells of Section onset", the three failures at r = 0.75; by N9 these
+    are EXP-ONSET r = 0.75 cells in rmapj_real.csv; the round-2 row with
+    that grid is ONSET (r 0.75 to 3.0, tau_0 0.1, M 12). Line 549: the
+    regime map's counts at 0.10 / 0.15 / 0.20, 24 in-condition and 96
+    out-of-condition cells per diffusion; by the Part M entry above they
+    are logs_M_full.log P11.4 from regimemap.py; the round-2 row is RMAP
+    (r 0.5 to 3.0, tau_0 0.5, 0.1, 0.03, 0.01, d 10 and 40, M 12).
+  - That form is withdrawn (N1; Rahul's decision 2026-10-29, "GROUNDS FOR
+    WITHDRAWING THE CLAIM AT 40, 547, 698"), on a ground no data cures.
+  - What replaces it: "cells inside the hypotheses of GHV Theorem 2.6 can
+    fail the finite-window criterion". Its source row was decided on
+    2026-10-31 (N45, SOURCE ROW DECIDED): ONSET-R phase 1, r = 0.3, 0.35,
+    0.42 and 0.5, all 30 units, M 48. The same entry rejects r = 0.75
+    cells because choosing them "would select cells by the withdrawn
+    claim's history".
+  - DTREF scope (2026-11-28, above): "ONSET-CAL and ONSET-R are quoted by
+    no abstract number and are not in scope". RMAP is in scope only
+    through its 24 cells that ONSET reads (tau_0 0.1, r 1 to 3, d 10 and
+    40); none of RMAP's in-condition cells (r 0.5) and none at tau_0
+    other than 0.1 has a DTREF level.
+  - Case: OUTSIDE. The surviving claim's cell verdicts are ONSET-R's, and
+    no ONSET-R trajectory was run at dt 0.005 or 0.0025; no reanalysis
+    of existing data can test them. The withdrawn form's ONSET r = 0.75
+    cells are inside scope, but testing them would test a withdrawn claim
+    on cells the source-row decision rejects, so it is not proposed.
+    Consequence for the text: the verdicts behind the replacement claim
+    are stated as at dt 0.01 and untested under step refinement. If the
+    new abstract quotes ONSET-R's count, the REOPENING CONDITION applies
+    and ONSET-R phase 1 needs DTREF (a Kaggle run) before the abstract
+    may quote it; whether the abstract quotes it is Rahul's decision.
+  STATUS (2026-12-02, DTREF READING DECIDED): reading decided and
+  recorded; Result 4 source check done (outside scope); no manuscript
+  text. OPEN until the manuscript pass writes it.
 
 ## Checked and found sound
 
