@@ -7403,7 +7403,106 @@ instruction of 2026-10-15.
     reproduce. Missing --dtref: exit 2.
   STATUS (2026-12-02, DTREF SPREAD): script written and checked; the run
   is pending (Rahul); the reading for the manuscript not decided; no
-  manuscript text. OPEN.
+  manuscript text. OPEN. [Superseded by the STATUS after
+  DTREF SPREAD RUN below.]
+  DTREF SPREAD RUN (Rahul, laptop, 2026-12-02; logs/dtref-spread-20261202.log,
+  1127 lines, exit 0 as Rahul reported, sha256
+  ba8e5b401bffa00157073c93eef8dd5f4e9098e1a6060f204ae13b9f7011880c; read
+  under rule 18 by Claude: dtref_spread.py 32cd1a43..., dtref_precision.py
+  132248c1... and dtref_analysis.py 944cfb20... are the committed
+  versions; G1 3308 of 3308, G2 936 cell arms. The lines below are copied
+  from the log by a script, not retyped.)
+    Header and gates (lines 5 to 15, 69, 82, 87 to 89, 123, 128), as printed:
+      python   3.12.3
+      numpy    2.5.3
+      platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+      workers  4
+      dtref_spread.py     sha256 32cd1a43f20ed305e8354c64a45e22715561cb9d0bc825a208eae0957875379c
+      dtref_precision.py  sha256 132248c131168e1936c29e7a62519f886985ab7f2a77336d81a25c3dd46987b5
+      dtref_analysis.py   sha256 944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4
+      dtref.py            sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+      rerun_analysis.py   sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+      c5_analysis.py      sha256 55e7e517a6740042b012ab5cefb7ef12c728a315ab6dca57131481bb05117ce9
+      rerunlib.py         sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+      A0-PY PASS  one interpreter, python 3.13.18
+      A1 complete: 6480 L0 rows, 12960 DTREF tasks
+      CONC      trajectories excluded by B-RUN: 0
+      PROBEARM  trajectories excluded by B-RUN: 0
+      ONSET     trajectories excluded by B-RUN: 0
+      I PASS  3308 record lines recomputed, each equal to the committed log's
+      G2 PASS  936 cell arms at L1 and L2: label, kept count and mean equal to the gated record
+    S2 (lines 1072 to 1128), as printed:
+      S2  AGGREGATES over cell arms, W-full (description, no verdict)
+      group                                     arms      N      K     K+     K- arms k>=1 arms SD0>d   med med |D|
+      CONC L1 all objectives                     144   2160    200     97    103        44         19       0.00113
+      CONC L1 ackley                              24    360      5      2      3         2          1       0.00086
+      CONC L1 griewank                            24    360     28     14     14        11          2       0.00151
+      CONC L1 levy                                24    360      6      3      3         4          1       0.00099
+      CONC L1 rastrigin                           24    360    126     60     66        18         11       0.00698
+      CONC L1 rosenbrock                          24    360     33     17     16         7          4       0.00100
+      CONC L1 sphere                              24    360      2      1      1         2          0       0.00073
+      CONC L2 all objectives                     144   2160    245    108    137        53         23       0.00166
+      CONC L2 ackley                              24    360      5      3      2         3          1       0.00102
+      CONC L2 griewank                            24    360     42     16     26        12          3       0.00191
+      CONC L2 levy                                24    360      8      2      6         5          1       0.00139
+      CONC L2 rastrigin                           24    360    143     64     79        20         13       0.00682
+      CONC L2 rosenbrock                          24    360     42     20     22        10          5       0.00182
+      CONC L2 sphere                              24    360      5      3      2         3          0       0.00103
+      PROBEARM L1 all objectives                 144   2160    249    117    132        47         23       0.00138
+      PROBEARM L1 ackley                          24    360      9      5      4         2          1       0.00114
+      PROBEARM L1 griewank                        24    360     37     21     16         9          3       0.00157
+      PROBEARM L1 levy                            24    360     10      3      7         4          1       0.00100
+      PROBEARM L1 rastrigin                       24    360    140     66     74        20         13       0.00749
+      PROBEARM L1 rosenbrock                      24    360     50     22     28        10          5       0.00116
+      PROBEARM L1 sphere                          24    360      3      0      3         2          0       0.00066
+      PROBEARM L2 all objectives                 144   2160    277    143    134        48         26       0.00166
+      PROBEARM L2 ackley                          24    360     10      4      6         2          1       0.00153
+      PROBEARM L2 griewank                        24    360     44     24     20        10          4       0.00209
+      PROBEARM L2 levy                            24    360      6      3      3         3          1       0.00111
+      PROBEARM L2 rastrigin                       24    360    159     84     75        20         14       0.00810
+      PROBEARM L2 rosenbrock                      24    360     54     26     28        10          6       0.00114
+      PROBEARM L2 sphere                          24    360      4      2      2         3          0       0.00084
+      ONSET L1 all objectives                    180   2160   1250    592    658       164        138       0.01797
+      ONSET L1 ackley                             60    720    358    176    182        56         43       0.00908
+      ONSET L1 rastrigin                          60    720    602    256    346        60         60       0.03992
+      ONSET L1 sphere                             60    720    290    160    130        48         35       0.00742
+      ONSET L1 ackley anisotropic                 30    360    238    119    119        30         28       0.01960
+      ONSET L1 ackley isotropic                   30    360    120     57     63        26         15       0.00617
+      ONSET L1 rastrigin anisotropic              30    360    302    138    164        30         30       0.04426
+      ONSET L1 rastrigin isotropic                30    360    300    118    182        30         30       0.03698
+      ONSET L1 sphere anisotropic                 30    360    224    123    101        29         27       0.01446
+      ONSET L1 sphere isotropic                   30    360     66     37     29        19          8       0.00309
+      ONSET L2 all objectives                    180   2160   1332    623    709       167        143       0.01966
+      ONSET L2 ackley                             60    720    387    200    187        55         47       0.01272
+      ONSET L2 rastrigin                          60    720    619    244    375        60         60       0.04198
+      ONSET L2 sphere                             60    720    326    179    147        52         36       0.00964
+      ONSET L2 ackley anisotropic                 30    360    252    133    119        30         29       0.02107
+      ONSET L2 ackley isotropic                   30    360    135     67     68        25         18       0.00814
+      ONSET L2 rastrigin anisotropic              30    360    318    132    186        30         30       0.04862
+      ONSET L2 rastrigin isotropic                30    360    301    112    189        30         30       0.03873
+      ONSET L2 sphere anisotropic                 30    360    242    141    101        30         27       0.01720
+      ONSET L2 sphere isotropic                   30    360     84     38     46        22          9       0.00538
+      K counts realizations with |Delta_r| > 0.01 (I1: exact, about the realizations computed). Not a rate for the cell (N2), not a mean change (N1), not a bias (N3).
+      dtref_spread done, exit 0  (nothing written; no verdict changed)
+    S1 (one line per cell arm and level, 936 lines) is in the log and is not copied here.
+    Final line:
+      dtref_spread done, exit 0  (nothing written; no verdict changed)
+
+  CORRECTION TO RAHUL'S SUMMARY OF THE SPREAD RUN (checked against the
+  log; recorded so the corrected numbers are carried forward). The summary
+  gave CONC as "L1/L2 249 / 277 of 2160; rastrigin 140 / 143, griewank 37
+  / 42, rosenbrock 50 / 42, levy 8 / 8, ackley 9 / 5, sphere 3 / 5". The
+  log prints CONC L1/L2 K: all objectives 200 / 245; rastrigin 126 / 143;
+  griewank 28 / 42; rosenbrock 33 / 42; levy 6 / 8; ackley 5 / 5; sphere 2 /
+  5. The summary's L1 CONC values are PROBEARM's L1 values (249, 140, 37,
+  50, 9, 3), and its L2 totals are PROBEARM's too (277). The PROBEARM and
+  ONSET figures in the summary match the log. "Anisotropic consistently
+  above isotropic" for ONSET holds in K at both levels for each objective.
+  For Rastrigin the margin is small (L1 302 against 300; L2 318 against
+  301).
+  STATUS (2026-12-02, DTREF SPREAD RUN): spread run recorded; Claude's
+  final DTREF reading given in the reply of 2026-12-02, not yet recorded
+  as decided; no manuscript text. OPEN.
 
 ## Checked and found sound
 
