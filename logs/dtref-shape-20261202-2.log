@@ -1,0 +1,158 @@
+
+====================================================================================================
+CBO-GAP dtref_shape  (ledger N46: SHAPE MEASUREMENT, pre-registered 2026-11-30)  writes nothing
+====================================================================================================
+  python   3.12.3
+  numpy    2.5.3
+  platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+  workers  4
+  dtref_shape.py    sha256 e727697de1834f951510320f0c95e35a0285fbf96b0ebcb305dbe44a04c79756
+  dtref_analysis.py sha256 db5c7e91f7075c6ff2410b244dbdf4044a66d8c75ca68836f77db06f9386e8c0
+  dtref.py          sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+  rerun_analysis.py sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  rerunlib.py       sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+  rows     CONC,PROBEARM,ONSET
+  seeds SeedSequence((20261128, 104, ...)); R 2000; q(n) from 200000 t3 draws; n min 8; excluded max 0.05; power max 0.05; alpha 0.05 (Bonferroni over sets)
+  laws normal,t3,lognormal (dtref_analysis.noise)
+  dtref    runs/dtref-x-s0of10-a1-kaggle-20261130-204833
+  dtref    runs/dtref-x-s1of10-a1-kaggle-20261201-005745
+  dtref    runs/dtref-x-s2of10-a1-kaggle-20261201-045139
+  dtref    runs/dtref-x-s3of10-a1-kaggle-20261201-091715
+  dtref    runs/dtref-x-s4of10-a1-kaggle-20261201-131115
+  dtref    runs/dtref-x-s5of10-a1-kaggle-20261201-173603
+  dtref    runs/dtref-x-s6of10-a1-kaggle-20261201-214541
+  dtref    runs/dtref-x-s7of10-a1-kaggle-20261202-021122
+  dtref    runs/dtref-x-s8of10-a1-kaggle-20261202-063639
+  dtref    runs/dtref-x-s9of10-a1-kaggle-20261202-104704
+  gate     runs/dtref-x-gate1-a1-kaggle-20261130-160013
+  rerun    runs/rerun-arch-s0of4-a1-kaggle-20261024-020220
+  rerun    runs/rerun-arch-s1of4-a1-kaggle-20261024-133226
+  rerun    runs/rerun-arch-s2of4-a1-kaggle-20261024-160215
+  rerun    runs/rerun-arch-s3of4-a1-kaggle-20261024-200233
+  rerun    runs/rerun-cal-s0of2-a1-kaggle-20261025-003238
+  rerun    runs/rerun-cal-s1of2-a1-kaggle-20261025-050238
+  q(n) = 97.5th pct of |g1| under t3: n 8 1.9312, n 9 2.0620, n 10 2.1758, n 11 2.2826, n 12 2.3827, n 13 2.4740, n 14 2.5613, n 15 2.6328
+
+====================================================================================================
+IN  plan, walls
+====================================================================================================
+  plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  walls 331 units from costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343
+
+====================================================================================================
+GATE folders
+====================================================================================================
+  dtref-x-gate1-a1-kaggle-20261130-160013: GATE PASS, python 3.13.18, numpy 2.1.3, 34 gate rows, modules mechanism,regimemap
+
+====================================================================================================
+DTREF folders (A0)
+====================================================================================================
+  dtref-x-s0of10-a1-kaggle-20261130-204833: shard 0 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+  dtref-x-s1of10-a1-kaggle-20261201-005745: shard 1 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+  dtref-x-s2of10-a1-kaggle-20261201-045139: shard 2 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1297 complete rows
+  dtref-x-s3of10-a1-kaggle-20261201-091715: shard 3 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1297 complete rows
+  dtref-x-s4of10-a1-kaggle-20261201-131115: shard 4 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+  dtref-x-s5of10-a1-kaggle-20261201-173603: shard 5 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+  dtref-x-s6of10-a1-kaggle-20261201-214541: shard 6 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+  dtref-x-s7of10-a1-kaggle-20261202-021122: shard 7 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1296 complete rows
+  dtref-x-s8of10-a1-kaggle-20261202-063639: shard 8 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1295 complete rows
+  dtref-x-s9of10-a1-kaggle-20261202-104704: shard 9 of 10, python 3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013, 1295 complete rows
+
+====================================================================================================
+A0-PY  python versions of the --dtref folders
+====================================================================================================
+  python 3.13.18: 10 folder(s), shards 0,1,2,3,4,5,6,7,8,9
+  A0-PY PASS  one interpreter, python 3.13.18
+
+====================================================================================================
+COMMITTED L0 rows (dt 0.01, the rerun)
+====================================================================================================
+  rerun-arch-s0of4-a1-kaggle-20261024-020220: 1083 scope rows
+  rerun-arch-s1of4-a1-kaggle-20261024-133226: 1083 scope rows
+  rerun-arch-s2of4-a1-kaggle-20261024-160215: 1077 scope rows
+  rerun-arch-s3of4-a1-kaggle-20261024-200233: 1077 scope rows
+  rerun-cal-s0of2-a1-kaggle-20261025-003238: 1080 scope rows
+  rerun-cal-s1of2-a1-kaggle-20261025-050238: 1080 scope rows
+  L0 environments (env column): python 3.13.15 numpy 2.1.3 (6480 rows)
+
+====================================================================================================
+A1  completeness (the rule reads all shards)
+====================================================================================================
+  CONC      trajectories  2160  L0 present  2160  DTREF tasks  4320 of  4320  complete
+  PROBEARM  trajectories  2160  L0 present  2160  DTREF tasks  4320 of  4320  complete
+  ONSET     trajectories  2160  L0 present  2160  DTREF tasks  4320 of  4320  complete
+
+====================================================================================================
+B-RUN  same start, same path: L1 and L2 x0_sha, coarse_sha, n_init, le0 (and le0 = L0's)
+====================================================================================================
+  CONC      trajectories excluded by B-RUN: 0
+  PROBEARM  trajectories excluded by B-RUN: 0
+  ONSET     trajectories excluded by B-RUN: 0
+
+====================================================================================================
+SLOPES (dtref_analysis.phase_slopes)
+====================================================================================================
+  474 cell-window instances, 474 distinct computations, 4 workers
+
+====================================================================================================
+SHAPE PER SET AND RULE
+====================================================================================================
+  sets m 6; envelope percentile P = 100 (1 - 0.05 / m) = 99.1667; R 2000 per law and set
+
+  SET L1 W-full M 12: units 180  excluded 0 (0.0000)  used 180
+    measured  T1 0.4108  T2 0.0167  K -0.3338
+    P-th pct under normal     T1 0.4341  T2 0.0056  K -0.4910  (reference only)
+    P-th pct under t3         T1 0.7386  T2 0.0575  K +0.3076
+    P-th pct under lognormal  T1 1.2227  T2 0.1000  K +0.6333
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET L1 W-full M 15: units 288  excluded 0 (0.0000)  used 288
+    measured  T1 0.5081  T2 0.0104  K -0.0559
+    P-th pct under normal     T1 0.3923  T2 0.0000  K -0.4304  (reference only)
+    P-th pct under t3         T1 0.7352  T2 0.0521  K +0.5853
+    P-th pct under lognormal  T1 1.3383  T2 0.0833  K +1.0472
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET L1 W-ge M 15: units 96  excluded 0 (0.0000)  used 96
+    measured  T1 0.4086  T2 0.0104  K +0.0615
+    P-th pct under normal     T1 0.4359  T2 0.0000  K -0.3472  (reference only)
+    P-th pct under t3         T1 0.8376  T2 0.0729  K +0.8071
+    P-th pct under lognormal  T1 1.4203  T2 0.1042  K +1.3587
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET L2 W-full M 12: units 180  excluded 0 (0.0000)  used 180
+    measured  T1 0.4232  T2 0.0000  K -0.3152
+    P-th pct under normal     T1 0.4399  T2 0.0056  K -0.4796  (reference only)
+    P-th pct under t3         T1 0.7484  T2 0.0556  K +0.3504
+    P-th pct under lognormal  T1 1.2399  T2 0.1056  K +0.6554
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET L2 W-full M 15: units 288  excluded 0 (0.0000)  used 288
+    measured  T1 0.4492  T2 0.0208  K -0.0931
+    P-th pct under normal     T1 0.3872  T2 0.0000  K -0.4261  (reference only)
+    P-th pct under t3         T1 0.7343  T2 0.0486  K +0.5670
+    P-th pct under lognormal  T1 1.3254  T2 0.0868  K +1.0369
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET L2 W-ge M 15: units 96  excluded 0 (0.0000)  used 96
+    measured  T1 0.5307  T2 0.0104  K +0.0517
+    P-th pct under normal     T1 0.4286  T2 0.0000  K -0.3376  (reference only)
+    P-th pct under t3         T1 0.8280  T2 0.0729  K +0.8088
+    P-th pct under lognormal  T1 1.4273  T2 0.1042  K +1.3350
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+====================================================================================================
+OVERALL SYMMETRIC: lognormal dropped from the null fixture; rates reread from logs/dtref-analysis-null-nf12000-20261128.log without the lognormal rows
+====================================================================================================
+  LIMITATION (N46): the t3 envelope is generous at n 12 and 15; a skew smaller than lognormal 0.75's
+  but large enough to lift rows above the ceiling could pass; POWER covers lognormal 0.75 only.
+
+====================================================================================================
+dtref_shape done, exit 0  (nothing written)
+====================================================================================================

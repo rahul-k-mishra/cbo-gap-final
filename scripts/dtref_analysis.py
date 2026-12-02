@@ -263,8 +263,44 @@ NULL FIXTURE AND THE RULE IT FEEDS (run first, every time; N40 commitment)
   0.034, ... and PLANTED STABLE rates 0.000: r 0.034, STABLE used for cell
   arms with "null rate 0.034".
   --null-only runs the fixture alone (exit 0). --nf N changes NF for
-  --null-only and --selftest only; a real run always reads the NF 400
-  rates (exit 2 otherwise).
+  --null-only and --selftest only (default 400, all three laws, as
+  before); a real run takes no --nf (exit 2 otherwise) and runs the
+  fixture as FIXTURE LAW FOR THE REAL RUN fixes.
+
+FIXTURE LAW FOR THE REAL RUN (added 2026-12-02, ledger N46, SHAPE
+  MEASUREMENT OUTCOME). This implements a consequence fixed before the
+  measurement; it chooses nothing. scripts/dtref_shape.py on all ten
+  shards (logs/dtref-shape-20261202-2.log) gave OVERALL SYMMETRIC, whose
+  pre-registered consequence (N46, SHAPE MEASUREMENT, 2026-11-30) is:
+  lognormal is dropped from the null fixture and the rates are reread
+  from logs/dtref-analysis-null-nf12000-20261128.log without the
+  lognormal rows. The script as first written would instead have run
+  NF 400 over all three laws on a real run (rates up to 0.1175: every
+  family NOT USED). So a real run now:
+  - runs the fixture at NF 12000 over the laws normal and t3 only. A
+    row's seed is keyed by the law's index in NULL_LAWS (unchanged:
+    normal 0, t3 1, lognormal 2), so every row drawn is the row of that
+    log with the same draws; lognormal rows are not drawn;
+  - applies the RULE above, unchanged, to those rows;
+  - checks the six r values, printed to 4 decimals, against the values
+    read from that log without the lognormal rows (N46, SHAPE
+    MEASUREMENT, Consequences): STABLE cell 0.0511, unit 0.0398, pooled
+    0.0348; SHIFTED cell 0.0472, unit 0.0438, pooled 0.0377. Any
+    difference is exit 2 before any row is read: the fixture is not the
+    one the decision was taken on (another NumPy, another script).
+  Worked example: r STABLE unit 0.0398 is in (0.025, 0.05], so a unit
+  STABLE verdict prints "STABLE (null rate 0.0398)"; r STABLE cell 0.0511
+  is above 0.05, so a cell arm whose interval meets STABLE prints "not
+  used (null rate 0.0511; criterion STABLE)". Resulting statuses: STABLE
+  used (rate printed) for unit and pooled, NOT USED for cell; SHIFTED
+  used (rate printed) for cell, unit and pooled.
+  LIMITATION (N46; carried into any sentence resting on these verdicts):
+  the t3 envelope is generous at n 12 and 15, so a skew smaller than
+  lognormal 0.75's but large enough to lift rows above 0.05 could pass
+  as SYMMETRIC, and POWER covered lognormal 0.75 only; SYMMETRIC means
+  consistent with the fixture's symmetric laws, not unskewed; and the
+  fixture law was chosen after the shards existed, mechanically, under a
+  rule fixed before they did.
 
 ONSETS (description only; fixed 2026-11-28). rerun_analysis.onset_block
   (imported) is run at each level, L0 included, on the S-slopes of the
@@ -355,6 +391,11 @@ NULL_SEED = (20261128, 102)
 SELF_SEED = (20261128, 103)
 NULL_NS = (12, 15)
 NULL_LAWS = ("normal", "t3", "lognormal")
+VERDICT_NF = 12000
+VERDICT_LAWS = ("normal", "t3")
+VERDICT_SOURCE = "logs/dtref-analysis-null-nf12000-20261128.log"
+VERDICT_EXPECT = (("STABLE", "cell", "0.0511"), ("STABLE", "unit", "0.0398"), ("STABLE", "pooled", "0.0348"),
+                  ("SHIFTED", "cell", "0.0472"), ("SHIFTED", "unit", "0.0438"), ("SHIFTED", "pooled", "0.0377"))
 LAW_MODES = ("all", "one")
 PARAM_COMMON = ("rows", "nshards", "plan", "plan_sha256", "timing", "numpy", "script_sha256", "rerun_sha256",
                 "rerunlib_sha256", "costprobe2_sha256", "calprec2_sha256")
@@ -485,12 +526,15 @@ def family_of_shape(si, fam):
     return SHAPES[si][1] == fam
 
 
-def null_fixture(workers, nf=NF):
-    hdr("NULL FIXTURE  (synthetic; run first, every time)  B {}  NF {} per row  delta {}".format(B, nf, DELTA))
+def null_fixture(workers, nf=NF, laws=NULL_LAWS):
+    hdr("NULL FIXTURE  (synthetic; run first, every time)  B {}  NF {} per row  delta {}  laws {}".format(
+        B, nf, DELTA, ",".join(laws)))
     jobs = []
     for si in range(len(SHAPES)):
         for n in NULL_NS:
             for li in range(len(NULL_LAWS)):
+                if NULL_LAWS[li] not in laws:
+                    continue
                 if SHAPES[si][3] == "one" and NULL_LAWS[li] == "normal":
                     continue
                 jobs.append((0, si, n, li, 0, 0.005, 0, DELTA, nf))
@@ -1123,17 +1167,36 @@ def main():
         say("  rerun    {}".format(f))
     for f in a.py_detcheck:
         say("  py-detcheck {}".format(f))
-    if a.nf != NF and not (a.null_only or a.selftest):
-        raise Stop(2, "--nf other than {} is for --null-only or --selftest (a real run's verdicts read the NF {} "
-                      "rates)".format(NF, NF))
-    status = null_fixture(a.workers, a.nf)
+    real = not (a.null_only or a.selftest)
+    if real and a.nf != NF:
+        raise Stop(2, "--nf is for --null-only or --selftest; a real run's fixture is NF {} over {} (FIXTURE LAW "
+                      "FOR THE REAL RUN)".format(VERDICT_NF, ",".join(VERDICT_LAWS)))
+    if real and not (a.dtref and a.rerun and a.gate):
+        raise Stop(2, "--dtref, --rerun and --gate are required (or --null-only / --selftest)")
+    if real:
+        say("  real run: fixture NF {} laws {} (N46 SHAPE MEASUREMENT OUTCOME SYMMETRIC, "
+            "logs/dtref-shape-20261202-2.log); r must equal {} without lognormal".format(
+                VERDICT_NF, ",".join(VERDICT_LAWS), VERDICT_SOURCE))
+        status = null_fixture(a.workers, VERDICT_NF, VERDICT_LAWS)
+        hdr("FIXTURE CHECK  r against {} without the lognormal rows".format(VERDICT_SOURCE))
+        bad_r = []
+        for crit, fam, want_r in VERDICT_EXPECT:
+            got = "{:.4f}".format(status[(crit, fam)][1])
+            say("  {:<8} {:<7} expected {}  got {}  {}".format(crit, fam, want_r, got,
+                                                              "equal" if got == want_r else "DIFFERENT"))
+            if got != want_r:
+                bad_r.append("{} {}".format(crit, fam))
+        if bad_r:
+            raise Stop(2, "FIXTURE CHECK: r differs from {} for {}; this is not the fixture the law decision was "
+                          "taken on; no row read".format(VERDICT_SOURCE, ", ".join(bad_r)))
+        say("  FIXTURE CHECK PASS  6 of 6 equal")
+    else:
+        status = null_fixture(a.workers, a.nf)
     if a.null_only:
         hdr("dtref_analysis --null-only done, exit 0")
         return 0
     if a.selftest:
         return selftest(a, rows, status)
-    if not (a.dtref and a.rerun and a.gate):
-        raise Stop(2, "--dtref, --rerun and --gate are required (or --null-only / --selftest)")
     cells, _walls, psha = D.inputs(a)
     rts = D.traj_tasks(cells, rows)
     rts_by_tid = dict((rt["tid"], rt) for rt in rts)

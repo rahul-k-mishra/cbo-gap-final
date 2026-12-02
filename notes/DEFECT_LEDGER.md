@@ -6587,7 +6587,141 @@ instruction of 2026-10-15.
   dtref family and dtref_analysis.py written; replan done (10 shards);
   null fixture families defect fixed and measured; shape measurement
   pre-registered (dtref_shape.py); definition committed; load and the
-  Kaggle gate pending; OPEN.
+  Kaggle gate pending; OPEN. [Superseded by the STATUS at the end of the
+  2026-12-02 entries below.]
+  GATE AND SHARDS ON KAGGLE (the rerun queue, 2026-11-30 to 2026-12-02;
+  read under rule 18 from the committed folders and their logs).
+  - Gate: runs/dtref-x-gate1-a1-kaggle-20261130-160013, log
+    cbo-dtref-x-gate1-a1.log in that folder. "8 of 8 gate trajectories
+    found"; A1, A2, A3, B and C PASS in all 8 groups (CONC mechanism
+    centred and mix-0.1; PROBEARM mechanism centred and mix-0.1; ONSET
+    regimemap centred anisotropic and isotropic; RMAP regimemap centred
+    anisotropic and isotropic, the two RMAP-owned groups the scope fix
+    added); RSS mechanism PASS 312.0 MB, regimemap PASS 517.8 MB; MODULE
+    mechanism PASS, MODULE regimemap PASS; GATE PASS. Runner exit 0
+    (commit d54519e).
+  - Drill: a1 exit 5, a2 resumed exit 5 (commits 5da5648, 24a7595), the
+    happy path the dtref family was built for, not a halt.
+  - Shards 0 to 9 of 10, attempt a1 each, runner exit 0 each (commits
+    0431ca1 to 936c7d4). dtref_shape.py's A0 read all ten: python
+    3.13.18, numpy 2.1.3, gate dtref-x-gate1-a1-kaggle-20261130-160013,
+    1296, 1296, 1297, 1297, 1296, 1296, 1296, 1296, 1295, 1295 complete
+    rows; A0-PY PASS, one interpreter, python 3.13.18; the profile's
+    expected python 3.13.18 and numpy 2.1.3. No halt; one image.
+  - A1 complete for CONC, PROBEARM and ONSET: 2160 trajectories each, L0
+    present 2160, DTREF tasks 4320 of 4320. B-RUN excluded 0
+    trajectories in each row. L0 environment: python 3.13.15, numpy
+    2.1.3, 6480 rows (admitted through the gate's A2 PASS, as fixed).
+  SHAPE MEASUREMENT OUTCOME: SYMMETRIC (Rahul ran dtref_shape.py on all
+  ten shards, 2026-12-02; logs/dtref-shape-20261202-2.log, exit 0;
+  numbers copied from it. logs/dtref-shape-20261202.log is the same
+  command's first attempt, STOP exit 2 for missing --dtref, --rerun,
+  --gate, nothing read; logs/dtref-shape-selftest-20261130.log is the
+  pre-run --selftest, normal and t3 sets SYMMETRIC, lognormal sets
+  LOGNORMAL STAYS, "agrees" for all three laws, exit 0.)
+  - Header: dtref_shape.py sha256 e727697d..., dtref_analysis.py
+    db5c7e91... (the version before the change below), python 3.12.3,
+    numpy 2.5.3, workers 4; R 2000; seeds kind 104; m 6 sets, envelope
+    percentile P 99.1667.
+  - Per set: units, excluded; measured T1, T2, K; the P-th percentile
+    under t3 (the envelope) of T1, T2, K; POWER; branch.
+      L1 W-full M 12: 180, 0 (0.0000); 0.4108, 0.0167, -0.3338; t3
+        0.7386, 0.0575, +0.3076; POWER 0.0000; SYMMETRIC.
+      L1 W-full M 15: 288, 0 (0.0000); 0.5081, 0.0104, -0.0559; t3
+        0.7352, 0.0521, +0.5853; POWER 0.0000; SYMMETRIC.
+      L1 W-ge M 15: 96, 0 (0.0000); 0.4086, 0.0104, +0.0615; t3
+        0.8376, 0.0729, +0.8071; POWER 0.0000; SYMMETRIC.
+      L2 W-full M 12: 180, 0 (0.0000); 0.4232, 0.0000, -0.3152; t3
+        0.7484, 0.0556, +0.3504; POWER 0.0000; SYMMETRIC.
+      L2 W-full M 15: 288, 0 (0.0000); 0.4492, 0.0208, -0.0931; t3
+        0.7343, 0.0486, +0.5670; POWER 0.0000; SYMMETRIC.
+      L2 W-ge M 15: 96, 0 (0.0000); 0.5307, 0.0104, +0.0517; t3
+        0.8280, 0.0729, +0.8088; POWER 0.0000; SYMMETRIC.
+    In words: T1 0.4086 to 0.5307 against t3 envelopes 0.7343 to 0.8376;
+    T2 0.0000 to 0.0208 against 0.0486 to 0.0729; K -0.3338 to +0.0615
+    against +0.3076 to +0.8088; 0 units excluded in every set; POWER
+    (lognormal 0.75 sets called symmetric) 0.0000 in every set. The
+    lognormal envelopes (T1 1.2227 to 1.4273) are far above every
+    measured T1. "OVERALL SYMMETRIC: lognormal dropped from the null
+    fixture".
+  - LIMITATION, as the script printed it: "the t3 envelope is generous at
+    n 12 and 15; a skew smaller than lognormal 0.75's but large enough to
+    lift rows above the ceiling could pass; POWER covers lognormal 0.75
+    only." SYMMETRIC means consistent with the fixture's symmetric laws
+    (normal, t3), not unskewed.
+  - TIMING OF THE CHOICE (Rahul's instruction, 2026-12-02, to be explicit).
+    The fixture law was chosen after the DTREF shards existed, under a
+    rule fixed beforehand (SHAPE MEASUREMENT, committed in f81738c on
+    2026-11-30 before any shard was fetched). The choice was mechanical,
+    and the data that set it are the same Deltas the verdicts are taken
+    on. ANY MANUSCRIPT SENTENCE RESTING ON A DTREF VERDICT MUST STATE BOTH:
+    that the null fixture's law was chosen after the shards existed,
+    under a pre-fixed rule, and the t3-envelope limitation above.
+  NULL RATES REREAD WITHOUT LOGNORMAL (the pre-registered consequence;
+  read from logs/dtref-analysis-null-nf12000-20261128.log, BOUNDARY,
+  NO EFFECT and PLANTED rows whose law is normal or t3; checked on
+  2026-12-02 by a mechanical maximum over those printed rows, equal to
+  the values the SHAPE MEASUREMENT entry fixed on 2026-11-30):
+  - STABLE: cell 0.0511 (BOUNDARY C1 n 12 t3), unit 0.0398 (BOUNDARY
+    D2/all n 15 t3), pooled 0.0348 (BOUNDARY D2/one k6 n 12 t3).
+  - SHIFTED: cell 0.0472 (BOUNDARY C1 n 12 t3), unit 0.0438 (BOUNDARY
+    D2/all n 12 t3), pooled 0.0377 (BOUNDARY D2/all k3 n 12 t3; it was
+    0.0398 with lognormal).
+  - Under the RULE unchanged (r <= 0.025 used; 0.025 < r <= 0.05 used
+    with the rate printed; r > 0.05 NOT USED), the usable verdicts are:
+    unit STABLE (null rate 0.0398), pooled STABLE (0.0348), and SHIFTED
+    in all three families, cell (0.0472), unit (0.0438), pooled
+    (0.0377), each printed with its rate. Cell STABLE stays out: t3 n 12
+    0.0511 is above 0.05. It could come back only under option (a), and
+    only if a fixture for that interval says so.
+  - Options (a) to (e). The SYMMETRIC branch fixed its consequence and
+    named no option; Rahul's instruction of 2026-12-02 keeps cell STABLE
+    out. So no option is taken, and dtref_analysis.py runs with the
+    percentile interval, delta 0.01 and the RULE as committed.
+  DTREF_ANALYSIS.PY: THE REAL RUN APPLIES THE REREAD (defect found by
+  Claude on 2026-12-02 while answering "what remains"; fixed in the
+  commit that records it).
+  - The defect. As committed (sha256 db5c7e91...), a real run refused
+    any --nf but 400 and drew its fixture over all three laws (NULL_LAWS),
+    so its RULE would have used the NF 400 three-law rates (the
+    CORRECTED FIXTURE RUN entry: STABLE 0.1175, 0.0675, 0.0675; SHIFTED
+    0.0600, 0.0550, 0.0525, all NOT USED), not the pre-registered
+    reread. Every verdict would have printed "not used".
+  - Fix (scripts/dtref_analysis.py, docstring section FIXTURE LAW FOR THE
+    REAL RUN; new sha256 e1cb1e4f6132704bb785f4858bf57e11688ea4b5a5fb24e4f3744ce2590c1bbd).
+    A real run draws the fixture at NF 12000 over normal and t3 only.
+    Seeds stay keyed by the law's index in NULL_LAWS, which is unchanged,
+    so every row drawn is that log's row with the same draws. Before any
+    run folder is read, the six r values must equal, to 4 decimals, the
+    six above (FIXTURE CHECK); any difference is exit 2, "not the fixture
+    the law decision was taken on". The real run takes no --nf. The
+    --dtref, --rerun and --gate check now comes before the fixture.
+    --null-only and --selftest are unchanged (NF 400 default, three
+    laws), so the committed fixture logs remain reproducible. Nothing
+    dtref_shape.py imports changed (NULL_LAWS, noise, the readers,
+    phase_slopes).
+  - Checks by Claude before handover (synthetic, NF 2; no rate is a
+    result): compiles. Fixture rows with lognormal filtered out are
+    identical, line for line and in their NF 2 counts, to the three-law
+    run without its lognormal lines: 112 of 170 rows, the same 170 and
+    58 lognormal rows as the NF 12000 log. Real run with --nf: exit 2.
+    Missing --gate: exit 2 before the fixture. With NF patched to 2:
+    FIXTURE CHECK six DIFFERENT, exit 2, no row read; with the expected
+    values patched to the NF 2 values: FIXTURE CHECK PASS 6 of 6, then
+    control reaches row reading (stubbed). --null-only --nf 2: three
+    laws, exit 0.
+  REMAINING before dtref_analysis.py runs on real rows, as of
+  2026-12-02: none. (4) fixture law: decided by SHAPE MEASUREMENT
+  (SYMMETRIC), applied in the script. (5) Kaggle gate PASS: done. All
+  ten shards: done, A1 complete. Rahul runs it next on the laptop .venv
+  (python 3.12.3, numpy 2.5.3, the environment of the NF 12000 log the
+  FIXTURE CHECK compares with).
+  STATUS (2026-12-02): framing DECIDED and APPROVED; scope DECIDED; gate
+  PASS on Kaggle; ten shards exit 0, one image (python 3.13.18); SHAPE
+  MEASUREMENT SYMMETRIC; lognormal dropped; usable verdicts unit and
+  pooled STABLE, SHIFTED in all three families, cell STABLE NOT USED;
+  dtref_analysis.py real-run fixture fixed; the real analysis run
+  pending (Rahul); OPEN.
 
 ## Checked and found sound
 
