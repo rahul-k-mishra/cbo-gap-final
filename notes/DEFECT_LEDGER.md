@@ -7614,7 +7614,22 @@ instruction of 2026-10-15.
     may quote it; whether the abstract quotes it is Rahul's decision.
   STATUS (2026-12-02, DTREF READING DECIDED): reading decided and
   recorded; Result 4 source check done (outside scope); no manuscript
-  text. OPEN until the manuscript pass writes it.
+  text. OPEN until the manuscript pass writes it. [Superseded by the STATUS
+  after RESULT 4 PLACEMENT DECIDED below.]
+  RESULT 4 PLACEMENT DECIDED (Rahul, 2026-12-02: "The claim stays in the
+  body; measuring is finished."). The replacement claim (cells inside
+  the hypotheses of GHV Theorem 2.6 can fail the finite-window
+  criterion; source ONSET-R phase 1) is stated in the body only, and the
+  new abstract quotes no ONSET-R number, so the REOPENING CONDITION is
+  not triggered and ONSET-R gets no DTREF run. The body states that its
+  cell verdicts are at dt 0.01 and untested under step refinement.
+  Measurement for DTREF is finished; what remains open goes in the
+  limitations section as recorded in DTREF READING DECIDED. If a later
+  draft of the abstract quotes a number from any row outside CONC,
+  PROBEARM and ONSET, the reopening condition applies again.
+  STATUS (2026-12-02, RESULT 4 PLACEMENT DECIDED): measuring finished;
+  reading and placement decided; no manuscript text. OPEN until the
+  manuscript pass writes the DTREF and Result 4 text.
 
 ## Checked and found sound
 
