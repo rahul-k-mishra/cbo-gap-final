@@ -7127,7 +7127,208 @@ instruction of 2026-10-15.
     exit 2.
   STATUS (2026-12-02, DTREF PRECISION): script written and checked; the
   run is pending (Rahul); the reading of the real run for the manuscript
-  is not decided; no manuscript text. OPEN.
+  is not decided; no manuscript text. OPEN. [Superseded by the STATUS after
+  DTREF PRECISION RUN below.]
+  DTREF PRECISION RUN (Rahul, laptop, 2026-12-02;
+  logs/dtref-precision-20261202.log, 276 lines, exit 0 as Rahul reported,
+  sha256 a1ade7ad58781a0989273fd9ea0838f7d8c9193fa5097f67d24cde6d57b5fea4;
+  read under rule 18 by Claude: dtref_precision.py 132248c1... and
+  dtref_analysis.py 944cfb20... are the committed versions, and gate I
+  passed with 3308 of 3308 record lines. The lines below are copied from
+  the log by a script, not retyped.)
+    Header and gates (lines 5 to 11, 70, 83, 88 to 90, 124), as printed:
+      python   3.12.3
+      numpy    2.5.3
+      platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+      workers  4
+      dtref_precision.py  sha256 132248c131168e1936c29e7a62519f886985ab7f2a77336d81a25c3dd46987b5
+      dtref_analysis.py   sha256 944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4
+      dtref.py            sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+      A0-PY PASS  one interpreter, python 3.13.18
+      A1 complete: 6480 L0 rows, 12960 DTREF tasks
+      CONC      trajectories excluded by B-RUN: 0
+      PROBEARM  trajectories excluded by B-RUN: 0
+      ONSET     trajectories excluded by B-RUN: 0
+      I PASS  3308 record lines recomputed, each equal to the committed log's
+    PART O and PART P (lines 128 to 274), as printed:
+      delta 0.01; band width 2 delta 0.02; W = hi - lo of the 95% percentile interval; primary window only
+      O1 WIDTH  (ONSET n 12 per cell; CONC and PROBEARM n 15, printed as a reference; the rows differ in more than n)
+      row       lev  kind       n     W min     W q25  W median     W q75     W max  W<=0.02   W>0.02   W15<=0.02
+      CONC      L1   cell     144   0.00046   0.00099   0.00199   0.00450   0.07341      133       11           -
+      CONC      L1   unit     240   0.00031   0.00216   0.00460   0.01627   0.10938      191       49           -
+      CONC      L1   pooled    26   0.00087   0.00186   0.00470   0.01024   0.02107       25        1           -
+      CONC      L2   cell     144   0.00058   0.00128   0.00257   0.00542   0.06971      132       12           -
+      CONC      L2   unit     240   0.00042   0.00288   0.00518   0.01785   0.08167      190       50           -
+      CONC      L2   pooled    26   0.00103   0.00211   0.00528   0.01029   0.02249       25        1           -
+      PROBEARM  L1   cell     144   0.00035   0.00103   0.00195   0.00598   0.13156      132       12           -
+      PROBEARM  L1   unit     240   0.00039   0.00210   0.00515   0.01595   0.15760      191       49           -
+      PROBEARM  L1   pooled    26   0.00095   0.00222   0.00559   0.01360   0.03003       25        1           -
+      PROBEARM  L2   cell     144   0.00039   0.00135   0.00267   0.00699   0.12061      128       16           -
+      PROBEARM  L2   unit     240   0.00052   0.00291   0.00606   0.01651   0.14594      187       53           -
+      PROBEARM  L2   pooled    26   0.00119   0.00267   0.00690   0.01459   0.03182       24        2           -
+      ONSET     L1   cell     180   0.00137   0.01233   0.03067   0.05997   0.17809       68      112          74
+      ONSET     L1   unit     162   0.00433   0.02593   0.05200   0.08464   0.27518       27      135          33
+      ONSET     L1   pooled    54   0.01188   0.02549   0.03871   0.05507   0.10231        5       49           9
+      ONSET     L2   cell     180   0.00172   0.01417   0.03357   0.06359   0.17720       64      116          66
+      ONSET     L2   unit     162   0.00663   0.02931   0.06323   0.10347   0.20915       20      142          25
+      ONSET     L2   pooled    54   0.01131   0.03016   0.03798   0.06027   0.08466        4       50           7
+      W15 = W x sqrt(12/15): the width with 15 realizations if width scaled as 1/sqrt(n) at fixed spread (an approximation; ONSET only)
+      O2 UNRESOLVED BY POSITION AND WIDTH  (A |p|<=delta, W>2delta; B |p|<=delta, W<=2delta; C |p|>delta)
+      row       lev  kind     UNRESOLVED      A      B     C W>0.02    C W<=0.02
+      CONC      L1   cell             16      2      5            9            0
+      CONC      L1   unit             57      9      8           40            0
+      CONC      L1   pooled            1      0      0            1            0
+      CONC      L2   cell             20      4      8            8            0
+      CONC      L2   unit             72     16     20           34            2
+      CONC      L2   pooled            1      0      0            1            0
+      PROBEARM  L1   cell             16      6      4            6            0
+      PROBEARM  L1   unit             65     18     16           31            0
+      PROBEARM  L1   pooled            4      1      3            0            0
+      PROBEARM  L2   cell             19     12      4            3            0
+      PROBEARM  L2   unit             63     22     14           26            1
+      PROBEARM  L2   pooled            7      1      5            1            0
+      ONSET     L1   cell            124     52     15           56            1
+      ONSET     L1   unit            138     62     10           66            0
+      ONSET     L1   pooled           51     27      3           21            0
+      ONSET     L2   cell            129     44     17           66            2
+      ONSET     L2   unit            151     54     11           86            0
+      ONSET     L2   pooled           52     26      2           24            0
+      read as counts only: A = too wide to show stability (not: the change is inside the band); C = estimate beyond the margin (not: the change is real)
+      O3 ONSET BY OBJECTIVE  (cell and unit; pooled records have no objective)
+      lev  kind  objective   STABLE  SHIFTED  UNRESOLVED  not used     A     B     C   W median
+      L1   cell  ackley           0        0          38        22    19     6    13    0.02053
+      L1   cell  rastrigin        0        4          56         0    16     0    40    0.06583
+      L1   cell  sphere           0        0          30        30    17     9     4    0.01429
+      L1   unit  ackley           6        0          48         0    24     2    22    0.03624
+      L1   unit  rastrigin        0        7          47         0    14     0    33    0.09895
+      L1   unit  sphere          11        0          43         0    24     8    11    0.03014
+      L2   cell  ackley           0        0          41        19    19     8    14    0.02324
+      L2   cell  rastrigin        0        6          54         0    13     0    41    0.07037
+      L2   cell  sphere           0        0          34        26    12     9    13    0.01640
+      L2   unit  ackley           4        0          50         0    20     1    29    0.03973
+      L2   unit  rastrigin        0        2          52         0    13     0    39    0.09465
+      L2   unit  sphere           5        0          49         0    21    10    18    0.03367
+      PART P  PROBEARM LEAVE-ONE-UNIT-OUT at L2  (description, no verdict)
+      T without u is a pooled mean over the other units: a different estimand, never reported as the pooled change, never given a verdict. T's verdict (N46) is unchanged.
+      c1 dimension d40-d2 | tau0=0.01  L2 W-full  pooled mean of 12 units: +0.00570 [-0.00390, +0.01481]
+      left out                   unit p         unit [lo, hi]     pooled p pooled [lo, hi] w/o u    hi change
+      ackley/centred           +0.00389 [-0.00399, +0.01216]     +0.00586 [-0.00460, +0.01573]     +0.00093
+      ackley/mix-0.1           -0.00027 [-0.00307, +0.00244]     +0.00624 [-0.00425, +0.01616]     +0.00136
+      rastrigin/centred        +0.08119 [+0.01197, +0.14832]     -0.00117 [-0.00981, +0.00695]     -0.00786
+      rastrigin/mix-0.1        +0.01701 [-0.00806, +0.04513]     +0.00467 [-0.00564, +0.01443]     -0.00038
+      sphere/centred           +0.00096 [-0.00498, +0.00811]     +0.00613 [-0.00432, +0.01604]     +0.00124
+      sphere/mix-0.1           -0.00129 [-0.00357, +0.00126]     +0.00633 [-0.00416, +0.01627]     +0.00146
+      griewank/centred         +0.00389 [-0.00111, +0.00944]     +0.00586 [-0.00465, +0.01585]     +0.00104
+      griewank/mix-0.1         +0.00254 [-0.03675, +0.05533]     +0.00598 [-0.00372, +0.01489]     +0.00009
+      levy/centred             -0.00033 [-0.00598, +0.00478]     +0.00625 [-0.00422, +0.01618]     +0.00138
+      levy/mix-0.1             +0.00050 [-0.00447, +0.00784]     +0.00617 [-0.00425, +0.01610]     +0.00129
+      rosenbrock/centred       -0.02740 [-0.09963, +0.01843]     +0.00871 [-0.00004, +0.01747]     +0.00267
+      rosenbrock/mix-0.1       -0.01232 [-0.05210, +0.02425]     +0.00734 [-0.00259, +0.01680]     +0.00200
+      READING OF H (fixed in the docstring): SUPPORTS H (hi without rastrigin/centred is +0.00695; every other removal leaves hi at or above 0.01)
+      P2  the same leave-one-out for the other pooled quantities containing the shifted cell (description only; H is not read on them)
+      c2 target 0.01-0.5 | d=40  L2 W-full  pooled mean of 12 units: +0.00792 [+0.00241, +0.01315]
+      left out                   unit p         unit [lo, hi]     pooled p pooled [lo, hi] w/o u    hi change
+      ackley/centred           +0.00248 [-0.00529, +0.01080]     +0.00841 [+0.00245, +0.01407]     +0.00092
+      ackley/mix-0.1           -0.00021 [-0.00252, +0.00210]     +0.00865 [+0.00264, +0.01438]     +0.00123
+      rastrigin/centred        +0.08120 [+0.01971, +0.14030]     +0.00125 [-0.00083, +0.00329]     -0.00986
+      rastrigin/mix-0.1        +0.01095 [-0.00682, +0.02779]     +0.00764 [+0.00192, +0.01316]     +0.00001
+      sphere/centred           +0.00020 [-0.00404, +0.00469]     +0.00862 [+0.00260, +0.01433]     +0.00118
+      sphere/mix-0.1           -0.00128 [-0.00286, +0.00093]     +0.00875 [+0.00276, +0.01447]     +0.00132
+      griewank/centred         +0.00014 [-0.00386, +0.00453]     +0.00862 [+0.00264, +0.01433]     +0.00118
+      griewank/mix-0.1         +0.00093 [-0.00480, +0.00737]     +0.00855 [+0.00258, +0.01424]     +0.00109
+      levy/centred             -0.00176 [-0.00525, +0.00170]     +0.00880 [+0.00277, +0.01448]     +0.00133
+      levy/mix-0.1             -0.00057 [-0.00209, +0.00104]     +0.00869 [+0.00267, +0.01438]     +0.00123
+      rosenbrock/centred       +0.00301 [-0.00291, +0.01094]     +0.00836 [+0.00240, +0.01399]     +0.00084
+      rosenbrock/mix-0.1       -0.00011 [-0.00128, +0.00110]     +0.00864 [+0.00263, +0.01437]     +0.00122
+      CON(0.01, 0.5) = contrast 7 | change = d40-d2  L2 W-full  pooled mean of 12 units: +0.00619 [-0.00345, +0.01535]
+      left out                   unit p         unit [lo, hi]     pooled p pooled [lo, hi] w/o u    hi change
+      ackley/centred           +0.00413 [-0.00393, +0.01258]     +0.00637 [-0.00411, +0.01631]     +0.00096
+      ackley/mix-0.1           -0.00076 [-0.00391, +0.00226]     +0.00682 [-0.00367, +0.01681]     +0.00146
+      rastrigin/centred        +0.08122 [+0.01193, +0.14871]     -0.00063 [-0.00932, +0.00750]     -0.00785
+      rastrigin/mix-0.1        +0.02009 [-0.00569, +0.04860]     +0.00492 [-0.00533, +0.01457]     -0.00078
+      sphere/centred           +0.00233 [-0.00373, +0.00957]     +0.00654 [-0.00388, +0.01649]     +0.00114
+      sphere/mix-0.1           -0.00170 [-0.00409, +0.00103]     +0.00690 [-0.00371, +0.01690]     +0.00156
+      griewank/centred         +0.00275 [-0.00242, +0.00838]     +0.00650 [-0.00404, +0.01650]     +0.00116
+      griewank/mix-0.1         +0.00374 [-0.03542, +0.05662]     +0.00641 [-0.00326, +0.01539]     +0.00004
+      levy/centred             -0.00067 [-0.00639, +0.00463]     +0.00681 [-0.00375, +0.01674]     +0.00139
+      levy/mix-0.1             +0.00126 [-0.00393, +0.00878]     +0.00663 [-0.00383, +0.01654]     +0.00119
+      rosenbrock/centred       -0.02644 [-0.09879, +0.01939]     +0.00915 [+0.00031, +0.01793]     +0.00258
+      rosenbrock/mix-0.1       -0.01170 [-0.05143, +0.02493]     +0.00781 [-0.00220, +0.01735]     +0.00200
+      CON(0.01, 0.1) | change = d40-d2  L2 W-full  pooled mean of 12 units: +0.00654 [-0.00343, +0.01609]
+      left out                   unit p         unit [lo, hi]     pooled p pooled [lo, hi] w/o u    hi change
+      ackley/centred           +0.00733 [-0.00115, +0.01646]     +0.00647 [-0.00442, +0.01687]     +0.00078
+      ackley/mix-0.1           +0.00027 [-0.00297, +0.00340]     +0.00711 [-0.00381, +0.01752]     +0.00144
+      rastrigin/centred        +0.09920 [+0.02539, +0.17133]     -0.00188 [-0.01076, +0.00653]     -0.00956
+      rastrigin/mix-0.1        +0.02270 [-0.00354, +0.05164]     +0.00507 [-0.00559, +0.01533]     -0.00076
+      sphere/centred           +0.00129 [-0.00495, +0.00862]     +0.00702 [-0.00383, +0.01743]     +0.00135
+      sphere/mix-0.1           -0.00147 [-0.00391, +0.00120]     +0.00727 [-0.00362, +0.01769]     +0.00160
+      griewank/centred         +0.00416 [-0.00120, +0.00999]     +0.00676 [-0.00422, +0.01708]     +0.00100
+      griewank/mix-0.1         -0.00849 [-0.05235, +0.04747]     +0.00791 [-0.00219, +0.01734]     +0.00126
+      levy/centred             -0.00171 [-0.00805, +0.00423]     +0.00729 [-0.00358, +0.01770]     +0.00162
+      levy/mix-0.1             +0.00079 [-0.00455, +0.00838]     +0.00707 [-0.00374, +0.01747]     +0.00139
+      rosenbrock/centred       -0.03244 [-0.10597, +0.01676]     +0.01009 [+0.00078, +0.01933]     +0.00325
+      rosenbrock/mix-0.1       -0.01310 [-0.05331, +0.02365]     +0.00833 [-0.00215, +0.01825]     +0.00217
+      TMM | change(0.01) - mean(change(0.5), change(0.1))  L2 W-full  pooled mean of 12 units: +0.00637 [-0.00327, +0.01556]
+      left out                   unit p         unit [lo, hi]     pooled p pooled [lo, hi] w/o u    hi change
+      ackley/centred           +0.00573 [-0.00232, +0.01433]     +0.00642 [-0.00413, +0.01648]     +0.00092
+      ackley/mix-0.1           -0.00025 [-0.00328, +0.00267]     +0.00697 [-0.00355, +0.01702]     +0.00147
+      rastrigin/centred        +0.09021 [+0.01967, +0.15844]     -0.00126 [-0.01001, +0.00696]     -0.00860
+      rastrigin/mix-0.1        +0.02140 [-0.00404, +0.04953]     +0.00500 [-0.00536, +0.01493]     -0.00062
+      sphere/centred           +0.00181 [-0.00422, +0.00910]     +0.00678 [-0.00375, +0.01677]     +0.00122
+      sphere/mix-0.1           -0.00159 [-0.00392, +0.00106]     +0.00709 [-0.00346, +0.01712]     +0.00157
+      griewank/centred         +0.00345 [-0.00165, +0.00910]     +0.00663 [-0.00398, +0.01672]     +0.00116
+      griewank/mix-0.1         -0.00238 [-0.04291, +0.05171]     +0.00716 [-0.00272, +0.01620]     +0.00065
+      levy/centred             -0.00119 [-0.00698, +0.00417]     +0.00705 [-0.00351, +0.01709]     +0.00153
+      levy/mix-0.1             +0.00102 [-0.00405, +0.00858]     +0.00685 [-0.00366, +0.01688]     +0.00133
+      rosenbrock/centred       -0.02944 [-0.10184, +0.01744]     +0.00962 [+0.00077, +0.01854]     +0.00299
+      rosenbrock/mix-0.1       -0.01240 [-0.05243, +0.02439]     +0.00807 [-0.00201, +0.01764]     +0.00208
+    Final line:
+      dtref_precision done, exit 0  (nothing written; no verdict changed)
+
+  WHAT THE PRECISION RUN SAYS ABOUT THE WIDTH EXPLANATION (Rahul's
+  instruction to record it; wording by Claude, checked against the log).
+  - The width explanation was Claude's. In the reply of 2026-12-02 Claude
+    read ONSET's UNRESOLVED verdicts as "mostly precision, not shift". Rahul
+    attributed that reading to himself; it was Claude's.
+  - O2 contradicts it and does not support it. Among ONSET's UNRESOLVED
+    cells and units, C (estimate beyond the margin) outnumbers A (estimate
+    inside the band, interval wider than it) at both levels: L1 cell 57
+    (56 + 1) against 52; L1 unit 66 against 62; L2 cell 68 (66 + 2)
+    against 44; L2 unit 86 against 54. So the common case is not a wide
+    interval around a small change, which is what the width explanation
+    needed.
+  - Exception: pooled ONSET, where A is not exceeded by C: L1 27 against
+    21, L2 26 against 24. Rahul's summary ("at every ONSET level and kind")
+    is corrected to cell and unit.
+  - What O2 does not show, under the reading fixed in the docstring before
+    the run ("C says the estimate is beyond the margin; it does NOT say the
+    change is real"): nearly every ONSET C has W > 0.02 (C with W <= 0.02:
+    1, 0, 2, 0 for L1 cell, L1 unit, L2 cell, L2 unit). An interval that
+    wide comes with an estimate that can land beyond the margin without a
+    real change, so the C counts do not establish substance either. The
+    width explanation is withdrawn. No substance explanation replaces it
+    on this evidence.
+  - O3: the widths and the C counts concentrate on Rastrigin. Median cell
+    W: Rastrigin 0.06583 (L1) and 0.07037 (L2), sphere 0.01429 and 0.01640,
+    ackley 0.02053 and 0.02324. C among UNRESOLVED cells: Rastrigin 40 and
+    41, sphere 4 and 13, ackley 13 and 14. Among units it is not Rastrigin
+    alone: C Rastrigin 33 and 39, ackley 22 and 29, sphere 11 and 18. Every
+    SHIFTED in the real run is Rastrigin (the 26 lines recorded above).
+  - PART P: SUPPORTS H, under the reading fixed before the run. Without
+    rastrigin/centred, hi is +0.00695, against +0.01481 for the twelve
+    (hi change -0.00786). Every other removal leaves hi at or above 0.01:
+    their hi changes run from -0.00038 (rastrigin/mix-0.1) to +0.00267
+    (rosenbrock/centred). Rahul's summary ("all upward", "+0.00009 to
+    +0.00267") is corrected: one other removal moves hi down, by 0.00038.
+    In P2, where H is not read, removing rastrigin/centred changes hi by
+    -0.00986 (c2), -0.00785 (CON(0.01, 0.5)), -0.00956 (CON(0.01, 0.1)) and
+    -0.00860 (TMM). The largest other change in magnitude among P2's
+    removals is +0.00325 (rosenbrock/centred, CON(0.01, 0.1)). H was stated
+    after the real run was seen and its reading fixed before this run, so
+    it is exploratory (rule 10). The pooled verdict stays UNRESOLVED.
+  STATUS (2026-12-02, DTREF PRECISION RUN): precision run recorded; width
+  explanation withdrawn; H supported (exploratory); the reading for the
+  manuscript not decided; no manuscript text. OPEN.
 
 ## Checked and found sound
 
