@@ -323,6 +323,10 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
         deficit (A2, A3's delta, A4) is renamed in the editing pass (N46,
         DELTA NAMING DECIDED, which also lists the lowercase deltas and
         Delta t).
+        SUPERSEDED the same day (Rahul): the deficit symbol is REMOVED,
+        not renamed, and lowercase names are fixed (N46, SYMBOLS DECIDED):
+        eta tolerance, xi DTREF margin, theta ONSET-R crossing level,
+        Delta_1 and Delta_2 for DTREF.
     B4  EX(r) = S(r) - mean S over the four baseline r (DTREF ANALYSIS 2
         DESIGN; dtref_analysis2.py); positive = flatter than baseline.
     B5  ONSET-R crossing (rerunlib.crossing): r_delta is where gamma -
@@ -349,6 +353,46 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
     B12 refratio: achieved over target reference fraction (N40, K-6).
   The editing pass reports, for each of A1 to A13 and B1 to B12, the
   definition as written, its sign meaning, and the log lines checked.
+  DEFICIT REMOVAL LIST (2026-12-03; Rahul's decision, N46 SYMBOLS
+  DECIDED: the deficit symbol is removed, everything is written on
+  gamma-hat). Every occurrence in the round-1 sources, by grep for
+  \Delta, \delta and "deficit" in manuscript/sn-article.tex and
+  manuscript/sn-supplementary.tex. The pass removes or rewrites each one
+  and reports it in the rule 8 diff:
+    sn-article.tex 66   "and \Delta=-1-\hat\gamma" (1): the clause goes;
+                        the sentence already defines rate-consistency on
+                        gamma-hat; "tolerance 0.15" becomes eta = 0.15.
+    sn-article.tex 421  Table 6 caption (tab:boundary), \delta as the
+                        tolerance (3): becomes eta. Not the deficit, but
+                        the same letter.
+    sn-article.tex 477  \delta, the per-target deficit and its threshold
+                        (8: definition, "negative \delta", "\delta=-0.15"
+                        twice, interpolation of \delta, "\delta is
+                        monotone", the worked example's two values): all
+                        rewritten on gamma-hat, threshold gamma-hat =
+                        -0.85. The worked example's two values are
+                        restated as the gamma-hat values the sentence
+                        already gives (-0.88, -0.82), not recomputed.
+    sn-article.tex 540  "Writing the deficit \Delta=-1-\hat\gamma" (1).
+    sn-article.tex 542  the display, \Delta = a + b_1 g + b_2 h + b_3 gh
+                        (1): the left side becomes gamma-hat.
+    sn-article.tex 545  b_1, b_2, b_3 and their intervals are the deficit
+                        regression's: they change sign under the new left
+                        side and are NOT negated by hand (SYMBOLS DECIDED);
+                        they come from a log that fits gamma-hat, or they
+                        do not appear.
+    sn-supplementary.tex 64  S2's list of round-1 errors, the inverted
+                        boundary sign, "\Delta=-1-\hat\gamma ...
+                        \Delta=-0.15" (2). This records a past error in
+                        the terms in which it happened; it is restated
+                        with -1 - gamma-hat written out, no symbol, so the
+                        record stays accurate.
+  Not reached by this grep: \Delta t (tex 56, 215, 290, 709) is the time
+  step and stays. The figures (manuscript/fig1.pdf to fig7.pdf) have no
+  text pdftotext can extract, so their axis labels were not checked; the
+  pass checks each figure's generating script for a deficit axis. Any
+  sentence the pass drafts afresh (the response letter, the new sections)
+  uses gamma-hat from the start.
 - R9 (ref, T + A/R). "upper end of a bootstrap 95% interval" is the 97.5th
   percentile in code (regimemap, rmapj, perjcal, partm, reboot: [2.5, 97.5];
   visibility, regime: 97.5). State 97.5%, or recompute at 95% where
@@ -8626,6 +8670,62 @@ instruction of 2026-10-15.
   dtref_c3pool at NF 12000. Delta naming decided. OVERALL-worst rule for
   paired sets recorded as Claude's, open to Rahul. R8 SIGN ITEM and R2
   LABEL AUDIT open. No manuscript text. OPEN.
+  [Superseded by the STATUS after SYMBOLS DECIDED below.]
+  SYMBOLS DECIDED (Rahul, 2026-12-03; R8 SIGN ITEM, B3).
+  - OVERALL worst set (DTREF SHAPE EXTENSION): agreed by Rahul.
+  - The DTREF difference is written with its level, Delta_1 and Delta_2,
+    never bare (agreed by Rahul), so it never stands unlabelled beside
+    Delta t (tex 56, 215, 290, 709).
+  - DEFICIT SYMBOL REMOVED (decided by Rahul; this supersedes "renamed in
+    the editing pass" in DELTA NAMING DECIDED). The paper has no deficit
+    symbol. Every statement and regression is written on gamma-hat itself,
+    as tex 392 already is. "Flatter than -1" is gamma-hat > -1 everywhere.
+    This removes the rename, and with it the opposite sign conventions of
+    tex 392 (A5) and tex 540 to 545 (A4). Every place the deficit symbol
+    appears is listed in the R8 SIGN ITEM, DEFICIT REMOVAL LIST.
+  - Consequence, stated now so that nobody does it by hand: regressing on
+    gamma-hat instead of -1 - gamma-hat reverses the sign of every
+    coefficient (b_1, b_2, b_3 and a moves). Those numbers (tex 545) are
+    NEVER negated by hand in the text. That is the severity sign
+    inversion on this project's failure list, and rule 2. If the
+    interaction result is kept, its numbers come from a log of a script
+    that fits gamma-hat directly. Claude found no such log by grep
+    (2026-12-03) and does not know whether a round-2 log under another
+    name has one. Whether 7.12's interaction is kept at all is not
+    decided here.
+  - LOWERCASE DELTAS: names proposed by Claude and recorded as decided
+    under Rahul's instruction ("record them as decided unless one is
+    genuinely contested"; none is). The candidate letters are unused in
+    both manuscript/sn-article.tex and manuscript/sn-supplementary.tex
+    (grep 2026-12-03: eta, xi, theta 0 each). epsilon (article, 5 uses)
+    and varepsilon (supplement, 8) are avoided as already used, as is
+    nu, which is the A2 exponent of the anisotropic theorem.
+    eta    the rate-consistency TOLERANCE: a cell is rate-consistent at
+           tolerance eta when the one-sided upper bound of gamma-hat is at
+           most -1 + eta; eta in {0.10, 0.15, 0.20} (tex 66 "tolerance
+           0.15"; tex 421, where it is delta, 3 uses).
+    (none) round 1's per-target deficit delta = -1 - gamma-hat and its
+           threshold delta = -0.15 (tex 477, 8 uses). It is the deficit,
+           so it goes with it. The threshold is the tolerance at eta =
+           0.15, i.e. gamma-hat = -0.85 (both values already printed in
+           tex 477), and tau_crit is the crossing of gamma-hat = -1 + eta.
+           Its sign sentence becomes: a slope flatter than -1 has
+           gamma-hat > -1. No new symbol.
+    xi     DTREF's equivalence margin, 0.01: STABLE when the 95% interval
+           of Delta_l lies inside (-xi, xi); SHIFTED when it lies beyond
+           xi or -xi.
+    theta  ONSET-R's crossing level, 0.05, 0.10 (primary), 0.20; the
+           crossing point is r_theta (written r_delta in the ledger and the
+           scripts).
+    The scripts, the logs and the ledger keep "delta" (logs are never
+    edited; code names do not move). The paper's mapping: dtref_analysis
+    DELTA and the DTREF logs' "delta 0.01" = xi; rerunlib ONSETR_DELTA(S)
+    and r_delta = theta and r_theta. Every quotation from a log is
+    translated by this map and nothing else.
+  STATUS (2026-12-03): runs pending (Rahul): dtref2 --selftest, dtref2
+  NF 12000 fixture, dtref_shape --selftest, dtref_c3pool NF 12000.
+  Symbols decided (above). R8 SIGN ITEM (with DEFICIT REMOVAL LIST) and
+  R2 LABEL AUDIT open. No manuscript text. OPEN.
 
 ## Checked and found sound
 
