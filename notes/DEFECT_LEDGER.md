@@ -7956,7 +7956,54 @@ instruction of 2026-10-15.
   correctness finding; recorded in N40); TEX 450 decided (N45); [n] = 4
   read; r4count.py written, run pending; claim sheet recorded, choice
   pending (Rahul); K-4's reading of the reopening condition pending
-  (Rahul). No manuscript text. OPEN.
+  (Rahul). No manuscript text. OPEN. [Superseded by the STATUS after
+  CLAIM LIST DECIDED below.]
+  CLAIM LIST DECIDED (Rahul, 2026-12-03).
+  - K-4: "yes". The REOPENING CONDITION applies only to numbers computed
+    from trajectories. Numbers that involve no time step (ESS fractions
+    of initial draws, calibration adequacy, the finite-J audit) never
+    reopen DTREF.
+  - Abstract: K-1, K-2, K-3, K-5, K-6, K-7, K-8, K-9, K-10, K-14, K-15,
+    K-16. Not K-13 ("a non-finding has no place there"). K-11 stays in
+    the body (RESULT 4 PLACEMENT DECIDED).
+  - K-12: not in the abstract, and no refinement run. The window
+    dependence is reported in the body with its own C5 evidence. The
+    limitations section states plainly that step refinement was not
+    tested for the C5 rows, and why: no script exists, and it would need
+    a new design, a gate, null fixtures and a memory measurement at
+    J_inf 4000000. It is stated as a limitation, not left as an omission.
+  - Everything else goes in the body or the supplement; nothing is
+    dropped for space.
+  - Consequence: the reopening condition fires for TAU8 (K-3), SIGMA and
+    ANISO (K-9) and ONSET-R (K-10). Rahul: no compute constraint;
+    nothing the abstract quotes is left untested. All four rows get
+    DTREF under the N46 design before the abstract may quote them, as
+    one queue if the design allows it. Order (Rahul): the plan run
+    first, so the task-seconds are seen; then the queue definition, for
+    his approval.
+  - DESIGN CHECK, ONE QUEUE (Claude, 2026-12-03; code read, nothing
+    run). dtref.py takes any rows of rerunlib.ROWS (parse_rows); a
+    trajectory several rows read is run once, under its owner (K2); the
+    gate covers every module of --rows; DEFAULT_COMMITTED already lists
+    the rerun-cal folders (TAU8, SIGMA, ANISO) and the ten rerun-onsetr
+    folders. rerunq's dtref family carries one rows string per profile.
+    So one queue of rows TAU8,SIGMA,ANISO,ONSET-R is allowed, with one
+    gate covering the boundary, sigma, crossed and regimemap modules.
+    It is a new set (a new definition under notes/queues/, loaded only
+    once the current state is DONE, under rule 22).
+  - BLOCKER FOUND (OPEN): scripts/dtref_analysis.py is fixed to the
+    first scope. SCOPE = "CONC,PROBEARM,ONSET" (line 463); its contrasts
+    are CONC and PROBEARM's conc_like and REGF, and ONSET's gaps,
+    severity and onset block. It has no TAU8 contrasts, no SIGMA or ANISO
+    gap block and no ONSET-R crossing. Under the N46 precedent
+    (condition 4: the analysis, with its null fixtures, written before
+    the first shard), an extension is written, its criteria fixed with
+    NULL RATE lines and its fixtures run before the queue launches. Its
+    design is proposed with the queue definition, for Rahul's approval.
+  STATUS (2026-12-03, CLAIM LIST DECIDED): K-4 decided; claim list
+  decided; DTREF reopened for TAU8, SIGMA, ANISO and ONSET-R; plan run
+  pending (Rahul); queue definition and dtref_analysis extension to
+  follow, for approval; r4count run pending. No manuscript text. OPEN.
 
 ## Checked and found sound
 
