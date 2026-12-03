@@ -101,11 +101,69 @@ SELFTEST (--selftest; synthetic units only, no run read)
   data must not. Seeds kind 104 with a distinct branch. Exit 0 if all three
   agree, 1 otherwise.
 
+EXTENSION FOR DTREF-2 (ledger N46, Rahul's instruction 2026-12-03: "Extend
+  dtref_shape for n 48 and paired differences"; fixed before any DTREF-2
+  shard exists). Two additions; the statistics, the reference, the RULE
+  and its consequences above are unchanged.
+  (1) n RANGE. q(n) is computed for n from N_MIN to the largest design M
+      of the --rows (rerunlib.GRID). For DTREF-1's rows (CONC, PROBEARM,
+      ONSET; largest M 15) that is n 8 to 15, as before; q975 is seeded
+      per n (SeedSequence((20261128, 104, 1, n))), so those eight values
+      are unchanged. For DTREF-2's rows (TAU8, SIGMA, ANISO, ONSET-R) it
+      is n 8 to 48, so ONSET-R's units (M 48) are measured. --selftest
+      computes it to n 48.
+  (2) PAIRED DIFFERENCES. rerun_analysis.paired_gaps (c3 anisotropic -
+      isotropic) resamples both arms of a cell with one index matrix (the
+      cell's boot key), so the c3 statistic is the mean of n
+      per-realization differences, and the fixture law that must cover it
+      is the law of THOSE differences, not of a single arm's Deltas
+      (N46, PAIRED SHAPE CORRECTION). For every distinct computation that
+      belongs to a row read by paired_gaps (PAIRED_ROWS: ONSET for
+      dtref_analysis.py; SIGMA and ANISO for dtref_analysis2.py) and has
+      both diffusions, one PAIRED unit per level:
+        P_r = D_r(anisotropic) - D_r(isotropic),
+      r over the realizations kept at every level (dtref_analysis.
+      slope_task keeps or drops a realization for all diffusions
+      together, so the two arms share their realizations). Paired units
+      form their own sets, keyed (level, window, M, 1), labelled
+      "... paired"; arm units keep their sets, labelled as before. Each
+      paired set gets its own reference and envelope at its own unit
+      sizes, exactly as an arm set; m counts both kinds, so the
+      Bonferroni percentile covers all of them.
+      OVERALL is the worst set of either kind (decided by Claude
+      2026-12-03 and recorded: one outcome governs the one fixture
+      table, and the worst set is the conservative reading; a separate
+      outcome for the PAIR shapes alone would let a skewed paired law
+      leave the arm shapes' law choice untouched, which no rule
+      licenses). dtref_analysis2.py reads exactly one OVERALL line (F2),
+      so it needs no change.
+      Worked example (illustrative): arm sets all SYMMETRIC, one paired
+      set LOGNORMAL STAYS (T1 above the t3 envelope): OVERALL LOGNORMAL
+      STAYS, and lognormal stays in the fixture for every family.
+      Rows outside PAIRED_ROWS contribute no paired units, even when
+      their cells carry both diffusions (ONSET-R, CONC): no statistic of
+      theirs pairs the diffusions.
+  Rerunning this version on DTREF-1's folders would add ONSET's paired
+  sets and could change that OVERALL; DTREF-1's record is the committed
+  logs/dtref-shape-20261202-2.log, read under the version that wrote it.
+  SELFTEST additions: a set at n 48 (240 units) per law; and a pairing
+  check on a synthetic slope table (units_from): the paired unit must
+  equal aniso minus iso Deltas exactly, a row outside PAIRED_ROWS must
+  give none, and a cell with one diffusion must give none. Exit 1 if
+  any of them fails.
+
 EXIT CODES  0 printed (also --selftest when it agrees); 1 selftest
   disagrees; 2 an input problem; 7 A1 incomplete (not all shards).
 
 HOW TO RUN (repository root; Python 3.8 to 3.13, NumPy only)
     python -B scripts/dtref_shape.py --selftest --workers 2
+  DTREF-2 (after all 65 shards are committed):
+    python -B scripts/dtref_shape.py --workers 4 \\
+        --rows TAU8,SIGMA,ANISO,ONSET-R \\
+        --dtref runs/<each DTREF-2 shard folder> ... \\
+        --gate runs/<DTREF-2 gate folder> \\
+        --rerun runs/<each rerun folder dtref_analysis2.py names>
+  DTREF-1 (as run 2026-12-02):
     python -B scripts/dtref_shape.py --workers 2 \\
         --dtref runs/<shard folder> ... (all ten) \\
         --gate runs/<gate folder> \\
@@ -143,6 +201,15 @@ POWER_MAX = 0.05
 ALPHA = 0.05
 LAWS = DA.NULL_LAWS
 RANK = {"SYMMETRIC": 0, "LOGNORMAL STAYS": 1, "SKEWED BEYOND": 2}
+PAIRED_ROWS = ("ONSET", "SIGMA", "ANISO")
+PAIR_DIFFS = ("anisotropic", "isotropic")
+SELFTEST_N48_UNITS = 240
+
+
+def n_max(rows, selftest=False):
+    """Largest design M over the rows (q(n) is computed from N_MIN to it); 48 under --selftest."""
+    m = max([15] + [int(rl.GRID[r]["M"]) for r in rows])
+    return max(m, 48) if selftest else m
 
 
 def moments(x):
@@ -242,11 +309,29 @@ def classify(sets, workers, Q):
     return overall, out
 
 
-def units_from(res, inst):
-    """g1, g2 per unit, grouped into sets; one unit per (distinct computation, diffusion, level)."""
-    wl_of = {}
-    for _row, _c, _w, wl, jid in inst:
+def add_unit(sets, skey, label, x):
+    s = sets.setdefault(skey, {"g1": [], "g2": [], "n": [], "excl": 0, "units": 0, "label": label})
+    s["units"] += 1
+    if x.size < N_MIN:
+        s["excl"] += 1
+        return
+    g1, g2, m2 = moments(x)
+    if not (m2 > 0 and np.isfinite(g1) and np.isfinite(g2)):
+        s["excl"] += 1
+        return
+    s["g1"].append(float(g1))
+    s["g2"].append(float(g2))
+    s["n"].append(int(x.size))
+
+
+def units_from(res, inst, raw=None):
+    """g1, g2 per unit, grouped into sets; one arm unit per (distinct computation, diffusion, level) and,
+    for computations of a PAIRED_ROWS row with both diffusions, one paired unit per level (EXTENSION (2)).
+    raw, if a dict, receives each paired unit's differences keyed (jid, lev) (selftest only)."""
+    wl_of, rows_of = {}, {}
+    for row, _c, _w, wl, jid in inst:
         wl_of[jid] = wl
+        rows_of.setdefault(jid, set()).add(row)
     sets = {}
     for jid in sorted(res, key=str):
         r = res[jid]
@@ -254,31 +339,61 @@ def units_from(res, inst):
         for lev in DA.LEVELS:
             for df in sorted(r["sl"][lev]):
                 skey = (lev, 0 if wl == "W-full" else 1, r["M"])
-                s = sets.setdefault(skey, {"g1": [], "g2": [], "n": [], "excl": 0, "units": 0,
-                                           "label": "L{} {} M {}".format(lev, wl, r["M"])})
-                s["units"] += 1
-                x = r["sl"][lev][df] - r["sl"][0][df]
-                if x.size < N_MIN:
-                    s["excl"] += 1
-                    continue
-                g1, g2, m2 = moments(x)
-                if not (m2 > 0 and np.isfinite(g1) and np.isfinite(g2)):
-                    s["excl"] += 1
-                    continue
-                s["g1"].append(float(g1))
-                s["g2"].append(float(g2))
-                s["n"].append(int(x.size))
+                add_unit(sets, skey, "L{} {} M {}".format(lev, wl, r["M"]), r["sl"][lev][df] - r["sl"][0][df])
+            if rows_of[jid] & set(PAIRED_ROWS) and all(df in r["sl"][lev] for df in PAIR_DIFFS):
+                da = r["sl"][lev][PAIR_DIFFS[0]] - r["sl"][0][PAIR_DIFFS[0]]
+                di = r["sl"][lev][PAIR_DIFFS[1]] - r["sl"][0][PAIR_DIFFS[1]]
+                x = da - di
+                if raw is not None:
+                    raw[(jid, lev)] = x
+                skey = (lev, 0 if wl == "W-full" else 1, r["M"], 1)
+                add_unit(sets, skey, "L{} {} M {} paired (aniso - iso)".format(lev, wl, r["M"]), x)
     for s in sets.values():
         s["g1"], s["g2"] = np.array(s["g1"]), np.array(s["g2"])
     return sets
 
 
+def pairing_check():
+    """units_from on a synthetic slope table: EXTENSION (2)'s pairing, exactly."""
+    hdr("SELFTEST PAIRING CHECK (units_from on a synthetic slope table)")
+    rng = np.random.default_rng(np.random.SeedSequence(list(SEED) + [4]))
+    n = 12
+
+    def comp(diffs):
+        return {"M": n, "kept": list(range(n)),
+                "sl": dict((lev, dict((df, rng.standard_normal(n)) for df in diffs)) for lev in (0,) + DA.LEVELS)}
+    res = {"jA": comp(PAIR_DIFFS), "jB": comp(PAIR_DIFFS), "jC": comp(("isotropic",))}
+    inst = [("ANISO", None, "full", "W-full", "jA"), ("ONSET-R", None, "full", "W-full", "jB"),
+            ("SIGMA", None, "full", "W-full", "jC")]
+    raw = {}
+    sets = units_from(res, inst, raw)
+    probs = []
+    for lev in DA.LEVELS:
+        r = res["jA"]["sl"]
+        want = (r[lev]["anisotropic"] - r[0]["anisotropic"]) - (r[lev]["isotropic"] - r[0]["isotropic"])
+        got = raw.get(("jA", lev))
+        if got is None or not np.array_equal(got, want):
+            probs.append("L{}: the paired unit of a PAIRED_ROWS computation is not aniso minus iso".format(lev))
+    if any(k[0] in ("jB", "jC") for k in raw):
+        probs.append("a paired unit was made for a row outside PAIRED_ROWS or a one-diffusion computation")
+    npair = sum(s["units"] for k, s in sets.items() if len(k) == 4)
+    narm = sum(s["units"] for k, s in sets.items() if len(k) == 3)
+    if npair != len(DA.LEVELS) or narm != len(DA.LEVELS) * 5:
+        probs.append("unit counts: paired {} (expected {}), arm {} (expected {})".format(
+            npair, len(DA.LEVELS), narm, len(DA.LEVELS) * 5))
+    for p in probs:
+        say("  PAIRING FAIL " + p)
+    say("  pairing check: paired units {}, arm units {}: {}".format(npair, narm, "agrees" if not probs else
+                                                                     "DISAGREES"))
+    return not probs
+
+
 def selftest(workers, Q):
     hdr("SELFTEST (synthetic units; no run read)")
-    ok = True
+    ok = pairing_check()
     for li, law in enumerate(LAWS):
         sets = {}
-        for M, U in ((15, 288), (12, 180)):
+        for M, U in ((15, 288), (12, 180), (48, SELFTEST_N48_UNITS)):
             rng = np.random.default_rng(np.random.SeedSequence(list(SEED) + [3, li, M]))
             g1, g2, _m2 = moments(draws(rng, law, (U, M)))
             sets[(1, 0, M)] = {"g1": g1, "g2": g2, "n": [M] * U, "excl": 0, "units": U,
@@ -322,6 +437,8 @@ def main():
         "power max {}; alpha {} (Bonferroni over sets)".format(SEED[0], SEED[1], R_REF, Q_DRAWS, N_MIN, EXCL_MAX,
                                                               POWER_MAX, ALPHA))
     say("  laws {} (dtref_analysis.noise)".format(",".join(LAWS)))
+    say("  paired units (EXTENSION (2)): rows {} with both of {}; OVERALL = worst set of either kind".format(
+        ",".join(PAIRED_ROWS), ",".join(PAIR_DIFFS)))
     for f in a.dtref:
         say("  dtref    {}".format(f))
     for f in a.gate:
@@ -330,7 +447,7 @@ def main():
         say("  rerun    {}".format(f))
     for f in a.py_detcheck:
         say("  py-detcheck {}".format(f))
-    Q = dict((n, q975(n)) for n in range(N_MIN, 16))
+    Q = dict((n, q975(n)) for n in range(N_MIN, n_max(rows, a.selftest) + 1))
     say("  q(n) = 97.5th pct of |g1| under t3: " + ", ".join("n {} {:.4f}".format(n, Q[n]) for n in sorted(Q)))
     if a.selftest:
         return selftest(a.workers, Q)

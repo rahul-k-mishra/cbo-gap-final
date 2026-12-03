@@ -319,6 +319,10 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
         at the finer step. THE SAME SYMBOL AS A2's Delta = -1 - gamma-hat,
         a different quantity with a different sign meaning. The paper
         cannot use Delta for both.
+        DECIDED 2026-12-03 (Rahul): Delta names the DTREF difference; the
+        deficit (A2, A3's delta, A4) is renamed in the editing pass (N46,
+        DELTA NAMING DECIDED, which also lists the lowercase deltas and
+        Delta t).
     B4  EX(r) = S(r) - mean S over the four baseline r (DTREF ANALYSIS 2
         DESIGN; dtref_analysis2.py); positive = flatter than baseline.
     B5  ONSET-R crossing (rerunlib.crossing): r_delta is where gamma -
@@ -8538,6 +8542,90 @@ instruction of 2026-10-15.
   --selftest and NF 12000 fixture runs; dtref_shape extension needed
   before the real run; R entries carry dated status lines; R8 SIGN ITEM
   and R2 LABEL AUDIT open. No manuscript text. OPEN.
+  [Superseded by the STATUS after DELTA NAMING DECIDED below.]
+  RAHUL'S INSTRUCTIONS (2026-12-03, after the commit above): extend
+  dtref_shape for n 48 and paired differences; measure the pooled c3
+  line's rate (n 12, groups of 3, normal and t3) rather than leave it as
+  description; decide the Delta collision (below).
+  DTREF SHAPE EXTENSION (written by Claude 2026-12-03; scripts/
+  dtref_shape.py, sha256 2badac84...5da5c4; docstring EXTENSION FOR
+  DTREF-2). Fixed before any DTREF-2 shard exists.
+  - n range: q(n) from 8 to the largest design M of the --rows. DTREF-1's
+    rows give 8 to 15 as before (the eight values are seeded per n and
+    reproduce logs/dtref-shape-20261202-2.log line 34 exactly, checked);
+    DTREF-2's give 8 to 48.
+  - Paired units: for each computation of a row read by paired_gaps
+    (ONSET; SIGMA, ANISO) with both diffusions, P_r = D_r(aniso) -
+    D_r(iso) per kept realization, per level; their own sets, own
+    reference and envelope; m (Bonferroni) counts both kinds. The two arms
+    share realizations because slope_task keeps or drops a realization
+    for all diffusions together. target_contrast_paired (c2) is not
+    paired in this sense: its two cells differ in tau_0 and so in boot
+    key, and D2 is its correct shape.
+  - OVERALL = the worst set of either kind. Decided by Claude, with the
+    reason in the docstring: one outcome governs one fixture table, and
+    the worst set is the conservative reading. A separate outcome for the
+    PAIR shapes alone would need a second law choice that no registered
+    rule provides. dtref_analysis2.py's F2 reads one OVERALL line, so it
+    is unchanged. Rahul may overrule this before the real run.
+  - Rerunning the new version on DTREF-1's folders would add ONSET paired
+    sets; DTREF-1's record stays the committed 2026-12-02 log.
+  - Pre-run checks (Claude, scratch, no result): Python 3.8 grammar;
+    pairing check on a synthetic slope table (paired unit equals aniso
+    minus iso exactly; none for a row outside PAIRED_ROWS or a
+    one-diffusion cell); --selftest exit 0: normal and t3 SYMMETRIC at n
+    12, 15 and 48, lognormal 0.75 LOGNORMAL STAYS at all three.
+  POOLED c3 RATE (Rahul's decision 2026-12-03: measure it). The PAIRED
+  SHAPE CORRECTION's pooled bullet ("not used (paired shape; null rate
+  not measured)") stands until the run below is committed, then is
+  replaced by its reading. scripts/dtref_c3pool.py (sha256
+  855454fd...ef9a83; written by Claude 2026-12-03; writes nothing):
+  shape POOL3, the mean of k 3 independent single cells at n 12 (rebuilt
+  from GRID ONSET and checked), each with its own index matrix; rows
+  BOUNDARY (normal, t3), NO EFFECT and PLANTED (normal, s 0.005 and
+  0.02), DTREF-1's null-row definitions; NF 12000; seed kind 106 (unused
+  elsewhere, grep). r(SHIFTED) = the largest SHIFTED rate over BOUNDARY
+  and NO EFFECT; dtref_analysis's RULE unchanged. The script finds every
+  pooled c3 STABLE or SHIFTED line in the committed DTREF-1 log (it finds
+  one, line 1875, SHIFTED) and prints its reading under POOL3. Pre-run
+  checks (scratch): --selftest exit 0 (s 0 cases give STABLE at m 0 and
+  delta/2, SHIFTED at +-2 delta; fixture at NF 12 runs); the reader on
+  the real committed log with two invented statuses prints line 1875
+  and reads it "SHIFTED (null rate r)" or "not used (...)" accordingly.
+  The first selftest draft tested m = delta exactly and failed: the mean
+  of 12 copies of 0.01 rounds to 0.00999..., inside the margin. That was
+  a defect of the test, not of the fixture, and the case was replaced.
+  DELTA NAMING DECIDED (Rahul, 2026-12-03; R8 SIGN ITEM B3). The DTREF
+  difference s(l) - s(0) keeps the name Delta, being the newer and more
+  used quantity; the round-1 deficit -1 - gamma-hat (tex 66, 540 to 545)
+  is renamed in the editing pass. Applied consistently in the pass, not
+  argued about during it.
+  Claude's view, asked for: I agree, and do not think the other way round
+  is better. The deficit's only advantage is that round 1 used it; the
+  new paper is a new submission, and the response letter can state the
+  rename once. Three things the decision must cover, found while checking:
+  - Lowercase delta is used three more ways: round 1's per-target deficit
+    delta = -1 - gamma-hat and its threshold delta = -0.15 (tex 477 to
+    481, tau_crit); DTREF's margin "delta 0.01" (dtref_analysis.DELTA);
+    ONSET-R's crossing level delta (rerunlib.crossing, r_delta). The
+    rename covers tex 477's delta with the deficit; the editing pass then
+    gives DTREF's margin and ONSET-R's crossing level distinct symbols
+    if both appear in the paper.
+  - The paper writes the time step as Delta t (tex 290). A DTREF section
+    written with a bare Delta next to Delta t is easy to misread. My
+    suggestion, Rahul's to take or leave: write the DTREF difference with
+    its level, Delta_1 and Delta_2 (or Delta_l), never bare.
+  - With the R8 A1 fix (E_J ~ C J^gamma, benchmark gamma = -1), the
+    deficit is -(gamma-hat + 1). The editing pass may find it needs no
+    symbol at all: regressing on gamma-hat itself, as tex 392 already
+    does, would also remove the opposite sign conventions of A4 and A5.
+    That is an option for the pass, not a decision.
+  STATUS (2026-12-03): dtref_shape extended, dtref_c3pool.py written,
+  both with pre-run checks passing; runs pending (Rahul): dtref2
+  --selftest, dtref2 NF 12000 fixture, dtref_shape --selftest,
+  dtref_c3pool at NF 12000. Delta naming decided. OVERALL-worst rule for
+  paired sets recorded as Claude's, open to Rahul. R8 SIGN ITEM and R2
+  LABEL AUDIT open. No manuscript text. OPEN.
 
 ## Checked and found sound
 
