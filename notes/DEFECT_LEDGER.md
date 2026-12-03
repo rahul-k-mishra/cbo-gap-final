@@ -86,6 +86,25 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
   (6). Verified false: E(t e1) - E(0) = (4/sqrt d)|t| + O(t^2) against C1 t^2.
   Route: existence via GHV Theorem 2.3 (A(0,0,0), rho_0 in P_4), then A1-A2
   for Ackley with constants; see section "Ackley" below. OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided: the conceptual claim (tex 40, 547, 698) is withdrawn on the
+    N1 ground alone (N1, SINGLE GROUND FOR WITHDRAWAL, 2026-10-29); the
+    Ackley correction is reported separately, in the assumption audit (N1,
+    HOW THE WITHDRAWAL MUST BE WRITTEN).
+  - The route above is done: O1 CLOSED 2026-10-31 (Ackley in GHV
+    A(0,0,0)); O2 CLOSED 2026-11-03; O3 and O4 WORKED OUT 2026-11-03; O6
+    CLOSED 2026-10-31; O8 CORRECTED 2026-10-29.
+  - Drafted, not applied: Table 1 and the paragraph after it (O7, TABLE 1,
+    PROPOSED TEXT, 2026-11-03). O7 is OPEN until applied with the rule 8
+    diff.
+  - Deliberately not run: the referee's alternative, a demonstration on
+    objectives satisfying (6), (7), (27) (N1, N45: it would demonstrate an
+    ill-posed claim).
+  - Replacement claim, body only: "fitted slopes shown flatter than -1",
+    counted by K2 (N46, RESULT 4 COUNT RUN, WORDING DECIDED, 2026-12-03);
+    Ackley arms count now, Sphere and Rastrigin after O7.
+  - Manuscript: nothing applied. OPEN (text).
 - R2 (ref, P). r_aniso = sigma^2/(2 lambda) used as a boundary with no cited
   theorem. Source: Fornasier-Klock-Riedl 2022 (EvoApplications,
   DOI 10.1007/978-3-031-02462-7_46), Theorem 2, condition 2 lambda > sigma^2;
@@ -133,21 +152,103 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
     redone against Assumption 3.5 (l-infinity balls B^inf_{R0}), with
     constants. Not checked here.
   Still OPEN (manuscript text; O2 constants).
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided: isotropic r = 1 is 2 lambda > d sigma^2 of FKR Theorem 3.7;
+    anisotropic r = 1 is 2 lambda > sigma^2 of Theorem 3.6 of Riedl's
+    dissertation (UPDATE above, 2026-10-30); the conference paper's Theorem
+    2 is cited as origin only. Neither owns the J^-1 exponent (N1).
+  - Stale above: "nu in (0, 1/2]" (corrected by the UPDATE) and "O2
+    constants" in "Still OPEN" (O2 CLOSED 2026-11-03; Ackley's l-infinity
+    A2 proved with nu = 1, O7 second part).
+  - Drafted, not applied: each boundary named with its own theorem in the
+    proposed Table 1 paragraph (O7) and in the proposed onset passage (N45,
+    PROPOSED ONSET PASSAGE WITH N43's LIMITATION). Not drafted: the Section
+    1.2 sentence the referee quoted (tex 82).
+  - OPEN: the LABEL AUDIT below, and the text.
+  LABEL AUDIT (opened 2026-12-03, Rahul's instruction; OPEN; to be worked
+  while the DTREF-2 shards run, not left to the editing pass).
+  - What has never been checked: the "admissible", "non-admissible",
+    "in-condition" and "out-of-condition" labels in Sections 7.10 to 7.15,
+    Tables 7, 9 and 10 and Figs 4 and 5, against the settled theorems.
+    Nothing records that omission as deliberate.
+  - The rule they must meet (N1; CLAUDE.md rule 10): r < 1 is the
+    hypothesis region of FKR Theorem 3.7 (isotropic) and of dissertation
+    Theorem 3.6 (anisotropic). Those theorems own no J exponent. GHV
+    Theorem 2.6, which owns the exponent, has no parameter condition. So a
+    cell with r < 1 may be called inside the condition of the named theorem;
+    it may never be called admissible for the exponent.
+  - Where (round-1 source, manuscript/sn-article.tex; floats mapped through
+    sn-article.aux): 7.10 = sec:sigma (tex 485) to 7.15 = sec:onset (tex
+    597); Table 7 = tab:map (tex 507); Table 9 = tab:onset (tex 601); Table
+    10 = tab:severity (tex 636); Fig 4 = fig:map (tex 676); Fig 5 =
+    fig:severity (tex 682). A case-insensitive grep for admissib,
+    non-admissible, in-condition, out-of-condition hits tex 38, 40, 495,
+    508 (Table 7 caption: "The first column is admissible"), 547, 549, 634,
+    648, 652, 685 (Fig 5 caption: "the non-admissible contrast S(1,3)"),
+    694, 698 and 707. Each is to be read in context; the grep is a list of
+    places, not a finding at each.
+  - The analysis side: scripts/rerun_tally.py lines 31 to 33, 168 and 287
+    label r < 1 "admissible" (logs/rerun-tally-20261025-0622.log line 269,
+    "C2 rate verdict ... per row, diffusion and region (r<1 admissible, r=1
+    boundary, r>1 outside)"; this ledger, N39 tally). The split by r is
+    sound; the word is not. No sentence copies that label from the log.
 - R3 (ref, R). Section 7.13: beta solved per realization on its own reference
   ensemble (exactcal.py one_realisation). Fixed-beta rerun of EXP-CAL needed:
   144 cells, 2160 realizations, 3.7 h on the Win7 machine. OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Superseded design above (exactcal rerun on the Win7 machine). Decided:
+    one beta per cell, calibrated on an independent sample (N17,
+    2026-10-10; calprec2, N27 for CONC, TAU8, SIGMA, ANISO). The
+    random-beta and probe runs go to the supplement as superseded
+    protocols (N17, N40 C1).
+  - Carried out: CONC ran on calprec2 betas (N39, N44): K-1, K-2 in the
+    abstract (N46, CLAIM LIST DECIDED). DTREF-1: both STABLE at L1 and L2.
+  - Disclosed, deliberately: the calibration miss at tau_0 0.01 (K-5,
+    N40), and the CONC betas calprec2 could not make adequate (K-7).
+  - Text not drafted. OPEN (text).
 - R4 (ref, T + R). Section 7.14 confounding; reorganize and let the R3 rerun
   speak. OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided (N45, perjcal C2, 2026-10-30; N36 CLOSED): the per-J-beta
+    experiment is not run; tex 591 to 595, tex 703 and the abstract clause
+    at 36 are removed; the finite-J deviation is stated as a property of
+    the fixed-beta estimand, before the claim, with the CONC audit numbers
+    (26 of 30, logs/rerun-analysis21-20261030-1446.log line 4215). What
+    survives under a fixed beta is K-1; whether the tau_0 0.01 departure
+    persists at larger J is C5's (K-12, body).
+  - Carried out: the CONC audit and C5. Prose not drafted. OPEN (text).
 - R5 (ref, R). Section 7.5 operating level rests on 4000-point probe
   calibration (ESS 40 at tau_0 = 0.01). Fixed-beta rerun of EXP-TAU8 (144
   cells, 2160 realizations, 4.3 h) and, if the 54-cell claim is kept,
   EXP-SYNTH + EXP-NAMED (108 cells, 1296 realizations, 2.6 h). OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided: TAU8 recalibrated (N27) and rerun; SYNTH and NAMED to the
+    supplement, tau_0 labelled nominal (N45, SYNTH and NAMED, 2026-10-30),
+    so the operating-level claim covers TAU8's six objectives at three d.
+    TAU8 is in the abstract (K-3), so DTREF reopened for it (DTREF-2).
+  - The text above ("if the 54-cell claim is kept") is superseded: the
+    claim is not kept in the main text. N10 still reads only its original
+    line; the supplement must keep the two "54 cells" apart.
+  - Carried out at dt 0.01; DTREF-2 approved, not loaded. No wording of
+    the operating-level claim drafted. OPEN.
 - R6 (ref, A for 7.3, R elsewhere). Table 3 bootstraps 12 hand-picked
   objective-law units. Realization-level intervals are computable for 7.3
   from exactcal_real.csv only; every other headline count lacks
   per-realization data (ARC2). Note: exactcal_real.csv rows 1-2 (Ackley,
   d=2, centred, tau_0=0.5) have per-realization slopes -1.22556 and
   -0.657876; row 1 has E_10 = 0.0568 against E_20 = 0.0019. OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided (notes/ANALYSIS_CRITERIA.md items 3 and 6): every interval
+    resamples realizations within cells; pooled values are unweighted
+    means over the fixed test set with between-unit SD and I-squared; no
+    inference beyond the test set.
+  - Carried out in rerun_analysis. Text not drafted (Table 3 caption,
+    Sections 6 and 7.3, Appendix A). OPEN (text).
 - R7 (ref, T). "moved the statistic by 0.300" as a measured effect; the two
   runs are not seed-paired (mechanism.py counter from 20260821; exactcal.py
   formula from 20260822). Reword, or pair inside the new design. OPEN.
@@ -157,9 +258,93 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
   text is rewritten and verified by a rendered diff.
   2026-10-25: the seed-paired arm was not implemented (N40). The second
   half of the disposition does not hold as written.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided (N40, C1, 2026-10-30): the comparison is dropped and the
+    "moved the statistic by 0.300" sentences are removed. The disposition
+    of 2026-10-10 rested on a paired arm that was never implemented (N40:
+    CONC and PROBEARM seed keys differ in field 3). PROBEARM goes to the
+    supplement as the record of the probe protocol. In the abstract as
+    part of K-15.
+  - Not applied (a deletion; nothing to draft). OPEN (text).
 - R8 (ref, T). sn-article.tex line 348 writes E_J ~ C J^{-gamma} with
   gamma-hat ~ -1 as the fitted slope. Write E_J ~ C J^{gamma}; recheck every
   sign-bearing definition. OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - No entry has decided anything since 2026-10-08. OPEN. The SIGN ITEM
+    below lists what the editing pass must check.
+  SIGN ITEM (opened 2026-12-03, Rahul's instruction: "a one-line notation
+  fix is not enough"; OPEN; to be worked while the DTREF-2 shards run).
+  The project's failure list includes a severity defined one way in the
+  text and reported the other way. Every definition below carries a sign
+  or a direction. For each, the editing pass writes the definition once,
+  states which sign means "flatter", and checks every number quoted under
+  it against the log line it came from.
+  A. ROUND-1 TEXT (manuscript/sn-article.tex):
+    A1  tex 348: E_J ~ C J^{-gamma}, with gamma-hat the fitted slope
+        (about -1). The referee's point. Proposed fix: E_J ~ C J^{gamma},
+        benchmark gamma = -1.
+    A2  tex 66: Delta = -1 - gamma-hat (rate-consistency deficit). A slope
+        flatter than -1 gives a NEGATIVE Delta.
+    A3  tex 477: delta = -1 - gamma-hat at each target; flatter gives
+        negative delta; failure threshold delta = -0.15; tau_crit (tex
+        475 to 481) is located from it.
+    A4  tex 540 to 545: Delta = a + b_1 g(tau_0) + b_2 h(r) + b_3 g h, the
+        same deficit as A2, so a positive b means a STEEPER slope.
+    A5  tex 392: gamma-hat = a + b_d log2 d + b_tau log10(1/tau_0) +
+        b_dtau ..., on the slope itself, so a positive b means FLATTER.
+        A4 and A5 have opposite sign conventions in one paper.
+    A6  tex 366, Table 3: "change 2 -> 40" (d 40 minus d 2).
+    A7  tex 487 (7.10): the coefficient of gamma-hat on r.
+    A8  tex 497 and 650, Fig 5 right (tex 685): anisotropic-minus-
+        isotropic gap.
+    A9  tex 632, 637 (Table 10), 685 (Fig 5): S(r_1, r_2) = gamma-hat(r_2)
+        - gamma-hat(r_1); positive when the slope flattens toward zero
+        (tex 634).
+    A10 tex 673 (Fig 3 left): -gamma-hat plotted as a magnitude.
+    A11 tex 356 and 690: |gamma-hat| = c d^-0.57 (withdrawn result).
+    A12 tex 416: "the adaptive arm is flatter than the fixed arm".
+    A13 tex 446: gamma-hat(J_inf) = gamma_inf + a / J_inf.
+  B. DEFINED SINCE 2026-10-08 (in the scripts and this ledger):
+    B1  S-slope: mean per-realization slope of log E_J on log J
+        (rerun_analysis items 0 to 3), about -1; "flatter" = greater
+        than -1.
+    B2  Severity S(1,3) and S(0.75,3) = S(r 3) - S(r 1) (rerun_analysis
+        onset_block; dtref_analysis severity_block), positive = flatter
+        at r 3, as A9. Its trend per doubling of d is an OLS coefficient
+        on log2 d (K-8).
+    B3  DTREF Delta = s_r(L) - s_r(L0), the finer step minus dt 0.01
+        (dtref_analysis docstring; DTREF-2 the same); positive = flatter
+        at the finer step. THE SAME SYMBOL AS A2's Delta = -1 - gamma-hat,
+        a different quantity with a different sign meaning. The paper
+        cannot use Delta for both.
+    B4  EX(r) = S(r) - mean S over the four baseline r (DTREF ANALYSIS 2
+        DESIGN; dtref_analysis2.py); positive = flatter than baseline.
+    B5  ONSET-R crossing (rerunlib.crossing): r_delta is where gamma -
+        baseline stays >= delta (flattening by delta).
+    B6  "Flatter than -1" (r4count K2, the Result 4 claim): the one-sided
+        95% t LOWER bound of the mean slope above -1. C5's R1b is the
+        same direction ("PERSISTS").
+    B7  "Upper bound <= -1" (rerun_analysis rate verdict; C5's R1c): the
+        one-sided 95% upper bound at or below -1, i.e. at least as steep
+        as -1. Opposite direction to B6.
+    B8  Contrasts c1 (d high - d low), c2 (tight target - loose), c3
+        (anisotropic - isotropic), c4 (law mix-0.1 - centred): positive =
+        the first named is flatter. CON(t1, t2) = change(t1) - change(t2);
+        round 1's CON(t2, t1) is its negative (rerun_analysis orient
+        note). TMM = change(0.01) - mean of the other two changes.
+    B9  REGF b_d, b_tau, b_dtau (on the slope, as A5) and SIGMA's A2
+        coefficient of slope on r: positive = flatter as the regressor
+        grows.
+    B10 C5 D-win = s(W-hi) - s(W-arch), paired; NEGATIVE = the J 5000 to
+        400000 slope is steeper. D-ref = S(W-arch, 4000000) - S(W-arch,
+        50000).
+    B11 CONC finite-J audit: ratio(J) = ESS_0(J) / J / tau_0, difference
+        d 40 - d 2 (N45, C2): positive = higher ratio at d 40.
+    B12 refratio: achieved over target reference fraction (N40, K-6).
+  The editing pass reports, for each of A1 to A13 and B1 to B12, the
+  definition as written, its sign meaning, and the log lines checked.
 - R9 (ref, T + A/R). "upper end of a bootstrap 95% interval" is the 97.5th
   percentile in code (regimemap, rmapj, perjcal, partm, reboot: [2.5, 97.5];
   visibility, regime: 97.5). State 97.5%, or recompute at 95% where
@@ -167,8 +352,25 @@ PDF diff, run folder, log). Nobody closes an item by asserting it is done.
   verdict counts cannot be recomputed (ARC2). OPEN.
   2026-10-15: the interval level each logged quantity carries is
   tabulated in N34, from the round-1 logs.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided (notes/ANALYSIS_CRITERIA.md item 1): every interval two-sided
+    95%; a one-sided bound is the 95th percentile and is labelled
+    "one-sided 95%"; the archive's 97.5th-percentile "95% upper bound" is
+    not inherited. r4count's and C5's t bounds follow the same labelling.
+  - Carried out in rerun_analysis. Not drafted: the text, and the
+    supplement's disclosure of the archived 97.5th-percentile and
+    400-resample intervals (N8, N34). OPEN (text).
 - R10 (ref, T, last). Shorten and reorganize. Deferred until the science is
   settled. OPEN.
+  STATUS 2026-12-03 (Rahul's instruction: a dated pointer to the deciding
+  entries; read it before the text above, which predates it).
+  - Decided: REVISION_PLAN (2026-10-09; Q1 to Q3 plus the audit,
+    supplement intact); placement of GEOM, SYNTH and NAMED, ADAPT,
+    HORIZON and perjcal (N45, 2026-10-30 and 2026-10-31); the abstract
+    claim list (N46, CLAIM LIST DECIDED, 2026-12-03; "everything else in
+    the body or the supplement, nothing dropped for space").
+  - Written last, by design. Nothing drafted. OPEN.
 
 ## Self-identified in round 1 (already in the manuscript)
 
@@ -8231,6 +8433,111 @@ instruction of 2026-10-15.
   definition proposed (not loaded); analysis design proposed; c3 paired
   shape finding open. Awaiting Rahul's approval of the definition, the
   design and the c3 proposal. No manuscript text. OPEN.
+  [Superseded by the STATUS after DTREF-2 APPROVED below.]
+  DTREF-2 APPROVED (Rahul, 2026-12-03): (1) notes/queues/dtref2.json as
+  proposed; (2) DTREF ANALYSIS 2 DESIGN as proposed; (3) the c3 proposal,
+  recorded explicitly as its own entry (PAIRED SHAPE CORRECTION, next),
+  not folded into the design. Loading still waits for dtref_analysis2.py,
+  its --selftest and its NF 12000 fixture, all committed, and the queue
+  state DONE.
+  PAIRED SHAPE CORRECTION (Rahul's decision, 2026-12-03; found by Claude
+  while designing DTREF-2). This is a CORRECTION TO RESULTS RECORDED ON
+  2026-12-02 (DTREF READING DECIDED; logs/dtref-analysis-real-20261202-
+  2.log), not a change of rule: the criterion, the RULE and every measured
+  null rate are unchanged. What was wrong is the fixture shape DTREF-1's
+  verdicts on ONSET's c3 anisotropic-minus-isotropic gaps were read
+  against.
+  - The defect. rerun_analysis resamples both arms of a cell with one
+    index matrix (Ctx.S: the cell's boot key), so the resampled c3 gap is
+    the mean of n per-realization differences, a single sample of n = 12.
+    Its null shape is C1 on the law of those differences. DTREF-1's
+    fixture modelled it as D2, two independent cells, and its verdicts
+    read family unit's r (STABLE 0.0398, SHIFTED 0.0438).
+  - STABLE. Under the correct shape the rate is C1's: 0.0511 (STABLE,
+    family cell, normal and t3 rows of logs/dtref-analysis-null-nf12000-
+    20261128.log; set by C1 n 12 t3), above 0.05, so NOT USED. DTREF-1's
+    unit c3 STABLE lines, 14 of them (9 at L1, 5 at L2; log lines 1786,
+    1808, 1810, 1832, 1834, 1838, 1856, 1858, 1860, 3494, 3496, 3520,
+    3542, 3544), read "not used (paired shape)" wherever they are quoted.
+  - SHIFTED. Under either shape SHIFTED stands: C1's rate 0.0472 and
+    D2's 0.0438 are both in the "used, with the rate printed" band. The 6
+    unit c3 SHIFTED lines (log lines 1789, 1797, 1805, 1813, 1873, 3559;
+    all Rastrigin) stand; quoted with the paired shape's rate, 0.0472.
+  - No abstract claim rests on any of these lines. K-8 is the severity
+    trend, a contrast of different cells (D2, correct); K-14 names K-1,
+    K-2 and K-8 isotropic.
+  - FOUND WHILE RECORDING THIS (Claude; OPEN, Rahul's to decide): one
+    POOLED c3 line, L1 d 80 r 2.0, mean of 3 units, -0.02789 [-0.04310,
+    -0.01271] SHIFTED (null rate 0.0377) (log line 1875), was read against
+    D2 pooled k 3. Its correct shape is the mean of 3 independent paired
+    single cells at n 12, which DTREF-1's fixture never ran, so no
+    measured rate exists for it. Under the N40 commitment (a criterion
+    whose null rate is not known is description only), it reads "not used
+    (paired shape; null rate not measured)" until that shape is measured.
+    Measuring it is one fixture row block (BOUNDARY and NO EFFECT, normal
+    and t3, n 12, k 3). No abstract claim rests on it.
+  - DTREF-2 uses the paired shape (PAIR, PAIR k 4) from the start.
+  DTREF-2 PLAN TOTAL IS NOT THE EXPECTED DURATION (Rahul's instruction,
+  2026-12-03). The plan's 2801839 task-seconds (700460 s at 4 workers, 65
+  shards at the 10800 s target; logs/dtref-plan-reopen-20261203.log) is a
+  lower bound under perfect scaling, as the plan says. DTREF-1's shards
+  ran 13258 to 15041 s each against the same 10800 s target (each shard's
+  kernel log, final "elapsed"; recorded above under DTREF-2 PLAN). Rahul's
+  reading: the planning figure understates by roughly a third, and at 65
+  shards the per-shard figure, not the plan total, is what sets the wall
+  clock. Nobody reads 2801839 task-seconds as the expected duration. No
+  wall time is projected here (rule 2).
+  dtref_analysis2.py WRITTEN (Claude, 2026-12-03; scripts/dtref_analysis2.py,
+  sha256 3e57b2a3...b9fe; not yet run by Rahul). Implements DTREF ANALYSIS
+  2 DESIGN as approved; imports dtref_analysis.py, rerun_analysis.py and
+  r4count.py unchanged. Two things fixed in the code beyond the design
+  text, both checks, neither a criterion: A1 requires the plan to rebuild
+  exactly 67104 DTREF tasks (logs/dtref-plan-reopen-20261203.log line 50);
+  K2's L0 block must reproduce logs/r4count-20261203.log line for line
+  (sha256 pinned) whenever no baseline realization is dropped, else exit
+  3. The fixture law for the real run is F1 to F7 (docstring): the
+  outcome is read from a committed dtref_shape log over exactly the
+  DTREF-2 folders, and the rates from the committed NF 12000 log of this
+  same file (its own hash must match). The fixture has 132 rows at NF
+  12000 over the three laws (93 if lognormal is dropped).
+  PRE-RUN CHECKS (Claude, laptop, scratch output, nothing committed; no
+  number from them is a result):
+  - Structure: 35 shapes; every contrast, REGF, A2 and EX weight vector
+    sums to 0 (to 6e-15); n 12, 15, 48 and k 6, 4 rebuilt from
+    rerunlib.GRID and equal to the design; parses under Python 3.8
+    grammar.
+  - --null-only --nf 12 (4 workers): exit 0, 132 rows, RULE printed.
+  - Real-run reader on that scratch log with a synthetic shape log (git
+    check stubbed, NF constant set to 12): SYMMETRIC keeps 93 of 132,
+    LOGNORMAL STAYS and SKEWED BEYOND keep 132 (SKEWED BEYOND forces
+    STABLE not used), F1 to F7 PASS in each; a shape log over other
+    folders stops at F2; a numpy difference stops at F3; a raised STABLE
+    rate stops at F5. A changed "no verdict" rate in a non-setter row is
+    not caught by F2 to F7 (no status reads it); F1 (committed,
+    unmodified) is the guard for that, as in DTREF-1.
+  - --selftest --nf 12 on the real plan (all DTREF-2 trajectories,
+    synthetic E): exit 0, wall 517 s, main-process peak RSS 478.6 MB. At
+    mu 0 every cell arm, contrast, pooled figure and EX line fires STABLE
+    in all four rows; at mu 0.02 every cell arm fires SHIFTED and every
+    contrast, pooled, REGF, A2 and EX line STABLE (shown "not used" only
+    because the NF 12 rates are noise). The ONSET-R crossing, K2 and
+    TAU8 operating-level blocks print at L0, L1 and L2. The L0
+    reproduction of r4count's log is not exercised by --selftest
+    (synthetic data); it runs on the real data.
+  BLOCKER FOUND (Claude, 2026-12-03; OPEN, before any real run):
+  scripts/dtref_shape.py computes q(n) only for n 8 to 15 (line 333), so
+  over the DTREF-2 folders it would fail at ONSET-R's n 48, and F2 can
+  then never pass. The extension needed is the n range (q975 is seeded
+  per n, so DTREF-1's values do not change); a second question is
+  Rahul's: the paired c3 statistic's law is that of per-realization
+  DIFFERENCES of Deltas, which dtref_shape does not measure (its units
+  are single arms). Neither changes dtref_analysis2.py.
+  STATUS (2026-12-03, DTREF-2 APPROVED): definition and design approved;
+  paired-shape correction recorded (pooled c3 line pending Rahul);
+  dtref_analysis2.py written, pre-run checks pass; next, Rahul's
+  --selftest and NF 12000 fixture runs; dtref_shape extension needed
+  before the real run; R entries carry dated status lines; R8 SIGN ITEM
+  and R2 LABEL AUDIT open. No manuscript text. OPEN.
 
 ## Checked and found sound
 
