@@ -1,0 +1,215 @@
+====================================================================================================
+CBO-GAP r4count -- the Result 4 replacement count (ONSET-R phase 1; description + K2; writes nothing)
+====================================================================================================
+  r4count sha256 d4662e989cfd8d38b5ba027df0c2c70995f1e22840e02fede2379250fe1cb3aa
+  c5_analysis sha256 55e7e517a6740042b012ab5cefb7ef12c728a315ab6dca57131481bb05117ce9  (tq only)
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  row ONSET-R  baseline r 0.3, 0.35, 0.42, 0.5  window W-full  R_NULL 4000  null seed: boot key + (4101, diffusion index)
+  K2: L = S - t(0.95, n-1) se > -1; H classes tail <= 0.001 / > 0.05
+  plan runs/rerun-plan-20261028-212945
+  analysis runs/rerun-analysis-20261030-144722
+  log logs/rerun-analysis21-20261030-1446.log
+  run  runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727
+  run  runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727
+  run  runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728
+  run  runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727
+  run  runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728
+  run  runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727
+  run  runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227
+  run  runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149
+  run  runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227
+  run  runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727
+
+G0  pins
+  G0 PASS  analysis manifest, log, four script hashes, plan and ten ONSET-R folders as the log names them
+
+G1  plan and run folders
+  read runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727  complete realizations 2449
+  read runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727  complete realizations 2449
+  read runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728  complete realizations 2448
+  read runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727  complete realizations 2448
+  read runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728  complete realizations 2448
+  read runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727  complete realizations 2448
+  read runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227  complete realizations 2448
+  read runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149  complete realizations 2448
+  read runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227  complete realizations 2447
+  read runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727  complete realizations 2447
+  G1 PASS  plan sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea; 60 baseline cells, 48 realizations of each arm present
+
+G2  recomputed arms against analysis_cells.csv (exact)
+  G2 PASS  120 arms: S-slope, lo95, hi95, one-sided upper bound, M and verdict equal the committed values
+
+G3  adequacy tags
+  baseline cells per tag: beta_prod 44  beta_adq 16  (per r: 11 and 4 of 15)
+  the log's ONSET-R split: beta_prod 11  beta_adq (C1 found no sufficient level) 4
+  beta_adq betas: ackley d 10, ackley d 20, ackley d 80, rastrigin d 80
+  G3 PASS
+
+  t(0.95, 47) = 1.677927  (c5_analysis.tqc)
+
+----------------------------------------------------------------------------------------------------
+PER ARM  (W-full, J 10 to 5000; K2 = one-sided 95% t lower bound above -1; f = N0 null rate)
+----------------------------------------------------------------------------------------------------
+  objective    d diffusion    r     tag         n        S        L K2            f       p5 K1  
+  ackley       5 isotropic    0.3   beta_prod  48  -1.0327  -1.0695 lb<=-1   0.0375  -1.0673 no  
+  ackley       5 isotropic    0.35  beta_prod  48  -1.0399  -1.0752 lb<=-1   0.0545  -1.0740 yes 
+  ackley       5 isotropic    0.42  beta_prod  48  -1.0435  -1.0791 lb<=-1   0.0432  -1.0777 yes 
+  ackley       5 isotropic    0.5   beta_prod  48  -1.0682  -1.1007 lb<=-1   0.0607  -1.1009 yes 
+  ackley       5 anisotropic  0.3   beta_prod  48  -1.0329  -1.0685 lb<=-1   0.0475  -1.0668 no  
+  ackley       5 anisotropic  0.35  beta_prod  48  -1.0406  -1.0791 lb<=-1   0.0480  -1.0781 yes 
+  ackley       5 anisotropic  0.42  beta_prod  48  -1.0631  -1.0963 lb<=-1   0.0465  -1.0949 yes 
+  ackley       5 anisotropic  0.5   beta_prod  48  -1.0316  -1.0671 lb<=-1   0.0520  -1.0666 no  
+  ackley      10 isotropic    0.3   beta_adq   48  -1.0040  -1.0261 lb<=-1   0.0575  -1.0262 no  
+  ackley      10 isotropic    0.35  beta_adq   48  -1.0027  -1.0244 lb<=-1   0.0540  -1.0243 no  
+  ackley      10 isotropic    0.42  beta_adq   48  -0.9957  -1.0211 lb<=-1   0.0432  -1.0205 no  
+  ackley      10 isotropic    0.5   beta_adq   48  -0.9870  -1.0066 lb<=-1   0.0440  -1.0057 no  
+  ackley      10 anisotropic  0.3   beta_adq   48  -0.9877  -1.0064 lb<=-1   0.0508  -1.0059 no  
+  ackley      10 anisotropic  0.35  beta_adq   48  -0.9906  -1.0089 lb<=-1   0.0440  -1.0080 no  
+  ackley      10 anisotropic  0.42  beta_adq   48  -0.9664  -0.9893 FLATTER  0.0617  -0.9885 no  
+  ackley      10 anisotropic  0.5   beta_adq   48  -0.9497  -0.9738 FLATTER  0.0530  -0.9738 no  
+  ackley      20 isotropic    0.3   beta_adq   48  -0.9528  -0.9737 FLATTER  0.0527  -0.9737 no  
+  ackley      20 isotropic    0.35  beta_adq   48  -0.9541  -0.9716 FLATTER  0.0670  -0.9714 no  
+  ackley      20 isotropic    0.42  beta_adq   48  -0.9522  -0.9692 FLATTER  0.0530  -0.9689 no  
+  ackley      20 isotropic    0.5   beta_adq   48  -0.9281  -0.9456 FLATTER  0.0530  -0.9450 no  
+  ackley      20 anisotropic  0.3   beta_adq   48  -0.9276  -0.9438 FLATTER  0.0445  -0.9437 no  
+  ackley      20 anisotropic  0.35  beta_adq   48  -0.9236  -0.9389 FLATTER  0.0540  -0.9387 no  
+  ackley      20 anisotropic  0.42  beta_adq   48  -0.9097  -0.9231 FLATTER  0.0553  -0.9229 no  
+  ackley      20 anisotropic  0.5   beta_adq   48  -0.8902  -0.9066 FLATTER  0.0447  -0.9061 no  
+  ackley      40 isotropic    0.3   beta_prod  48  -0.9195  -0.9315 FLATTER  0.0408  -0.9308 no  
+  ackley      40 isotropic    0.35  beta_prod  48  -0.9103  -0.9242 FLATTER  0.0450  -0.9234 no  
+  ackley      40 isotropic    0.42  beta_prod  48  -0.9166  -0.9308 FLATTER  0.0565  -0.9305 no  
+  ackley      40 isotropic    0.5   beta_prod  48  -0.9028  -0.9170 FLATTER  0.0428  -0.9167 no  
+  ackley      40 anisotropic  0.3   beta_prod  48  -0.8786  -0.8899 FLATTER  0.0435  -0.8895 no  
+  ackley      40 anisotropic  0.35  beta_prod  48  -0.8529  -0.8673 FLATTER  0.0435  -0.8664 no  
+  ackley      40 anisotropic  0.42  beta_prod  48  -0.8443  -0.8582 FLATTER  0.0500  -0.8579 no  
+  ackley      40 anisotropic  0.5   beta_prod  48  -0.8425  -0.8591 FLATTER  0.0437  -0.8582 no  
+  ackley      80 isotropic    0.3   beta_adq   48  -0.8959  -0.9078 FLATTER  0.0423  -0.9073 no  
+  ackley      80 isotropic    0.35  beta_adq   48  -0.8802  -0.8913 FLATTER  0.0467  -0.8908 no  
+  ackley      80 isotropic    0.42  beta_adq   48  -0.8874  -0.8988 FLATTER  0.0447  -0.8984 no  
+  ackley      80 isotropic    0.5   beta_adq   48  -0.8771  -0.8890 FLATTER  0.0450  -0.8883 no  
+  ackley      80 anisotropic  0.3   beta_adq   48  -0.8253  -0.8361 FLATTER  0.0415  -0.8355 no  
+  ackley      80 anisotropic  0.35  beta_adq   48  -0.8125  -0.8232 FLATTER  0.0483  -0.8227 no  
+  ackley      80 anisotropic  0.42  beta_adq   48  -0.8011  -0.8127 FLATTER  0.0498  -0.8124 no  
+  ackley      80 anisotropic  0.5   beta_adq   48  -0.7824  -0.7967 FLATTER  0.0655  -0.7964 no  
+  sphere       5 isotropic    0.3   beta_prod  48  -1.0135  -1.0521 lb<=-1   0.0490  -1.0511 no  
+  sphere       5 isotropic    0.35  beta_prod  48  -1.0457  -1.0805 lb<=-1   0.0420  -1.0781 yes 
+  sphere       5 isotropic    0.42  beta_prod  48  -1.0473  -1.0766 lb<=-1   0.0442  -1.0758 yes 
+  sphere       5 isotropic    0.5   beta_prod  48  -1.0351  -1.0721 lb<=-1   0.0568  -1.0719 yes 
+  sphere       5 anisotropic  0.3   beta_prod  48  -1.0277  -1.0625 lb<=-1   0.0648  -1.0625 no  
+  sphere       5 anisotropic  0.35  beta_prod  48  -1.0397  -1.0716 lb<=-1   0.0490  -1.0704 yes 
+  sphere       5 anisotropic  0.42  beta_prod  48  -1.0458  -1.0748 lb<=-1   0.0555  -1.0740 yes 
+  sphere       5 anisotropic  0.5   beta_prod  48  -1.0417  -1.0726 lb<=-1   0.0493  -1.0719 yes 
+  sphere      10 isotropic    0.3   beta_prod  48  -1.0241  -1.0489 lb<=-1   0.0478  -1.0482 no  
+  sphere      10 isotropic    0.35  beta_prod  48  -0.9959  -1.0196 lb<=-1   0.0512  -1.0189 no  
+  sphere      10 isotropic    0.42  beta_prod  48  -1.0252  -1.0475 lb<=-1   0.0470  -1.0469 yes 
+  sphere      10 isotropic    0.5   beta_prod  48  -0.9938  -1.0170 lb<=-1   0.0537  -1.0165 no  
+  sphere      10 anisotropic  0.3   beta_prod  48  -1.0168  -1.0371 lb<=-1   0.0510  -1.0364 no  
+  sphere      10 anisotropic  0.35  beta_prod  48  -0.9835  -1.0086 lb<=-1   0.0478  -1.0087 no  
+  sphere      10 anisotropic  0.42  beta_prod  48  -0.9945  -1.0124 lb<=-1   0.0583  -1.0119 no  
+  sphere      10 anisotropic  0.5   beta_prod  48  -0.9764  -1.0006 lb<=-1   0.0470  -0.9999 no  
+  sphere      20 isotropic    0.3   beta_prod  48  -1.0092  -1.0312 lb<=-1   0.0470  -1.0305 no  
+  sphere      20 isotropic    0.35  beta_prod  48  -0.9649  -0.9788 FLATTER  0.0540  -0.9788 no  
+  sphere      20 isotropic    0.42  beta_prod  48  -0.9856  -1.0047 lb<=-1   0.0470  -1.0042 no  
+  sphere      20 isotropic    0.5   beta_prod  48  -0.9889  -1.0037 lb<=-1   0.0565  -1.0033 no  
+  sphere      20 anisotropic  0.3   beta_prod  48  -0.9981  -1.0165 lb<=-1   0.0432  -1.0157 no  
+  sphere      20 anisotropic  0.35  beta_prod  48  -0.9725  -0.9887 FLATTER  0.0452  -0.9882 no  
+  sphere      20 anisotropic  0.42  beta_prod  48  -0.9739  -0.9916 FLATTER  0.0520  -0.9911 no  
+  sphere      20 anisotropic  0.5   beta_prod  48  -0.9732  -0.9888 FLATTER  0.0500  -0.9886 no  
+  sphere      40 isotropic    0.3   beta_prod  48  -0.9760  -0.9867 FLATTER  0.0462  -0.9863 no  
+  sphere      40 isotropic    0.35  beta_prod  48  -0.9864  -0.9980 FLATTER  0.0460  -0.9977 no  
+  sphere      40 isotropic    0.42  beta_prod  48  -0.9769  -0.9902 FLATTER  0.0467  -0.9896 no  
+  sphere      40 isotropic    0.5   beta_prod  48  -0.9644  -0.9775 FLATTER  0.0442  -0.9770 no  
+  sphere      40 anisotropic  0.3   beta_prod  48  -0.9657  -0.9777 FLATTER  0.0480  -0.9772 no  
+  sphere      40 anisotropic  0.35  beta_prod  48  -0.9655  -0.9752 FLATTER  0.0432  -0.9748 no  
+  sphere      40 anisotropic  0.42  beta_prod  48  -0.9499  -0.9606 FLATTER  0.0452  -0.9603 no  
+  sphere      40 anisotropic  0.5   beta_prod  48  -0.9383  -0.9528 FLATTER  0.0600  -0.9526 no  
+  sphere      80 isotropic    0.3   beta_prod  48  -0.9425  -0.9515 FLATTER  0.0537  -0.9513 no  
+  sphere      80 isotropic    0.35  beta_prod  48  -0.9422  -0.9519 FLATTER  0.0475  -0.9518 no  
+  sphere      80 isotropic    0.42  beta_prod  48  -0.9408  -0.9503 FLATTER  0.0425  -0.9498 no  
+  sphere      80 isotropic    0.5   beta_prod  48  -0.9463  -0.9569 FLATTER  0.0485  -0.9566 no  
+  sphere      80 anisotropic  0.3   beta_prod  48  -0.9312  -0.9406 FLATTER  0.0550  -0.9402 no  
+  sphere      80 anisotropic  0.35  beta_prod  48  -0.9214  -0.9302 FLATTER  0.0510  -0.9299 no  
+  sphere      80 anisotropic  0.42  beta_prod  48  -0.9100  -0.9209 FLATTER  0.0605  -0.9206 no  
+  sphere      80 anisotropic  0.5   beta_prod  48  -0.9154  -0.9271 FLATTER  0.0503  -0.9268 no  
+  rastrigin    5 isotropic    0.3   beta_prod  48  -1.0384  -1.0653 lb<=-1   0.0398  -1.0636 yes 
+  rastrigin    5 isotropic    0.35  beta_prod  48  -1.0408  -1.0658 lb<=-1   0.0490  -1.0643 yes 
+  rastrigin    5 isotropic    0.42  beta_prod  48  -1.0042  -1.0268 lb<=-1   0.0428  -1.0258 no  
+  rastrigin    5 isotropic    0.5   beta_prod  48  -1.0106  -1.0296 lb<=-1   0.0542  -1.0288 no  
+  rastrigin    5 anisotropic  0.3   beta_prod  48  -0.9851  -1.0117 lb<=-1   0.0275  -1.0098 no  
+  rastrigin    5 anisotropic  0.35  beta_prod  48  -0.9836  -1.0043 lb<=-1   0.0398  -1.0033 no  
+  rastrigin    5 anisotropic  0.42  beta_prod  48  -0.9430  -0.9705 FLATTER  0.0520  -0.9690 no  
+  rastrigin    5 anisotropic  0.5   beta_prod  48  -0.9518  -0.9732 FLATTER  0.0640  -0.9730 no  
+  rastrigin   10 isotropic    0.3   beta_prod  48  -1.0448  -1.0658 lb<=-1   0.0550  -1.0648 yes 
+  rastrigin   10 isotropic    0.35  beta_prod  48  -1.0290  -1.0490 lb<=-1   0.0612  -1.0486 yes 
+  rastrigin   10 isotropic    0.42  beta_prod  48  -1.0395  -1.0642 lb<=-1   0.0503  -1.0631 yes 
+  rastrigin   10 isotropic    0.5   beta_prod  48  -1.0657  -1.0843 lb<=-1   0.0410  -1.0840 yes 
+  rastrigin   10 anisotropic  0.3   beta_prod  48  -0.9420  -0.9630 FLATTER  0.0467  -0.9618 no  
+  rastrigin   10 anisotropic  0.35  beta_prod  48  -0.9397  -0.9584 FLATTER  0.0508  -0.9581 no  
+  rastrigin   10 anisotropic  0.42  beta_prod  48  -0.9458  -0.9679 FLATTER  0.0650  -0.9678 no  
+  rastrigin   10 anisotropic  0.5   beta_prod  48  -0.9284  -0.9499 FLATTER  0.0752  -0.9501 no  
+  rastrigin   20 isotropic    0.3   beta_prod  48  -1.0045  -1.0264 lb<=-1   0.0587  -1.0266 no  
+  rastrigin   20 isotropic    0.35  beta_prod  48  -1.0184  -1.0407 lb<=-1   0.0575  -1.0402 no  
+  rastrigin   20 isotropic    0.42  beta_prod  48  -1.0280  -1.0453 lb<=-1   0.0470  -1.0449 yes 
+  rastrigin   20 isotropic    0.5   beta_prod  48  -1.0437  -1.0609 lb<=-1   0.0517  -1.0606 yes 
+  rastrigin   20 anisotropic  0.3   beta_prod  48  -0.9211  -0.9391 FLATTER  0.0450  -0.9389 no  
+  rastrigin   20 anisotropic  0.35  beta_prod  48  -0.9308  -0.9482 FLATTER  0.0558  -0.9480 no  
+  rastrigin   20 anisotropic  0.42  beta_prod  48  -0.9235  -0.9393 FLATTER  0.0532  -0.9387 no  
+  rastrigin   20 anisotropic  0.5   beta_prod  48  -0.9377  -0.9517 FLATTER  0.0520  -0.9509 no  
+  rastrigin   40 isotropic    0.3   beta_prod  48  -0.9968  -1.0170 lb<=-1   0.0555  -1.0167 no  
+  rastrigin   40 isotropic    0.35  beta_prod  48  -0.9928  -1.0084 lb<=-1   0.0500  -1.0078 no  
+  rastrigin   40 isotropic    0.42  beta_prod  48  -1.0198  -1.0363 lb<=-1   0.0558  -1.0360 yes 
+  rastrigin   40 isotropic    0.5   beta_prod  48  -1.0255  -1.0391 lb<=-1   0.0540  -1.0388 yes 
+  rastrigin   40 anisotropic  0.3   beta_prod  48  -0.9343  -0.9473 FLATTER  0.0447  -0.9469 no  
+  rastrigin   40 anisotropic  0.35  beta_prod  48  -0.9247  -0.9382 FLATTER  0.0615  -0.9380 no  
+  rastrigin   40 anisotropic  0.42  beta_prod  48  -0.9167  -0.9310 FLATTER  0.0607  -0.9310 no  
+  rastrigin   40 anisotropic  0.5   beta_prod  48  -0.9268  -0.9394 FLATTER  0.0607  -0.9393 no  
+  rastrigin   80 isotropic    0.3   beta_adq   48  -0.9946  -1.0076 lb<=-1   0.0430  -1.0075 no  
+  rastrigin   80 isotropic    0.35  beta_adq   48  -1.0039  -1.0173 lb<=-1   0.0462  -1.0171 no  
+  rastrigin   80 isotropic    0.42  beta_adq   48  -1.0338  -1.0490 lb<=-1   0.0665  -1.0487 yes 
+  rastrigin   80 isotropic    0.5   beta_adq   48  -1.0528  -1.0653 lb<=-1   0.0512  -1.0650 yes 
+  rastrigin   80 anisotropic  0.3   beta_adq   48  -0.9061  -0.9222 FLATTER  0.0532  -0.9218 no  
+  rastrigin   80 anisotropic  0.35  beta_adq   48  -0.9141  -0.9284 FLATTER  0.0437  -0.9276 no  
+  rastrigin   80 anisotropic  0.42  beta_adq   48  -0.9042  -0.9198 FLATTER  0.0475  -0.9190 no  
+  rastrigin   80 anisotropic  0.5   beta_adq   48  -0.9048  -0.9151 FLATTER  0.0493  -0.9145 no  
+
+----------------------------------------------------------------------------------------------------
+HEADLINE  (H; classes: tail <= 0.001 WELL ABOVE, > 0.05 NOT ABOVE, else UNCLEAR)
+----------------------------------------------------------------------------------------------------
+  isotropic all                      arms  60  FLATTER X  21  E   2.986  P(X' >= X) 4.96e-13  WELL ABOVE CHANCE
+  isotropic beta_prod only           arms  44  FLATTER X  13  E   2.176  P(X' >= X) 1.26e-07  WELL ABOVE CHANCE
+  anisotropic all                    arms  60  FLATTER X  43  E   3.062  P(X' >= X) 3.19e-42  WELL ABOVE CHANCE
+  anisotropic beta_prod only         arms  44  FLATTER X  29  E   2.256  P(X' >= X) 3.28e-27  WELL ABOVE CHANCE
+
+  by objective (who is inside GHV 2.6 now: Ackley, O1 CLOSED; Sphere and Rastrigin after O7)
+    isotropic    ackley     FLATTER 12 of 20   E  0.984
+    isotropic    sphere     FLATTER  9 of 20   E  0.972
+    isotropic    rastrigin  FLATTER  0 of 20   E  1.030
+    anisotropic  ackley     FLATTER 14 of 20   E  0.988
+    anisotropic  sphere     FLATTER 11 of 20   E  1.026
+    anisotropic  rastrigin  FLATTER 18 of 20   E  1.048
+
+  by r
+    isotropic    r 0.3   FLATTER  5 of 15
+    isotropic    r 0.35  FLATTER  6 of 15
+    isotropic    r 0.42  FLATTER  5 of 15
+    isotropic    r 0.5   FLATTER  5 of 15
+    anisotropic  r 0.3   FLATTER  9 of 15
+    anisotropic  r 0.35  FLATTER 10 of 15
+    anisotropic  r 0.42  FLATTER 12 of 15
+    anisotropic  r 0.5   FLATTER 12 of 15
+
+  by adequacy tag
+    isotropic    beta_prod  FLATTER 13 of 44
+    isotropic    beta_adq   FLATTER  8 of 16
+    anisotropic  beta_prod  FLATTER 29 of 44
+    anisotropic  beta_adq   FLATTER 14 of 16
+
+  units (objective, d, diffusion): number of the four baseline r at which K2 fires
+    isotropic    0 of 4:  9  1 of 4:  1  2 of 4:  0  3 of 4:  0  4 of 4:  5
+    anisotropic  0 of 4:  3  1 of 4:  0  2 of 4:  2  3 of 4:  1  4 of 4:  9
+
+  K3 (percentile form, description only) disagrees with K2 in 1 of 120 arms
+  K1 stored 'upper bound <= -1' (description only): yes 24, no 96
+
+  wall 175.3 s   peak RSS (main process) 105.0 MB
+  wrote nothing

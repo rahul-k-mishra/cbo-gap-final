@@ -8004,6 +8004,233 @@ instruction of 2026-10-15.
   decided; DTREF reopened for TAU8, SIGMA, ANISO and ONSET-R; plan run
   pending (Rahul); queue definition and dtref_analysis extension to
   follow, for approval; r4count run pending. No manuscript text. OPEN.
+  [Superseded by the STATUS after DTREF ANALYSIS 2 DESIGN below.]
+  RESULT 4 COUNT RUN (Rahul, 2026-12-03, laptop; logs/r4count-20261203.log,
+  215 lines, exit 0; r4count.py sha256 d4662e98...cb3aa, python 3.12.3,
+  numpy 2.5.3, workers 2; wall 175.3 s, peak RSS 105.0 MB; wrote
+  nothing). Recorded as printed; Rahul's summary checked against the log
+  line by line and found exact.
+  - Gates: G0, G1 (plan sha256 5fc3b0b2...42ea; 60 baseline cells, 48
+    realizations of each arm), G2 (120 arms equal the committed values),
+    G3 (beta_prod 44, beta_adq 16 cells: 11 and 4 of 15 per r, equal to
+    the log's split; beta_adq ackley d 10, 20, 80, rastrigin d 80) all
+    PASS. t(0.95, 47) = 1.677927.
+  - HEADLINE: isotropic all, 21 of 60 FLATTER, E 2.986, P(X' >= X)
+    4.96e-13, WELL ABOVE CHANCE; isotropic beta_prod only, 13 of 44, E
+    2.176, 1.26e-07, WELL ABOVE; anisotropic all, 43 of 60, E 3.062,
+    3.19e-42, WELL ABOVE; anisotropic beta_prod only, 29 of 44, E 2.256,
+    3.28e-27, WELL ABOVE.
+  - By objective: isotropic ackley 12 of 20 (E 0.984), sphere 9 of 20
+    (0.972), rastrigin 0 of 20 (1.030); anisotropic ackley 14 of 20
+    (0.988), sphere 11 of 20 (1.026), rastrigin 18 of 20 (1.048). By r:
+    isotropic 5, 6, 5, 5 of 15 at r 0.3, 0.35, 0.42, 0.5; anisotropic 9,
+    10, 12, 12. By tag: isotropic beta_prod 13 of 44, beta_adq 8 of 16;
+    anisotropic 29 of 44 and 14 of 16. Units firing at 0/1/2/3/4 of the
+    four r: isotropic 9, 1, 0, 0, 5; anisotropic 3, 0, 2, 1, 9. K3
+    disagrees with K2 in 1 of 120 arms; K1 stored verdict yes 24, no 96.
+  - WORDING DECIDED (Rahul, 2026-12-03): the replacement claim is "fitted
+    slopes shown flatter than -1", counted by K2, not "fail the
+    finite-window criterion". As fixed before the run (RESULT 4 COUNT
+    above): on J 10 to 5000 at dt 0.01, one-sided 95% t bound, M 48;
+    Ackley arms count as inside GHV Theorem 2.6's hypotheses now (12 of
+    20 isotropic, 14 of 20 anisotropic, against E 0.984 and 0.988, as
+    printed; no tail is printed for the Ackley subset), Sphere and
+    Rastrigin arms only after O7 is applied. Body only. The verdicts are
+    at dt 0.01; DTREF-2 (below) now refines these cells, and K2 is read
+    at each level (DTREF ANALYSIS 2 DESIGN).
+  - RASTRIGIN, ISOTROPIC 0 OF 20 AGAINST ANISOTROPIC 18 OF 20 (Claude,
+    2026-12-03, Rahul's question). What the log shows: the isotropic
+    Rastrigin arms are not undetected departures. Their S-slopes read
+    from -0.9928 to -1.0657, their t lower bounds all lie below -1, and
+    many carry K1 "yes" (the upper bound at or below -1: at least as
+    steep as -1), e.g. all four r at d 10. The anisotropic arms of the
+    same cells read from -0.9042 to -0.9851, with 18 FLATTER. The two
+    arms of a cell share their seeds and initial ensembles (paired), so
+    the split is between diffusions on the same starts, at dt 0.01.
+    What the DTREF evidence says about it: nothing directly. DTREF-1
+    refined CONC, PROBEARM and ONSET (r 0.75 to 3), never r <= 0.5. Two
+    of its findings bear on the question without answering it: in ONSET,
+    Rastrigin's c3 aniso - iso units moved by more than 0.01 under
+    refinement in both directions (SHIFTED at L1: d 10 r 1.0 -0.03681, r
+    1.5 -0.05698, r 3.0 +0.05527; d 20 r 1.0 +0.07116; d 80 r 2.0
+    -0.07686), and individual Rastrigin realizations' slopes moved by
+    more than 0.01 far more often than other objectives' (DTREF READING
+    DECIDED). So whether this isotropic-anisotropic split on Rastrigin
+    holds under refinement is not known. Claude has no explanation of
+    the split from the evidence and offers none. It is related to an
+    observation already recorded, not explained by it: ONSET-R's
+    isotropic Rastrigin d 10 shows no crossing up to r 4.8. DTREF-2
+    refines all 60 baseline cells, so the split will be read at dt 0.005
+    and 0.0025 (K2 per level, cell-arm verdicts). Until then a sentence
+    about the Rastrigin split states it at dt 0.01 and says it has not
+    been tested under refinement.
+  DTREF-2 PLAN (Rahul, 2026-12-03, laptop; logs/dtref-plan-reopen-
+  20261203.log, exit 0, nothing written; dtref.py sha256 98ae0843...de0c5,
+  equal to the committed file; rerun.py, rerunlib.py, costprobe2.py,
+  calprec2.py hashes as pinned; python 3.12.3, numpy 2.5.3, workers 4).
+  As printed: G-SRC PASS for boundary, crossed, regimemap, sigma; plan
+  2289 cells; walls 331 units. Task-seconds (lower bound, perfect
+  scaling): TAU8 L1 41212, L2 82424 (2160 tasks each); SIGMA 63098,
+  126197 (3456); ANISO 62950, 125900 (3456); ONSET-R 766686, 1533372
+  (24480). Total 67104 tasks, 2801839 task-seconds, 700460 s at 4
+  workers; 65 shards at the 10800 s target; gate 9 groups, 40 tasks, 670
+  task-seconds.
+  - SCALE AGAINST DTREF-1 (recorded at Rahul's instruction before he
+    approves). DTREF-1: 12960 tasks, 394777 task-seconds, 10 shards
+    (logs/dtref-plan-scope-k2-20261128.log line 46). DTREF-2: 67104
+    tasks, 2801839 task-seconds, 65 shards. Rahul's reading: seven times
+    DTREF-1, which took 42 hours for 10 shards (his figure; the queue's
+    own logs bracket it: gate1 launched 2026-11-30 15:44:47, s9 fetched
+    2026-12-02 10:47:06, from the rerunq log names). ONSET-R is most of
+    it: 766686 + 1533372 of the 2801839 as printed.
+  - What a shard actually took in DTREF-1, read from each shard's kernel
+    log (final "elapsed"): s0 13971 s, s1 14751, s2 13468, s3 15041, s4
+    13258, s5 14977, s6 14678, s7 14900, s8 14898, s9 14316, against the
+    10800 s planning target. The plan's figure is a lower bound, as it
+    says; the largest, 15041 s, is well inside the 12-hour cap (43200 s).
+    The same 10800 s target is kept for DTREF-2. No wall time for
+    DTREF-2 is projected here (rule 2); whether its shards run
+    concurrently on the account is not something this entry knows.
+  QUEUE DEFINITION PROPOSED (Claude, 2026-12-03; notes/queues/dtref2.json,
+  committed, NOT loaded). One queue is allowed (CLAIM LIST DECIDED,
+  DESIGN CHECK). Profile dtref2, family dtref; rows
+  TAU8,SIGMA,ANISO,ONSET-R; plan, plan_sha256, timing, budget_mb 12000,
+  workers 4, drill_shard 0, drill_stop_after 150, expect python 3.13.18
+  and numpy 2.1.3, all as DTREF-1; nshards 65 (the plan's count); set y
+  (DTREF-1 was x), so jobs dtref-y-gate1-a1, dtref-y-drill-a1,
+  dtref-y-s0of65-a1 to dtref-y-s64of65-a1; items: gate (gate_no 1),
+  drill, 65 shards. committed: rerun-cal-s0of2 and -s1of2 and the ten
+  rerun-onsetr folders. Checked by Claude, structurally (no number of
+  the analysis): rerunq.validate_definition PASS on the file and its job
+  names as above; dtref.py's own gate_tasks on these rows gives 9 groups,
+  40 tasks, and all 9 gate trajectories are found by
+  dtref.read_committed in those twelve folders. If Kaggle's image has
+  moved from 3.13.18, the gate halts under R1 and the dtref family's
+  recovery is "release --mode regate" (rule 22, IMG). Preconditions for
+  "rerunq.py load", all Rahul's: his approval of this definition and of
+  DTREF ANALYSIS 2 DESIGN below; dtref_analysis2.py written, its
+  --selftest run and its NF 12000 null fixture run and committed (the
+  N46 precedent: the analysis and its fixtures before the first shard);
+  the current queue state DONE.
+  DTREF ANALYSIS 2 DESIGN (Claude, 2026-12-03, for Rahul's approval; fixed
+  before any DTREF-2 task runs). A NEW script, scripts/dtref_analysis2.py,
+  which imports dtref_analysis.py, rerun_analysis.py and r4count.py and
+  changes none of them, so DTREF-1's analysis reproduces unchanged.
+  - INPUTS, A0, A0-PY, A1, B-RUN, ESTIMATOR, WINDOWS: dtref_analysis's,
+    with rows TAU8,SIGMA,ANISO,ONSET-R; L0 rows from rerun-cal-s0of2,
+    -s1of2 and the ten rerun-onsetr folders; A1 requires all 67104
+    DTREF tasks and every L0 row of these rows' trajectories; the --gate
+    folders are DTREF-2's. NULL RATE: deterministic, as in
+    dtref_analysis.
+  - THE CRITERION: unchanged. delta 0.01; STABLE, SHIFTED, UNRESOLVED on
+    the 95% percentile interval of the mean Delta; verdict on every
+    window, each line naming its role; counts per (level, row, family,
+    window role). No new margin, no new verdict rule.
+  - STATISTICS UNDER THE CRITERION (each exactly what rerun_analysis
+    computes for the row, run on mean Deltas, linear in cell S-slopes):
+    TAU8: every cell arm; conc_like's c1 d40 - d5 per tau_0, c2 0.01 -
+    0.3 per d, CON(0.1, 0.3), CON(0.01, 0.3), CON(0.01, 0.1), TMM, REGF
+    b_d, b_tau, b_dtau on 3 d x 8 tau_0; units are the six objectives,
+    pooled k 6. SIGMA: every cell arm; paired_gaps c3 aniso - iso per (d,
+    r, tau_0); target_contrast_paired c2 0.01 - 0.1 per arm and (d, r);
+    sigma_a2's A2 OLS coefficient of slope on r per arm and (d, tau_0);
+    units the four objectives, pooled k 4. ANISO: every cell arm; c3 per
+    (d, r, sigma, sub-arm, tau_0); c2 per arm; units four objectives,
+    pooled k 4. ONSET-R: every cell arm, all 17 r; EX, the excess of a
+    cell's slope over its unit's baseline, S(r) - mean of S at r 0.3,
+    0.35, 0.42 and 0.5, per unit (objective, d, diffusion) and r >= 0.6:
+    this is the quantity the crossing thresholds (rerunlib.crossing), and
+    it is linear in cell slopes. EX is new: rerun_analysis never printed
+    it as a statistic. No pooling and no trend for ONSET-R (O-R8).
+  - THE NULL FIXTURE (dtref_analysis's code, imported; new shapes added
+    only). Families are those of the second scope alone; DTREF-1's r
+    values are not reused or changed. Shapes, each with the statistic's
+    own weights:
+      cell    C1 at n 12 (SIGMA, ANISO), 15 (TAU8), 48 (ONSET-R).
+      unit    D2 (c1, c2 in TAU8; c2 in SIGMA and ANISO); CON4; TMM6;
+              RG8d, RG8t, RG8dt (rows of pinv(X) for REGF on TAU8's 3 d x
+              8 tau_0, scaled to max |w| = 1); A2R6 (row 0 of pinv([r,
+              1]) over SIGMA's six r); EX5 (+1, -1/4, -1/4, -1/4, -1/4) at
+              n 48; PAIR, see below.
+      pooled  D2 k 6 and k 4; CON4, TMM6, RG8d, RG8t, RG8dt at k 6; A2R6
+              k 4; PAIR k 4.
+    PAIR (a correction, see FINDING below): a paired contrast (c3) uses
+    one index matrix for both arms, so its resampled statistic is the
+    mean of per-realization differences, one sample of n. Its null shape
+    is C1 on the law of those differences, at the row's n, counted in
+    family unit (and as a mean of k such units in family pooled), not D2
+    of two independent cells.
+    Laws normal, t3 and lognormal (sigma 0.75); blocks BOUNDARY, NO
+    EFFECT, PLANTED; seeds SeedSequence((20261203, 105, block, shape, n,
+    law, s, mu, rep)), kind 105 (used by no other script, checked by
+    grep: 101 is dtref.py's bridge, 102 and 103 dtref_analysis's, 104
+    dtref_shape's). Run at NF 12000 on the
+    laptop and committed before the queue loads.
+    RULE: dtref_analysis's, unchanged (r <= 0.025 used; <= 0.05 used
+    with "null rate r"; > 0.05 NOT USED, interval still printed).
+    NULL RATE: STABLE and SHIFTED at most 0.025 per quantity by
+    construction, asymptotically in M; measured per family at NF 12000 as
+    above, every verdict reading its family's status.
+    FIXTURE LAW FOR THE REAL RUN: the registered N46 procedure, unchanged
+    and fixed now: dtref_shape.py on the DTREF-2 shards; OVERALL
+    SYMMETRIC drops lognormal and the rates are reread from the committed
+    NF 12000 log without its rows; otherwise lognormal stays. The same
+    LIMITATION sentence goes with every STABLE drawn from it.
+  - DESCRIPTION AT EACH LEVEL (no new verdict; each with a stated reason):
+    (a) ONSET-R crossing: onsetr_block (imported) on the level-l
+        S-slopes, delta 0.05, 0.10, 0.20, verdict classes per unit at L0,
+        L1, L2, the counts ("above 1" etc., the abstract's 26 of 30) at
+        each level, and per unit the point r_delta at each level.
+        NULL RATE: none, no criterion. Why no DTREF verdict on the
+        crossing: delta is a margin for slopes; r_delta is a location on
+        a 17-point grid, and no margin for it was fixed before DTREF-1 or
+        now. One fixed after seeing 26 of 30 would be the failure this
+        project catalogues. The abstract's count is therefore stated at
+        each dt; EX5's verdicts are the tested layer beneath it.
+    (b) K2 at each level (the Result 4 count): r4count's criterion, its
+        N0 null measured per arm at each level, its H classes, on the 120
+        baseline arms. NULL RATE: as r4count (nominal 0.05 per arm,
+        measured by N0; H's WELL ABOVE at most 0.001 given N0). Reported
+        with the Rastrigin split by diffusion at each level.
+    (c) TAU8 operating-level counts: rerun_analysis's rate verdict counts
+        by tau_0 at each level, beside each arm's Delta verdict. NULL
+        RATE: none for a count; the counts are stated at each dt, as
+        DTREF-1 did for onset counts.
+  - WHICH ROWS NEED WHAT DOES NOT ALREADY EXIST. No row needs a new
+    criterion: every verdict is N46's STABLE / SHIFTED / UNRESOLVED or
+    r4count's K2, each with its NULL RATE. New fixture shapes and sizes
+    are needed by every row: TAU8 (RG8 weights; pooled k 6), SIGMA (A2R6;
+    PAIR; k 4), ANISO (PAIR; k 4), ONSET-R (C1 and EX5 at n 48). One new
+    statistic: ONSET-R's EX. Three counts are described at each level
+    without a verdict: the ONSET-R crossing classes, and the TAU8
+    operating-level counts.
+  - --selftest: dtref_analysis's synthetic E (mu 0 and 0.02) for every
+    DTREF-2 trajectory, through the whole script, with the expected
+    plumbing outcome (cell arms STABLE at mu 0, SHIFTED at mu 0.02;
+    contrasts STABLE in both) and the crossing and K2 blocks run at each
+    level. Pre-run checks by Claude as usual (input contact on the twelve
+    folders, synthetic fixture end to end).
+  FINDING (Claude, 2026-12-03, while designing PAIR; OPEN): DTREF-1's null
+  fixture modelled ONSET's c3 aniso - iso as D2, two independent cells
+  each with its own index matrix. But paired_gaps reads both arms of a
+  cell with one index matrix (rerun_analysis.cw_task: one idx for every
+  diffusion), so the resampled c3 is a one-sample mean of per-realization
+  differences, whose null shape is C1, not D2. C1's measured rates
+  (STABLE cell 0.0511, NOT USED; SHIFTED cell 0.0472, used with rate) are
+  not D2's (unit STABLE 0.0398, SHIFTED 0.0438). Consequence: DTREF-1's
+  SHIFTED c3 verdicts stand under either shape (0.0472 and 0.0438 both
+  in the "used, with rate" band); its STABLE c3 verdicts (unit and
+  pooled) were read against a null that does not describe them, and
+  under C1's rate would read "not used". No abstract claim rests on a
+  DTREF-1 c3 STABLE verdict (K-8 is the severity trend, a contrast of
+  independent cells, D2 correctly). Proposed: DTREF-1's c3 STABLE lines
+  are reported as "not used (paired shape, null rate 0.0511)" wherever
+  quoted, and DTREF-2 uses PAIR from the start. Rahul's to approve.
+  STATUS (2026-12-03, DTREF ANALYSIS 2 DESIGN): r4count recorded, wording
+  decided; DTREF-2 planned and its scale against DTREF-1 recorded; queue
+  definition proposed (not loaded); analysis design proposed; c3 paired
+  shape finding open. Awaiting Rahul's approval of the definition, the
+  design and the c3 proposal. No manuscript text. OPEN.
 
 ## Checked and found sound
 
