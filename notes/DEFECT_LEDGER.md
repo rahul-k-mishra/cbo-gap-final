@@ -3224,6 +3224,68 @@ instruction of 2026-10-15.
       4. any size statement about the 9 not-adequate "none" cells;
       5. confirmatory status, or a matched comparison between affected
          and control cells; nor may ELSEWHERE appear as a class.
+  - OPEN QUESTION SETTLED (Claude, 2026-12-03, on evidence, at Rahul's
+    instruction to settle it before claims are chosen, "since it could
+    be a correctness finding about CONC and TAU8"). The question at the
+    end of CONSEQUENCE above: do the run's references agree with
+    calprec2's sampler at 50000, and if not, is that a correctness
+    finding? It was answered statistically on 2026-10-31 (h1null NOT
+    ABOVE, P2 agreeing; OBLIGATION APPLIED), but the OPEN line was never
+    closed, and NOT ABOVE alone cannot exclude a small code difference
+    that P3 had no power to see (STATED LIMITATION). So the two
+    computations were compared line by line, as the WELL ABOVE branch
+    would have required. Read by Claude; no number computed.
+    - The run's reference ratio, audit_ref_ratio
+      (scripts/rerunlib.py 862 to 884, audit_one and redraw_X0): X0 is
+      redrawn with the realization's own seed; mechanism (CONC) draws it
+      with mod.draw_initial(rng, J_inf, d, objective, law), boundary
+      (TAU8) with rng.standard_normal((J_inf, d)) + mod.MINIMIZER[obj];
+      f = mod.OBJECTIVES[obj]; the fraction is finitej.ess_frac, (sum
+      w)^2 / sum w^2 / n with w = exp(-beta f) shifted by its maximum;
+      the ratio is that fraction over tau_0.
+    - calprec2's sampler, as sizetest E1 used it (scripts/sizetest.py
+      518 to 525; calprec2.py 600 to 651; costprobe2.py 898 to 921):
+      f_chunk calls costprobe2.probe_sample, which for mechanism is the
+      same mod.draw_initial(rng, n, d, objective, law) and for boundary
+      the same rng.standard_normal((n, d)) + mod.MINIMIZER[obj];
+      objective_of returns mod.OBJECTIVES[obj] for both modules; the log
+      ESS is 2 logsumexp(-beta f) - logsumexp(-2 beta f), accumulated by
+      chunk and combined by logsumexp. At n 50000 there is one chunk
+      (CHUNK 250000). That is the logarithm of the same ratio (sum w)^2 /
+      sum w^2.
+    - Same beta: "G2 PASS every CONC and TAU8 run beta equals
+      calprec2_beta.csv's" (logs/sizetest-plan-20261031.log line 48). Same
+      sampler line as the module source: V2S PASS in all three E1 jobs
+      (E1 ON KAGGLE RESULT above).
+    - The run's ratio is the trajectory's own reference, not a separate
+      draw: F1 requires the redrawn log-ESS to equal the module's own le0
+      within 1e-12 relative, and refratio2 (exit 0, where any F1 not ok
+      is exit 2) read every CONC and TAU8 row. F1 holding on every row
+      also shows that finitej.ess_frac and the modules' own logsumexp
+      form of the log-ESS agree on these data to that tolerance.
+    - The mixture law: draw_initial assigns each particle its component
+      independently (rng.random(n) < 0.1, zenodo-v1/mechanism.py 172 to
+      179), so the sample is n independent rows of one law, and one
+      array of J_inf rows and chunks of it have the same law.
+    - Differences found: the seed streams only (the realization's
+      trajectory seed against SeedSequence(key + chunk index)). None in
+      the law, the objective, beta or the statistic.
+    DECISION: there is no correctness finding about CONC and TAU8. The
+    run's reference ratios and calprec2's E1 draws at 50000 are
+    independent draws of the same statistic from the same law at the same
+    beta, by construction of the code, and h1null found no excess of
+    differences (3 of 53, P 0.498). The question is closed; no
+    measurement follows from it.
+    WHAT THIS DOES NOT CHANGE. The AGREED TEXT FOR THE CALIBRATION MISS
+    stands as one unit, word for word, with its limitation and five
+    exclusions. "The references agree" is still not written as a
+    finding: the code identity is a fact of the design, which Methods
+    may state ("the audit redraws each realization's reference with its
+    own seed, from the law and objective the calibration sampled"); the
+    statistical result stays "no excess of differences found" (rule 10).
+    The finite-size reading (P4) and the 17 unexplained affected cells
+    are untouched: same law and same beta at 50000 is exactly why a
+    sampler miss at 50000 is the run's miss.
 
 - N41 (scope proposal, 2026-10-25; Rahul's instruction to calibrate the
   diffusion rows, "a diffusion comparison on probe beta hands the
@@ -4308,6 +4370,16 @@ instruction of 2026-10-15.
     The window W_ge is empty by construction at tau_0 = 0.1, since J
     tau_0 >= 1 for every J of the grid, so no W_ge sensitivity is
     reported."
+  [n] READ (Claude, 2026-12-03, at Rahul's instruction; read, not
+  computed): [n] = 4. Source: logs/rerun-analysis21-20261030-1446.log
+  line 11847, "ONSET-R target | beta_adq; C1 found no sufficient level
+  4" (line 11848: "ONSET-R target | beta_prod 11"), the same counts as
+  runs/rerun-analysis-20261030-144722/analysis_adequacy_split.csv. The
+  four betas, from the regimemap tau0 0.1 rows of analysis_adequacy.csv
+  in that folder: Ackley d 10, d 20 and d 80, Rastrigin d 80. "C1" there
+  is calprec2's criterion C1 (no sufficient calibration level), not the
+  rate verdict; the passage's wording ("calibration found no sufficient
+  level for them") already says so, and must not be shortened to "C1".
   Reasons for its form: N43's limitation sentence is kept verbatim in
   substance and placed after the crossing, so the reader meets what the
   crossing is before what it is not; round 1's withdrawal names both
@@ -5669,6 +5741,47 @@ instruction of 2026-10-15.
     checked for these cells, or the three citations get checked.
   CLOSED for 52, 648 and 694 as text decisions; the manuscript edit is
   made in the single editing pass under rule 8. TEX 450 OPEN.
+  [Settled by TEX 450 DECIDED below, 2026-12-03.]
+  TEX 450 DECIDED (Claude, 2026-12-03, on evidence, at Rahul's
+  instruction). The sentence: "Uniform-in-time estimates now exist
+  [hk2025, bez2026, ghkv2025], so a horizon-independent observable
+  exponent is not surprising, but three values of T cannot test that."
+  - Neither offered option is taken. "Not surprising" infers from those
+    results to this experiment, which is a claim that they bear on these
+    cells, that is, a claim about their hypotheses. Option (a), naming
+    the hypotheses and saying they are unchecked, keeps an inference the
+    text then says it cannot support. Option (b), checking the three
+    citations, cannot succeed for ghkv2025 as recorded above: its (2.2)
+    with isotropic sigma 1/5 fails for every alpha > 0 once d >= 8, and
+    for d <= 7 it depends on quantities the HORIZON cells were never
+    checked against. hk2025 and bez2026 have not been read and are not
+    in ~/cbo-refs, so under rule 9 nothing may be said about what they
+    assume.
+  - The horizon arm leaves the main text (notes/REVISION_PLAN.md section
+    3, "The horizon arm and the initial-law arm"), and HORIZON is a
+    regime-probe row reported at nominal tau_0 (NOMINAL TAU_0 LABELLING
+    below). No main-text claim depends on it, so the sentence's
+    inference serves nothing in the new paper. tex 694 (DECIDED above)
+    already confines ghkv2025 to context only.
+  - DECIDED: in the supplement's horizon passage, the inference clause
+    and its three citations are removed. The passage states the
+    observation over T in {0.5, 1, 2} and that three values of T cannot
+    show whether the slope depends on the horizon. The uniform-in-time
+    literature stays cited in related work (tex 52) only. The passage's
+    numbers ("all 24 cells are rate-consistent", the Ackley values) are
+    round 1's and are replaced from the rerun's HORIZON row in the
+    supplement, under its own criterion; no new number is introduced by
+    this decision. No text is drafted here.
+  - FOUND WHILE DECIDING (OPEN): tex 52 says hk2025 obtained
+    uniform-in-time mean-field estimates and bez2026 did so "in a weak
+    sense on a bounded search domain". Those are statements about the
+    conclusions and the setting of two papers that have not been read.
+    Rule 9 names four papers, not these two, but its ground (quote or say
+    nothing) applies the same way. To settle it, Rahul adds the cited
+    versions of hk2025 and bez2026 to ~/cbo-refs, and the two clauses are
+    checked against them; failing that, tex 52 cites the two papers with
+    no description of their setting. This is his to supply (the PDFs),
+    so it stays OPEN.
   DECIDED (Rahul, 2026-11-03), CARRILLO CITATION: cite arXiv 1602.00220
   by its own numbering, as for GHV, "since the numbering I cite must be
   numbering I checked".
@@ -7629,7 +7742,221 @@ instruction of 2026-10-15.
   PROBEARM and ONSET, the reopening condition applies again.
   STATUS (2026-12-02, RESULT 4 PLACEMENT DECIDED): measuring finished;
   reading and placement decided; no manuscript text. OPEN until the
-  manuscript pass writes the DTREF and Result 4 text.
+  manuscript pass writes the DTREF and Result 4 text. [Superseded by the
+  STATUS after CLAIM SHEET below.]
+  SCOPE OF "MEASURING IS FINISHED" (recorded 2026-12-03 at Rahul's
+  instruction). Rahul's "measuring is finished" of 2026-12-02 (RESULT 4
+  PLACEMENT DECIDED above) was decided on Result 4 alone: it settles that
+  ONSET-R gets no DTREF run for the replacement claim, because that claim
+  stays in the body. It does not settle the general question. The scope
+  CONC, PROBEARM, ONSET was fixed on 2026-11-28 against the round-1
+  abstract, and later decisions put main-text results on rows outside it:
+  - TAU8 carries the concentration-dependence and operating-level
+    results (N45, GEOM and SYNTH/NAMED decisions);
+  - the C5 rows, CONC-X and TAU8-X at J_inf 4000000, answer whether the
+    tau_0 0.01 departure is a finite-window effect (N45, C5);
+  - ONSET-R replaces the onset claim (N43, N44) as well as Result 4;
+  - SIGMA and ANISO are the calibrated diffusion rows (N27).
+  So measuring is finished only if the new abstract quotes numbers from
+  CONC, PROBEARM and ONSET alone, or from computations that involve no
+  time step. Which it does is decided by the claim sheet below. Until
+  then the REOPENING CONDITION is live for every row in that list.
+  RESULT 4 COUNT (Claude, 2026-12-03, at Rahul's instruction "find or
+  script"). Not found: no committed log prints it. The twenty-one-row
+  analysis prints one line per ONSET-R cell arm (PHASE 1, from line 11868
+  of logs/rerun-analysis21-20261030-1446.log) with the rate verdict
+  "upper bound <= -1". That verdict cannot carry the claim: at a true
+  slope of exactly -1 it reads "no" about 95% of the time, so counting
+  "no" would make "can fail the finite-window criterion" true of a cell
+  sitting exactly on the J^-1 slope. Round 1's criterion (upper end at
+  most -0.85, tex 66) has the same defect: failing it means only "not
+  shown steeper than -0.85". The claim needs a criterion that fires when
+  the slope is shown to differ from -1.
+  - scripts/r4count.py (written 2026-12-03; description plus one
+    criterion; writes nothing). It recomputes the 120 baseline arms (r
+    0.3, 0.35, 0.42, 0.5; 30 units; M 48; W-full) through
+    rerun_analysis.cw_task and requires them to equal the committed
+    analysis_cells.csv exactly (G2), after pinning the analysis folder's
+    manifest, the log, the four script hashes the log prints, the plan
+    and the ten ONSET-R folders (G0, G1). Criterion K2, FLATTER: the
+    one-sided 95% Student t lower bound for the mean slope above -1 (the
+    form C5 uses); NULL RATE nominal 0.05, measured per arm by
+    resampling the arm's own slopes shifted to mean -1 (N0, 4000
+    resamples). Headline per diffusion family (arms of one cell share
+    seeds; different cells do not): the number of FLATTER arms against
+    the Poisson-binomial tail under the measured per-arm rates, WELL
+    ABOVE CHANCE at tail <= 0.001, NOT ABOVE at > 0.05, else UNCLEAR, as
+    in h1null; again for the beta_prod arms only (the adequacy split
+    beside it, as SOURCE ROW DECIDED requires). Description only: the
+    stored verdict (K1), the percentile form (K3, null rate not measured
+    at n 48), counts by objective, r and adequacy tag, and per unit.
+  - Consequence for the wording, fixed before the run: if a family is
+    WELL ABOVE, the claim becomes "cells inside the hypotheses of GHV
+    Theorem 2.6 have fitted slopes shown flatter than -1 on J 10 to 5000
+    at dt 0.01", counted by K2; "fail the finite-window criterion" is not
+    used, because the paper's two finite-window criteria cannot show a
+    failure of the J^-1 slope. Ackley arms count as inside the hypotheses
+    now (O1 CLOSED); Sphere and Rastrigin arms only after O7 is applied.
+    If no family is WELL ABOVE, the replacement claim is not made from
+    this row, and Result 4's section reports the withdrawal and the
+    ONSET-R baseline as found. No outcome licenses a statement about the
+    continuous-time dynamics, a rate, or a trend in d or r.
+  - Pre-run checks, as run by Claude (no project number computed or
+    printed): Python 3.8 grammar parse; G0 on the real pins (manifest of
+    14 files verifies, log hash, the four script hashes equal the log's,
+    plan path, the log's ONSET-R split lines found); structural contact
+    with the committed inputs (510 ONSET-R W-full rows in
+    analysis_cells.csv, 33 regimemap adequacy rows, 60 baseline cells
+    with M 48 and both arms, every baseline arm present in the stored
+    csv, each cell's beta matching exactly one adequacy row; the ten
+    folders verify and give 24480 of 24480 expected ONSET-R tasks, none
+    missing at baseline); a named exit 2 on a wrong run list; a
+    synthetic fixture through evaluate, headline and report (synthetic
+    slopes, nothing committed): with no effect, K2 fired 4 and 5 of 120
+    with mean N0 rates 0.050 and 0.035 (normal and skewed), both
+    families NOT ABOVE; with a planted +0.04, 120 of 120, both WELL
+    ABOVE.
+  - Pending: Rahul runs it (command in the reply of 2026-12-03); the
+    count is recorded from logs/r4count-20261203.log as printed.
+  THE ONSET PASSAGE'S [n] = 4 (read; recorded in N45 under the proposed
+  passage, "[n] READ").
+  CLAIM SHEET (Claude, 2026-12-03, at Rahul's instruction: the candidate
+  claims for the new abstract, each with its rows, source and DTREF and
+  C5 status, and the measurement consequence of quoting it; for Rahul to
+  choose from). Ledger work: these are descriptions of claims, not
+  manuscript sentences. Every number is copied from the named log line
+  or ledger entry; none is computed here. "Fires" means the REOPENING
+  CONDITION applies if the abstract quotes the number. DTREF levels cost
+  2x (L1) and 4x (L2) the dt 0.01 wall per task (N46 SCOPE, the recorded
+  proportionality). Logs: A = logs/rerun-analysis21-20261030-1446.log;
+  D = logs/dtref-analysis-real-20261202-2.log; C = logs/c5-analysis-
+  a0py-20261125.log (via C5 READINGS above).
+  Q1, CONCENTRATION DEPENDENCE (calibrated beta)
+  - K-1 CONC dimension contrast d40 - d2, pooled, W-full. tau_0 0.01:
+    +0.2536 [+0.2093, +0.2976] DIFFERENCE (A 3421); tau_0 0.5 +0.0117
+    [-0.0281, +0.0507] and 0.1 +0.0148 [-0.0289, +0.0604], intervals
+    contain 0 (A 3395, 3408). DTREF: STABLE at L1 and L2 at all three
+    tau_0 (D 882, 895, 908, 2568, 2581, 2594); the W-ge sensitivity at
+    tau_0 0.01 is UNRESOLVED at both levels. C5: CONC-X D-win DIFFERENCE
+    at d 10 and d 40, tau_0 0.01 (-0.0550, -0.1255: the J 5000 to 400000
+    slope steeper than the J 10 to 5000 slope); no CONC-X D-ref group
+    fires. Carries: the finite-J limitation before it (C2 decision, CONC
+    audit 26 of 30, A 4215), the calibration miss at tau_0 0.01 (N40)
+    and the CONC not-adequate betas. Fires: NO. Cost: none.
+  - K-2 CONC interaction REGF b_dtau, pooled, W-full: +0.0336 [+0.0260,
+    +0.0410] DIFFERENCE (A 3780). DTREF STABLE at L1 and L2, both
+    windows (D 1267, 2953). Fires: NO. Cost: none.
+  - K-3 TAU8 concentration dependence over eight tau_0 (c1 d40 - d5
+    pooled from A 5063, e.g. tau_0 0.1 +0.0912 [+0.0630, +0.1186]
+    DIFFERENCE, A 5077) and the operating-level counts by tau_0
+    (logs/rerun-tally-20261025-0622.log, C1, "TAU8 by tau_0"). DTREF:
+    none (TAU8 outside scope). C5: TAU8-X D-win DIFFERENCE, negative, at
+    d 40 for every tau_0 and at d 10 for tau_0 0.01 to 0.07; D-ref
+    DIFFERENCE in five primary groups, all positive. Fires: YES. Cost:
+    DTREF on TAU8, 144 cells, 2160 trajectories per level, on Kaggle
+    under the same design (queue definition, gate on the current image,
+    shards, dtref_analysis). dtref.py already accepts every rerun row, so
+    no code change; TAU8's own task-seconds are not in any log (the
+    2026-11-28 pricing covered CONC, PROBEARM, ONSET; the earlier
+    99616 s dt 0.01 sum covers CONC, TAU8, SIGMA and ANISO together).
+    The plan command in the reply of 2026-12-03 prints it per row.
+  - K-4 Finite-J audit counts (CONC 26 of 30, A 4215; TAU8 64 of 80, A
+    5846). These are ESS fractions of initial draws at the run beta: no
+    time step enters, so DTREF has nothing to measure. Fires: literally
+    YES for TAU8, but by construction no measurement exists that could
+    answer it. Claude's recommendation: record that the reopening
+    condition applies to numbers computed from trajectories only.
+    Rahul's to confirm, since the scope was his decision.
+  Q2, LIMITS OF CALIBRATION
+  - K-5 The calibration miss, N40's agreed unit (39 of 56, 6 of 53;
+    13, 12, 5 and 9; permutation 3 of 53 and 6 of 56; logs/h1null-
+    20261031.log, logs/sizetest-analyse-20261031.log). No time step
+    enters. Fires: NO in substance (as K-4). Cost: none. Note: the unit
+    is one sentence, three qualifications, a limitation and five
+    exclusions, which no abstract sentence can carry whole; quoting a
+    number from it in the abstract needs an abstract wording agreed
+    separately, under the same exclusions.
+  - K-6 The probe protocol's miss: reference fractions down to 0.14 of
+    target at tau_0 0.01, in both directions, largest at d 40
+    (logs/refratio-20261030.log; supported wording in N40). No time
+    step. PROBEARM is in scope anyway. Fires: NO. Cost: none.
+  - K-7 Calibration adequacy: betas for which calprec2 found no
+    sufficient level (A 11820 to 11848; CONC 11, A 11822; TAU8 21, A
+    11827; and the not-adequate counts, analysis_adequacy_split.csv). No time step.
+    Fires: NO. Cost: none.
+  Q3, THE TWO DIFFUSIONS
+  - K-8 ONSET severity S(1,3), trend per doubling of d, pooled:
+    isotropic +0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330,
+    +0.0165] (D 3803, 3827, L0). DTREF: isotropic STABLE at L1 and L2 (D
+    1907, 3593); anisotropic UNRESOLVED at both (D 1931, 3617). Carries:
+    probe-calibrated, tau_0 nominal 0.1 (ONSET is a regimemap-probe row);
+    the Rastrigin unit's per-realization movement (DTREF READING); no
+    trend across d may be claimed for ONSET-R (separate row). Fires: NO.
+    Cost: none.
+  - K-9 Calibrated diffusion gaps, SIGMA and ANISO (c3 aniso - iso,
+    pooled; A 7545 onward, e.g. SIGMA d 5 r 0.99 tau_0 0.01 +0.1383
+    [+0.0963, +0.1819] DIFFERENCE, A 7620). DTREF: none. C5: none.
+    Fires: YES. Cost: DTREF on SIGMA and ANISO, 3456 realizations each
+    per level (A1 completeness counts), on Kaggle; no code change; task-seconds by the
+    plan command.
+  - K-10 ONSET-R crossing: for 26 of 30 units the 95% interval of
+    r_delta lies above r = 1 (A 12517 to 12521; 14 isotropic, 12
+    anisotropic; 3 not distinguishable from 1, all anisotropic Ackley; 1
+    no crossing by 4.8). DTREF: none. C5: none. Fires: YES. Cost: DTREF
+    on ONSET-R, all 17 r (the crossing uses every grid point), 24480
+    trajectories per level; dt 0.01 basis 383344 s summed shard walls
+    (logs/rerun-schedule-onsetr-20261028-2130.log, Rahul's sum).
+  - K-11 The Result 4 replacement count (r4count, pending). Decided:
+    body only. If the abstract quotes it: Fires: YES, for the 60
+    baseline cells only (r 0.3 to 0.5, 48 realizations, both arms).
+  WINDOW EXTENSION (C5)
+  - K-12 The fitted slope depends on the window at tau_0 0.01 and in
+    TAU8 at d 40: R1d fired in 71 of 288 cells against 23.8 expected (P
+    4.79e-17), R1c in 47 against 17.3 (P 5.19e-10); every firing pooled
+    D-win group is negative except TAU8-X d 5 tau_0 0.3 (C5 READINGS).
+    DTREF: none. Fires: YES. Cost: no script exists. dtref.py covers the
+    21 rerun rows at J_inf 50000; the C5 rows run c5run.py at J_inf
+    4000000. It needs a new design (bridge refinement inside c5run's
+    tasks, its gate, its null fixtures), a memory measurement at J_inf
+    4000000 before any design (rule 6; the DTREF wrapper adds one
+    (J_inf, d) array per task), and Kaggle time at 2x and 4x C5's own
+    trajectory compute (C5 priced at 3091579 task-seconds,
+    logs/c5price-20261101.log).
+  - K-13 R1b 5 of 288 (expected 19.4) and D-ref 15 (expected 23.0). These
+    say only that the criteria did not fire more often than chance (C5
+    READINGS, no equivalence). Not recommended for the abstract under
+    any choice: the only true sentence is a non-finding. Fires: YES if
+    quoted, at K-12's cost.
+  DISCRETIZATION (DTREF)
+  - K-14 What DTREF found: the quantities in K-1, K-2 and K-8 isotropic
+    are STABLE under halving and quartering the step; the anisotropic
+    trend, the CONC W-ge sensitivity at tau_0 0.01 and PROBEARM's tau_0
+    0.01 contrast at L2 are UNRESOLVED; individual realizations' slopes
+    move by more than 0.01, most on Rastrigin (DTREF READING DECIDED).
+    In scope. Fires: NO. Cost: none.
+  WITHOUT NUMBERS
+  - K-15 The withdrawals: round 1's Result 4 on the N1 ground; "nine of
+    ten"; the perjcal clause; the 0.300 sentences; the random-beta
+    estimand replaced by a fixed, independently calibrated beta. Fires:
+    NO. Cost: none.
+  - K-16 The assumption audit: Table 1 rebuilt (O7), Ackley in GHV
+    A(0,0,0) (O1), the J^-1 benchmark owned by GHV Theorem 2.6 with p
+    = 2 (N45). Fires: NO. Cost: none.
+  NOT CANDIDATES. The round-1 abstract's 0.96 (untraced), PROBEARM's
+  probe-calibrated full-grid figures (0.553, 0.174; N40, to the
+  supplement), "nine of ten" (withdrawn) and every round-1 CONC figure
+  (0.054, 0.059, 0.078, +0.0073, +0.0305): the rerun's own CONC numbers
+  (K-1, K-2) replace them, under the same DTREF status.
+  WHAT THE CHOICE DECIDES. An abstract built from K-1, K-2, K-5 to K-8,
+  K-14 to K-16 fires nothing (subject to K-4's recommendation for
+  K-5 to K-7), and measuring is then finished. Any of K-3, K-9, K-10,
+  K-11, K-12, K-13 reopens DTREF for its row before the abstract may
+  quote it; K-12 also needs a new script. The choice is Rahul's.
+  STATUS (2026-12-03, CLAIM SHEET): N40's open question settled (no
+  correctness finding; recorded in N40); TEX 450 decided (N45); [n] = 4
+  read; r4count.py written, run pending; claim sheet recorded, choice
+  pending (Rahul); K-4's reading of the reopening condition pending
+  (Rahul). No manuscript text. OPEN.
 
 ## Checked and found sound
 
