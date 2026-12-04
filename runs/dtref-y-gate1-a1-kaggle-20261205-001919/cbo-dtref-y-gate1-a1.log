@@ -1,0 +1,215 @@
+[{"stream_name":"stdout","time":2.070685341,"data":"kgrun runner: job dtref-y-gate1-a1\n"}
+,{"stream_name":"stdout","time":2.07073258,"data":"  python   3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n"}
+,{"stream_name":"stdout","time":2.07073977,"data":"  dataset  ericsom/cbo-gap-archive\n"}
+,{"stream_name":"stdout","time":2.070744315,"data":"  archive  /kaggle/input/datasets/ericsom/cbo-gap-archive\n"}
+,{"stream_name":"stdout","time":2.070749081,"data":"  found by candidate 2, /kaggle/input/datasets/\u003cuser\u003e/\u003cdataset\u003e\n"}
+,{"stream_name":"stdout","time":2.183358583,"data":"  listing  142 files in the mounted dataset\n"}
+,{"stream_name":"stdout","time":2.183393992,"data":"  script   /kaggle/input/datasets/ericsom/cbo-gap-archive/dtref.py\n"}
+,{"stream_name":"stdout","time":2.183401009,"data":"  args     --mode gate --rows TAU8,SIGMA,ANISO,ONSET-R --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238,runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0\n"}
+,{"stream_name":"stdout","time":10.198741728,"data":"  bundle   0e880326bb7d1477: 141 files verified against kgrun-bundle-0e880326bb7d1477.sha256\n"}
+,{"stream_name":"stdout","time":10.199700082,"data":"  shipped folders (rebuilt under /tmp/kgrun-ship, verified against sha256.txt):\n"}
+,{"stream_name":"stdout","time":10.225139958,"data":"    data  rerun-plan-20261028-212945  -\u003e  /tmp/kgrun-ship/rerun-plan-20261028-212945   4 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.248939554,"data":"        rerun_archive_check.csv: 3396 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.249623463,"data":"        rerun_onset_control.csv: 10 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.277818852,"data":"        rerun_plan.csv: 2289 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.279295561,"data":"        rerun_plan_params.csv: 25 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.279307528,"data":"        args: runs/rerun-plan-20261028-212945 -\u003e /tmp/kgrun-ship/rerun-plan-20261028-212945 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.285590714,"data":"    data  costprobe2-s0-kaggle-20261010-103952  -\u003e  /tmp/kgrun-ship/costprobe2-s0-kaggle-20261010-103952   4 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.286210032,"data":"        costprobe2-20261010-045924-s0of2/costprobe2_objcheck.csv: 126 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.286343166,"data":"        costprobe2-20261010-045924-s0of2/costprobe2_params.csv: 7 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.289719841,"data":"        costprobe2-20261010-045924-s0of2/costprobe2_results.csv: 218 rows, 218 with end ok\n"}
+,{"stream_name":"stdout","time":10.289738459,"data":"        args: runs/costprobe2-s0-kaggle-20261010-103952 -\u003e /tmp/kgrun-ship/costprobe2-s0-kaggle-20261010-103952 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.294703288000001,"data":"    data  costprobe2-s1-kaggle-20261011-101343  -\u003e  /tmp/kgrun-ship/costprobe2-s1-kaggle-20261011-101343   4 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.295449496,"data":"        costprobe2-20261011-043521-s1of2/costprobe2_objcheck.csv: 126 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.296724371,"data":"        costprobe2-20261011-043521-s1of2/costprobe2_params.csv: 7 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.298296957,"data":"        costprobe2-20261011-043521-s1of2/costprobe2_results.csv: 165 rows, 165 with end ok\n"}
+,{"stream_name":"stdout","time":10.298311456,"data":"        args: runs/costprobe2-s1-kaggle-20261011-101343 -\u003e /tmp/kgrun-ship/costprobe2-s1-kaggle-20261011-101343 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.332000084,"data":"    data  rerun-cal-s0of2-a1-kaggle-20261025-003238  -\u003e  /tmp/kgrun-ship/rerun-cal-s0of2-a1-kaggle-20261025-003238   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.332266159,"data":"        rerun-s0of2-20261024-152435/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.454971957,"data":"        rerun-s0of2-20261024-152435/rerun_real.csv: 5616 rows, 5616 with end ok\n"}
+,{"stream_name":"stdout","time":10.45500508,"data":"        args: runs/rerun-cal-s0of2-a1-kaggle-20261025-003238 -\u003e /tmp/kgrun-ship/rerun-cal-s0of2-a1-kaggle-20261025-003238 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.489572959,"data":"    data  rerun-cal-s1of2-a1-kaggle-20261025-050238  -\u003e  /tmp/kgrun-ship/rerun-cal-s1of2-a1-kaggle-20261025-050238   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.495399806,"data":"        rerun-s1of2-20261024-192529/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.610956359,"data":"        rerun-s1of2-20261024-192529/rerun_real.csv: 5616 rows, 5616 with end ok\n"}
+,{"stream_name":"stdout","time":10.610987827,"data":"        args: runs/rerun-cal-s1of2-a1-kaggle-20261025-050238 -\u003e /tmp/kgrun-ship/rerun-cal-s1of2-a1-kaggle-20261025-050238 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.628218589,"data":"    data  rerun-onsetr-s0of10-a1-kaggle-20261029-024727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s0of10-a1-kaggle-20261029-024727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.633941738,"data":"        rerun-s0of10-20261028-182040/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.681987747,"data":"        rerun-s0of10-20261028-182040/rerun_real.csv: 2449 rows, 2449 with end ok\n"}
+,{"stream_name":"stdout","time":10.682018402,"data":"        args: runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s0of10-a1-kaggle-20261029-024727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.698734454,"data":"    data  rerun-onsetr-s1of10-a1-kaggle-20261029-054727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s1of10-a1-kaggle-20261029-054727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.701125514,"data":"        rerun-s1of10-20261028-213530/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.750979415,"data":"        rerun-s1of10-20261028-213530/rerun_real.csv: 2449 rows, 2449 with end ok\n"}
+,{"stream_name":"stdout","time":10.751010986,"data":"        args: runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s1of10-a1-kaggle-20261029-054727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.768643411,"data":"    data  rerun-onsetr-s2of10-a1-kaggle-20261029-084728  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s2of10-a1-kaggle-20261029-084728   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.770977317,"data":"        rerun-s2of10-20261029-003536/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.818105373,"data":"        rerun-s2of10-20261029-003536/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":10.818150345,"data":"        args: runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728 -\u003e /tmp/kgrun-ship/rerun-onsetr-s2of10-a1-kaggle-20261029-084728 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.835314413,"data":"    data  rerun-onsetr-s3of10-a1-kaggle-20261029-121727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s3of10-a1-kaggle-20261029-121727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.837573307,"data":"        rerun-s3of10-20261029-033533/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.884299527,"data":"        rerun-s3of10-20261029-033533/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":10.884330621,"data":"        args: runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s3of10-a1-kaggle-20261029-121727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.900850655,"data":"    data  rerun-onsetr-s4of10-a1-kaggle-20261029-154728  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s4of10-a1-kaggle-20261029-154728   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.903145278,"data":"        rerun-s4of10-20261029-070516/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.949971606,"data":"        rerun-s4of10-20261029-070516/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":10.950000945,"data":"        args: runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728 -\u003e /tmp/kgrun-ship/rerun-onsetr-s4of10-a1-kaggle-20261029-154728 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.966354331,"data":"    data  rerun-onsetr-s5of10-a1-kaggle-20261029-191727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s5of10-a1-kaggle-20261029-191727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.968763518,"data":"        rerun-s5of10-20261029-103515/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":11.01565792,"data":"        rerun-s5of10-20261029-103515/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":11.015691168,"data":"        args: runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s5of10-a1-kaggle-20261029-191727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":11.032330632,"data":"    data  rerun-onsetr-s6of10-a1-kaggle-20261029-223227  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s6of10-a1-kaggle-20261029-223227   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":11.034738503,"data":"        rerun-s6of10-20261029-140534/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":11.081521505,"data":"        rerun-s6of10-20261029-140534/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":11.08154659,"data":"        args: runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227 -\u003e /tmp/kgrun-ship/rerun-onsetr-s6of10-a1-kaggle-20261029-223227 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":11.099441485,"data":"    data  rerun-onsetr-s7of10-a1-kaggle-20261030-020149  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s7of10-a1-kaggle-20261030-020149   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":11.102141438,"data":"        rerun-s7of10-20261029-172036/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":11.149464441,"data":"        rerun-s7of10-20261029-172036/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":11.149496311,"data":"        args: runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149 -\u003e /tmp/kgrun-ship/rerun-onsetr-s7of10-a1-kaggle-20261030-020149 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":11.166371026,"data":"    data  rerun-onsetr-s8of10-a1-kaggle-20261030-040227  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s8of10-a1-kaggle-20261030-040227   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":11.16885348,"data":"        rerun-s8of10-20261029-203536/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":11.215520994,"data":"        rerun-s8of10-20261029-203536/rerun_real.csv: 2447 rows, 2447 with end ok\n"}
+,{"stream_name":"stdout","time":11.2155536,"data":"        args: runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227 -\u003e /tmp/kgrun-ship/rerun-onsetr-s8of10-a1-kaggle-20261030-040227 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":11.231841418,"data":"    data  rerun-onsetr-s9of10-a1-kaggle-20261030-061727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s9of10-a1-kaggle-20261030-061727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":11.234209103,"data":"        rerun-s9of10-20261029-225332/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":11.281864848,"data":"        rerun-s9of10-20261029-225332/rerun_real.csv: 2447 rows, 2447 with end ok\n"}
+,{"stream_name":"stdout","time":11.281904305,"data":"        args: runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":11.281914171,"data":"  command  /usr/bin/python3 /kaggle/input/datasets/ericsom/cbo-gap-archive/dtref.py --archive /kaggle/input/datasets/ericsom/cbo-gap-archive --outdir /kaggle/working --mode gate --rows TAU8,SIGMA,ANISO,ONSET-R --plan /tmp/kgrun-ship/rerun-plan-20261028-212945 --timing /tmp/kgrun-ship/costprobe2-s0-kaggle-20261010-103952,/tmp/kgrun-ship/costprobe2-s1-kaggle-20261011-101343 --committed /tmp/kgrun-ship/rerun-cal-s0of2-a1-kaggle-20261025-003238,/tmp/kgrun-ship/rerun-cal-s1of2-a1-kaggle-20261025-050238,/tmp/kgrun-ship/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,/tmp/kgrun-ship/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,/tmp/kgrun-ship/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,/tmp/kgrun-ship/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,/tmp/kgrun-ship/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,/tmp/kgrun-ship/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,/tmp/kgrun-ship/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,/tmp/kgrun-ship/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,/tmp/kgrun-ship/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,/tmp/kgrun-ship/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0\n"}
+,{"stream_name":"stdout","time":12.079758266,"data":"\n"}
+,{"stream_name":"stdout","time":12.079789358,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.079795902,"data":"CBO-GAP dtref  (ledger N46: time-step refinement, DTREF)  mode gate\n"}
+,{"stream_name":"stdout","time":12.079800786,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.079805546,"data":"  python   3.13.18\n"}
+,{"stream_name":"stdout","time":12.079810211,"data":"  numpy    2.1.3\n"}
+,{"stream_name":"stdout","time":12.084317912,"data":"  platform Linux-6.18.55+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":12.084346446,"data":"  workers  4\n"}
+,{"stream_name":"stdout","time":12.08577932,"data":"  dtref.py      sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5\n"}
+,{"stream_name":"stdout","time":12.086548422,"data":"  rerun.py      sha256 52864b4240b4bf0c4e4ef1fabeae1a4ac7ad3342991188e3a487dd1bb55dacbd\n"}
+,{"stream_name":"stdout","time":12.087250131,"data":"  rerunlib.py   sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430\n"}
+,{"stream_name":"stdout","time":12.088025194,"data":"  costprobe2.py sha256 ea5cb2e1d50e393abbbd91e688f850023effa6ac38a4f05e6b63af02b849f64b\n"}
+,{"stream_name":"stdout","time":12.089034021,"data":"  calprec2.py   sha256 3947d7ba86a55eeced69a4ab6694d841a2c6695a6b1eaf1ee55fd14f980e511a\n"}
+,{"stream_name":"stdout","time":12.089050927,"data":"  mode     gate   shard 0 of 1\n"}
+,{"stream_name":"stdout","time":12.089056076,"data":"  rows     TAU8,SIGMA,ANISO,ONSET-R\n"}
+,{"stream_name":"stdout","time":12.089060641,"data":"  plan     rerun-plan-20261028-212945\n"}
+,{"stream_name":"stdout","time":12.089064914,"data":"  timing   costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343\n"}
+,{"stream_name":"stdout","time":12.089069801,"data":"  levels   L0 dt 0.01 q 1; L1 dt 0.005 q 2; L2 dt 0.0025 q 4   (run: L1, L2; gate: P0, W0, W1, W2)\n"}
+,{"stream_name":"stdout","time":12.089074142,"data":"  dynamics rerunlib.realise -\u003e archived one_realisation, unmodified; rerunlib.DT set per level; generator wrapped (BridgeRNG)\n"}
+,{"stream_name":"stdout","time":12.089079697,"data":"  seeds    trajectory SeedSequence(rerunlib.traj_key), kind 81, unchanged at every level; bridge SeedSequence((20261016, 101, owner, coord_fields, rep, level))\n"}
+,{"stream_name":"stdout","time":12.089084705,"data":"  checks   gate A1 A2 (A3 diagnostic) B C RSS; run C; bridge tolerance 1e-12\n"}
+,{"stream_name":"stdout","time":12.089089499,"data":"  budget   12000 MB for concurrent tasks\n"}
+,{"stream_name":"stdout","time":12.089094077,"data":"\n"}
+,{"stream_name":"stdout","time":12.08909847,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.08910328,"data":"G-FORK, G-SRC\n"}
+,{"stream_name":"stdout","time":12.089107754,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.089112359,"data":"  G-FORK PASS  start method fork\n"}
+,{"stream_name":"stdout","time":12.090291801,"data":"\n"}
+,{"stream_name":"stdout","time":12.090302221,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.090307131,"data":"G-SRC  archived one_realisation shape (the wrapper's assumption)\n"}
+,{"stream_name":"stdout","time":12.090311492,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.093749937,"data":"  boundary     PASS\n"}
+,{"stream_name":"stdout","time":12.096459193,"data":"  crossed      PASS\n"}
+,{"stream_name":"stdout","time":12.100128918,"data":"  regimemap    PASS\n"}
+,{"stream_name":"stdout","time":12.103314615,"data":"  sigma        PASS\n"}
+,{"stream_name":"stdout","time":12.103333521,"data":"  G-SRC PASS  4 module(s)\n"}
+,{"stream_name":"stdout","time":12.103338919,"data":"\n"}
+,{"stream_name":"stdout","time":12.103343452,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.103349649,"data":"IN  plan, walls\n"}
+,{"stream_name":"stdout","time":12.103355358,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.170061044,"data":"  plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)\n"}
+,{"stream_name":"stdout","time":12.170097908,"data":"  walls 331 units from costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343\n"}
+,{"stream_name":"stdout","time":12.634419645,"data":"  gate: 9 groups x (P0, W0, W1, W2) + 4 RSS task(s) = 40 tasks\n"}
+,{"stream_name":"stdout","time":12.634497478,"data":"\n"}
+,{"stream_name":"stdout","time":12.634504767,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.634509959,"data":"COMMITTED rerun rows (gate A2)\n"}
+,{"stream_name":"stdout","time":12.6345144,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.774356044,"data":"  rerun-cal-s0of2-a1-kaggle-20261025-003238: 7 gate row(s)\n"}
+,{"stream_name":"stdout","time":12.911329805,"data":"  rerun-cal-s1of2-a1-kaggle-20261025-050238: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":12.970099847,"data":"  rerun-onsetr-s0of10-a1-kaggle-20261029-024727: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.028449592,"data":"  rerun-onsetr-s1of10-a1-kaggle-20261029-054727: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.08719171,"data":"  rerun-onsetr-s2of10-a1-kaggle-20261029-084728: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.145284418,"data":"  rerun-onsetr-s3of10-a1-kaggle-20261029-121727: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.203858223,"data":"  rerun-onsetr-s4of10-a1-kaggle-20261029-154728: 1 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.261445405,"data":"  rerun-onsetr-s5of10-a1-kaggle-20261029-191727: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.319339466,"data":"  rerun-onsetr-s6of10-a1-kaggle-20261029-223227: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.377707286,"data":"  rerun-onsetr-s7of10-a1-kaggle-20261030-020149: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.436071372,"data":"  rerun-onsetr-s8of10-a1-kaggle-20261030-040227: 1 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.494460083,"data":"  rerun-onsetr-s9of10-a1-kaggle-20261030-061727: 0 gate row(s)\n"}
+,{"stream_name":"stdout","time":13.494496573,"data":"  9 of 9 gate trajectories found\n"}
+,{"stream_name":"stdout","time":13.494502644,"data":"\n"}
+,{"stream_name":"stdout","time":13.494506076,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":13.494509437,"data":"T1, STOP, G-STOP\n"}
+,{"stream_name":"stdout","time":13.494512486,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":13.494516135,"data":"  TIMEOUT_S 936 s; --stop-after 36000 s (auto); cap 43200 s\n"}
+,{"stream_name":"stdout","time":13.501720071,"data":"\n"}
+,{"stream_name":"stdout","time":13.501746374,"data":"  run dir  /kaggle/working/dtref-gate-20261204-183407\n"}
+,{"stream_name":"stdout","time":13.507820031,"data":"  [gate] 40 task(s) to run, 0 already in the resumed folders\n"}
+,{"stream_name":"stdout","time":135.591265914,"data":"  [gate     1/40   ] 20261016-81-12-7-1-40-0-10000-100000-0-0-50000-1000000-0-0-0 wall   121.831 s  RSS   316.8 MB  elapsed     122 s\n"}
+,{"stream_name":"stdout","time":135.802892107,"data":"  [gate     2/40   ] 20261016-81-13-8-1-40-0-10000-0-100000-0-50000-1000000-0-1-0 wall   122.073 s  RSS   316.6 MB  elapsed     122 s\n"}
+,{"stream_name":"stdout","time":146.236493741,"data":"  [gate     3/40   ] 20261016-81-6-4-4-40-0-10000-0-0-0-50000-1000000-0-0-0|none| wall   132.302 s  RSS   336.4 MB  elapsed     133 s\n"}
+,{"stream_name":"stdout","time":150.857922132,"data":"  [gate     4/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall    15.144 s  RSS   104.0 MB  elapsed     137 s\n"}
+,{"stream_name":"stdout","time":152.275809432,"data":"  [gate     5/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall    16.381 s  RSS   104.2 MB  elapsed     139 s\n"}
+,{"stream_name":"stdout","time":161.906676637,"data":"  [gate     6/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall    15.460 s  RSS   103.3 MB  elapsed     148 s\n"}
+,{"stream_name":"stdout","time":166.130051582,"data":"  [gate     7/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall    15.141 s  RSS   104.0 MB  elapsed     153 s\n"}
+,{"stream_name":"stdout","time":167.542903479,"data":"  [gate     8/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall    15.151 s  RSS   103.4 MB  elapsed     154 s\n"}
+,{"stream_name":"stdout","time":175.768196868,"data":"  [gate     9/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall    13.735 s  RSS   103.5 MB  elapsed     162 s\n"}
+,{"stream_name":"stdout","time":180.186162519,"data":"  [gate    10/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall    13.923 s  RSS   103.7 MB  elapsed     167 s\n"}
+,{"stream_name":"stdout","time":181.398003752,"data":"  [gate    11/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall    13.709 s  RSS   103.7 MB  elapsed     168 s\n"}
+,{"stream_name":"stdout","time":188.820587564,"data":"  [gate    12/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall     8.587 s  RSS   100.2 MB  elapsed     175 s\n"}
+,{"stream_name":"stdout","time":190.835346963,"data":"  [gate    13/40   ] 20261016-81-6-4-2-5-0-10000-0-0-0-50000-1000000-0-0-0|none|W wall    15.008 s  RSS   107.7 MB  elapsed     177 s\n"}
+,{"stream_name":"stdout","time":190.839881888,"data":"  [gate    14/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall     9.340 s  RSS   100.4 MB  elapsed     177 s\n"}
+,{"stream_name":"stdout","time":197.66781333,"data":"  [gate    15/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall     8.757 s  RSS   100.2 MB  elapsed     184 s\n"}
+,{"stream_name":"stdout","time":199.680279246,"data":"  [gate    16/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall     8.668 s  RSS   100.2 MB  elapsed     186 s\n"}
+,{"stream_name":"stdout","time":199.889204917,"data":"  [gate    17/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall     8.881 s  RSS   100.2 MB  elapsed     186 s\n"}
+,{"stream_name":"stdout","time":205.910894404,"data":"  [gate    18/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall     8.198 s  RSS    99.9 MB  elapsed     192 s\n"}
+,{"stream_name":"stdout","time":207.924292894,"data":"  [gate    19/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall     8.088 s  RSS    99.9 MB  elapsed     194 s\n"}
+,{"stream_name":"stdout","time":208.337872574,"data":"  [gate    20/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall     8.273 s  RSS    99.8 MB  elapsed     195 s\n"}
+,{"stream_name":"stdout","time":211.151766281,"data":"  [gate    21/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall     3.094 s  RSS    93.1 MB  elapsed     198 s\n"}
+,{"stream_name":"stdout","time":213.172931401,"data":"  [gate    22/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall     4.608 s  RSS    93.5 MB  elapsed     200 s\n"}
+,{"stream_name":"stdout","time":214.784000362,"data":"  [gate    23/40   ] 20261016-81-6-4-2-5-0-10000-0-0-0-50000-1000000-0-0-0|none|W wall     8.764 s  RSS   103.7 MB  elapsed     201 s\n"}
+,{"stream_name":"stdout","time":214.788031547,"data":"  [gate    24/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall     3.517 s  RSS    95.4 MB  elapsed     201 s\n"}
+,{"stream_name":"stdout","time":217.807708686,"data":"  [gate    25/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall     2.989 s  RSS    93.0 MB  elapsed     204 s\n"}
+,{"stream_name":"stdout","time":218.019679304,"data":"  [gate    26/40   ] 20261016-81-20-10-2-5-0-100000-1000000-0-0-50000-1000000-0-0 wall     4.757 s  RSS    95.1 MB  elapsed     205 s\n"}
+,{"stream_name":"stdout","time":219.429543079,"data":"  [gate    27/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall     4.432 s  RSS    93.8 MB  elapsed     206 s\n"}
+,{"stream_name":"stdout","time":220.84157661,"data":"  [gate    28/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall     2.903 s  RSS    93.1 MB  elapsed     207 s\n"}
+,{"stream_name":"stdout","time":222.655794721,"data":"  [gate    29/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall     4.446 s  RSS    93.8 MB  elapsed     209 s\n"}
+,{"stream_name":"stdout","time":222.662789287,"data":"  [gate    30/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall     3.146 s  RSS    92.3 MB  elapsed     209 s\n"}
+,{"stream_name":"stdout","time":225.277689325,"data":"  [gate    31/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall     4.386 s  RSS    93.0 MB  elapsed     212 s\n"}
+,{"stream_name":"stdout","time":225.690823948,"data":"  [gate    32/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall     2.827 s  RSS    92.4 MB  elapsed     212 s\n"}
+,{"stream_name":"stdout","time":226.901529854,"data":"  [gate    33/40   ] 20261016-81-13-8-2-5-0-10000-0-100000-0-50000-1000000-0-1-0| wall     4.128 s  RSS    93.3 MB  elapsed     213 s\n"}
+,{"stream_name":"stdout","time":228.112952851,"data":"  [gate    34/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall     2.723 s  RSS    91.5 MB  elapsed     215 s\n"}
+,{"stream_name":"stdout","time":229.728066752,"data":"  [gate    35/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall     2.714 s  RSS    91.7 MB  elapsed     216 s\n"}
+,{"stream_name":"stdout","time":229.938818279,"data":"  [gate    36/40   ] 20261016-81-13-8-2-5-0-10000-100000-0-0-50000-1000000-0-2-0| wall     4.195 s  RSS    92.5 MB  elapsed     216 s\n"}
+,{"stream_name":"stdout","time":232.352234272,"data":"  [gate    37/40   ] 20261016-81-12-7-2-5-0-10000-100000-0-0-50000-1000000-0-0-0| wall     4.168 s  RSS    92.5 MB  elapsed     219 s\n"}
+,{"stream_name":"stdout","time":232.757958436,"data":"  [gate    38/40   ] 20261016-81-6-4-2-5-0-10000-0-0-0-50000-1000000-0-0-0|none|P wall     2.923 s  RSS    93.8 MB  elapsed     219 s\n"}
+,{"stream_name":"stdout","time":233.965073063,"data":"  [gate    39/40   ] 20261016-81-6-4-2-5-0-10000-0-0-0-50000-1000000-0-0-0|none|W wall     3.881 s  RSS    95.1 MB  elapsed     220 s\n"}
+,{"stream_name":"stdout","time":240.578748168,"data":"  [gate    40/40   ] 20261016-81-20-10-1-80-0-100000-1000000-0-0-50000-1000000-0- wall   226.965 s  RSS   549.0 MB  elapsed     227 s\n"}
+,{"stream_name":"stdout","time":240.580387172,"data":"\n"}
+,{"stream_name":"stdout","time":240.58040667,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":240.580413273,"data":"GATE  per group (A1 W0=P0, A2 W0=committed, A3 P0=committed [diagnostic], B, C) and per module\n"}
+,{"stream_name":"stdout","time":240.580419188,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":240.580425008,"data":"  PASS ANISO|crossed|centred|anisotropic|-|1                                  A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580431068,"data":"  PASS ANISO|crossed|centred|anisotropic|-|2                                  A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580448727,"data":"  PASS ANISO|crossed|centred|isotropic|-|1                                    A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580453835,"data":"  PASS ANISO|crossed|centred|isotropic|-|2                                    A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580459054,"data":"  PASS ONSET-R|regimemap|centred|anisotropic|-|0                              A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580464793,"data":"  PASS ONSET-R|regimemap|centred|isotropic|-|0                                A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.58047015,"data":"  PASS RSS|boundary                                                           A1      A2      A3              B      C PASS 336.4 MB \n"}
+,{"stream_name":"stdout","time":240.580475508,"data":"  PASS RSS|crossed                                                            A1      A2      A3              B      C PASS 316.6 MB \n"}
+,{"stream_name":"stdout","time":240.580480383,"data":"  PASS RSS|regimemap                                                          A1      A2      A3              B      C PASS 549.0 MB \n"}
+,{"stream_name":"stdout","time":240.580485567,"data":"  PASS RSS|sigma                                                              A1      A2      A3              B      C PASS 316.8 MB \n"}
+,{"stream_name":"stdout","time":240.580490495,"data":"  PASS SIGMA|sigma|centred|anisotropic|-|0                                    A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580495681,"data":"  PASS SIGMA|sigma|centred|isotropic|-|0                                      A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580500831,"data":"  PASS TAU8|boundary|centred|none|-|0                                         A1 PASS A2 PASS A3 PASS         B PASS C PASS \n"}
+,{"stream_name":"stdout","time":240.580505848,"data":"MODULE boundary PASS (2 group(s) incl. RSS)\n"}
+,{"stream_name":"stdout","time":240.580511022,"data":"MODULE crossed PASS (5 group(s) incl. RSS)\n"}
+,{"stream_name":"stdout","time":240.580516638,"data":"MODULE regimemap PASS (3 group(s) incl. RSS)\n"}
+,{"stream_name":"stdout","time":240.58052148,"data":"MODULE sigma PASS (3 group(s) incl. RSS)\n"}
+,{"stream_name":"stdout","time":240.583572975,"data":"\n"}
+,{"stream_name":"stdout","time":240.583588446,"data":"GATE PASS\n"}
+,{"stream_name":"stdout","time":240.583592863,"data":"files  /kaggle/working/dtref-gate-20261204-183407\n"}
+,{"stream_name":"stdout","time":240.664452974,"data":"kgrun runner: exit code 0\n"}
+,{"stream_name":"stderr","time":243.926920895,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":243.926957197,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":244.363687576,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":244.363717403,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":246.593582602,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":248.073805213,"data":"[NbConvertApp] Writing 314078 bytes to __results__.html\n"}
+]
