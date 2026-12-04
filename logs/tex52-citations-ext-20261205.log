@@ -1,0 +1,218 @@
+====================================================================================================
+CBO-GAP tex52-citations-ext -- extension of logs/tex52-citations-20261205.log: hk2025 re-audited on the
+published version; kwz2024 and beddrich2024 audited on the PDFs now in ~/cbo-refs
+====================================================================================================
+  kind          read-only audit, written by Claude (N47, PART 2 of Rahul's instruction of 2026-12-05);
+                not a script run, no experiment
+  date          2026-12-05 04:21 +0530
+  repository    HEAD aea799c, branch main
+  parameters    none (no script executed)
+  seeds         none (no script executed)
+  python        not applicable: no project Python was executed for this log (python3 -I was used only
+                to locate strings in pdftotext output and to read page numbers off form feeds)
+  numpy         not applicable
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (pdftotext, pdfinfo, pdftoppm, grep, sha256sum only)
+  peak RSS      not applicable (no trajectories)
+  tools         pdftotext 24.02.0 (-layout), pdfinfo, pdftoppm (one page rendered, hk2025.pdf page 12,
+                to read the exponent and fraction of Theorem 2.8 that text extraction splits)
+  sources       manuscript/sn-article.tex   sha256 9e8f8da602c76e1ac605693b970ffb2b9e0bd552f50930e5f8f1a660b1817a61
+                  (unchanged since the base log) line 52 (the sentence audited), lines 744 to 758
+                ~/cbo-refs/hk2025.pdf                       sha256 ce5dbab1cbc3d94026e3e06c419735577926fb3265e4b04b02164442f7d6b967  17 pages
+                ~/cbo-refs/hk2025-arxiv-2411.03986v2.pdf    sha256 0f8b9b586b5af86884f4a320ccd8abc3aeb1b61d27ab001ba306232c45b157b4  18 pages
+                ~/cbo-refs/kwz2024.pdf                      sha256 0d6468741a32e18d420adf9003f9668d58a7be92da14067247aeacbfb6b05297  34 pages
+                ~/cbo-refs/beddrich2024.pdf                 sha256 2ed628bfa6e17168a8968f029197cc6c106c614b13daf88f2d9429e54707c1e4  62 pages
+  file history  hk2025-arxiv-2411.03986v2.pdf has the sha256 that the base log recorded for
+                ~/cbo-refs/hk2025.pdf (0f8b9b58...): the base audit's PDF is this preprint, renamed. The
+                present hk2025.pdf is a different file.
+  pages         printed page = PDF page for all four PDFs: hk2025.pdf running heads on pages 2, 4, 6, 12
+                ("12 H. HUANG AND H. KOUHKOUH"); preprint as in the base log; kwz2024 page feet 1, 3, 4,
+                5, 8 carry the same number; beddrich2024 table of contents (PDF page 2) gives section 2
+                at 11 and section 5 at 24, and PDF pages 11 and 24 open with those sections.
+  quoting       hypotheses quoted, conclusions paraphrased, at most one short quote per work
+  rule          every statement below is from a file or a PDF, with path and page; nothing from memory
+  scope         hk2025, kwz2024, beddrich2024. bez2026 and ghkv2025 are not re-audited; their verdicts
+                stand as in the base log and are carried into the table of section 4.
+  writes        this file only
+
+----------------------------------------------------------------------------------------------------
+0  What tex 52 says (as quoted in the base log, section 0; the line is unchanged)
+----------------------------------------------------------------------------------------------------
+  lead    "The quantitative theory has moved considerably since."
+  C-hk    "Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025},"
+  C-kwz   "Ko\ss{}, Weissmann and Zech \cite{kwz2024} treat a class of consensus methods including CBO
+           and CBS,"
+  C-bed   "and Beddrich, Chenchene, Fornasier, Huang and Wohlmuth \cite{beddrich2024} study the
+           constrained problem and the practical few-particle regime."
+
+----------------------------------------------------------------------------------------------------
+1  Gate: is ~/cbo-refs/hk2025.pdf the article the bibliography cites?
+----------------------------------------------------------------------------------------------------
+  bib (tex 750 to 751): Huang, H., Kouhkouh, H.: Uniform-in-time mean-field limit estimate for the
+    consensus-based optimization. ESAIM Control Optim. Calc. Var. 31, Paper No. 69 (2025).
+  PDF page 1: header "ESAIM: COCV 31 (2025) 69", "https://doi.org/10.1051/cocv/2025056"; title
+    "UNIFORM-IN-TIME MEAN-FIELD LIMIT ESTIMATE FOR THE CONSENSUS-BASED OPTIMIZATION"; authors Hui
+    Huang and Hicham Kouhkouh; "Received November 8, 2024. Accepted June 12, 2025."; foot "Published
+    by EDP Sciences, SMAI 2025", Creative Commons Attribution License. pdfinfo Subject "ESAIM: COCV 31
+    (2025) 69. DOI: 10.1051/cocv/2025056".
+  RESULT: authors, title, journal, volume 31, article 69 and doi 10.1051/cocv/2025056 all match. It
+    is the published version of record cited. PART 2 proceeds.
+
+----------------------------------------------------------------------------------------------------
+2  Provenance: PDF version against the bibliography entry (tex 744 to 758)
+----------------------------------------------------------------------------------------------------
+  hk2025
+    bib: ESAIM COCV 31, Paper No. 69 (2025) (section 1).
+    PDF: the published article (section 1).
+    MATCH: YES. RULE 9 EXPOSURE CLOSED for hk2025. The verdict is no longer PROVISIONAL.
+  kwz2024
+    bib (tex 756 to 757): Koss, Weissmann, Zech, "On the mean-field limit of consensus-based methods",
+      Math. Methods Appl. Sci. 49, 4214-4240 (2026), doi 10.1002/mma.70343.
+    PDF: page 1 margin stamp "arXiv:2409.03518v1 [math.OC] 5 Sep 2024"; title "On the mean-field limit
+      of consensus based methods"; dated September 6, 2024 (page 1); pdfinfo gives no title, Producer
+      GPL Ghostscript.
+    MATCH: NO. arXiv v1 (2024) is read; the journal version (2026) is cited. RULE 9 EXPOSURE. Audit
+      PROVISIONAL.
+  beddrich2024
+    bib (tex 758): Beddrich, Chenchene, Fornasier, Huang, Wohlmuth, "Constrained consensus-based
+      optimization and numerical heuristics for the few particle regime", J. Global Optim. (2026),
+      doi 10.1007/s10898-026-01612-x.
+    PDF: page 1 margin stamp "arXiv:2410.10361v2 [math.OC] 12 Jan 2026"; pdfinfo Creator "arXiv
+      GenPDF".
+    MATCH: NO. arXiv v2 is read; the journal version is cited. RULE 9 EXPOSURE. Audit PROVISIONAL.
+
+----------------------------------------------------------------------------------------------------
+3  Per-work audit
+----------------------------------------------------------------------------------------------------
+  hk2025 (published version read; matches the citation)
+    Dynamics and diffusion. Page 2: the paper uses anisotropic diffusion, D(X) := diag(|X_1|, ...,
+      |X_d|). Page 3, (1.6) and (1.7): the rescaled CBO, drift -lambda(X - kappa m_alpha), diffusion
+      sigma(delta Id + D(X - kappa m_alpha)), with 0 < kappa < 1 a small constant and delta >= 0
+      allowed to be 0 (footnote 1, page 3). Anisotropic, with an optional isotropic additive part,
+      consensus point rescaled by kappa.
+    Finite-ensemble or mean-field. Theorem 2.8, page 12: under synchronous coupling, the supremum
+      over t >= 0 and over i of the expected squared distance between particle i of (1.7) and its
+      mean-field copy (1.6) is at most C_MFL / N, (2.9); C_MFL depends on lambda, sigma, kappa, C_2,
+      C_3, L (page 12) and is independent of t (Remark 2.9, page 12). A finite-N-to-mean-field
+      estimate, uniform in time.
+    Assumptions on the objective. Assumption 2.1, page 6: f bounded below, |f(x) - f(y)| <= L_f (1 +
+      |x| + |y|)^s |x - y|, and two-sided growth c_l |x|^l - C_l <= f - min f <= c_u |x|^l + C_u.
+      Initial law in P_16 (Theorem 2.8, page 12). Theorem 2.4 (page 7), the uniform moment bound
+      Theorem 2.8 rests on, also requires lambda > C(p, d, sigma) and sufficiently small kappa.
+    Hypotheses of the uniform-in-time theorem. Theorem 2.8, page 12: Assumption 2.1, the systems
+      (1.7) and (1.6), i.i.d. initial data from rho_0 in P_16, shared Brownian motions, and "for
+      sufficiently small κ and large λ" (the single quote for this work), with the example lambda >
+      3 sigma^2 and kappa < 1/(2(1+L)), L depending on C_2, L_f, s and alpha (read from the rendered
+      page). Page 3 says of Gerber-Hoffmann-Kim-Vaes that an advantage of their result is that it
+      concerns the original model, kappa = 1 in (1.6). Abstract, page 1: the estimate is obtained by
+      rescaling the consensus point with a small parameter kappa in (0, 1).
+    Published version against the preprint (hk2025-arxiv-2411.03986v2.pdf), item by item:
+      Theorem 2.8      published page 12, preprint page 13: same number, same hypotheses word for
+                       word (Assumption 2.1; (1.7) and (1.6); P_16; same Brownian motions;
+                       sufficiently small kappa and large lambda; the same example values; same L);
+                       same conclusion (2.9); the sentence on what C_MFL depends on is in both.
+      Remark 2.9       published page 12, preprint page 13: same text.
+      Theorem 2.4      published page 7, preprint page 8: same hypotheses (rho_0 in P_2p, p >= 2,
+                       lambda > C(p, d, sigma), sufficiently small kappa).
+      Assumption 2.1   published page 6, preprint page 7: same two conditions; items numbered 1, 2
+                       in the published version, (1), (2) in the preprint. The notation paragraph
+                       after it defines P_{p,R} (published) where the preprint defines P_{2,R}; this
+                       is notation for Lemma 2.2, not a hypothesis of Theorem 2.8.
+      (1.6), (1.7)     published page 3, preprint page 4: same dynamics, same 0 < kappa < 1, same
+                       delta >= 0.
+      GHKV, kappa = 1  published page 3, preprint page 3: same sentence.
+    RESULT: the published version does NOT differ from the preprint in the hypotheses of the
+      uniform-in-time theorem. Only page numbers and the notation item above differ. The base
+      audit's finding stands on the version cited: the result holds for the rescaled dynamic with
+      kappa in (0, 1), small, and not for standard CBO (kappa = 1).
+    What tex 52 relies on: that Huang and Kouhkouh obtained uniform-in-time mean-field estimates for
+      CBO, with no mention of the modification.
+    VERDICT: OVERSTATED (PROVISIONAL mark removed: version matches the citation).
+    Wording tex 52 would need (not applied; as in the base log): "Uniform-in-time mean-field
+      estimates were obtained by Huang and Kouhkouh \cite{hk2025} for a modified CBO in which the
+      consensus point is rescaled by a small parameter $\kappa\in(0,1)$, ..."
+    Page references for the manuscript's use are now the published ones: Theorem 2.8 page 12,
+      (1.6) and (1.7) page 3, Assumption 2.1 page 6.
+
+  kwz2024 (PROVISIONAL: arXiv 2409.03518v1 read, Math. Methods Appl. Sci. version cited)
+    Dynamics and diffusion. Page 2, (3), and page 3, (4): standard CBO is written with anisotropic
+      noise, diag(|theta - M_beta|). The paper's class, page 3, (6) and (7): drift -(theta -
+      M_beta), diffusion sqrt(2 lambda^-1 C_beta(rho)) with C_beta the weighted covariance matrix
+      (page 3); CBO is the member lambda = 1 and CBS the member lambda = (1 + beta)^-1 (page 4;
+      page 8). Page 9 says the analysis departs from earlier work by using a complete covariance
+      matrix rather than a diagonal diffusion. So the CBO the paper treats is the covariance-noise
+      form of (6) at lambda = 1, not the diagonal-noise CBO (3), and neither diffusion of the
+      manuscript's runs.
+    Finite-ensemble or mean-field. Theorem 2.5, page 7: existence of a unique strong solution of
+      the J-particle system (6) on [0, T]. Theorem 3.3, page 8: for T > 0, the laws of the empirical
+      measures converge pointwise in t, as J tends to infinity, to the Dirac mass at the unique weak
+      solution of the Fokker-Planck equation (12), by a compactness argument (page 9). Theorems
+      3.10 and 3.11, page 12: existence and uniqueness for the McKean-Vlasov SDE. A mean-field limit
+      on a finite horizon, qualitative: no rate in J and no uniformity in time is stated.
+    Assumptions on the objective. Assumption 2.1, page 5: |f(x) - f(y)| <= Lip(f) (|x| + |y|) |x -
+      y|; f bounded below with f - f_* <= c_u (1 + |x|^2); f - f_* >= c_l |x|^2 for |x| > M.
+      Assumption 2.2, page 5: rho_0 in P_6. Assumption 3.2, page 8, an assumption on the solution
+      of the McKean SDE, "Cβ (ρt ) − σ̄ Id ≻ 0" for all t in [0, T] (the single quote for this work);
+      page 8 states it holds for Gaussian initial laws for CBO and CBS, citing [12].
+    What tex 52 relies on: that the paper treats a class of consensus methods including CBO and
+      CBS. The abstract (page 1) and (6), (7) (page 3) give exactly that, in the paper's sense of
+      "CBO".
+    VERDICT: SUPPORTED (PROVISIONAL). Notes, no verdict change: (a) "CBO" in that class is the
+      covariance-noise form (6) with lambda = 1, not the diagonal-noise CBO (3) or the paper's
+      isotropic and anisotropic dynamics; (b) the paragraph's lead, "The quantitative theory has
+      moved considerably since", groups kwz2024 with quantitative results, while Theorem 3.3
+      (page 8) is qualitative and on a finite horizon. tex 52's own clause on kwz2024 claims neither
+      a rate nor uniformity, so the clause is supported; the lead is imprecise for this one work
+      and is recorded as an editing-pass point, not as OVERSTATED.
+
+  beddrich2024 (PROVISIONAL: arXiv 2410.10361v2 read, J. Global Optim. version cited)
+    Dynamics and diffusion. Page 7, (1.8): the analysed scheme is Euler-Maruyama CBO followed by the
+      orthogonal projection Pi_D onto a closed convex set D, with noise sigma D(X - X_alpha), D(.)
+      the diagonal matrix of its argument: anisotropic. The continuous models (2.1) and (2.4) carry
+      the same diagonal noise (proof of Theorem 4.3, page 22).
+    Finite-ensemble or mean-field. Theorem 1.1, page 8, stated in full as Theorem 5.8, page 34: for
+      the N-particle iterates at the final time T_* = K Delta t, the mean squared distance to x* is
+      at most 3 C_NA Delta t log(1/Delta t) + 3 C_MFA / N + 3 epsilon, (1.10) and (5.61). C_MFA / N
+      is the finite-horizon mean-field estimate of Theorem 4.3, page 22 (sup over t in [0, T]). So:
+      a finite-ensemble, finite-step, finite-horizon error bound built from a mean-field estimate
+      and a large-time analysis of the mean-field model (Theorems 5.4 and 5.7, pages 27 and 30).
+      Page 9: the estimate is said to be meaningful chiefly for N >> 1, and C_MFA depends exponentially
+      on alpha. The few-particle regime is treated by numerical heuristics (adaptive region control,
+      geometry-specific noise; page 9; section 6, pages 35 to 37), not by a theorem.
+    Assumptions on the objective. Page 8, (A1) to (A3): D sufficiently regular; E locally Lipschitz
+      with at most linear growth of the Lipschitz constant and quadratic growth; polynomial growth
+      near the unique minimizer. In detail: Assumption 1, page 15 (Condition (B) on D); Assumption
+      2, page 15 (E bounded below on D, |E(x) - E(y)| <= L_E (1 + |x| + |y|) |x - y|, two-sided
+      quadratic growth (4.2)); Assumption 3, page 24 (unique minimizer in the closure of D, (5.1) to
+      (5.3)). Initial law with bounded 16th moment (page 8; Theorem 4.3, page 22). Theorem 1.1,
+      page 8, also needs "2λ > σ²" (the single quote for this work) and alpha large enough.
+    What tex 52 relies on: that the paper studies the constrained problem and the practical
+      few-particle regime. Page 6 (constrained optimization on convex domains with boundary), page 7
+      ((1.8), the projected scheme), page 9 and section 6 (few-particle heuristics) give both.
+    VERDICT: SUPPORTED (PROVISIONAL). Note, no verdict change: the paper's convergence theorem is for
+      the many-particle regime; the few-particle work is numerical. "study ... the practical
+      few-particle regime" claims no theorem for it, so it is accurate.
+
+----------------------------------------------------------------------------------------------------
+4  Verdict table, all five works (bez2026 and ghkv2025 carried from the base log, not re-read)
+----------------------------------------------------------------------------------------------------
+  work          PDF read                          cited version                 match              verdict
+  hk2025        ESAIM COCV 31 (2025) 69, pub.     ESAIM COCV 31, No. 69 (2025)  YES: exposure      OVERSTATED
+                                                                                closed
+  bez2026       arXiv 2502.00582v1                Ann. Appl. Probab. 36(3)      no: RULE 9         SUPPORTED (PROVISIONAL)
+                                                  (2026)                        EXPOSURE
+  ghkv2025      arXiv 2505.08669v2 (19 Feb 2026)  arXiv 2505.08669 (2025),      not determinable:  SUPPORTED (PROVISIONAL)
+                                                  no version                    RULE 9 EXPOSURE
+  kwz2024       arXiv 2409.03518v1 (5 Sep 2024)   Math. Methods Appl. Sci. 49   no: RULE 9         SUPPORTED (PROVISIONAL)
+                                                  (2026)                        EXPOSURE
+  beddrich2024  arXiv 2410.10361v2 (12 Jan 2026)  J. Global Optim. (2026)       no: RULE 9         SUPPORTED (PROVISIONAL)
+                                                                                EXPOSURE
+
+  OVERSTATED wording (not applied):
+    hk2025: "... by Huang and Kouhkouh \cite{hk2025} for a modified CBO in which the consensus point
+      is rescaled by a small parameter $\kappa\in(0,1)$, ..."
+  Editing-pass point (not a verdict): the lead "The quantitative theory ..." does not fit kwz2024
+    (qualitative, finite horizon; Theorem 3.3, page 8).
+  Exposures still open after this log: bez2026, ghkv2025, kwz2024, beddrich2024 (each settled by
+    the PDF of the cited version; for ghkv2025 also by a version named in the entry).
+  Nothing in the manuscript was changed.

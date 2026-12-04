@@ -9595,6 +9595,8 @@ instruction of 2026-10-15.
   | kwz2024 | absent | Math. Methods Appl. Sci. 49 (2026) | - | UNCHECKABLE |
   | beddrich2024 | absent | J. Global Optim. (2026) | - | UNCHECKABLE |
 
+  (Table superseded 2026-12-05 by the five-work table under TEX 52
+  CITATIONS EXTENSION below; kept as the record of the first audit.)
   - hk2025: Theorem 2.8 (page 13) holds for the rescaled dynamic (1.6),
     (1.7) (page 4), consensus point multiplied by kappa in (0, 1), under
     "for sufficiently small κ and large λ"; page 3 credits GHKV with
@@ -9618,6 +9620,62 @@ instruction of 2026-10-15.
     hk2025 and bez2026, and a version named in the ghkv2025 bib entry.
   tex 450 out of scope (TEX 450 decision stands). Nothing in the
   manuscript was changed. OPEN (hk2025 wording; two PDFs; three versions).
+  TEX 52 CITATIONS EXTENSION (2026-12-05; Rahul's instruction, PART 2;
+  extends TEX 52 CITATIONS above). Record:
+  logs/tex52-citations-ext-20261205.log (pdftotext, pdfinfo, pdftoppm,
+  grep, sha256sum; no script run).
+  - Gate passed: ~/cbo-refs/hk2025.pdf (sha256 ce5dbab1..., 17 pages)
+    page 1 reads Huang and Kouhkouh, "Uniform-in-time mean-field limit
+    estimate for the Consensus-Based Optimization", ESAIM: COCV 31 (2025)
+    69, doi 10.1051/cocv/2025056: the version tex 750 to 751 cites. The
+    base audit's PDF (sha256 0f8b9b58...) is now
+    hk2025-arxiv-2411.03986v2.pdf, same hash.
+  - hk2025 re-audited on the published version. Theorem 2.8 (published
+    page 12; preprint page 13) has the same number and the same
+    hypotheses word for word (Assumption 2.1, page 6; rescaled systems
+    (1.6), (1.7), page 3; rho_0 in P_16; "for sufficiently small κ and
+    large λ", example lambda > 3 sigma^2, kappa < 1/(2(1+L)), read from
+    the rendered page); Theorem 2.4 (page 7) likewise. The only
+    difference near the hypotheses is notation after Assumption 2.1
+    (P_{p,R} published, P_{2,R} preprint), not a hypothesis of Theorem
+    2.8. The published version does not differ from the preprint in the
+    hypotheses of the uniform-in-time theorem: kappa in (0, 1), small,
+    not standard CBO. Verdict OVERSTATED confirmed; PROVISIONAL removed;
+    rule 9 exposure for hk2025 CLOSED. Wording needed (not applied) is
+    unchanged from the base entry.
+  - kwz2024: PDF is arXiv 2409.03518v1 (5 Sep 2024), not the cited Math.
+    Methods Appl. Sci. 49 (2026) version. Class (6) (page 3):
+    covariance-matrix noise sqrt(2 lambda^-1 C_beta); CBO is its member
+    lambda = 1 (page 4), not the diagonal-noise CBO (3). Theorem 3.3
+    (page 8): qualitative mean-field limit on [0, T], no rate, under
+    Assumption 2.1 (page 5; local Lipschitz with linear weight, quadratic
+    growth), rho_0 in P_6, and Assumption 3.2 on the limit solution
+    (page 8). tex 52's clause ("treat a class of consensus methods
+    including CBO and CBS") is what the paper says of itself: SUPPORTED
+    (PROVISIONAL). Editing-pass point, not a verdict: the paragraph lead
+    "The quantitative theory has moved considerably since" does not fit
+    this work (qualitative, finite horizon).
+  - beddrich2024: PDF is arXiv 2410.10361v2 (12 Jan 2026), not the cited
+    J. Global Optim. (2026) version. Projected Euler-Maruyama CBO on a
+    closed convex set with diagonal (anisotropic) noise (page 7, (1.8));
+    Theorem 1.1 (page 8) = Theorem 5.8 (page 34): finite-N, finite-step,
+    finite-horizon bound C_NA dt log(1/dt) + C_MFA/N + epsilon under
+    (A1) to (A3) (page 8; Assumptions 1 to 3, pages 15 and 24), 2 lambda >
+    sigma^2, alpha large; the few-particle regime is treated by numerical
+    heuristics (page 9, section 6). tex 52's clause SUPPORTED
+    (PROVISIONAL).
+
+  | work | PDF read | cited (tex 744 to 758) | version match | verdict |
+  |---|---|---|---|---|
+  | hk2025 | ESAIM COCV 31 (2025) 69, published | ESAIM COCV 31, No. 69 (2025) | YES: rule 9 exposure CLOSED | OVERSTATED |
+  | bez2026 | arXiv 2502.00582v1 | Ann. Appl. Probab. 36(3) (2026) | no: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | ghkv2025 | arXiv 2505.08669v2 (19 Feb 2026) | arXiv 2505.08669 (2025), no version | not determinable: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | kwz2024 | arXiv 2409.03518v1 (5 Sep 2024) | Math. Methods Appl. Sci. 49 (2026) | no: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | beddrich2024 | arXiv 2410.10361v2 (12 Jan 2026) | J. Global Optim. (2026) | no: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+
+  bez2026 and ghkv2025 were not re-read; their rows are carried from the
+  base audit. Nothing in the manuscript was changed. OPEN (hk2025
+  wording; four exposures open: bez2026, ghkv2025, kwz2024, beddrich2024).
   LABEL AUDIT EXTENSION (2026-12-05; Rahul's instruction; extends LABEL
   AUDIT RESULT above). Record: logs/r2-label-audit-ext-20261205.log
   (read-only; grep, sed, cat -n, wc; no script run). Same theorems,
