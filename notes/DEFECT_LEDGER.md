@@ -8725,7 +8725,83 @@ instruction of 2026-10-15.
   STATUS (2026-12-03): runs pending (Rahul): dtref2 --selftest, dtref2
   NF 12000 fixture, dtref_shape --selftest, dtref_c3pool NF 12000.
   Symbols decided (above). R8 SIGN ITEM (with DEFICIT REMOVAL LIST) and
-  R2 LABEL AUDIT open. No manuscript text. OPEN.
+  R2 LABEL AUDIT open. No manuscript text. OPEN. [Superseded by the
+  STATUS after RESULT 4 PLACEMENT DECIDED, AMENDMENT below.]
+  RESULT 4 PLACEMENT DECIDED, AMENDMENT (Rahul's instruction, 2026-12-05;
+  recorded by Claude; no experiment run, nothing computed). The original
+  entry (ledger 7982 to 7992) is not rewritten; this amendment is
+  appended at the end of N46. "ledger N" below is a line of this file as
+  it stood at commit 4b94a7f, before this amendment; "dtref2.json N" is a
+  line of notes/queues/dtref2.json; "launch log N" is a line of
+  logs/rerunq-dtref-y-gate1-a1-launched-20261205-000350.log.
+  - SUPERSEDED, NOT REVERSED. The sentence "the new abstract quotes no
+    ONSET-R number, so the REOPENING CONDITION is not triggered and
+    ONSET-R gets no DTREF run" (ledger 7985 to 7987) is superseded. It is
+    not reversed: the placement it recorded stands, as CLAIM LIST DECIDED
+    restates it: "K-11 stays in the body (RESULT 4 PLACEMENT DECIDED)"
+    (ledger 8217 to 8218). It was superseded by two later records:
+    (1) CLAIM LIST DECIDED (Rahul, 2026-12-03; ledger 8211) placed K-10 on
+      the abstract list: "Abstract: K-1, K-2, K-3, K-5, K-6, K-7, K-8,
+      K-9, K-10, K-14, K-15, K-16." (ledger 8216 to 8217). K-10 is
+      ONSET-R's crossing count: "K-10 ONSET-R crossing: for 26 of 30
+      units the 95% interval of r_delta lies above r = 1" (ledger 8152
+      to 8153). Its consequence as recorded: "the reopening condition
+      fires for TAU8 (K-3), SIGMA and ANISO (K-9) and ONSET-R (K-10)"
+      (ledger 8227 to 8228).
+    (2) notes/queues/dtref2.json, whose rows are "TAU8,SIGMA,ANISO,
+      ONSET-R" (dtref2.json 11), ONSET-R among the four ("THE FOUR
+      REOPENED FAMILIES", ledger 9053). It was loaded at commit 74df949
+      ("queue: load DTREF-2 (65 shards, 67104 tasks); archive DTREF-1
+      DONE state"), and its gate was launched at commit 73978f6 ("rerun
+      queue: launched dtref-y-gate1-a1 (N46, K6)"): "LAUNCH  item 0
+      (gate-dtref2), attempt 1, job dtref-y-gate1-a1  [dtref profile
+      dtref2]" (launch log 12), with "--mode gate --rows
+      TAU8,SIGMA,ANISO,ONSET-R" (launch log 39) and "PUSH VERDICT: PUSHED
+      version 1 of ericsom/cbo-dtref-y-gate1-a1" (launch log 62).
+  - WHAT TRIGGERED THE REOPENING CONDITION FOR ONSET-R: K-10 being on the
+    abstract list. RESULT 4 PLACEMENT DECIDED itself provides for it: "If
+    a later draft of the abstract quotes a number from any row outside
+    CONC, PROBEARM and ONSET, the reopening condition applies again"
+    (ledger 7990 to 7992). K-10 quotes an ONSET-R number, so the
+    condition applied, and that is why ONSET-R is in DTREF-2. The
+    "measuring is finished" of the same entry "was decided on Result 4
+    alone" (ledger 7998 to 7999).
+  - CONSISTENCY. K-10 keeping its round-2 crossing count in the abstract
+    ("K-10 keeps its round-2 crossing count in the abstract (26 of 30, A
+    12517 to 12521)", ledger 9125 to 9126) is consistent with the queue
+    as loaded: the count is the reason ONSET-R is in the queue, and the
+    queue includes ONSET-R. CLAIM LIST DECIDED's condition on it stands:
+    "All four rows get DTREF under the N46 design before the abstract may
+    quote them" (ledger 8229 to 8230). K-10 stays on the abstract list;
+    dtref2.json is not altered.
+  - DEFECT R4-UNTESTED (text; OPEN; a sentence that must be rewritten
+    once the DTREF-2 readings exist). RESULT 4 PLACEMENT DECIDED says:
+    "The body states that its cell verdicts are at dt 0.01 and untested
+    under step refinement." (ledger 7987 to 7988). Once DTREF-2 has run,
+    that sentence is false as worded, for two reasons:
+    (a) DTREF-2 tests every ONSET-R cell arm at all 17 r: "ONSET-R: every
+      cell arm, all 17 r" (ledger 8389), the cell family's shape being
+      "C1 at n 12 (SIGMA, ANISO), 15 (TAU8), 48 (ONSET-R)" (ledger 8399),
+      on rows "TAU8,SIGMA,ANISO,ONSET-R"
+      (dtref2.json 11).
+    (b) DTREF-2 tests the Result 4 count on the 120 baseline arms at each
+      level: "(b) K2 at each level (the Result 4 count): r4count's
+      criterion, its N0 null measured per arm at each level, its H
+      classes, on the 120 baseline arms." (ledger 8440 to 8442). WORDING
+      DECIDED already records it: "DTREF-2 (below) now refines these
+      cells, and K2 is read at each level (DTREF ANALYSIS 2 DESIGN)."
+      (ledger 8289 to 8290).
+    Its replacement cannot be written now: the DTREF-2 readings do not
+    exist. No dtref-y shard folder is under runs/ on 2026-12-05 (ls runs,
+    0 entries matching dtref-y); the queue's first item, the gate, was
+    launched at 73978f6 and no shard has run. No replacement wording is
+    proposed here. Until the readings exist, the sentence as recorded
+    describes the dt 0.01 verdicts; once they exist, it is rewritten from
+    the committed DTREF-2 analysis log, under rule 8's baseline diff.
+  STATUS (2026-12-05, RESULT 4 PLACEMENT DECIDED, AMENDMENT): the
+  "no ONSET-R number" sentence superseded, not reversed; K-10 on the
+  abstract list and dtref2.json unchanged; DEFECT R4-UNTESTED OPEN until
+  the DTREF-2 readings exist. No manuscript text. OPEN.
 - N47 (finding, provenance; 2026-12-04; Rahul's read-only discovery
   request on tex 545). Record: logs/tex545-discovery-20261203.log
   (written by Claude from grep, sed, sha256sum and git log; no script or
@@ -9170,7 +9246,49 @@ instruction of 2026-10-15.
   proposed, not applied; K-10 decision recorded, awaiting Rahul's
   confirmation; conflict with RESULT 4 PLACEMENT DECIDED OPEN for Rahul;
   dtref_shape on the DTREF-2 shards still decides the branch. No
-  manuscript text. OPEN.
+  manuscript text. OPEN. [Superseded by the STATUS after K-10 DECISION
+  CORRECTED below.]
+  K-10 DECISION CORRECTED (Rahul's instruction, 2026-12-05; recorded by
+  Claude; nothing computed). The K-10 DECISION above is not rewritten;
+  its part (2) is corrected here. "ledger N" is a line of this file as
+  it stood at commit 4b94a7f, before this entry; "L" is a line of
+  logs/dtref2-analysis-null-nf12000-20261203.log.
+  - AS RECORDED (ledger 9128 to 9130): "(2) ONSET-R's counts are
+    described at each step size, and any SHIFTED verdict is quoted with
+    null rate 0.0498 (L205, the unit family, which is EX5's; ...)".
+  - CORRECTED. Each SHIFTED verdict is quoted with its own family's null
+    rate:
+      unit    0.0498 for EX5 excess verdicts (L205: "NULL RATE SHIFTED
+              family unit    r 0.0498 over 54 null rows: used, with 'null
+              rate 0.0498'")
+      cell    0.0499 for cell-arm verdicts (L204: "NULL RATE SHIFTED
+              family cell    r 0.0499 over 15 null rows: used, with 'null
+              rate 0.0499'")
+      pooled  0.0375 where a pooled level exists (L206: "NULL RATE
+              SHIFTED  family pooled  r 0.0375 over 47 null rows: used,
+              with 'null rate 0.0375'")
+    ONSET-R has no pooled level: "No pooling and no trend for ONSET-R
+    (O-R8)" (ledger 8394). The same three rates are those of DTREF-2
+    READING LEVELS: "each verdict quoted with its family's null rate
+    (cell 0.0499, unit 0.0498, pooled 0.0375)" (ledger 8940 to 8941).
+  - ATTRIBUTION. The error was in Rahul's instruction, which named only
+    0.0498. Claude caught it when recording the decision: "A cell-arm
+    SHIFTED verdict, if quoted, carries the cell family's 0.0499 (L204),
+    not 0.0498; the decision as given names only 0.0498, so that is
+    recorded here and not changed." (ledger 9131 to 9133). This entry
+    applies that correction at Rahul's instruction.
+  - Parts (1) and (3) of the K-10 DECISION are not changed by this entry.
+  - CONFLICT WITH RESULT 4 PLACEMENT DECIDED (ledger 9142 to 9167): (i)
+    is settled by RESULT 4 PLACEMENT DECIDED, AMENDMENT (N46): the "no
+    ONSET-R number" sentence is superseded, not reversed; K-10 stays on
+    the abstract list; dtref2.json is unchanged. (ii) is recorded there
+    as DEFECT R4-UNTESTED, OPEN until the DTREF-2 readings exist.
+  STATUS (2026-12-05, K-10 DECISION CORRECTED): both branches stated;
+  branch-B wording for TAU8, SIGMA, ANISO, ONSET-R and K-3, K-9, K-10
+  proposed, not applied; K-10 DECISION part (2) corrected, parts (1) and
+  (3) as recorded; conflict (i) settled, (ii) open as DEFECT
+  R4-UNTESTED (N46); dtref_shape on the DTREF-2 shards still decides the
+  branch. No manuscript text. OPEN.
 
 ## Checked and found sound
 
