@@ -1,0 +1,44 @@
+====================================================================================================
+CBO-GAP gammafit -- tex 542 panel model refitted on gamma-hat (N47)  SELFTEST
+====================================================================================================
+  gammafit sha256 2360ced5366bb0203eb8df5264fe6990fa1cbbaaeaa03339e80c17d3c95fe75c
+  rerun_analysis sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  model: gamma-hat = a + b1 g + b2 h + b3 g h; g = log10(0.5/tau_0), h = log2(r/0.5); rows [1, g, h, g h];
+         OLS (lstsq), unweighted, 20 cell S-slopes per (diffusion, d, objective); not mean-centred
+  grid: diffs ['isotropic', 'anisotropic']  objs ['ackley', 'rastrigin', 'sphere']  d [10, 40]  tau_0 [0.5, 0.1, 0.03, 0.01]  r [0.5, 1.0, 1.5, 2.0, 3.0]  reps 12
+  B 10000 (fixture B 2000)  NCHUNK 20  interval two-sided 95% percentile [2.5, 97.5]; DIFFERENCE iff it excludes 0
+  pooled = unweighted mean of k 3 objective coefficients; item 6 heterogeneity (k, sd_units, vbar, tau2_mm, Q, I2)
+  seeds: R1 default_rng(SeedSequence((20261204, 107, block, rep, di, oi, d, ti, ri, chunk))).integers(0, n, (b1 - b0, n)), block 0 rep 0 for data
+         R2 rerun_analysis.boot_idx: default_rng(SeedSequence(boot key, kind 71))
+         fixtures: data SeedSequence((20261204, 108, block, rep, di, oi, d, ti, ri)), blocks 1 to 4
+  C2 rule: RESOLVED iff >= 3 of 4 pooled b3 intervals exclude 0 with one sign; C4 TOL 0.000050001
+  source both   plan None   nf 400
+  writes nothing; this console output is the record
+
+----------------------------------------------------------------------------------------------------
+SELFTEST  synthetic values only; no project data read
+----------------------------------------------------------------------------------------------------
+  T1 exact recovery: largest |coefficient - truth| over points and 2000 resamples: 6.661e-16  PASS
+  T2 worker invariance (20 chunks through a pool of 2 workers against the same chunks serially): bitwise equal True  PASS
+  T3 null fixture: pooled b1 DIFFERENCE 101 of 1600 = 0.0631 (binomial SE 0.0061; expected about 0.0605; pass iff <= 0.10) PASS
+  T3 null fixture: pooled b2 DIFFERENCE 113 of 1600 = 0.0706 (binomial SE 0.0064; expected about 0.0605; pass iff <= 0.10) PASS
+  T3 null fixture: pooled b3 DIFFERENCE 108 of 1600 = 0.0675 (binomial SE 0.0063; expected about 0.0605; pass iff <= 0.10) PASS
+  T3 null fixture: C2 RESOLVED in 0 of 400 replications (expected about 0.0002 x NF; pass iff <= 2) PASS
+  T3c coverage fixture: pooled a interval contains the true pooled value in 1500 of 1600 = 0.9375 (expected about 0.94; pass iff >= 0.90) PASS
+  T3c coverage fixture: pooled b1 interval contains the true pooled value in 1482 of 1600 = 0.9263 (expected about 0.94; pass iff >= 0.90) PASS
+  T3c coverage fixture: pooled b2 interval contains the true pooled value in 1509 of 1600 = 0.9431 (expected about 0.94; pass iff >= 0.90) PASS
+  T3c coverage fixture: pooled b3 interval contains the true pooled value in 1510 of 1600 = 0.9437 (expected about 0.94; pass iff >= 0.90) PASS
+  T4 hetero: tau2_mm 0.001600 I2 0.6400; k 2 case: 'tau2 truncated at 0 (s2 0.0002 < vbar 0.00025)'  PASS
+  T5: two refusals are expected next (malformed synthetic blocks):
+L1: expected 4 panel lines, a count line and a verdict line; found 3 panels
+  STOP: L1: expected 4 panel lines, a count line and a verdict line; found 3 panels
+L2: window W-full has 47 lines, expected 48
+  STOP: L2: window W-full has 47 lines, expected 48
+  T5 log readers: values read back True; malformed blocks refused 2 of 2  PASS
+  T6 decisions: (1, 'NOT RESOLVED') / (3, 'NOT RESOLVED') / (3, 'RESOLVED, b3 > 0 (gamma-hat)'); C3 SURVIVES / DOES NOT SURVIVE; C4 (1.2000000000000725e-05, True) (0.0096, False)  PASS
+
+  SELFTEST PASS  (T1 pass, T2 pass, T3 pass, T3c pass, T4 pass, T5 pass, T6 pass)
+
+  wall 748.7 s   peak RSS (main process) 49.5 MB
+gammafit selftest exit 0

@@ -1,0 +1,169 @@
+====================================================================================================
+CBO-GAP gammafit -- tex 542 panel model refitted on gamma-hat (N47)
+====================================================================================================
+  gammafit sha256 2360ced5366bb0203eb8df5264fe6990fa1cbbaaeaa03339e80c17d3c95fe75c
+  rerun_analysis sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  model: gamma-hat = a + b1 g + b2 h + b3 g h; g = log10(0.5/tau_0), h = log2(r/0.5); rows [1, g, h, g h];
+         OLS (lstsq), unweighted, 20 cell S-slopes per (diffusion, d, objective); not mean-centred
+  grid: diffs ['isotropic', 'anisotropic']  objs ['ackley', 'rastrigin', 'sphere']  d [10, 40]  tau_0 [0.5, 0.1, 0.03, 0.01]  r [0.5, 1.0, 1.5, 2.0, 3.0]  reps 12
+  B 10000 (fixture B -)  NCHUNK 20  interval two-sided 95% percentile [2.5, 97.5]; DIFFERENCE iff it excludes 0
+  pooled = unweighted mean of k 3 objective coefficients; item 6 heterogeneity (k, sd_units, vbar, tau2_mm, Q, I2)
+  seeds: R1 default_rng(SeedSequence((20261204, 107, block, rep, di, oi, d, ti, ri, chunk))).integers(0, n, (b1 - b0, n)), block 0 rep 0 for data
+         R2 rerun_analysis.boot_idx: default_rng(SeedSequence(boot key, kind 71))
+         fixtures: data SeedSequence((20261204, 108, block, rep, di, oi, d, ti, ri)), blocks 1 to 4
+  C2 rule: RESOLVED iff >= 3 of 4 pooled b3 intervals exclude 0 with one sign; C4 TOL 0.000050001
+  source both   plan runs/rerun-plan-20261028-212945   nf -
+  run  runs/rerun-arch-s0of4-a1-kaggle-20261024-020220
+  run  runs/rerun-arch-s1of4-a1-kaggle-20261024-133226
+  run  runs/rerun-arch-s2of4-a1-kaggle-20261024-160215
+  run  runs/rerun-arch-s3of4-a1-kaggle-20261024-200233
+  run  runs/rerun-cal-s0of2-a1-kaggle-20261025-003238
+  run  runs/rerun-cal-s1of2-a1-kaggle-20261025-050238
+  run  runs/rerun-cal3-s0of2-a1-kaggle-20261027-011714
+  run  runs/rerun-cal3-s1of2-a1-kaggle-20261027-043215
+  run  runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727
+  run  runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727
+  run  runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728
+  run  runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727
+  run  runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728
+  run  runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727
+  run  runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227
+  run  runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149
+  run  runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227
+  run  runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727
+  writes nothing; this console output is the record
+
+----------------------------------------------------------------------------------------------------
+INPUTS
+----------------------------------------------------------------------------------------------------
+  L1 round1-zip/cbo-gap/logs_reboot.log sha256 verified; b3 lines 93, 94, 91, 92
+  L2 logs/rerun-analysis21-20261030-1446.log sha256 verified; 96 lines, lines 9537 to 9632
+  R1 read /home/rahul/Research/cbo-gap-final/zenodo-v1/regimemap_M_real.csv  sha256 44d1e67fd77a6362fa4079ee7e0b13d3b83687c15573ecaa9d410fce272a79b5  rows 2880  cells 240 x 12 reps, all finite, part M
+
+----------------------------------------------------------------------------------------------------
+R1 round 1 (regimemap_M_real.csv)  gamma-hat = a + b1 g + b2 h + b3 g h, window archived J grid
+----------------------------------------------------------------------------------------------------
+  diffusion    d        level   unit             estimate  95% interval         verdict                    non-finite / heterogeneity
+  isotropic    10   a   unit    ackley            -1.0825  [-1.1195, -1.0479]  DIFFERENCE                 0 of 10000
+  isotropic    10   a   unit    rastrigin         -1.0557  [-1.0923, -1.0192]  DIFFERENCE                 0 of 10000
+  isotropic    10   a   unit    sphere            -1.0452  [-1.0915, -1.0014]  DIFFERENCE                 0 of 10000
+  isotropic    10   a   pooled  mean of 3 units   -1.0611  [-1.0849, -1.0388]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0192 vbar +0.000408 tau2_mm +0.000000 Q +1.8830 I2 0.0000 tau2 truncated at 0 (s2 0.000369418 < vbar 0.000407959) 
+  isotropic    10   b1  unit    ackley            +0.2303  [+0.1957, +0.2666]  DIFFERENCE                 0 of 10000
+  isotropic    10   b1  unit    rastrigin         +0.0602  [+0.0268, +0.0942]  DIFFERENCE                 0 of 10000
+  isotropic    10   b1  unit    sphere            +0.0460  [+0.0081, +0.0881]  DIFFERENCE                 0 of 10000
+  isotropic    10   b1  pooled  mean of 3 units   +0.1122  [+0.0910, +0.1338]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.1025 vbar +0.000349 tau2_mm +0.010162 Q +61.8722 I2 0.9677  
+  isotropic    10   b2  unit    ackley            +0.0526  [+0.0299, +0.0757]  DIFFERENCE                 0 of 10000
+  isotropic    10   b2  unit    rastrigin         +0.0020  [-0.0209, +0.0253]  95% interval contains 0    0 of 10000
+  isotropic    10   b2  unit    sphere            +0.0277  [+0.0009, +0.0560]  DIFFERENCE                 0 of 10000
+  isotropic    10   b2  pooled  mean of 3 units   +0.0275  [+0.0135, +0.0422]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0253 vbar +0.000156 tau2_mm +0.000485 Q +9.4245 I2 0.7878  
+  isotropic    10   b3  unit    ackley            -0.0141  [-0.0362, +0.0080]  95% interval contains 0    0 of 10000
+  isotropic    10   b3  unit    rastrigin         +0.0147  [-0.0056, +0.0351]  95% interval contains 0    0 of 10000
+  isotropic    10   b3  unit    sphere            +0.0139  [-0.0116, +0.0380]  95% interval contains 0    0 of 10000
+  isotropic    10   b3  pooled  mean of 3 units   +0.0048  [-0.0087, +0.0177]  95% interval contains 0    0 of 10000  k 3 sd_units +0.0164 vbar +0.000132 tau2_mm +0.000135 Q +4.2043 I2 0.5243  
+
+  isotropic    40   a   unit    ackley            -1.1329  [-1.1556, -1.1102]  DIFFERENCE                 0 of 10000
+  isotropic    40   a   unit    rastrigin         -1.0902  [-1.1157, -1.0647]  DIFFERENCE                 0 of 10000
+  isotropic    40   a   unit    sphere            -1.1796  [-1.1995, -1.1603]  DIFFERENCE                 0 of 10000
+  isotropic    40   a   pooled  mean of 3 units   -1.1342  [-1.1474, -1.1212]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0447 vbar +0.000134 tau2_mm +0.001865 Q +30.8949 I2 0.9353  
+  isotropic    40   b1  unit    ackley            +0.3685  [+0.3452, +0.3916]  DIFFERENCE                 0 of 10000
+  isotropic    40   b1  unit    rastrigin         +0.0004  [-0.0291, +0.0310]  95% interval contains 0    0 of 10000
+  isotropic    40   b1  unit    sphere            +0.2365  [+0.2165, +0.2567]  DIFFERENCE                 0 of 10000
+  isotropic    40   b1  pooled  mean of 3 units   +0.2018  [+0.1876, +0.2160]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.1865 vbar +0.000160 tau2_mm +0.034626 Q +361.7134 I2 0.9945  
+  isotropic    40   b2  unit    ackley            +0.1704  [+0.1541, +0.1868]  DIFFERENCE                 0 of 10000
+  isotropic    40   b2  unit    rastrigin         +0.0027  [-0.0119, +0.0176]  95% interval contains 0    0 of 10000
+  isotropic    40   b2  unit    sphere            +0.1983  [+0.1831, +0.2135]  DIFFERENCE                 0 of 10000
+  isotropic    40   b2  pooled  mean of 3 units   +0.1238  [+0.1149, +0.1329]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.1058 vbar +0.000062 tau2_mm +0.011131 Q +382.1533 I2 0.9948  
+  isotropic    40   b3  unit    ackley            -0.0264  [-0.0440, -0.0099]  DIFFERENCE                 0 of 10000
+  isotropic    40   b3  unit    rastrigin         +0.0740  [+0.0566, +0.0908]  DIFFERENCE                 0 of 10000
+  isotropic    40   b3  unit    sphere            +0.0064  [-0.0071, +0.0199]  95% interval contains 0    0 of 10000
+  isotropic    40   b3  pooled  mean of 3 units   +0.0180  [+0.0086, +0.0271]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0512 vbar +0.000067 tau2_mm +0.002553 Q +69.8216 I2 0.9714  
+
+  anisotropic  10   a   unit    ackley            -1.0880  [-1.1387, -1.0379]  DIFFERENCE                 0 of 10000
+  anisotropic  10   a   unit    rastrigin         -1.0805  [-1.1211, -1.0425]  DIFFERENCE                 0 of 10000
+  anisotropic  10   a   unit    sphere            -1.0667  [-1.1065, -1.0272]  DIFFERENCE                 0 of 10000
+  anisotropic  10   a   pooled  mean of 3 units   -1.0784  [-1.1035, -1.0539]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0108 vbar +0.000492 tau2_mm +0.000000 Q +0.4675 I2 0.0000 tau2 truncated at 0 (s2 0.000116677 < vbar 0.000491965) 
+  anisotropic  10   b1  unit    ackley            +0.2477  [+0.2057, +0.2899]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b1  unit    rastrigin         +0.1952  [+0.1596, +0.2339]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b1  unit    sphere            +0.1221  [+0.0872, +0.1575]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b1  pooled  mean of 3 units   +0.1883  [+0.1668, +0.2105]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0631 vbar +0.000382 tau2_mm +0.003596 Q +20.9292 I2 0.9044  
+  anisotropic  10   b2  unit    ackley            +0.0974  [+0.0527, +0.1401]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b2  unit    rastrigin         +0.1001  [+0.0694, +0.1309]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b2  unit    sphere            +0.1020  [+0.0699, +0.1342]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b2  pooled  mean of 3 units   +0.0998  [+0.0788, +0.1204]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0023 vbar +0.000336 tau2_mm +0.000000 Q +0.0276 I2 0.0000 tau2 truncated at 0 (s2 5.26853e-06 < vbar 0.000336453) 
+  anisotropic  10   b3  unit    ackley            -0.0131  [-0.0470, +0.0227]  95% interval contains 0    0 of 10000
+  anisotropic  10   b3  unit    rastrigin         -0.0303  [-0.0613, +0.0001]  95% interval contains 0    0 of 10000
+  anisotropic  10   b3  unit    sphere            -0.0207  [-0.0523, +0.0103]  95% interval contains 0    0 of 10000
+  anisotropic  10   b3  pooled  mean of 3 units   -0.0213  [-0.0399, -0.0026]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0086 vbar +0.000272 tau2_mm +0.000000 Q +0.5413 I2 0.0000 tau2 truncated at 0 (s2 7.46426e-05 < vbar 0.000272132) 
+
+  anisotropic  40   a   unit    ackley            -1.0256  [-1.0553, -0.9962]  DIFFERENCE                 0 of 10000
+  anisotropic  40   a   unit    rastrigin         -1.0644  [-1.0951, -1.0350]  DIFFERENCE                 0 of 10000
+  anisotropic  40   a   unit    sphere            -1.0729  [-1.1097, -1.0357]  DIFFERENCE                 0 of 10000
+  anisotropic  40   a   pooled  mean of 3 units   -1.0543  [-1.0730, -1.0354]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0252 vbar +0.000272 tau2_mm +0.000364 Q +4.9794 I2 0.5983  
+  anisotropic  40   b1  unit    ackley            +0.3350  [+0.3075, +0.3618]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b1  unit    rastrigin         +0.1999  [+0.1701, +0.2313]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b1  unit    sphere            +0.2273  [+0.1963, +0.2580]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b1  pooled  mean of 3 units   +0.2540  [+0.2369, +0.2716]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0714 vbar +0.000228 tau2_mm +0.004876 Q +48.7544 I2 0.9590  
+  anisotropic  40   b2  unit    ackley            +0.1059  [+0.0769, +0.1337]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b2  unit    rastrigin         +0.0749  [+0.0491, +0.1032]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b2  unit    sphere            +0.0892  [+0.0467, +0.1308]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b2  pooled  mean of 3 units   +0.0900  [+0.0708, +0.1092]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0155 vbar +0.000292 tau2_mm +0.000000 Q +2.3619 I2 0.1532 tau2 truncated at 0 (s2 0.000240838 < vbar 0.000291735) 
+  anisotropic  40   b3  unit    ackley            -0.0085  [-0.0356, +0.0191]  95% interval contains 0    0 of 10000
+  anisotropic  40   b3  unit    rastrigin         -0.0067  [-0.0298, +0.0149]  95% interval contains 0    0 of 10000
+  anisotropic  40   b3  unit    sphere            +0.0038  [-0.0290, +0.0374]  95% interval contains 0    0 of 10000
+  anisotropic  40   b3  pooled  mean of 3 units   -0.0038  [-0.0201, +0.0123]  95% interval contains 0    0 of 10000  k 3 sd_units +0.0066 vbar +0.000205 tau2_mm +0.000000 Q +0.3516 I2 0.0000 tau2 truncated at 0 (s2 4.41572e-05 < vbar 0.000204839) 
+
+
+----------------------------------------------------------------------------------------------------
+R1: gamma-hat fit beside the round-1 deficit fit (L1 round1-zip/cbo-gap/logs_reboot.log)
+----------------------------------------------------------------------------------------------------
+  L1 line 96: 'intervals excluding zero: 1 of 4'; line 97: 'NOT RESOLVED under the prespecified rule; no sign is claimed'
+  L1 holds b3 only. a, b1, b2 of the deficit fit: no round-1 log (N47); none printed.
+  diffusion    d     b3 gamma 95% (this fit)       verdict                    |     b3 L1 95% (L1)             excl  line | sign       |gamma|     |L1|  |g|-|L1| I1 sum
+  isotropic    10     +0.0048 [-0.0087, +0.0177]  95% interval contains 0    |   -0.0048 [-0.0197, +0.0109] no      91 | opposite    0.0048   0.0048   +0.0000 +0.000038 pass
+  isotropic    40     +0.0180 [+0.0086, +0.0271]  DIFFERENCE                 |   -0.0180 [-0.0341, -0.0017] YES     92 | opposite    0.0180   0.0180   -0.0000 -0.000005 pass
+  anisotropic  10     -0.0213 [-0.0399, -0.0026]  DIFFERENCE                 |   +0.0213 [-0.0002, +0.0428] no      93 | opposite    0.0213   0.0213   +0.0000 -0.000042 pass
+  anisotropic  40     -0.0038 [-0.0201, +0.0123]  95% interval contains 0    |   +0.0038 [-0.0140, +0.0211] no      94 | opposite    0.0038   0.0038   +0.0000 -0.000007 pass
+
+------------------------------------------------------------------------------------------------
+P1  archive identity
+------------------------------------------------------------------------------------------------
+  boundary     93d2eb0452fc0e42...  ok
+  cliff        017082fac66327d6...  ok
+  control      4f50bbe5e94cfcf2...  ok
+  crossed      21ff6d389ec89147...  ok
+  ess_surface  e02f5287834bd100...  ok
+  exactcal     b17e1be3c024ec4d...  ok
+  law          2003d65b72abb86c...  ok
+  mechanism    74fee417de088b6d...  ok
+  regime       b671a58c63f0ba7d...  ok
+  regimemap    eb1d704f5cf150a0...  ok
+  sigma        414c61c3f8dfa3ab...  ok
+  visibility   7971bbcc93b7be82...  ok
+  finitej      5b7a81ef54433369...  ok
+  R2 plan runs/rerun-plan-20261028-212945  rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea
+
+----------------------------------------------------------------------------------------------------
+R2 A0  reading run folders (rerun_analysis.load_runs)
+----------------------------------------------------------------------------------------------------
+  read runs/rerun-arch-s0of4-a1-kaggle-20261024-020220  complete realizations 4767
+  read runs/rerun-arch-s1of4-a1-kaggle-20261024-133226  complete realizations 4767
+  read runs/rerun-arch-s2of4-a1-kaggle-20261024-160215  complete realizations 4767
+  read runs/rerun-arch-s3of4-a1-kaggle-20261024-200233  complete realizations 4767
+  read runs/rerun-cal-s0of2-a1-kaggle-20261025-003238  complete realizations 5616
+  read runs/rerun-cal-s1of2-a1-kaggle-20261025-050238  complete realizations 5616
+  read runs/rerun-cal3-s0of2-a1-kaggle-20261027-011714  complete realizations 3096
+  read runs/rerun-cal3-s1of2-a1-kaggle-20261027-043215  complete realizations 3096
+  read runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727  complete realizations 2449
+  read runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727  complete realizations 2449
+  read runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728  complete realizations 2448
+  read runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727  complete realizations 2448
+  read runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728  complete realizations 2448
+  read runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727  complete realizations 2448
+  read runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227  complete realizations 2448
+  read runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149  complete realizations 2448
+  read runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227  complete realizations 2447
+  read runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727  complete realizations 2447
+  RMAP cells 120  realizations 2880  present 2880
+R2: RMAP incomplete; nothing computed
+  STOP: R2: RMAP incomplete; nothing computed
