@@ -1,0 +1,106 @@
+====================================================================================================
+CBO-GAP gammafit C5 design note -- per-objective null rate added to scripts/gammafit.py (N47 GAMMAFIT)
+====================================================================================================
+  kind          design note, written by Claude (PART 1 of Rahul's instruction of 2026-12-05);
+                not a script run; no project data read; no number below is a result
+  date          2026-12-05 04:17 +0530
+  repository    HEAD aff8b84 before this change, branch main
+  script        scripts/gammafit.py   sha256 before 2d62bea8a219c96d15746cbabacf34643ff80f09b58633e0843e29415b7381a8
+                                      sha256 after  258d75f23577f3463b32ffd742ce4e95b6b40f488489895ff751abbc7dfa24f4
+  parameters    of the C5 block: NF = --nf (default 400), fixture B = --fixture-b (default 2000), the same
+                flags and defaults T3 uses; NCHUNK 20; noise 0.05; 12 realizations per cell
+  seeds         C5 data       SeedSequence((20261204, 109, 0, rep, di, oi, d, ti, ri))
+                C5 resamples  SeedSequence((20261204, 109, 1, rep, di, oi, d, ti, ri, chunk)) (r1_boot)
+                rep = 0 .. NF-1; di, oi index DIFFS, OBJS; d in (10, 40); ti, ri index TAUS, RS.
+                Kinds 101 to 108 are taken (grep of scripts/ for KIND = 10x and SeedSequence tuples,
+                2026-12-05: 101 dtref.py, 102 and 103 dtref_analysis.py, 104 dtref_shape.py, 105
+                dtref_analysis2.py, 106 dtref_c3pool.py, 107 and 108 gammafit.py). 109 appears in no
+                SeedSequence of scripts/.
+                Unchanged: kind 107 (R1 and T1 to T3c resamples), kind 108 (fixture data, blocks 1 to
+                4), kind 71 (R2, rerun_analysis.boot_idx).
+  python        not applicable to this note. Pre-run smoke checks (below) used .venv: python 3.12.3,
+                numpy 2.5.3
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       smoke checks: 2
+  peak RSS      not applicable (no trajectories)
+
+----------------------------------------------------------------------------------------------------
+1. WHY (Rahul's instruction; the gap it closes)
+----------------------------------------------------------------------------------------------------
+  C1 (gammafit.py docstring) is stated for one coefficient. The selftest's T3 measured it on the
+  POOLED intervals only: logs/gammafit-selftest-20261203.log lines 24 to 26 read "pooled b1",
+  "pooled b2", "pooled b3". The real runs print a C1 verdict word on every per-objective (unit) row:
+    logs/gammafit-real-round1-20261203.log     unit rows 29 to 94 (48 rows)
+    logs/gammafit-real-rerun-20261205.log      W-full unit rows 93 to 158 (48 rows; W-ge rows 166
+                                               to 231 say "sensitivity, no verdict")
+    logs/rerun-analysis21-20261030-1446.log    RMAP panel W-full unit rows 9537 to 9619 (36 rows,
+                                               b1 to b3 on the deficit)
+  No log measures the null rate of those unit intervals (ledger N47, GAMMAFIT READINGS (5), last
+  sentence; GAMMAFIT DECISION, NOTE 3). C5 measures it.
+
+----------------------------------------------------------------------------------------------------
+2. PRE-SPECIFIED STATEMENT FOR THIS ADDITION (copied into the docstring, criterion C5)
+----------------------------------------------------------------------------------------------------
+  - C5 was added on 2026-12-05, AFTER the real fits of 2026-12-05
+    (logs/gammafit-real-round1-20261203.log, logs/gammafit-real-rerun-20261205.log), at Rahul's
+    instruction.
+  - It measures calibration on synthetic nulls only. It reads no project data and is computed
+    only under --selftest.
+  - It changes no verdict rule and no reading of the real data. C1, C2, C3 and C4 are unchanged
+    in text and in code; the real-run code path is unchanged except one header line naming the
+    C5 seeds.
+  - Its sole use is to label the per-objective intervals quoted at tex 545 with the rate at
+    which such an interval excludes 0 when the true coefficient is 0.
+
+----------------------------------------------------------------------------------------------------
+3. DESIGN
+----------------------------------------------------------------------------------------------------
+  Fixture: T3's construction for C1, unchanged: fixture() with a = -1, b1 = b2 = b3 = 0, no
+  per-objective offsets, N(0, 0.05) per realization, 12 realizations per cell, 2 x 3 x 2 x 20
+  cells; points_from_slopes, r1_boot and summarise exactly as T3 calls them; the same NF and
+  fixture B. The only difference is the streams (kind 109, above). fixture() gained one keyword,
+  kind, defaulting to 108, so every earlier call draws what it drew before.
+  Counted: a unit row whose summarise() verdict is "DIFFERENCE" (ra.diff_verdict: lo > 0 or
+  hi < 0), for b1, b2, b3 separately. a is not counted: its true value is -1, and a test against
+  0 is not a question about it.
+  Denominators at the defaults: per coefficient 2 x 2 x 3 x 400 = 4800 intervals; per objective
+  2 x 2 x 400 = 1600. Rate = count / intervals; binomial SE sqrt(r (1 - r) / n). The intervals of
+  one coefficient are independent (own fixture cells, own resample streams); b1, b2, b3 of one
+  unit share data and are reported separately, never combined.
+  Expected: about 0.0605 per interval, by C1's argument (a unit coefficient is a fixed linear
+  combination of 20 cell means of n = 12 draws; the percentile bootstrap shrinks the variance by
+  11/12; 2 P(Z > 1.96 sqrt(11/12)) = 0.0605).
+  Worked example (hypothetical counts, not a result): 300 DIFFERENCE of 4800 b2 unit intervals:
+  rate 0.0625, SE 0.0035. The tex 545 label would then say that under the null fixture a
+  per-objective b2 interval excluded 0 at rate 0.0625, not 0.05.
+  Decision rule: none. C5 has no pass threshold on its rate; a threshold would be a criterion
+  fixed on the calibration C5 exists to report.
+  NULL RATE: C5 is itself the measurement of a null rate (expected about 0.0605, argued above).
+  T7 (structural, part of the selftest exit): every one of the 3 x 12 x NF unit intervals of the
+  C5 fixture is finite and counted; PASS iff so. Deterministic; fires only on a code defect.
+  Output: its own block after T6, headed "C5  PER-OBJECTIVE NULL RATE", one line per coefficient
+  over all objectives, one per objective, and the T3 pooled (C1) line of the same run beside it,
+  so one --selftest run reports C1 and C5 together. The final SELFTEST line lists T7.
+
+----------------------------------------------------------------------------------------------------
+4. PRE-RUN CHECKS BY CLAUDE (synthetic values only; no project data; nothing below is a result)
+----------------------------------------------------------------------------------------------------
+  - ast.parse with feature_version (3, 8): ok.
+  - Smoke selftest, old script (git HEAD aff8b84, sha256 2d62bea8...) and new script, both at
+    --nf 3 --fixture-b 100 --workers 2, outputs in the session scratchpad (not kept): the block
+    from "SELFTEST" to the T6 line is identical between the two (diff empty). So T1 to T6, their
+    streams and their printed values are unchanged by the addition. Differences: the sha256 line,
+    the new C5 seed line in the header, the C5 block, T7 in the final line, wall time.
+  - At NF 3 the C5 block printed all lines, T7 PASS (108 of 108 finite). T3 and T3c FAIL at NF 3
+    in both old and new (12 intervals; thresholds sized for NF 400), as expected of a smoke run.
+    No rate from the smoke run is quoted anywhere.
+  The selftest of record at the defaults is Rahul's to run (section 5).
+
+----------------------------------------------------------------------------------------------------
+5. COMMAND (Rahul)
+----------------------------------------------------------------------------------------------------
+  Working directory: the repository root.
+    set -o noclobber
+    .venv/bin/python scripts/gammafit.py --selftest --workers 2 > logs/gammafit-selftest-c5-20261205.log 2>&1
+  Expected exit 0 if T1 to T7 pass. Wall time is longer than the 748.7 s of
+  logs/gammafit-selftest-20261203.log (line 43): C5 adds NF bootstrap fits to T3's 2 NF.

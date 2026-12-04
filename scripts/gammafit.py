@@ -81,7 +81,8 @@ referee point R6 as decided there)
         sizes, found by T2 in the pre-run check.) Kind 107 is used by no other script
         (grep, 2026-12-04: 101 dtref bridge, 102 and 103 dtref_analysis,
         104 dtref_shape, 105 dtref_analysis2, 106 dtref_c3pool). Fixture
-        data streams use kind 108 (selftest only).
+        data streams use kind 108 (selftest only). The C5 fixture uses
+        kind 109 for its data and its resamples (selftest only; C5 below).
   Interval (item 1): two-sided 95% percentile, numpy.percentile(v, [2.5,
   97.5]) over the finite resamples; a resample whose coefficient is not
   finite is counted and excluded; a FLAG line if more than 1% of B.
@@ -175,6 +176,62 @@ PRE-SPECIFIED CRITERIA (fixed before first execution)
       adjusted, every other block still prints, and the run exits 9.
       NULL RATE: deterministic; 0 under correct inputs by the argument
       above (no sampling enters). Selftest T6 exercises pass and fail.
+  C5  PER-OBJECTIVE NULL RATE (a calibration measurement, not a test).
+      ADDED 2026-12-05, AFTER the real fits of 2026-12-05
+      (logs/gammafit-real-round1-20261203.log,
+      logs/gammafit-real-rerun-20261205.log), at Rahul's instruction
+      (ledger N47, GAMMAFIT C5; design note
+      logs/gammafit-c5-design-20261205.log). Pre-specified for this
+      addition, before its first execution:
+      - C5 measures calibration on synthetic nulls only. It reads no
+        project data and is computed only under --selftest.
+      - It changes no verdict rule (C1 to C4 are unchanged, word for
+        word and in code) and no reading of the real data: the unit-row
+        verdict words printed by the real runs are produced by the same
+        code as before, and no logged number is reread or relabelled by
+        this script.
+      - Its sole use is to label the per-objective intervals quoted at
+        tex 545 with the rate at which such an interval excludes 0 when
+        the true coefficient is 0.
+      What it measures: C1 is stated for one coefficient, but T3 measured
+      it on the POOLED intervals only (mean of 3 units). The per-objective
+      (unit) intervals, printed with a C1 verdict word on every unit row,
+      had no measured null rate. C5 counts, for b1, b2 and b3 separately,
+      the unit intervals that C1 would call DIFFERENCE when the true value
+      is 0.
+      Fixture: the construction T3 uses for C1, unchanged: fixture() with
+      every b = 0 except a = -1, no per-objective offsets, slope noise
+      N(0, 0.05) per realization, 12 realizations per cell, the 2 x 3 x 2
+      x 20 cell grid; summarise() and r1_boot() as in T3; the same NF
+      (--nf, default 400) and fixture B (--fixture-b, default 2000).
+      Only the streams differ, under its own kind 109 (kinds 101 to 108
+      are taken: grep of scripts/, 2026-12-05):
+        data       SeedSequence((20261204, 109, 0, rep, di, oi, d, ti, ri))
+        resamples  SeedSequence((20261204, 109, 1, rep, di, oi, d, ti, ri,
+                   chunk)), as r1_boot draws them
+      rep = 0 .. NF - 1. No existing stream (107, 108, kind 71) is
+      touched, so T1 to T6 print what they printed before.
+      Count: per coefficient j in (b1, b2, b3), 2 diffusions x 2 d x 3
+      objectives x NF unit intervals (4800 at NF 400); per objective, 2 x
+      2 x NF (1600). Rate = DIFFERENCE count / intervals; binomial SE
+      sqrt(rate (1 - rate) / intervals). Within one coefficient the
+      intervals are independent: each comes from its own fixture cells
+      and its own resample streams. b1, b2, b3 of one unit share data and
+      are not independent of each other; they are reported separately.
+      Worked example (hypothetical counts, not a result): 300 DIFFERENCE
+      of 4800 b2 unit intervals gives rate 0.0625, SE 0.0035; tex 545
+      would then say that under the null fixture a per-objective b2
+      interval excluded 0 at rate 0.0625, not 0.05.
+      NULL RATE: C5 is itself the measurement of a null rate; its
+      expected value is the C1 value, about 0.0605 per interval, by C1's
+      argument (a unit coefficient is a fixed linear combination of 20
+      cell means of n = 12 draws, as the pooled one is of 60). No pass
+      threshold is set on the measured rate: a threshold would be a
+      criterion fixed on the very calibration C5 exists to report. The
+      selftest's exit depends only on T7, a structural check: every unit
+      interval of the C5 fixture is finite and counted (3 x 12 x NF).
+      The C5 block prints the T3 pooled rates (C1) beside it, from the
+      same run.
   SIGN AND MAGNITUDE, printed beside each comparison (description, no
   criterion): "opposite" if the two point estimates have opposite signs,
   "same" if the same, "zero" if either is 0; |gamma-hat coefficient|,
@@ -215,6 +272,12 @@ SELFTEST (--selftest; reads no project data, synthetic values only)
   T5 log readers on synthetic text in the L1 and L2 formats return the
      written values; a block with 3 L1 lines, or 47 L2 lines, is refused.
   T6 C2, C3 and C4 decision functions on the worked examples above.
+  C5 per-objective null fixture (added 2026-12-05; criterion C5 above),
+     printed in its own block after T6: DIFFERENCE rate of the unit
+     intervals for b1, b2, b3, each overall and per objective, with the
+     T3 pooled rates beside them. Report only; no pass threshold.
+  T7 structural check of the C5 fixture: every one of its 3 x 12 x NF
+     unit intervals is finite and counted. Pass iff so.
   The selftest exits 0 iff every T passes, else 1.
 
 HOW TO RUN (laptop, from the repository root)
@@ -260,6 +323,7 @@ B = ra.B
 ENTROPY = 20261204
 KIND_BOOT_R1 = 107
 KIND_FIXTURE = 108
+KIND_C5 = 109
 NCHUNK = 20
 DIFFS = ["isotropic", "anisotropic"]
 OBJS = ["ackley", "rastrigin", "sphere"]
@@ -769,9 +833,10 @@ def survive_block(label, S, L1):
 # selftest
 # --------------------------------------------------------------------------
 
-def fixture(block, rep, coefs, offsets, noise):
+def fixture(block, rep, coefs, offsets, noise, kind=KIND_FIXTURE):
     """Synthetic slopes (2,3,2,4,5,12): cell value from coefs + offsets[oi]
-    plus N(0, noise) per realization, kind 108 streams."""
+    plus N(0, noise) per realization, kind 108 streams (kind 109 for C5;
+    the default keeps every T1 to T3c stream as it was)."""
     S = np.empty((2, 3, 2, 4, 5, M1))
     for di in range(2):
         for oi in range(3):
@@ -781,9 +846,62 @@ def fixture(block, rep, coefs, offsets, noise):
                 for ti in range(4):
                     for ri in range(5):
                         rng = np.random.default_rng(np.random.SeedSequence(
-                            [ENTROPY, KIND_FIXTURE, block, rep, di, oi, DIMS[dd], ti, ri]))
+                            [ENTROPY, kind, block, rep, di, oi, DIMS[dd], ti, ri]))
                         S[di, oi, dd, ti, ri] = mu[ti * 5 + ri] + noise * rng.standard_normal(M1)
     return S
+
+
+def c5_block(pool, nf, fb, c1_ndiff, c1_n):
+    """C5: DIFFERENCE rate of the per-objective (unit) intervals under the
+    T3 null construction, kind 109 streams. Prints its own block with the
+    T3 pooled (C1) rates beside it. Returns T7 (every unit interval finite
+    and counted)."""
+    hdr("C5  PER-OBJECTIVE NULL RATE (unit intervals; synthetic null, kind {}; report only, no pass threshold)".format(
+        KIND_C5))
+    zero = [[[-1.0, 0.0, 0.0, 0.0]] * 2] * 2
+    zoff = [[0.0] * 4] * 3
+    ndiff = np.zeros((3, 4), dtype=int)   # objective x coefficient
+    nfin = np.zeros((3, 4), dtype=int)
+    for rep in range(nf):
+        S = fixture(0, rep, zero, zoff, 0.05, kind=KIND_C5)
+        sm = summarise(points_from_slopes(S), r1_boot(pool, S, [ENTROPY, KIND_C5, 1, rep], fb)[0], True)
+        for di in range(2):
+            for dd in range(2):
+                for j in (1, 2, 3):
+                    for oi, (o, p, q, v) in enumerate(sm[(di, dd, j)]["units"]):
+                        if np.isfinite(q["lo"]) and np.isfinite(q["hi"]):
+                            nfin[oi, j] += 1
+                        if v == "DIFFERENCE":
+                            ndiff[oi, j] += 1
+    nunit = 4 * nf
+    ntot = 3 * nunit
+    say("  fixture: as T3 (a = -1, b1 = b2 = b3 = 0, no offsets, noise N(0, 0.05), 12 per cell), NF {}, B {}".format(
+        nf, fb))
+    say("  intervals per coefficient: 2 diffusions x 2 d x 3 objectives x NF = {}; per objective {}".format(
+        ntot, nunit))
+    say("  expected about 0.0605 per interval (C1 argument); rate = DIFFERENCE / intervals; SE = sqrt(r (1 - r) / n)")
+    say("")
+    say("  {:<4} {:<22} {:>10} {:>7} {:>8} {:>8}".format("coef", "level", "DIFFERENCE", "of", "rate", "SE"))
+    for j in (1, 2, 3):
+        k = int(ndiff[:, j].sum())
+        r = k / float(ntot)
+        se = math.sqrt(max(r * (1 - r), 1e-12) / ntot)
+        say("  {:<4} {:<22} {:>10} {:>7} {:>8.4f} {:>8.4f}".format(COEF[j], "unit, all objectives", k, ntot, r, se))
+        for oi in range(3):
+            k = int(ndiff[oi, j])
+            r = k / float(nunit)
+            se = math.sqrt(max(r * (1 - r), 1e-12) / nunit)
+            say("  {:<4} {:<22} {:>10} {:>7} {:>8.4f} {:>8.4f}".format(COEF[j], "unit, " + OBJS[oi], k, nunit, r, se))
+        k = int(c1_ndiff[j])
+        r = k / float(c1_n)
+        se = math.sqrt(max(r * (1 - r), 1e-12) / c1_n)
+        say("  {:<4} {:<22} {:>10} {:>7} {:>8.4f} {:>8.4f}   (C1, T3 above, kind 108 fixture)".format(
+            COEF[j], "pooled (C1, T3)", k, c1_n, r, se))
+        say("")
+    t7 = bool(np.all(nfin[:, 1:] == nunit))
+    say("  T7 C5 fixture: finite unit intervals {} of {} expected  {}".format(
+        int(nfin[:, 1:].sum()), 3 * ntot, "PASS" if t7 else "FAIL"))
+    return t7
 
 
 def selftest(pool, workers, nf, fb):
@@ -912,6 +1030,8 @@ def selftest(pool, workers, nf, fb):
     say("  T6 decisions: {} / {} / {}; C3 {} / {}; C4 {} {}  {}".format(
         e1, e2, e3, c3("NOT RESOLVED", e1[1]), c3("NOT RESOLVED", e3[1]), i_ok, i_bad,
         "PASS" if res["T6"] else "FAIL"))
+    # C5 and T7 (added 2026-12-05): per-objective null rate
+    res["T7"] = c5_block(pool, nf, fb, ndiff, npan)
     allok = all(res.values())
     say("\n  SELFTEST {}  ({})".format("PASS" if allok else "FAIL",
                                        ", ".join("{} {}".format(k, "pass" if v else "FAIL") for k, v in res.items())))
@@ -956,6 +1076,8 @@ def main():
     say("         R2 rerun_analysis.boot_idx: default_rng(SeedSequence(boot key, kind {}))".format(rl.KIND_BOOT))
     say("         fixtures: data SeedSequence(({}, {}, block, rep, di, oi, d, ti, ri)), blocks 1 to 4".format(
         ENTROPY, KIND_FIXTURE))
+    say("         C5 fixture: data SeedSequence(({0}, {1}, 0, rep, di, oi, d, ti, ri)), resamples"
+        " SeedSequence(({0}, {1}, 1, rep, di, oi, d, ti, ri, chunk)) (selftest only)".format(ENTROPY, KIND_C5))
     say("  C2 rule: RESOLVED iff >= 3 of 4 pooled b3 intervals exclude 0 with one sign; C4 TOL {:.9f}".format(TOL))
     say("  source {}   plan {}   nf {}".format(a.source, a.plan_from, a.nf if a.selftest else "-"))
     for f in a.runs:

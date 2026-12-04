@@ -9531,6 +9531,56 @@ instruction of 2026-10-15.
   NOTES 1 to 5 open; wording proposed, not applied. Logs S, X and R1 are
   quoted here but are not yet committed (only R2 was in the
   instruction). No manuscript text. OPEN.
+  GAMMAFIT C5 (2026-12-05; Rahul's instruction, given after the real
+  fits; added by Claude). Record: logs/gammafit-c5-design-20261205.log
+  (design note; no project data read). scripts/gammafit.py sha256
+  2d62bea8... -> 258d75f2.... New criterion C5, PER-OBJECTIVE NULL RATE:
+  the rate at which a per-objective (unit) interval of b1, b2, b3
+  excludes 0 when the true coefficient is 0, reported for each
+  coefficient separately, overall (4800 intervals at NF 400) and per
+  objective (1600). Fixture: T3's construction for C1, unchanged (a =
+  -1, b = 0, no offsets, N(0, 0.05), 12 per cell), same NF and fixture-B
+  defaults, its own kind 109 for data (SeedSequence((20261204, 109, 0,
+  rep, ...))) and resamples ((20261204, 109, 1, rep, ..., chunk));
+  kinds 101 to 108 are taken. Printed in its own block after T6, with the
+  T3 pooled (C1) rates of the same run beside it; T7 checks only that
+  every C5 unit interval is finite and counted. No pass threshold on the
+  rate. Justification: C1 is stated per coefficient, but T3 measured it
+  on pooled intervals only (logs/gammafit-selftest-20261203.log 24 to
+  26), while the tex 545 decision quotes per-objective coefficients
+  (GAMMAFIT DECISION, NOTE 3); a label on those intervals needs their own
+  null rate (null rate before criterion). Pre-specified in the docstring
+  for this addition: added after the real fits of 2026-12-05 at Rahul's
+  instruction; measures calibration on synthetic nulls only; changes no
+  verdict rule (C1 to C4 unchanged in text and code) and no reading of
+  the real data; its sole use is to label the per-objective intervals in
+  tex 545. Pre-run checks (synthetic): ast 3.8 parse ok; smoke selftest
+  of old and new at NF 3, B 100: the SELFTEST-to-T6 block is identical,
+  so no existing stream moved; C5 block and T7 print. Selftest of record
+  pending (Rahul): logs/gammafit-selftest-c5-20261205.log. OPEN.
+  GAMMAFIT UNIT VERDICTS UNCALIBRATED (finding, 2026-12-05; separate from
+  C5). The existing logs print a C1 verdict word, "DIFFERENCE" or "95%
+  interval contains 0", on per-objective rows whose null rate was never
+  measured:
+    - logs/gammafit-real-round1-20261203.log, unit rows 29 to 94: b1 11
+      DIFFERENCE, 1 contains 0; b2 10, 2; b3 2, 10 (a: 12 DIFFERENCE,
+      against a true value near -1, not a question about 0);
+    - logs/gammafit-real-rerun-20261205.log, W-full unit rows 93 to 158:
+      b1 11, 1; b2 8, 4; b3 3, 9 (a 12, 0); W-ge rows say "sensitivity,
+      no verdict";
+    - logs/gammafit-real-20261203.log (the exit-7 run), R1 unit rows 48
+      to 113: the same rows as the round-1 log;
+    - logs/rerun-analysis21-20261030-1446.log, RMAP panel W-full unit
+      rows 9537 to 9619: 22 DIFFERENCE, 14 contains 0 (b1 to b3, deficit
+      scale).
+  (Counts by awk over the verdict column; no number recomputed.) The
+  only null rate measured is for pooled intervals (selftest log 24 to
+  26). Until C5 is run, these unit-row verdicts are uncalibrated: they
+  may be read as descriptions of the interval, not as tests at a known
+  level. The rerun_analysis log prints unit-row verdicts in other blocks
+  too (e.g. CONC, line 3383); their calibration is not examined here.
+  Nothing in any log is changed; the next text quoting a unit verdict
+  carries the C5 rate. OPEN until the C5 selftest is in.
   TEX 52 CITATIONS (2026-12-05; Rahul's read-only audit request; works
   the five works tex 52 characterises). Record:
   logs/tex52-citations-20261205.log (pdftotext, pdfinfo, grep, sha256sum;
