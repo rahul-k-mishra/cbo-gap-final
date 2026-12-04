@@ -652,7 +652,7 @@ def rerun_inputs(plan, runs, workers):
     pending = any(c["beta"] is None for c in rc)
     say("  RMAP cells {}  realizations {}  present {}{}".format(len(rc), len(need), have,
                                                              "  beta pending" if pending else ""))
-    if pending or have != len(need) or len(rc) != 240:
+    if pending or have != len(need) or sum(len(c["diffs"]) for c in rc) != 240:
         die("R2: RMAP incomplete; nothing computed", 7)
     hdr("R2 phase 1  per-cell S-slopes and kind-71 resamples (rerun_analysis.phase1, Pool over cells)")
     results = {}

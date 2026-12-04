@@ -8879,6 +8879,34 @@ instruction of 2026-10-15.
   the same leading rows for a different size, so prefix-sliced chunk
   streams were replaced by one stream per (cell, chunk). Runs pending
   (Rahul): selftest, then the real fit. OPEN.
+  GAMMAFIT R2 PRECONDITION (2026-12-05; Rahul's diagnostic-and-fix
+  instruction). Record: logs/gammafit-r2-precondition-20261205.log
+  (read-only diagnosis; gammafit.py not run on project data). The real
+  run (logs/gammafit-real-20261203.log; the instruction's name
+  gammafit-real-20261203-exit7.log does not exist) stopped at exit 7,
+  lines 167 to 169: "RMAP cells 120  realizations 2880  present 2880",
+  no "beta pending", so only len(rc) != 240 at gammafit.py line 655
+  fired. Defect: wrong invariant. rerun.load_plan makes one cell per plan
+  row with both diffusions on it; rerun_plan.csv
+  (runs/rerun-plan-20261028-212945) has 120 RMAP rows, diffusions
+  "isotropic;anisotropic" on all 120, M 12 on all 120, 240
+  cell-diffusion pairs, 2880 realizations. 240 is the pair count
+  (costprobe2.py TABLE2 "RMAP": (240, 2880); R1's "cells 240 x 12
+  reps"), so the check failed on every complete plan. Sharing: 24 RMAP
+  rows carry rows_sharing "RMAP;ONSET", all owned by RMAP (RMAP precedes
+  ONSET in ROW_ORDER), 0 RMAP rows owned elsewhere, and by_row is keyed
+  on row, not owner: rc does not under-collect. rerun_analysis.rmap_panel
+  fits the same 240 pairs from the same plan (analysis21 log lines 13
+  and 51), behind A1 (log line 125 "RMAP realizations 2880 present 2880
+  complete"), with Ctx.cell raising on a missing grid cell: the round-2
+  RMAP panel coefficients in logs/rerun-analysis21-20261030-1446.log are
+  not from an ungated fit; no separate finding. Fix, one line, nothing
+  else changed (selftest criteria and seed streams untouched):
+  "len(rc) != 240" -> "sum(len(c["diffs"]) for c in rc) != 240".
+  gammafit.py sha256 2360ced5... -> 2d62bea8...; ast 3.8 parse ok; the
+  new predicate is False on the real plan through rerun.load_plan.
+  FIXED in code; rerun of the real fit pending (Rahul). GAMMAFIT stays
+  OPEN.
   LABEL AUDIT RESULT (2026-12-04; Rahul's audit request; works R2's
   LABEL AUDIT). Record: logs/r2-label-audit-20261203.log (read-only;
   grep, pdftotext, pdftoppm; no script run). Both PDFs are present in

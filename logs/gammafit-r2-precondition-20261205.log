@@ -1,0 +1,183 @@
+====================================================================================================
+CBO-GAP gammafit R2 precondition -- diagnosis of exit 7 at scripts/gammafit.py line 656 and the
+one-line correction of the condition at line 655 (N47 GAMMAFIT)
+====================================================================================================
+  kind          read-only diagnosis, written by Claude (N47 GAMMAFIT); not a project script run, no
+                experiment, no fit, no resample; gammafit.py was NOT run on project data
+  date          2026-12-05 00:29 +0530
+  repository    HEAD 948cf98 before the fix, branch main
+  parameters    none (no project script executed)
+  seeds         none (no project script executed; no seed stream of gammafit.py is touched by the fix)
+  python        3.12.3 (.venv), used only for: ast.parse of gammafit.py with feature_version (3, 8);
+                csv.DictReader counts over rerun_plan.csv; rerun.load_plan on the plan folder
+                (reads the plan, verifies its sha256.txt; reads no run folder)
+  numpy         2.5.3 (.venv; imported by rerun.py, no array computed)
+  platform      Linux-7.0.0-43-generic-x86_64-with-glibc2.39, the laptop
+  workers       not applicable (no Pool started)
+  peak RSS      not applicable (no trajectories)
+  tools         grep, sed, awk, sha256sum, git diff, python3 -I (counts only)
+  sources       scripts/gammafit.py before fix  sha256 2360ced5366bb0203eb8df5264fe6990fa1cbbaaeaa03339e80c17d3c95fe75c
+                scripts/gammafit.py after fix   sha256 2d62bea8a219c96d15746cbabacf34643ff80f09b58633e0843e29415b7381a8
+                scripts/rerun_analysis.py       sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+                scripts/rerun.py                sha256 52864b4240b4bf0c4e4ef1fabeae1a4ac7ad3342991188e3a487dd1bb55dacbd
+                scripts/rerunlib.py             sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+                scripts/costprobe2.py           sha256 ea5cb2e1d50e393abbbd91e688f850023effa6ac38a4f05e6b63af02b849f64b
+                runs/rerun-plan-20261028-212945/rerun_plan.csv
+                                                sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea
+                                                (equals the line in that folder's sha256.txt)
+                logs/gammafit-real-20261203.log sha256 00c5b2477649a2ab185f8405248f693a4795de596373cb53f8eb4c0e3b65b095
+                logs/rerun-analysis21-20261030-1446.log
+  log name      the instruction names logs/gammafit-real-20261203-exit7.log; no such file exists
+                ("ls: cannot access ... No such file or directory"). The exit-7 run is in
+                logs/gammafit-real-20261203.log (untracked at HEAD 948cf98); its header line 4 prints
+                "gammafit sha256 2360ced5...", the pre-fix file above, so it is the run diagnosed here.
+  rule          every statement below is quoted from a file, a log or a command output shown here
+  writes        this file; scripts/gammafit.py line 655; notes/DEFECT_LEDGER.md (N47 GAMMAFIT)
+
+----------------------------------------------------------------------------------------------------
+0  The stop
+----------------------------------------------------------------------------------------------------
+  logs/gammafit-real-20261203.log lines 167 to 169:
+      RMAP cells 120  realizations 2880  present 2880
+    R2: RMAP incomplete; nothing computed
+      STOP: R2: RMAP incomplete; nothing computed
+  gammafit.py (pre-fix) lines 653 to 656:
+    say("  RMAP cells {}  realizations {}  present {}{}".format(len(rc), len(need), have,
+                                                             "  beta pending" if pending else ""))
+    if pending or have != len(need) or len(rc) != 240:
+        die("R2: RMAP incomplete; nothing computed", 7)
+  No "beta pending" printed, so pending is False; present 2880 = realizations 2880, so
+  have == len(need); len(rc) printed 120. Of the three conditions only len(rc) != 240 fired.
+
+----------------------------------------------------------------------------------------------------
+1  What the plan holds, and which invariant is right
+----------------------------------------------------------------------------------------------------
+  Code that builds the quantities (gammafit.py, rerun_inputs):
+    631  pparams, cells, plan_sha = ra.rerun.load_plan(plan)
+    645  by_row = {}
+    646  for c in cells:
+    647      by_row.setdefault(c["row"], []).append(c)
+    648  rc = by_row.get("RMAP", [])
+    649  need = [(c, df, rep) for c in rc for df in c["diffs"] for rep in range(c["M"])]
+  rerun.py load_plan, one cell per plan row:
+    673  for r in csv.DictReader(open(path, newline="")):
+    679                   diffs=r["diffusions"].split(";"), jg=r["J_grid"])
+    680      c["owner"] = r["owner"]
+  rerunlib.py _cell line 227: "M": int(GRID[row]["M"])
+  rerunlib.py cells_of, lines 286 to 292: one cell per (objective, d, r, tau) with
+    diffs=g["diffs"] for RMAP.
+  costprobe2.py lines 426 to 427 (the RMAP grid):
+    "RMAP": {"diffs": DIFF2, "objs": OBJ3, "dims": [10, 40], "rs": [0.5, 1.0, 1.5, 2.0, 3.0],
+             "taus": [0.5, 0.1, 0.03, 0.01], "M": 12, "jgrid": J10},
+  costprobe2.py line 394 (TABLE2): "RMAP": (240, 2880)
+
+  Counts computed by Claude from rerun_plan.csv (python3 -I, csv.DictReader), output verbatim:
+    plan rows 2289
+    RMAP plan rows 120
+    diffusions field Counter({'isotropic;anisotropic': 120})
+    owner Counter({'RMAP': 120})
+    rows_sharing Counter({'RMAP': 96, 'RMAP;ONSET': 24})
+    beta pending 0
+    objective Counter({'ackley': 40, 'rastrigin': 40, 'sphere': 40})
+    d Counter({'10': 60, '40': 60})
+    tau0 Counter({'0.5': 30, '0.1': 30, '0.03': 30, '0.01': 30})
+    r Counter({'0.5': 24, '1.0': 24, '1.5': 24, '2.0': 24, '3.0': 24})
+    distinct (obj,d,tau0,r) 120
+    cell-diffusion pairs 240
+    non-RMAP plan rows naming RMAP in rows_sharing 24 Counter({('ONSET', 'RMAP'): 24})
+    RMAP plan rows owned by another row 0
+    M Counter({'12': 120})
+    sum M*ndiffs 2880
+  The same through the loader gammafit uses (rerun.load_plan on runs/rerun-plan-20261028-212945),
+  output verbatim:
+    load_plan sha 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea
+    len(rc) 120  sum diffs 240  sum M*diffs 2880
+    old predicate len(rc)!=240: True   new predicate pairs!=240: False
+    rc owned elsewhere 0
+
+  Finding 1. The plan has 120 cells with row RMAP, one per (objective, d, tau0, r) of the
+  3 x 2 x 4 x 5 grid; each carries 2 diffusions (isotropic, anisotropic); M is 12 for every one.
+  Cell-diffusion pairs: 240. Realizations: 2880 = 240 x 12, the figure the exit-7 log printed.
+  TABLE2's 240 for RMAP is the pair count (240 x 12 = 2880 matches its second entry). The R1
+  branch's own "cells 240 x 12 reps" (gammafit.py line 622, docstring line 188) also counts a
+  cell per (diffusion, objective, d, tau, r), since the round-1 file has diffusion as a column.
+  So len(rc) != 240 compares a cell count (120 in this plan, by construction of load_plan: one
+  cell per plan row, both diffusions on it) with a pair count. It is the wrong invariant: it
+  fails on every complete plan. The invariant the plan satisfies is the number of
+  cell-diffusion pairs, sum(len(c["diffs"]) for c in rc) == 240.
+
+----------------------------------------------------------------------------------------------------
+2  Shared cells: does rc under-collect?
+----------------------------------------------------------------------------------------------------
+  rerun_analysis.py lines 130 to 132 (item 5b): "over every cell arm of the five paired rows; a
+  cell shared by RMAP and ONSET counts once."
+  rerun.py lines 478 to 479 (K4, owner assignment):
+      rows = [c["row"] for c in cs]
+      owner = min(rows, key=rl.ROWS.index)
+  costprobe2.py lines 397 to 399, ROW_ORDER: ... "SIGMA", "ANISO", "RMAP", "CLIFF", "ONSET"]
+  (rerunlib.py line 170: ROWS = list(cp.ROW_ORDER) + EXT_ROWS + ONSETR_ROWS), so RMAP precedes
+  ONSET and owns every cell it shares with ONSET.
+  Plan counts (section 1): 24 RMAP plan rows have rows_sharing "RMAP;ONSET", all with owner
+  RMAP; 0 RMAP plan rows are owned by another row; the 24 ONSET plan rows that name RMAP have
+  owner RMAP.
+  gammafit.py line 647 groups by c["row"], not by c["owner"]; line 649 builds need over rc
+  without an owner filter. The owner filter appears only in "expected" (lines 637 to 640:
+  "if c["beta"] is None or c["row"] != c["owner"]: continue"), which lists task ids to read, and
+  every RMAP plan row passes it.
+  Finding 2. No RMAP grid cell is owned by another row, and by_row["RMAP"] would not drop an
+  RMAP-row cell owned elsewhere in any case, because it is keyed on row. rc does not
+  under-collect for the sharing reason. len(rc) = 120 is the whole RMAP grid
+  ("distinct (obj,d,tau0,r) 120").
+
+----------------------------------------------------------------------------------------------------
+3  rerun_analysis.rmap_panel: same pairs? gated?
+----------------------------------------------------------------------------------------------------
+  How it collects (rerun_analysis.py 1149 to 1167):
+    g = rl.GRID[row]
+    cells_u = [(t, r) for t in g["taus"] for r in g["rs"]]
+    for df in g["diffs"]:
+        for d in g["dims"]:
+            ...
+                for o in g["objs"]:
+                    pts, vecs = [], []
+                    for t, r in cells_u:
+                        p, v = ctx.S(ctx.cell(row, obj=o, d=d, tau=t, r=r), df, w)
+                        pts.append(-1.0 - p)
+                        vecs.append(-1.0 - v)
+  It walks the RMAP grid (diffs x dims x objs x 20 (tau, r)), looking each cell up in the plan's
+  cells through Ctx.cell, which raises for a grid cell absent from the plan
+  (lines 812 to 816: 'raise KeyError("no cell {} {}".format(row, kw))'). Its arrays are lists of
+  20 per (diffusion, d, objective), tau outer and r inner. gammafit's R2 fill (lines 665 to 672)
+  walks DIFFS x OBJS x DIMS x TAUS x RS through the same ctx.S(ctx.cell("RMAP", ...)) and stores
+  at ti * 5 + ri, the same tau-outer, r-inner order. Both fit the same 2 x 3 x 2 x 20 = 240
+  cell-diffusion pairs; analysis21 used the same plan (log line 13
+  "plan runs/rerun-plan-20261028-212945"; line 51 "plan rerun_plan.csv sha256 5fc3b0b2...")
+  and the same rerun_analysis.py (log line 4 "rerun_analysis sha256 f5c1dbef...", equal to the
+  current file).
+  Gate: rerun_analysis main applies A1 before any statistic (lines 1847 to 1863): for every row,
+  need over all its cells, diffusions and reps; ok iff no beta pending and have == len(need);
+  "if len(complete) != len(rl.ROWS): ... sys.exit(7)". It has no cell-count check like
+  gammafit's; the structural equivalent is Ctx.cell's KeyError on a missing grid cell.
+  logs/rerun-analysis21-20261030-1446.log line 109 "A1  completeness per row (all 21 rows)",
+  line 125 "RMAP      realizations  2880 present  2880  complete", and the RMAP panel block
+  begins at line 9535 "RMAP  panel model Delta = a + b1 g + b2 h + b3 g h (J3)".
+  Finding 3. rmap_panel fits the same 240 cell-diffusion pairs from the same plan, and it is
+  gated: A1 passed for RMAP (2880 of 2880) before the panel ran. The round-2 RMAP panel
+  coefficients in logs/rerun-analysis21-20261030-1446.log do not rest on an ungated fit. No
+  separate finding against that log is recorded.
+
+----------------------------------------------------------------------------------------------------
+4  The correction
+----------------------------------------------------------------------------------------------------
+  git diff -U0 scripts/gammafit.py:
+    @@ -655 +655 @@ def rerun_inputs(plan, runs, workers):
+    -    if pending or have != len(need) or len(rc) != 240:
+    +    if pending or have != len(need) or sum(len(c["diffs"]) for c in rc) != 240:
+  Nothing else in the script changed: no docstring, criterion, selftest, print or seed stream.
+  The printed line 653 still reports len(rc) ("RMAP cells 120") unchanged.
+  Checks by Claude: ast.parse with feature_version (3, 8): ok. The new predicate evaluated on
+  the real plan through rerun.load_plan: False (section 1), so a complete RMAP no longer exits 7
+  on this condition. gammafit.py was not run; Rahul reruns it.
+  Docstring note, unchanged: the R2 CHECKS paragraph (lines 189 to 192) says "every RMAP
+  realization present, else exit 7" and names no count of 240; the fixed condition adds the
+  pair count to that, consistent with TABLE2 and with R1's 240.
