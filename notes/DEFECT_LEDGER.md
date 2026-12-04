@@ -8773,6 +8773,36 @@ instruction of 2026-10-15.
   Bearing on the DEFICIT REMOVAL LIST (R8, tex 545): the b3 numbers
   have a log, on the deficit response; b1 and b2 have none on either
   response. Nothing was decided here. OPEN.
+  GAMMAFIT (2026-12-04; Rahul's instruction to refit tex 542 on
+  gamma-hat). scripts/gammafit.py written. Its instruction named the
+  inputs as a placeholder ("<INPUTS FROM 1A POINT 4>"), which the
+  discovery log answers with two inputs. Decided by Claude under the
+  standing rule, reason: the round-2 paper reports the fixed-beta rerun,
+  and RMAP is that rerun's Part M grid, so R2 (rerun RMAP) is the input
+  whose numbers can enter the paper; R1 (round-1 regimemap_M_real.csv)
+  is fitted beside it as the like-for-like refit of the data behind tex
+  545. Both run in one invocation (--source both). Design: model terms
+  unchanged ([1, g, h, g h], OLS, unweighted, not centred); per objective
+  fits, within-cell resampling (items 3, 6, R6; not round 1's joint
+  36-key resampling); pooled = unweighted mean with k, sd_units, vbar,
+  tau2_mm, Q, I2; R2 uses rerun_analysis's kind-71 streams, R1 kind 107;
+  Pool over 20 resample chunks. Criteria C1 to C4 with NULL RATE lines in
+  the docstring: C1 nominal null rate 0.0605 per interval (n = 12
+  bootstrap shrinkage, argued); C2 is round 1's P-M2 rule unchanged, null
+  about 0.0002; C3 SURVIVES iff C2's verdict on gamma-hat equals round
+  1's NOT RESOLVED; C4 identity checks (gamma-hat plus logged deficit
+  coefficient within 0.00005: L1 b3 points on R1; every L2 point and
+  mirrored endpoint on R2), exit 9 on failure. No coefficient is negated
+  anywhere in the script. Pre-run checks by Claude (synthetic values;
+  no project number): ast 3.8 parse; L1, L2 and round-1 CSV readers on
+  the real files (4 panels, lines 91 to 94, count 96, verdict 97; 96 L2
+  lines, 48 per window, 9537 to 9632; 2880 rows, 240 cells x 12); the R2
+  branch's fit, summary, comparison and C2/C3 printing on synthetic
+  arrays; the full selftest at NF 400, B 2000, 2 workers, exit 0. The
+  pre-check's first attempt failed T2: NumPy integers() does not return
+  the same leading rows for a different size, so prefix-sliced chunk
+  streams were replaced by one stream per (cell, chunk). Runs pending
+  (Rahul): selftest, then the real fit. OPEN.
 
 ## Checked and found sound
 
