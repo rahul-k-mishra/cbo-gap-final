@@ -2,10 +2,10 @@
   "schema": 2,
   "kaggle_user": "ericsom",
   "profiles": {
-    "dtref": {
+    "dtref2": {
       "family": "dtref",
       "workers": 4,
-      "rows": "CONC,PROBEARM,ONSET",
+      "rows": "TAU8,SIGMA,ANISO,ONSET-R",
       "plan": "runs/rerun-plan-20261028-212945",
       "plan_sha256": "5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea",
       "timing": [
@@ -13,14 +13,21 @@
         "runs/costprobe2-s1-kaggle-20261011-101343"
       ],
       "committed": [
-        "runs/rerun-arch-s0of4-a1-kaggle-20261024-020220",
-        "runs/rerun-arch-s1of4-a1-kaggle-20261024-133226",
-        "runs/rerun-arch-s2of4-a1-kaggle-20261024-160215",
         "runs/rerun-cal-s0of2-a1-kaggle-20261025-003238",
-        "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238"
+        "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238",
+        "runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727",
+        "runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727",
+        "runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728",
+        "runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727",
+        "runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728",
+        "runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727",
+        "runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227",
+        "runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149",
+        "runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227",
+        "runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727"
       ],
       "budget_mb": 12000.0,
-      "nshards": 10,
+      "nshards": 65,
       "drill_shard": 0,
       "drill_stop_after": 150.0,
       "expect": {
@@ -38,113 +45,608 @@
   "max_file_mb": 50,
   "queue": [
     {
-      "id": "gate-dtref",
-      "profile": "dtref",
+      "id": "gate-dtref2",
+      "profile": "dtref2",
       "kind": "gate",
-      "set": "x",
+      "set": "y",
       "gate_no": 1,
       "ledger": "N46"
     },
     {
-      "id": "drill-dtref",
-      "profile": "dtref",
+      "id": "drill-dtref2",
+      "profile": "dtref2",
       "kind": "drill",
-      "set": "x",
+      "set": "y",
       "ledger": "N46"
     },
     {
-      "id": "dtref-s0of10",
-      "profile": "dtref",
+      "id": "dtref2-s0of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 0,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s1of10",
-      "profile": "dtref",
+      "id": "dtref2-s1of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 1,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s2of10",
-      "profile": "dtref",
+      "id": "dtref2-s2of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 2,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s3of10",
-      "profile": "dtref",
+      "id": "dtref2-s3of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 3,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s4of10",
-      "profile": "dtref",
+      "id": "dtref2-s4of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 4,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s5of10",
-      "profile": "dtref",
+      "id": "dtref2-s5of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 5,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s6of10",
-      "profile": "dtref",
+      "id": "dtref2-s6of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 6,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s7of10",
-      "profile": "dtref",
+      "id": "dtref2-s7of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 7,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s8of10",
-      "profile": "dtref",
+      "id": "dtref2-s8of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 8,
-      "nshards": 10,
+      "nshards": 65,
       "ledger": "N46"
     },
     {
-      "id": "dtref-s9of10",
-      "profile": "dtref",
+      "id": "dtref2-s9of65",
+      "profile": "dtref2",
       "kind": "shard",
-      "set": "x",
+      "set": "y",
       "shard": 9,
-      "nshards": 10,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s10of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 10,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s11of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 11,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s12of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 12,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s13of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 13,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s14of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 14,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s15of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 15,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s16of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 16,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s17of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 17,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s18of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 18,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s19of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 19,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s20of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 20,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s21of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 21,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s22of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 22,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s23of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 23,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s24of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 24,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s25of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 25,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s26of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 26,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s27of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 27,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s28of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 28,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s29of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 29,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s30of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 30,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s31of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 31,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s32of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 32,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s33of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 33,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s34of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 34,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s35of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 35,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s36of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 36,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s37of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 37,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s38of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 38,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s39of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 39,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s40of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 40,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s41of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 41,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s42of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 42,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s43of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 43,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s44of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 44,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s45of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 45,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s46of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 46,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s47of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 47,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s48of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 48,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s49of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 49,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s50of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 50,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s51of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 51,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s52of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 52,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s53of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 53,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s54of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 54,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s55of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 55,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s56of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 56,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s57of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 57,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s58of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 58,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s59of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 59,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s60of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 60,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s61of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 61,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s62of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 62,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s63of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 63,
+      "nshards": 65,
+      "ledger": "N46"
+    },
+    {
+      "id": "dtref2-s64of65",
+      "profile": "dtref2",
+      "kind": "shard",
+      "set": "y",
+      "shard": 64,
+      "nshards": 65,
       "ledger": "N46"
     }
   ],
-  "status": "DONE",
-  "index": 12,
+  "status": "READY",
+  "index": 0,
   "attempt": 1,
   "resume_dirs": [],
   "job": "",
@@ -153,568 +655,22 @@
   "anomaly": null,
   "halt_reason": "",
   "kernel_check": null,
-  "attempts": {
-    "gate-dtref": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-gate1-a1",
-        "folder": "runs/dtref-x-gate1-a1-kaggle-20261130-160013",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": null,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46400542002.1",
-        "fetched_at": "2026-11-30T16:00:15+05:30",
-        "accepted": true
-      }
-    ],
-    "drill-dtref": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-drill-a1",
-        "folder": "runs/dtref-x-drill-a1-kaggle-20261130-161918",
-        "kaggle_status": "ERROR",
-        "runner_exit": 5,
-        "completed": 4,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46403500306.1",
-        "fetched_at": "2026-11-30T16:19:18+05:30"
-      },
-      {
-        "attempt": 2,
-        "job": "dtref-x-drill-a2",
-        "folder": "runs/dtref-x-drill-a2-kaggle-20261130-163756",
-        "kaggle_status": "ERROR",
-        "runner_exit": 5,
-        "completed": 4,
-        "d_smoke": null,
-        "resume_dirs": [
-          "runs/dtref-x-drill-a1-kaggle-20261130-161918"
-        ],
-        "fetched_run": "46406339309.1",
-        "fetched_at": "2026-11-30T16:37:57+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s0of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s0of10-a1",
-        "folder": "runs/dtref-x-s0of10-a1-kaggle-20261130-204833",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1296,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46448744384.1",
-        "fetched_at": "2026-11-30T20:48:34+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s1of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s1of10-a1",
-        "folder": "runs/dtref-x-s1of10-a1-kaggle-20261201-005745",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1296,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46495407504.1",
-        "fetched_at": "2026-12-01T00:57:47+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s2of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s2of10-a1",
-        "folder": "runs/dtref-x-s2of10-a1-kaggle-20261201-045139",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1297,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46535816469.1",
-        "fetched_at": "2026-12-01T04:51:40+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s3of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s3of10-a1",
-        "folder": "runs/dtref-x-s3of10-a1-kaggle-20261201-091715",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1297,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46570992609.1",
-        "fetched_at": "2026-12-01T09:17:17+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s4of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s4of10-a1",
-        "folder": "runs/dtref-x-s4of10-a1-kaggle-20261201-131115",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1296,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46600352148.1",
-        "fetched_at": "2026-12-01T13:11:17+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s5of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s5of10-a1",
-        "folder": "runs/dtref-x-s5of10-a1-kaggle-20261201-173603",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1296,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46642741018.1",
-        "fetched_at": "2026-12-01T17:36:05+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s6of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s6of10-a1",
-        "folder": "runs/dtref-x-s6of10-a1-kaggle-20261201-214541",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1296,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46688916032.1",
-        "fetched_at": "2026-12-01T21:45:43+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s7of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s7of10-a1",
-        "folder": "runs/dtref-x-s7of10-a1-kaggle-20261202-021122",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1296,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46740410288.1",
-        "fetched_at": "2026-12-02T02:11:23+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s8of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s8of10-a1",
-        "folder": "runs/dtref-x-s8of10-a1-kaggle-20261202-063639",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1295,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46784465414.1",
-        "fetched_at": "2026-12-02T06:36:41+05:30",
-        "accepted": true
-      }
-    ],
-    "dtref-s9of10": [
-      {
-        "attempt": 1,
-        "job": "dtref-x-s9of10-a1",
-        "folder": "runs/dtref-x-s9of10-a1-kaggle-20261202-104704",
-        "kaggle_status": "COMPLETE",
-        "runner_exit": 0,
-        "completed": 1295,
-        "d_smoke": null,
-        "resume_dirs": [],
-        "fetched_run": "46815908868.1",
-        "fetched_at": "2026-12-02T10:47:06+05:30",
-        "accepted": true
-      }
-    ]
-  },
+  "attempts": {},
   "history": [
     {
-      "at": "2026-11-30T15:42:37+05:30",
+      "at": "2026-12-04T23:56:11+05:30",
       "run": "manual",
       "event": "load",
-      "item": "gate-dtref",
+      "item": "gate-dtref2",
       "attempt": 1,
       "job": "",
-      "note": "notes/queues/dtref.json; previous state archived to notes/queue-archive/20261130-154237-c5-done.json; N46 DTREF queue: gate, drill (shard 0, stop-after 150), shards 0 to 9 of 10"
-    },
-    {
-      "at": "2026-11-30T15:43:17+05:30",
-      "run": "46397862624.1",
-      "event": "intent",
-      "item": "gate-dtref",
-      "attempt": 1,
-      "job": "dtref-x-gate1-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-11-30T15:44:47+05:30",
-      "run": "46397862624.1",
-      "event": "launched",
-      "item": "gate-dtref",
-      "attempt": 1,
-      "job": "dtref-x-gate1-a1",
-      "note": "logs/kgrun-dtref-x-gate1-a1.log"
-    },
-    {
-      "at": "2026-11-30T16:00:15+05:30",
-      "run": "46400542002.1",
-      "event": "fetched",
-      "item": "drill-dtref",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-gate1-a1-kaggle-20261130-160013: runner exit 0, GATE PASS (GV); now READY"
-    },
-    {
-      "at": "2026-11-30T16:01:41+05:30",
-      "run": "46400780773.1",
-      "event": "intent",
-      "item": "drill-dtref",
-      "attempt": 1,
-      "job": "dtref-x-drill-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-11-30T16:03:55+05:30",
-      "run": "46400780773.1",
-      "event": "launched",
-      "item": "drill-dtref",
-      "attempt": 1,
-      "job": "dtref-x-drill-a1",
-      "note": "logs/kgrun-dtref-x-drill-a1.log"
-    },
-    {
-      "at": "2026-11-30T16:19:18+05:30",
-      "run": "46403500306.1",
-      "event": "fetched",
-      "item": "drill-dtref",
-      "attempt": 2,
-      "job": "",
-      "note": "runs/dtref-x-drill-a1-kaggle-20261130-161918: runner exit 5 (G-STOP), completed 4; next attempt resumes; now READY"
-    },
-    {
-      "at": "2026-11-30T16:20:49+05:30",
-      "run": "46403716758.1",
-      "event": "intent",
-      "item": "drill-dtref",
-      "attempt": 2,
-      "job": "dtref-x-drill-a2",
-      "note": "resume runs/dtref-x-drill-a1-kaggle-20261130-161918"
-    },
-    {
-      "at": "2026-11-30T16:22:22+05:30",
-      "run": "46403716758.1",
-      "event": "launched",
-      "item": "drill-dtref",
-      "attempt": 2,
-      "job": "dtref-x-drill-a2",
-      "note": "logs/kgrun-dtref-x-drill-a2.log"
-    },
-    {
-      "at": "2026-11-30T16:37:57+05:30",
-      "run": "46406339309.1",
-      "event": "fetched",
-      "item": "dtref-s0of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-drill-a2-kaggle-20261130-163756: runner exit 5, drill done: stop and resume exercised (R2D); now READY"
-    },
-    {
-      "at": "2026-11-30T16:39:29+05:30",
-      "run": "46406586147.1",
-      "event": "intent",
-      "item": "dtref-s0of10",
-      "attempt": 1,
-      "job": "dtref-x-s0of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-11-30T16:41:04+05:30",
-      "run": "46406586147.1",
-      "event": "launched",
-      "item": "dtref-s0of10",
-      "attempt": 1,
-      "job": "dtref-x-s0of10-a1",
-      "note": "logs/kgrun-dtref-x-s0of10-a1.log"
-    },
-    {
-      "at": "2026-11-30T20:48:34+05:30",
-      "run": "46448744384.1",
-      "event": "fetched",
-      "item": "dtref-s1of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s0of10-a1-kaggle-20261130-204833: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-11-30T20:49:58+05:30",
-      "run": "46449014408.1",
-      "event": "intent",
-      "item": "dtref-s1of10",
-      "attempt": 1,
-      "job": "dtref-x-s1of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-11-30T20:50:03+05:30",
-      "run": "46449014408.1",
-      "event": "launched",
-      "item": "dtref-s1of10",
-      "attempt": 1,
-      "job": "dtref-x-s1of10-a1",
-      "note": "logs/kgrun-dtref-x-s1of10-a1.log"
-    },
-    {
-      "at": "2026-12-01T00:57:47+05:30",
-      "run": "46495407504.1",
-      "event": "fetched",
-      "item": "dtref-s2of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s1of10-a1-kaggle-20261201-005745: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-01T00:59:24+05:30",
-      "run": "46495662713.1",
-      "event": "intent",
-      "item": "dtref-s2of10",
-      "attempt": 1,
-      "job": "dtref-x-s2of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-01T00:59:29+05:30",
-      "run": "46495662713.1",
-      "event": "launched",
-      "item": "dtref-s2of10",
-      "attempt": 1,
-      "job": "dtref-x-s2of10-a1",
-      "note": "logs/kgrun-dtref-x-s2of10-a1.log"
-    },
-    {
-      "at": "2026-12-01T04:51:40+05:30",
-      "run": "46535816469.1",
-      "event": "fetched",
-      "item": "dtref-s3of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s2of10-a1-kaggle-20261201-045139: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-01T04:53:20+05:30",
-      "run": "46536075569.1",
-      "event": "intent",
-      "item": "dtref-s3of10",
-      "attempt": 1,
-      "job": "dtref-x-s3of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-01T04:53:26+05:30",
-      "run": "46536075569.1",
-      "event": "launched",
-      "item": "dtref-s3of10",
-      "attempt": 1,
-      "job": "dtref-x-s3of10-a1",
-      "note": "logs/kgrun-dtref-x-s3of10-a1.log"
-    },
-    {
-      "at": "2026-12-01T09:17:17+05:30",
-      "run": "46570992609.1",
-      "event": "fetched",
-      "item": "dtref-s4of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s3of10-a1-kaggle-20261201-091715: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-01T09:18:42+05:30",
-      "run": "46571179489.1",
-      "event": "intent",
-      "item": "dtref-s4of10",
-      "attempt": 1,
-      "job": "dtref-x-s4of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-01T09:18:47+05:30",
-      "run": "46571179489.1",
-      "event": "launched",
-      "item": "dtref-s4of10",
-      "attempt": 1,
-      "job": "dtref-x-s4of10-a1",
-      "note": "logs/kgrun-dtref-x-s4of10-a1.log"
-    },
-    {
-      "at": "2026-12-01T13:11:17+05:30",
-      "run": "46600352148.1",
-      "event": "fetched",
-      "item": "dtref-s5of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s4of10-a1-kaggle-20261201-131115: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-01T13:12:49+05:30",
-      "run": "46600553606.1",
-      "event": "intent",
-      "item": "dtref-s5of10",
-      "attempt": 1,
-      "job": "dtref-x-s5of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-01T13:12:55+05:30",
-      "run": "46600553606.1",
-      "event": "launched",
-      "item": "dtref-s5of10",
-      "attempt": 1,
-      "job": "dtref-x-s5of10-a1",
-      "note": "logs/kgrun-dtref-x-s5of10-a1.log"
-    },
-    {
-      "at": "2026-12-01T17:36:05+05:30",
-      "run": "46642741018.1",
-      "event": "fetched",
-      "item": "dtref-s6of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s5of10-a1-kaggle-20261201-173603: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-01T17:37:31+05:30",
-      "run": "46642981741.1",
-      "event": "intent",
-      "item": "dtref-s6of10",
-      "attempt": 1,
-      "job": "dtref-x-s6of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-01T17:37:36+05:30",
-      "run": "46642981741.1",
-      "event": "launched",
-      "item": "dtref-s6of10",
-      "attempt": 1,
-      "job": "dtref-x-s6of10-a1",
-      "note": "logs/kgrun-dtref-x-s6of10-a1.log"
-    },
-    {
-      "at": "2026-12-01T21:45:43+05:30",
-      "run": "46688916032.1",
-      "event": "fetched",
-      "item": "dtref-s7of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s6of10-a1-kaggle-20261201-214541: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-01T21:47:18+05:30",
-      "run": "46689229601.1",
-      "event": "intent",
-      "item": "dtref-s7of10",
-      "attempt": 1,
-      "job": "dtref-x-s7of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-01T21:47:22+05:30",
-      "run": "46689229601.1",
-      "event": "launched",
-      "item": "dtref-s7of10",
-      "attempt": 1,
-      "job": "dtref-x-s7of10-a1",
-      "note": "logs/kgrun-dtref-x-s7of10-a1.log"
-    },
-    {
-      "at": "2026-12-02T02:11:23+05:30",
-      "run": "46740410288.1",
-      "event": "fetched",
-      "item": "dtref-s8of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s7of10-a1-kaggle-20261202-021122: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-02T02:12:53+05:30",
-      "run": "46740710798.1",
-      "event": "intent",
-      "item": "dtref-s8of10",
-      "attempt": 1,
-      "job": "dtref-x-s8of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-02T02:12:59+05:30",
-      "run": "46740710798.1",
-      "event": "launched",
-      "item": "dtref-s8of10",
-      "attempt": 1,
-      "job": "dtref-x-s8of10-a1",
-      "note": "logs/kgrun-dtref-x-s8of10-a1.log"
-    },
-    {
-      "at": "2026-12-02T06:36:41+05:30",
-      "run": "46784465414.1",
-      "event": "fetched",
-      "item": "dtref-s9of10",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s8of10-a1-kaggle-20261202-063639: runner exit 0; now READY"
-    },
-    {
-      "at": "2026-12-02T06:38:18+05:30",
-      "run": "46784695683.1",
-      "event": "intent",
-      "item": "dtref-s9of10",
-      "attempt": 1,
-      "job": "dtref-x-s9of10-a1",
-      "note": "resume none"
-    },
-    {
-      "at": "2026-12-02T06:38:23+05:30",
-      "run": "46784695683.1",
-      "event": "launched",
-      "item": "dtref-s9of10",
-      "attempt": 1,
-      "job": "dtref-x-s9of10-a1",
-      "note": "logs/kgrun-dtref-x-s9of10-a1.log"
-    },
-    {
-      "at": "2026-12-02T10:47:06+05:30",
-      "run": "46815908868.1",
-      "event": "fetched",
-      "item": "",
-      "attempt": 1,
-      "job": "",
-      "note": "runs/dtref-x-s9of10-a1-kaggle-20261202-104704: runner exit 0; now DONE"
+      "note": "notes/queues/dtref2.json; previous state archived to notes/queue-archive/20261204-235611-dtref-done.json; DTREF-2 TAU8 SIGMA ANISO ONSET-R, 65 shards, 67104 tasks; approved by Rahul (N46); dtref_analysis2.py and its NF 12000 null fixture committed 97ad9c1; reading levels pre-registered N47 54eba0f; interpreter pin unchanged from DTREF-1"
     }
   ],
   "definition": {
-    "name": "dtref",
-    "path": "notes/queues/dtref.json",
-    "sha256": "077d8134951ab58c1ea12fd759d2c9d69a0d4888e9633bea46f2c0fd53df9908",
-    "archived_previous": "notes/queue-archive/20261130-154237-c5-done.json"
+    "name": "dtref2",
+    "path": "notes/queues/dtref2.json",
+    "sha256": "c11a8f842b7bea2eef406ef843dce6d6b5144e44c8a223737c3a44ae7db4c23b",
+    "archived_previous": "notes/queue-archive/20261204-235611-dtref-done.json"
   }
 }
