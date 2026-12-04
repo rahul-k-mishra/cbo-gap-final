@@ -9793,6 +9793,20 @@ instruction of 2026-10-15.
                     v2 (2026), the version read, or the version it names
                     is read.
     All four open verdicts stay PROVISIONAL until closed.
+  - LINE-NUMBER CORRECTION (bibliography references; found 2026-12-05
+    after the PART 3 commit, by grep -n of manuscript/sn-article.tex,
+    sha256 9e8f8da6..., unchanged). The entries are at: ghkv2025 745 to
+    746, hk2025 748 to 749, bez2026 751 to 752 (its note "The result is
+    stated on a bounded search domain" at 752), kwz2024 754 to 755,
+    beddrich2024 757 to 758. logs/tex52-citations-20261205.log cites
+    747-748, 750-751, 753-754 (and 754 for the bez2026 note), 756-757
+    and 758; logs/tex52-citations-ext-20261205.log copied 750-751,
+    756-757 and 758; this ledger copied 750 to 751 (TEX 52 CITATIONS
+    EXTENSION) and 747 to 748 (EDITING-PASS ITEM above). Each is two
+    lines too high except the beddrich2024 text line 758. The overall
+    range 744 to 758 is right. Entry text, provenance and verdicts are
+    unaffected. The committed logs are not edited; this entry is the
+    correction.
 
 ## Checked and found sound
 
