@@ -645,13 +645,29 @@
       "ledger": "N46"
     }
   ],
-  "status": "READY",
+  "status": "LAUNCHING",
   "index": 0,
   "attempt": 1,
   "resume_dirs": [],
-  "job": "",
-  "args": "",
-  "data_dirs": [],
+  "job": "dtref-y-gate1-a1",
+  "args": "--mode gate --rows TAU8,SIGMA,ANISO,ONSET-R --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238,runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0",
+  "data_dirs": [
+    "runs/rerun-plan-20261028-212945",
+    "runs/costprobe2-s0-kaggle-20261010-103952",
+    "runs/costprobe2-s1-kaggle-20261011-101343",
+    "runs/rerun-cal-s0of2-a1-kaggle-20261025-003238",
+    "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238",
+    "runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727",
+    "runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727",
+    "runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728",
+    "runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727",
+    "runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728",
+    "runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727",
+    "runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227",
+    "runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149",
+    "runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227",
+    "runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727"
+  ],
   "anomaly": null,
   "halt_reason": "",
   "kernel_check": null,
@@ -665,6 +681,15 @@
       "attempt": 1,
       "job": "",
       "note": "notes/queues/dtref2.json; previous state archived to notes/queue-archive/20261204-235611-dtref-done.json; DTREF-2 TAU8 SIGMA ANISO ONSET-R, 65 shards, 67104 tasks; approved by Rahul (N46); dtref_analysis2.py and its NF 12000 null fixture committed 97ad9c1; reading levels pre-registered N47 54eba0f; interpreter pin unchanged from DTREF-1"
+    },
+    {
+      "at": "2026-12-05T00:00:49+05:30",
+      "run": "47398413797.1",
+      "event": "intent",
+      "item": "gate-dtref2",
+      "attempt": 1,
+      "job": "dtref-y-gate1-a1",
+      "note": "resume none"
     }
   ],
   "definition": {
