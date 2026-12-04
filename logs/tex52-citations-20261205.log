@@ -1,0 +1,185 @@
+====================================================================================================
+CBO-GAP tex52-citations -- the five works characterised at tex 52 of the sn-article source
+(hk2025, bez2026, ghkv2025, kwz2024, beddrich2024), audited against the PDFs in ~/cbo-refs
+====================================================================================================
+  kind          read-only audit, written by Claude (N47, PART 2 of Rahul's instruction of 2026-12-05);
+                not a script run, no experiment
+  date          2026-12-05 03:50 +0530
+  repository    HEAD fe2dcba, branch main
+  parameters    none (no script executed)
+  seeds         none (no script executed)
+  python        not applicable: no project Python was executed for this log (python3 was used only to
+                locate strings in pdftotext output and count form feeds to get PDF page numbers)
+  numpy         not applicable
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (pdftotext, pdfinfo, grep, sed, sha256sum only)
+  peak RSS      not applicable (no trajectories)
+  tools         pdftotext 24.02.0 (-layout), pdfinfo, grep, sed, sha256sum, uname
+  sources       manuscript/sn-article.tex   sha256 9e8f8da602c76e1ac605693b970ffb2b9e0bd552f50930e5f8f1a660b1817a61
+                  line 52 (the sentence audited), lines 744 to 758 (bibliography entries)
+                ~/cbo-refs/hk2025.pdf                  sha256 0f8b9b586b5af86884f4a320ccd8abc3aeb1b61d27ab001ba306232c45b157b4  18 pages
+                ~/cbo-refs/bez2026.pdf                 sha256 3fb9c4a81386af071a322b5c036fc9b426d32986f3e1c19248541f51af41a687  37 pages
+                ~/cbo-refs/ghkv2025-2505.08669.pdf     sha256 ad675b04ad9b92767c60e3c0d8d4acb8ffaf594aac880a4e810d5c1e6243e6a9  36 pages
+                ~/cbo-refs/kwz2024.pdf                 ABSENT (ls ~/cbo-refs: no such file)
+                ~/cbo-refs/beddrich2024.pdf            ABSENT (ls ~/cbo-refs: no such file)
+  PDFs present  three of five. kwz2024 and beddrich2024 are UNCHECKABLE and are not described.
+                No other file in ~/cbo-refs was substituted for them. (~/cbo-refs also holds
+                2312.07373v4.pdf, whose first page reads "Mean-field limits for Consensus-Based
+                Optimization and Sampling", Gerber, Hoffmann, Vaes: not one of the five.)
+  pages         for all three PDFs the printed page number equals the PDF page number (checked on
+                pages 2, 3, 4, 6, 7, 8, 13 of each: the running head or foot carries the same number)
+  quoting       hypotheses quoted, conclusions paraphrased, at most one short quote per work
+  rule          every statement below is from a file or a PDF, with path and line or page; nothing is
+                stated from memory
+  out of scope  tex 450 (TEX 450 decision stands: its inference clause and three citations are removed);
+                tex 54 (cites beddrich2024 twice) and tex 648 (cites ghkv2025), which are other sentences
+  writes        this file only
+
+----------------------------------------------------------------------------------------------------
+0  What tex 52 says (manuscript/sn-article.tex line 52, sha256 above)
+----------------------------------------------------------------------------------------------------
+  C-hk    "Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025},"
+  C-bez   "and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak sense on a bounded search domain."
+  C-ghkv  "Gerber, Hoffmann, Kim and Vaes \cite{ghkv2025} proved uniform-in-time propagation of chaos
+           with a prefactor depending explicitly on the problem parameters and report that for
+           anisotropic noise this prefactor does not depend on the dimension."
+  C-kwz   "Ko\ss{}, Weissmann and Zech \cite{kwz2024} treat a class of consensus methods including CBO
+           and CBS,"
+  C-bed   "and Beddrich, Chenchene, Fornasier, Huang and Wohlmuth \cite{beddrich2024} study the
+           constrained problem and the practical few-particle regime."
+
+----------------------------------------------------------------------------------------------------
+1  Provenance: PDF version against the bibliography entry (tex 744 to 758)
+----------------------------------------------------------------------------------------------------
+  hk2025
+    bib (tex 750 to 751): Huang, Kouhkouh, ESAIM Control Optim. Calc. Var. 31, Paper No. 69 (2025):
+      the published journal version.
+    PDF: arXiv:2411.03986v2 [math.OC] 30 Jun 2025 (page 1 margin stamp); pdfinfo Creator "arXiv
+      GenPDF".
+    MATCH: NO. arXiv v2 is read, the journal version is cited. RULE 9 EXPOSURE. Audit PROVISIONAL.
+  bez2026
+    bib (tex 753 to 754): Bayraktar, Ekren, Zhou, Ann. Appl. Probab. 36(3), 2387-2426 (2026),
+      doi 10.1214/25-AAP2281: the published journal version.
+    PDF: arXiv:2502.00582v1 [math.OC] 1 Feb 2025 (page 1 margin stamp); 37 pages.
+    MATCH: NO. arXiv v1 is read, the journal version is cited. RULE 9 EXPOSURE. Audit PROVISIONAL.
+  ghkv2025
+    bib (tex 747 to 748): Gerber, Hoffmann, Kim, Vaes, "arXiv preprint arXiv:2505.08669 (2025)", no
+      version stated.
+    PDF: arXiv:2505.08669v2 [math.PR] 19 Feb 2026 (page 1 margin stamp).
+    MATCH: IDENTIFIER YES, VERSION NOT DETERMINABLE. The entry names no version; its year 2025 does
+      not fit v2, which is dated 2026. Which version the citation means cannot be settled from the
+      entry. RULE 9 EXPOSURE. Audit PROVISIONAL. Settled by: the bib entry naming a version, and the
+      PDF of that version.
+  kwz2024
+    bib (tex 756 to 757): Koss, Weissmann, Zech, Math. Methods Appl. Sci. 49, 4214-4240 (2026),
+      doi 10.1002/mma.70343. (The key says 2024; the entry says 2026.)
+    PDF: ABSENT. Provenance cannot be recorded. UNCHECKABLE.
+  beddrich2024
+    bib (tex 758): Beddrich, Chenchene, Fornasier, Huang, Wohlmuth, J. Global Optim. (2026),
+      doi 10.1007/s10898-026-01612-x. (The key says 2024; the entry says 2026.)
+    PDF: ABSENT. Provenance cannot be recorded. UNCHECKABLE.
+
+----------------------------------------------------------------------------------------------------
+2  Per-work audit
+----------------------------------------------------------------------------------------------------
+  hk2025 (PROVISIONAL: arXiv v2 read, ESAIM COCV version cited)
+    Dynamics and diffusion. Page 2: the paper uses anisotropic diffusion, D(X) := diag(|X_1|, ...,
+      |X_d|). Page 4, (1.6) and (1.7): the rescaled CBO, drift -lambda(X - kappa m_alpha) and
+      diffusion sigma(delta Id + D(X - kappa m_alpha)), with kappa a small constant in (0, 1) and
+      delta >= 0 allowed to be 0. So: anisotropic, with an optional isotropic additive part, and the
+      consensus point rescaled by kappa.
+    Finite-ensemble or mean-field. Theorem 2.8, page 13: a mean-field limit (propagation of chaos)
+      estimate between the N-particle system (1.7) and the mean-field dynamics (1.6) under
+      synchronous coupling: the supremum over t >= 0 and i of the expected squared distance is at
+      most C_MFL / N, with C_MFL independent of t (Remark 2.9, page 13). A finite-N-to-limit
+      statement, uniform in time; not a convergence statement for either system alone.
+    Assumptions on the objective. Assumption 2.1, page 7: f bounded below, locally Lipschitz with
+      polynomial weight (constants L_f, s), and two-sided power growth of f - min f with exponent
+      ell (constants c_l, C_l, c_u, C_u). Initial law in P_16 (Theorem 2.8, page 13).
+    The specific question: standard CBO or the kappa-rescaled dynamic?
+      Theorem 2.8, page 13, is stated for the systems (1.7) and (1.6), that is for the rescaled
+      dynamic, under the hypothesis "for sufficiently small κ and large λ" (the single quote for this
+      work), with the example lambda > 3 sigma^2 and kappa < 1/(2(1+L)). Page 3 says, of
+      Gerber-Hoffmann-Kim-Vaes, that an advantage of their result is that it concerns the original
+      model, kappa = 1 in (1.6), without modification; the abstract (page 1) says the estimate is
+      obtained by rescaling the consensus point with a small parameter kappa in (0, 1). ANSWER: the
+      uniform-in-time estimate holds only for the rescaled dynamic with kappa in (0, 1), small, and
+      not for standard CBO (kappa = 1).
+    What tex 52 relies on: that Huang and Kouhkouh obtained uniform-in-time mean-field estimates for
+      CBO. tex 52 does not say the dynamic is modified. It attributes more than the paper proves.
+    VERDICT: OVERSTATED (PROVISIONAL).
+    Wording tex 52 would need (not applied): "Uniform-in-time mean-field estimates were obtained by
+      Huang and Kouhkouh \cite{hk2025} for a modified CBO in which the consensus point is rescaled
+      by a small parameter $\kappa\in(0,1)$, ..."
+
+  bez2026 (PROVISIONAL: arXiv v1 read, Ann. Appl. Probab. version cited)
+    Dynamics and diffusion. Page 7, (2.1) and (2.2): isotropic diffusion, sigma |X - M| phi(X) dW
+      with a scalar factor times the identity (a(x, mu) = sigma^2 phi(x)^2 |x - M(mu)|^2 Id, page 8),
+      multiplied by a smooth cutoff phi that is 1 on B(c_0, r_cut) and 0 outside B(c_0, 2 r_cut);
+      page 7, Proposition 2.3: the system stays in B(c_0, 2 r_cut) for all t. Page 7 describes the
+      cutoff as an addition to the original CBO method, that is, a modified dynamic.
+    Finite-ensemble or mean-field. Theorem 2.6, page 8: weak propagation of chaos; for test
+      functionals Phi with bounded first and second linear derivatives in W^{6,inf} that are
+      translation-invariant in the sense of (2.5), the weak error between the N-particle empirical
+      measure and the mean-field law is at most C_main / N for all N >= 2, uniformly in t >= 0.
+    Assumptions on the objective. Condition 2.1, page 6: a unique global minimizer x* with zero
+      gradient, quadratic growth E(x) - E(x*) >= c_E |x - x*|^2 on all of R^d, derivatives up to
+      fourth order with bounded second derivatives. Assumption 2.2, page 7: the minimizer "lies within
+      some closed ball B(c0, rcut)" (the single quote for this work), known to the user; initial
+      support in B(c_0, r_cut) (Theorem 2.6, page 8). Proposition 2.4, page 8, adds a lower bound on
+      lambda in terms of d, sigma, alpha, c_E, r_cut.
+    What tex 52 relies on: a uniform-in-time mean-field estimate, in a weak sense, on a bounded search
+      domain. Theorem 2.6 gives exactly that, for the cutoff system.
+    VERDICT: SUPPORTED (PROVISIONAL). Note, no verdict change: "on a bounded search domain" is
+      achieved by a cutoff in the diffusion, a modified dynamic; the bibliography note (tex 754, "The
+      result is stated on a bounded search domain") says the same. A reader could take "bounded
+      search domain" for a constraint rather than a cutoff; that is a precision point, not a false
+      statement.
+
+  ghkv2025 (PROVISIONAL: arXiv v2 read, version of the citation not determinable)
+    Dynamics and diffusion. Pages 2 to 3, (1.1) and (1.3): standard CBO with the drift coefficient
+      normalised to 1, noise operator S either isotropic, S(x) = |x| Id, or anisotropic, S(x) =
+      diag(x_1, ..., x_d); tau(S) = d for isotropic, 1 for anisotropic, (1.2), page 3. No rescaling of
+      the consensus point.
+    Finite-ensemble or mean-field. Theorem 2.1, page 6: propagation of chaos under synchronous
+      coupling: for all t >= 0 and all J, the expected squared distance between particle j of the
+      J-particle system and its mean-field copy is at most C_MFL / J, with C_MFL given explicitly
+      through constants (3.6), (3.7) and Appendix B. Remark 2.2, page 7: for anisotropic noise C_MFL
+      does not depend on d; for isotropic noise it does.
+    Assumptions on the objective. Assumptions 1 and 2, page 3: f "bounded from below and above"
+      (Assumption 1; the single quote for this work), and globally Lipschitz (Assumption 2). Initial law with finite moments of all orders (Theorem 2.1, page 6). Noise
+      restriction: sigma in [0, sigma-tilde), (2.2), page 6, where sigma-tilde depends on tau(S),
+      alpha and the range of f.
+    What tex 52 relies on: uniform-in-time propagation of chaos, a prefactor explicit in the
+      parameters, and a dimension-free prefactor for anisotropic noise. Theorem 2.1 (page 6) and
+      Remark 2.2 (page 7) give all three; the abstract (page 1) states the dimension independence for
+      anisotropic noise as well, which is what tex 52's "report" refers to.
+    VERDICT: SUPPORTED (PROVISIONAL). Note, no verdict change: the result holds only for sigma below
+      sigma-tilde (2.2) and for f bounded above (Assumption 1); tex 52 states neither and does not
+      claim the result covers the paper's objectives or parameters.
+
+  kwz2024
+    PDF ABSENT. Not described. VERDICT: UNCHECKABLE. Settled by: the PDF of the Math. Methods Appl.
+      Sci. 49 (2026) version cited at tex 756 to 757, placed at ~/cbo-refs/kwz2024.pdf.
+
+  beddrich2024
+    PDF ABSENT. Not described. VERDICT: UNCHECKABLE. Settled by: the PDF of the J. Global Optim.
+      (2026) version cited at tex 758, placed at ~/cbo-refs/beddrich2024.pdf.
+
+----------------------------------------------------------------------------------------------------
+3  Verdict table
+----------------------------------------------------------------------------------------------------
+  work          PDF read                      cited version          match  diffusion          level                         verdict
+  hk2025        arXiv 2411.03986v2            ESAIM COCV 31 (2025)   no     aniso (+delta Id)  finite-N to mean-field, N^-1  OVERSTATED (PROVISIONAL)
+                                                                            kappa-rescaled
+  bez2026       arXiv 2502.00582v1            AAP 36(3) (2026)       no     iso, with cutoff   weak, finite-N to MF, N^-1    SUPPORTED (PROVISIONAL)
+  ghkv2025      arXiv 2505.08669v2            arXiv 2505.08669, (2025), not determinable
+                                                                            iso and aniso      finite-N to MF, J^-1          SUPPORTED (PROVISIONAL)
+  kwz2024       absent                        MMAS 49 (2026)         -      -                  -                             UNCHECKABLE
+  beddrich2024  absent                        JOGO (2026)            -      -                  -                             UNCHECKABLE
+
+  OVERSTATED wording (not applied):
+    hk2025: "... by Huang and Kouhkouh \cite{hk2025} for a modified CBO in which the consensus point
+      is rescaled by a small parameter $\kappa\in(0,1)$, ..."
+  Every verdict other than UNCHECKABLE is PROVISIONAL under rule 9 until the cited version is read.
+  Nothing in the manuscript was changed.

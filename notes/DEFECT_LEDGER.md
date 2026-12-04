@@ -9531,6 +9531,43 @@ instruction of 2026-10-15.
   NOTES 1 to 5 open; wording proposed, not applied. Logs S, X and R1 are
   quoted here but are not yet committed (only R2 was in the
   instruction). No manuscript text. OPEN.
+  TEX 52 CITATIONS (2026-12-05; Rahul's read-only audit request; works
+  the five works tex 52 characterises). Record:
+  logs/tex52-citations-20261205.log (pdftotext, pdfinfo, grep, sha256sum;
+  no script run). Three of five PDFs present; none is the cited version,
+  so every non-UNCHECKABLE verdict is PROVISIONAL under rule 9.
+
+  | work | PDF read | cited (tex 744 to 758) | version match | verdict |
+  |---|---|---|---|---|
+  | hk2025 | arXiv 2411.03986v2 | ESAIM COCV 31, No. 69 (2025) | no: RULE 9 EXPOSURE | OVERSTATED (PROVISIONAL) |
+  | bez2026 | arXiv 2502.00582v1 | Ann. Appl. Probab. 36(3) (2026) | no: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | ghkv2025 | arXiv 2505.08669v2 (19 Feb 2026) | arXiv 2505.08669 (2025), no version | not determinable: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | kwz2024 | absent | Math. Methods Appl. Sci. 49 (2026) | - | UNCHECKABLE |
+  | beddrich2024 | absent | J. Global Optim. (2026) | - | UNCHECKABLE |
+
+  - hk2025: Theorem 2.8 (page 13) holds for the rescaled dynamic (1.6),
+    (1.7) (page 4), consensus point multiplied by kappa in (0, 1), under
+    "for sufficiently small κ and large λ"; page 3 credits GHKV with
+    covering the original model, kappa = 1. Not standard CBO. tex 52
+    attributes more than the paper proves. Wording needed (not applied):
+    "... by Huang and Kouhkouh \cite{hk2025} for a modified CBO in which
+    the consensus point is rescaled by a small parameter
+    $\kappa\in(0,1)$, ...".
+  - bez2026: weak O(1/N) uniform in time (Theorem 2.6, page 8) for a
+    cutoff system confined to B(c_0, 2 r_cut) (page 7); isotropic
+    diffusion; tex 52's "in a weak sense on a bounded search domain"
+    matches.
+  - ghkv2025: Theorem 2.1 (page 6), standard CBO, isotropic and
+    anisotropic noise, J^-1 uniform in time with explicit C_MFL; Remark
+    2.2 (page 7) dimension-free for anisotropic. Needs f bounded above
+    and below, globally Lipschitz (page 3), sigma < sigma-tilde (2.2);
+    tex 52 claims none of that, so no verdict change.
+  - kwz2024, beddrich2024: settled by placing the cited versions' PDFs at
+    ~/cbo-refs/kwz2024.pdf and ~/cbo-refs/beddrich2024.pdf.
+  - Version exposures settled by: the ESAIM COCV and AAP versions of
+    hk2025 and bez2026, and a version named in the ghkv2025 bib entry.
+  tex 450 out of scope (TEX 450 decision stands). Nothing in the
+  manuscript was changed. OPEN (hk2025 wording; two PDFs; three versions).
 
 ## Checked and found sound
 
