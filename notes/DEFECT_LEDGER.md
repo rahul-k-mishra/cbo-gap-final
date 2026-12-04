@@ -8803,6 +8803,90 @@ instruction of 2026-10-15.
   the same leading rows for a different size, so prefix-sliced chunk
   streams were replaced by one stream per (cell, chunk). Runs pending
   (Rahul): selftest, then the real fit. OPEN.
+  LABEL AUDIT RESULT (2026-12-04; Rahul's audit request; works R2's
+  LABEL AUDIT). Record: logs/r2-label-audit-20261203.log (read-only;
+  grep, pdftotext, pdftoppm; no script run). Both PDFs are present in
+  ~/cbo-refs. FKR is read in the journal version the manuscript cites
+  (fkr2024-siopt.pdf). Hypotheses quoted there by page:
+  - FKR Theorem 3.7, journal page 2985: "choose parameters lambda,
+    sigma > 0 with 2 lambda > d sigma^2"; with A1-A2, rho_0 in P_4 and
+    v* in supp(rho_0), alpha > alpha_0, and an assumed weak solution.
+    Page 2989: "We did not precisely specify alpha_0 in Theorem 3.7".
+  - Riedl Theorem 3.6, printed page 30 (anisotropic dynamics (3.2), PDF
+    page 39): "choose parameters lambda,
+    sigma > 0 with 2 lambda > sigma^2"; with A1-A2 in the l-infinity norm
+    (3.26)-(3.27), rho_0 in P_4 and x* in supp(rho_0), V(rho_0) > 0, and
+    alpha > alpha_0.
+  - In the runs, r < 1 is the right inequality for each diffusion:
+    regimemap.sigma_of (162-167), used by rerunlib.py 430.
+  Verdict rule (log section 2): MATCHES only if the label asserts that
+  theorem's hypothesis for that diffusion and nothing more. "Admissible"
+  on r alone asserts all hypotheses; alpha > alpha_0 cannot be shown, and
+  neither theorem owns the J^-1 exponent (N1, rule 10). So the word fails
+  even where the r split is right. The "r ok" column records the r split
+  separately.
+  Scope mapped through sn-article.aux: 7.10-7.15 = tex 485-687; Table 7 =
+  tex 507; Table 9 = 601; Table 10 = 636; Fig 4 = fig6.pdf (mkfig4.py);
+  Fig 5 = fig7.pdf (mkfig5.py). There are 18 occurrences of "admiss";
+  each covering both diffusions is read once per diffusion.
+
+  | id | location | label (short) | iso r ok | iso | aniso r ok | aniso |
+  |---|---|---|---|---|---|---|
+  | 1 | tex 508, Table 7 caption | "2λ>dσ² is r<1 ... first column is admissible" | yes | MISMATCH | no | MISMATCH |
+  | 2 | tex 547 | "Admissibility does not imply observability" | yes | MISMATCH | yes | MISMATCH |
+  | 3 | tex 547 | "30 admissible cells ... r=0.75 where 2λ>dσ² holds" | yes | MISMATCH | no | MISMATCH |
+  | 4 | tex 549 | "one admissible value of r" | yes | MISMATCH | yes | MISMATCH |
+  | 5 | tex 549 | "four non-admissible values" | yes | MISMATCH | yes | MISMATCH |
+  | 6 | tex 634 | "non-admissible severity S(1,3)" | yes | MISMATCH | yes | MISMATCH |
+  | 7 | tex 648 | "r=0.75 is admissible and r=3 is not" | yes | MISMATCH | yes | MISMATCH |
+  | 8 | tex 648 | "inside the admissible region" | yes | MISMATCH | yes | MISMATCH |
+  | 9 | tex 648 | "non-admissible contrast S(1,3)" | yes | MISMATCH | yes | MISMATCH |
+  | 10 | tex 648 | "the non-admissible one" | yes | MISMATCH | yes | MISMATCH |
+  | 11 | tex 685, Fig 5 caption | "non-admissible contrast S(1,3)" | yes | MISMATCH | yes | MISMATCH |
+  | 12 | mkfig5.py:69, Fig 5 left title (rendered) | "severity outside the admissible region" | no | MISMATCH | no | MISMATCH |
+  | 13 | mkfig5.py:1, docstring | "non-admissible contrast" | yes | MISMATCH | yes | MISMATCH |
+  | 14 | mkfig5.py:83, print | "non-admissible contrast primary" | yes | MISMATCH | yes | MISMATCH |
+  | 15 | rerun_tally.py:31 | 'r < 1: "admissible"' | yes | MISMATCH | yes | MISMATCH |
+  | 16 | rerun_tally.py:33 | "r=0.99 admissible" | yes | MISMATCH | yes | MISMATCH |
+  | 17 | rerun_tally.py:168 | return "admissible" | yes | MISMATCH | yes | MISMATCH |
+  | 18 | rerun_tally.py:287 (tally log line 269) | "(r<1 admissible, ...)" | yes | MISMATCH | yes | MISMATCH |
+
+  Totals: isotropic 0 MATCHES, 18 MISMATCH, 0 UNCHECKABLE; anisotropic 0
+  MATCHES, 18 MISMATCH, 0 UNCHECKABLE. Tables 9 and 10, the Fig 4 caption,
+  mkfig4.py and fig6.pdf have no occurrence.
+  What the labels would have to say instead (log sections 3 and 4):
+  - r ok "yes" rows: name the theorem per diffusion and replace the word.
+    "Admissible" becomes "in-condition" or "inside the parameter
+    condition". "Non-admissible" becomes "out-of-condition", or, keeping
+    Table 7's three-way split, "S(1,3), from the boundary to r = 3".
+  - Row 1 aniso: the caption's single inequality 2λ>dσ² is false for the
+    anisotropic rows (σ² = λ at r = 0.5, so dσ² = 10λ or 40λ). It needs
+    one inequality per diffusion: 2λ>dσ² for isotropic, FKR Thm 3.7;
+    2λ>σ² for anisotropic, Riedl Thm 3.6.
+  - Row 3 aniso: "2λ>dσ² holds with margin" is false for the two
+    anisotropic Ackley cells named (σ² = 1.5λ, dσ² = 60λ or 120λ). It
+    should read 2λ>σ², Riedl Thm 3.6. The same paragraph's "the theorem's
+    parameter condition" needs the theorem for each diffusion.
+  - Row 12: the title is wrong on the condition for both diffusions. The
+    dashed curve S(0.75,3) starts inside the condition. mkfig5.py is in
+    zenodo-v1 and is never edited; a round-2 copy under scripts/ is
+    needed.
+  - Rows 15 to 18: the r split is sound; the word is not. Changing them is
+    a script edit and has not been made.
+  Next to the labels (no verdict; log section 6):
+  - O1: mkfig4.py:28 draws Fig 4's dashed line at axvline(1.5) on an index
+    axis, between the r = 1.0 and r = 1.5 columns. The caption (tex 679)
+    calls it "the condition boundary r=1".
+  - O2: mkfig5.py:78 labels Fig 5's right axis r = dσ²/(2λ) for both
+    diffusions.
+  - O3: tex 654 says "Outside the condition [FKR Thm 3.7] says nothing"
+    for both diffusions.
+  - O4: tex 80 attributes r_aniso to FKR Theorem 3.7. This is outside the
+    audit's scope and is already in R2's STATUS.
+  - Not audited: tex 38, 40, 698, 707 (outside the requested sections),
+    and the labels "in-condition" and "out-of-condition".
+  Nothing in the manuscript or in any script was changed. OPEN (text,
+  figures, tally script).
 
 ## Checked and found sound
 

@@ -1,0 +1,294 @@
+====================================================================================================
+CBO-GAP r2-label-audit -- "admissible" and its variants in Sections 7.10 to 7.15, Tables 7, 9, 10,
+Figs 4 and 5 and their scripts, and scripts/rerun_tally.py, against FKR Theorem 3.7 and Riedl Thm 3.6
+====================================================================================================
+  kind          read-only audit, written by Claude (N47, R2 LABEL AUDIT); not a script run, no experiment
+  date          2026-12-04 23:36 +0530 (file name carries 20261203, the date the audit was opened)
+  repository    HEAD 12ee1e6, branch main
+  parameters    none (no script executed)
+  seeds         none (no script executed)
+  python        not applicable: no project Python was executed for this log (python3 was used only to
+                split pdftotext output by page and find strings in it)
+  numpy         not applicable
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (grep, sed, awk, pdftotext, pdftoppm, sha256sum, git log only)
+  peak RSS      not applicable (no trajectories)
+  tools         grep, sed, awk, pdftotext, pdftoppm (Riedl pages rendered to PNG and read, because the
+                text layer garbles the Greek letters), sha256sum, git log, uname
+  sources       manuscript/sn-article.tex   sha256 9e8f8da602c76e1ac605693b970ffb2b9e0bd552f50930e5f8f1a660b1817a61
+                manuscript/sn-article.aux   (section, table and figure numbers)
+                zenodo-v1/mkfig4.py         sha256 6c119fa5e3df8132b36d51039723baa96f96c0da1f11429cd2df551dd8e70261
+                zenodo-v1/mkfig5.py         sha256 8afc60203135e9169c7e903d2a4452a89b26afa0407dad391072fb6c82650758
+                zenodo-v1/regimemap.py      (sigma_of, lines 162 to 167)
+                scripts/rerun_tally.py      sha256 0594a212242ebd403dd62786e2bd4e7d06edd5c74e703061990ae8d8b97d5007
+                scripts/rerunlib.py         (line 430, sigma from regimemap.sigma_of)
+                ~/cbo-refs/fkr2024-siopt.pdf         sha256 7f53f110807b50c44bde2df05c0f10e44e57278a3e96216a7e876f39745af6e4
+                ~/cbo-refs/riedl-dissertation.pdf    sha256 5e6d99ac2f648ca762ea50f947a2d9d00fb53df9ab5c666cbc6cbea652d1a724
+  PDFs present  both. Nothing below is marked UNCHECKABLE for want of a PDF.
+  version       the manuscript cites FKR as SIAM J. Optim. 34(3) 2973-3004 (tex 739 to 740), so the
+                journal version (fkr2024-siopt.pdf) is the one read, with its numbering (rule 9)
+  rule          every statement below is quoted from a file or a PDF, with path and line or page;
+                nothing is stated from memory
+  writes        this file only
+
+----------------------------------------------------------------------------------------------------
+0  Scope as mapped through sn-article.aux
+----------------------------------------------------------------------------------------------------
+  aux: sec:sigma 7.10, sec:aniso 7.11, sec:map 7.12, sec:calib 7.13, sec:finitej 7.14, sec:onset 7.15.
+  Sections 7.10 to 7.15 are tex 485 to 687 (sec:sigma at 485; \section{Results withdrawn...} at 688).
+  aux: tab:map = Table 7 (tex 507-538), tab:onset = Table 9 (tex 601-622),
+       tab:severity = Table 10 (tex 636-646).
+  aux: fig:map = Figure 4 (tex 676-680, file fig6.pdf), fig:severity = Figure 5 (tex 682-686,
+       file fig7.pdf). The files named fig4.pdf and fig5.pdf are Figure 3 (fig:thm); they are not
+       Figures 4 and 5.
+  Figure scripts: zenodo-v1/mkfig4.py:39 savefig("fig6.pdf") (Figure 4);
+       zenodo-v1/mkfig5.py:42 savefig('fig7.pdf') (Figure 5).
+       manuscript/fig6.pdf and zenodo-v1/fig6.pdf have the same sha256 (abe22f241e4b3df7...);
+       manuscript/fig7.pdf and zenodo-v1/fig7.pdf have the same sha256 (012f60d905d377fd...).
+  Search: case-insensitive "admiss" (covers admissible, admissibility, non-admissible,
+       inadmissible) over tex 485-687, mkfig4.py, mkfig5.py, rerun_tally.py, and pdftotext of
+       fig6.pdf and fig7.pdf.
+  Hits:
+    tex 508, 547 (two), 549 (two), 634, 648 (four), 685
+    Table 9, Table 10: none. Table 7: tex 508 (caption).
+    Figure 4: caption (tex 679) none; mkfig4.py none; fig6.pdf text none.
+    Figure 5: caption tex 685; mkfig5.py lines 1, 69, 83; fig7.pdf text "severity outside the
+      admissible region" (the left panel title, from mkfig5.py:69).
+    rerun_tally.py lines 31, 33, 168, 287.
+  Out of scope, not audited here: tex 38, 40 (abstract), 698, 707 (conclusions); and the labels
+    "in-condition", "out-of-condition", "inside/outside the condition", which are not variants of
+    the word.
+
+----------------------------------------------------------------------------------------------------
+1  The hypotheses, quoted from the PDFs
+----------------------------------------------------------------------------------------------------
+  1a  ISOTROPIC: Fornasier, Klock, Riedl, SIAM J. Optim. 34(3), journal page 2985 (PDF page 13),
+      continued on 2986 (PDF page 14).
+      Dynamics: journal page 2975 (PDF page 3): "scaling by ||V_t^i - v_alpha(rho^N_t)||_2 encourages
+        agents far from the consensus point to explore larger regions" (isotropic diffusion).
+      Theorem 3.7, page 2985: "Let E in C(R^d) satisfy A1--A2. Moreover, let rho_0 in P_4(R^d) be
+        such that v* in supp(rho_0). Define V(rho_t) as given in (2.8). Fix any eps in (0, V(rho_0))
+        and vartheta in (0, 1), choose parameters lambda, sigma > 0 with 2 lambda > d sigma^2, and
+        define the time horizon T* := 1/((1 - vartheta)(2 lambda - d sigma^2)) log(V(rho_0)/eps)."
+      continued: "Then there exists alpha_0 > 0, depending (among problem-dependent quantities) on
+        eps and vartheta, such that for all alpha > alpha_0, if rho in C([0, T*], P_4(R^d)) is a
+        weak solution to the Fokker--Planck equation (1.8) on the time interval [0, T*] with initial
+        condition rho_0, we have" (page 2986:) "V(rho_T) = eps with T in [(1 - vartheta)/(1 +
+        vartheta/2) T*, T*]." ... "If E additionally satisfies A3, the same conclusion holds for any
+        H : R -> [0, 1] that satisfies H(x) = 1 whenever x >= 0."
+      A2 (Definition 3.5, page 2985): "there exist E_inf, R_0, eta > 0 and nu in (0, inf) such that
+        (3.5) ||v - v*||_2 <= (E(v) - E_)^nu / eta for all v in B_{R0}(v*), (3.6) E(v) - E_ > E_inf
+        for all v in (B_{R0}(v*))^c."
+      alpha_0, page 2989 (PDF page 17): "We did not precisely specify alpha_0 in Theorem 3.7 since it
+        seems challenging to provide informative bounds in all generality."
+      The parameter hypothesis: 2 lambda > d sigma^2, strict.
+
+  1b  ANISOTROPIC: Riedl, "Mathematical Foundations of Interacting Multi-Particle Systems for
+      Optimization" (dissertation), printed page 30 (PDF page 48), continued on printed page 31
+      (PDF page 49). Read from rendered page images.
+      Dynamics (3.2), PDF page 39: "dX_t = -lambda (X_t - x^E_alpha(rho_t)) dt + sigma D(X_t -
+        x^E_alpha(rho_t)) dB_t" (D = diagonal; Fokker-Planck (3.3) with the sum over k of
+        partial_kk of D(x - x^E_alpha(rho_t))^2_kk rho_t).
+      Page 29 (PDF 47): "let us now present the main result about global convergence of anisotropic
+        CBO in mean-field law for objective functions satisfying the following. Assumption 3.5."
+      A2 (page 30): "there exist E_inf, R_0, eta > 0, and nu in (0, inf) such that
+        ||x - x*||_inf <= (E(x) - E_)^nu / eta, for all x in B^inf_{R0}(x*), (3.26)
+        E(x) - E_ > E_inf, for all x in (B^inf_{R0}(x*))^c. (3.27)"
+      Theorem 3.6 (CBO converges globally in mean-field law, cf. [CBO-I, Theorem 12]), page 30:
+        "Let E in C(R^d) satisfy A1-A2. Moreover, let rho_0 in P_4(R^d) be such that x* in
+        supp(rho_0). Define V(rho_t) as given in (3.18). Provided that V(rho_0) > 0, fix any
+        eps in (0, V(rho_0)) and vartheta in (0, 1), choose parameters lambda, sigma > 0 with
+        2 lambda > sigma^2, and define the time horizon T* := 1/((1 - vartheta)(2 lambda - sigma^2))
+        log(V(rho_0)/eps). (3.28) Then there exists alpha_0 > 0, depending (among problem dependent
+        quantities) on eps and vartheta, such that for all alpha > alpha_0, if rho in C([0, T*],
+        P_4(R^d)) is a weak solution to the Fokker-Planck equation (3.3) on the time interval
+        [0, T*] with initial condition rho_0, we have V(rho_T) = eps with T in [(1 - vartheta)/
+        (1 + vartheta/2) T*, T*]. (3.29)"
+      Remark 3.8, page 31: "The condition 2 lambda > sigma^2 is necessary, both in theory and
+        practice, to avoid overwhelming the dynamics by the random exploration term."
+      The parameter hypothesis: 2 lambda > sigma^2, strict. No d.
+
+  1c  What r is in the runs. zenodo-v1/regimemap.py 162-167:
+        def sigma_of(diff, d, r, lam=1.0):
+            """r = 1 is the boundary of the parameter condition for each diffusion
+            type: 2 lambda > d sigma^2 isotropic, 2 lambda > sigma^2 anisotropic. ..."""
+            return math.sqrt(2.0 * lam * r / (d if diff == "isotropic" else 1.0))
+      so sigma^2 = 2 lambda r / d (isotropic) and sigma^2 = 2 lambda r (anisotropic), and r < 1 is
+      2 lambda > d sigma^2 for isotropic cells and 2 lambda > sigma^2 for anisotropic cells.
+      regimemap.py 371 uses it for the archived Part M and Part D runs; scripts/rerunlib.py 430
+      ("return float(cp.MODS[c["module"]].sigma_of(diff, c["d"], c["r"], LAM))") uses it for the
+      rerun, whose rows rerun_tally.py labels. tex 80-83 defines r_iso = d sigma^2/(2 lambda),
+      r_aniso = sigma^2/(2 lambda) in the same way.
+      Consequence used below: for an anisotropic cell with r < 1, 2 lambda > sigma^2 holds and
+      2 lambda > d sigma^2 does not (sigma^2 = 2 lambda r, so d sigma^2 = 2 lambda r d, which is
+      > 2 lambda whenever r d > 1; every anisotropic cell in scope has d >= 5 and r >= 0.5).
+
+----------------------------------------------------------------------------------------------------
+2  Verdict rule (fixed before the table was filled)
+----------------------------------------------------------------------------------------------------
+  MATCHES      the label asserts exactly the hypothesis of the theorem it comes from, for the
+               diffusion of the cells it labels, and nothing more.
+  MISMATCH     the condition written differs from that theorem's hypothesis for that diffusion, or
+               the label asserts more than the hypothesis. "Admissible" asserts that the theorem's
+               hypotheses hold. r < 1 secures one of them (the parameter condition). A1-A2 on the
+               objective, rho_0 in P_4 with the minimizer in its support, and alpha > alpha_0 are
+               further hypotheses; alpha_0 is not specified by FKR (page 2989, quoted in 1a), so no
+               cell can be shown to have alpha > alpha_0. Neither theorem has a J in its statement,
+               so neither owns the J^-1 exponent the paper measures (N1; CLAUDE.md rule 10).
+               Hence every "admissible" label on r alone is MISMATCH, and every "non-admissible"
+               label that names no theorem is MISMATCH under rule 10 ("a condition that is not a
+               hypothesis of the theorem that owns the J^-1 exponent is never called that
+               theorem's admissibility"), even where the r value is correctly placed.
+  UNCHECKABLE  the hypothesis cannot be read from the PDF or the label's diffusion or condition
+               cannot be determined. Not used: both PDFs were read and every hit's cells are
+               identifiable.
+  Column "r vs hyp" records separately whether the r split, as the label applies it, agrees with
+  the parameter hypothesis of the right theorem for that diffusion (yes / no), so that the word
+  problem and the condition problem can be told apart.
+
+----------------------------------------------------------------------------------------------------
+3  ISOTROPIC occurrences (theorem: FKR Theorem 3.7, 2 lambda > d sigma^2)
+----------------------------------------------------------------------------------------------------
+  id   location                     label as written (quoted)                      condition asserted          r vs hyp  verdict
+  I1   tex 508 (Table 7 caption)    "The condition $2\lambda>d\sigma^2$ is $r<1$   r = 0.5 column; 2l > d s^2   yes       MISMATCH
+                                    strictly. The first column is admissible"
+  I2   tex 547                      "\emph{Admissibility does not imply            r = 0.75 cells (Sec 7.15)   yes       MISMATCH
+                                    observability.}"
+  I3   tex 547                      "Among the $30$ admissible cells of Section    r = 0.75, "where            yes       MISMATCH
+                                    ~\ref{sec:onset} ... isotropic Ackley at       $2\lambda>d\sigma^2$ holds
+                                    $d=40$ ... all at $r=0.75$ where               with margin"
+                                    $2\lambda>d\sigma^2$ holds with margin"
+  I4   tex 549                      "multiplied by the one admissible value of     r = 0.5 (Table 7 grid)      yes       MISMATCH
+                                    $r$"
+  I5   tex 549                      "and by the four non-admissible values, the    r = 1, 1.5, 2, 3            yes       MISMATCH
+                                    latter comprising the boundary $r=1$
+                                    together with $r=1.5,2,3$"
+  I6   tex 634                      "the non-admissible severity $S(1,3)$"         r = 1 and r = 3             yes       MISMATCH
+  I7   tex 648                      "$r=0.75$ is admissible and $r=3$ is not"      r = 0.75 in, r = 3 out      yes       MISMATCH
+  I8   tex 648                      "variation inside the admissible region"       r < 1                       yes       MISMATCH
+  I9   tex 648                      "The non-admissible contrast $S(1,3)$          r = 1 and r = 3             yes       MISMATCH
+                                    isolates the last of these"
+  I10  tex 648                      "the non-admissible one is the one we rely     r = 1 and r = 3             yes       MISMATCH
+                                    on"
+  I11  tex 685 (Fig 5 caption)      "solid for the non-admissible contrast         r = 1 and r = 3             yes       MISMATCH
+                                    $S(1,3)$"
+  I12  mkfig5.py:69, rendered in    'severity outside the admissible region'       both curves outside r < 1   no        MISMATCH
+       fig7.pdf (Fig 5 left title)                                                 (dashed S(0.75,3) has
+                                                                                   r = 0.75, inside)
+  I13  mkfig5.py:1 (docstring;      "Left panel leads with the non-admissible      r = 1 and r = 3             yes       MISMATCH
+       not rendered)                contrast gamma(1)-gamma(3)"
+  I14  mkfig5.py:83 (console        "non-admissible contrast primary"              r = 1 and r = 3             yes       MISMATCH
+       print; not rendered)
+  I15  rerun_tally.py:31            'r < 1: "admissible"; r = 1: "boundary"; r > 1: r < 1                       yes       MISMATCH
+       (docstring)                  "outside".'
+  I16  rerun_tally.py:33            "Worked example: r=0.99 admissible"            r = 0.99                    yes       MISMATCH
+       (docstring)
+  I17  rerun_tally.py:168           return "admissible"  (under "if r < 1:")       r < 1                       yes       MISMATCH
+  I18  rerun_tally.py:287           "(r<1 admissible, r=1 boundary, r>1 outside)"  r < 1                       yes       MISMATCH
+                                    printed at logs/rerun-tally-20261025-0622.log line 269
+
+  What each isotropic label would have to say instead (r vs hyp "yes": only the word changes):
+  I1   "For isotropic diffusion $r<1$ is $2\lambda>d\sigma^2$, the parameter condition of
+       \cite[Theorem 3.7]{fkr2024}. The first column is inside that condition, ..." (see A1 for the
+       anisotropic rows of the same caption).
+  I2   "Being inside the parameter condition does not imply observability." (or rate-consistency),
+       with the theorem named per diffusion.
+  I3   "Among the 30 cells of Section 7.15 at $r=0.75$, inside the parameter condition of the
+       theorem for their diffusion type (isotropic: \cite[Theorem 3.7]{fkr2024}, $2\lambda>d\sigma^2$)
+       ..." (see A3 for the anisotropic cells of the same sentence).
+  I4   "the one in-condition value of $r$".
+  I5   "the four out-of-condition values, ... the boundary $r=1$ together with $r=1.5,2,3$".
+  I6, I9, I10, I11, I13, I14
+       "out-of-condition" (both endpoints at or beyond the boundary $r=1$ of the named theorem),
+       e.g. "the out-of-condition severity $S(1,3)$". If the text keeps Table 7's three-way split
+       (inside / boundary / outside), "$S(1,3)$, from the boundary to $r=3$" is the exact form,
+       since $r=1$ is the boundary, not "outside".
+  I7   "$r=0.75$ is inside the parameter condition and $r=3$ is outside it".
+  I8   "variation inside the condition".
+  I12  the title must not say "outside": the dashed curve S(0.75,3) starts inside the condition;
+       e.g. "severity $S(r_1,3)$, $r_1=1$ (solid) and $0.75$ (dashed)". This is a figure change:
+       mkfig5.py is in zenodo-v1 and is never edited; a round-2 copy under scripts/ would be needed.
+  I15-I18
+       "in-condition" (or "inside") in place of "admissible"; the r split itself is sound for both
+       diffusions because rerunlib.py 430 takes sigma from regimemap.sigma_of (1c). Script text
+       only; changing it is a script edit, not done here.
+
+----------------------------------------------------------------------------------------------------
+4  ANISOTROPIC occurrences (theorem: Riedl dissertation Theorem 3.6, 2 lambda > sigma^2)
+----------------------------------------------------------------------------------------------------
+  id   location                     label as written (quoted)                      condition asserted          r vs hyp  verdict
+  A1   tex 508 (Table 7 caption;    "The condition $2\lambda>d\sigma^2$ is $r<1$   r = 0.5 column, stated as    no        MISMATCH
+       aniso d=10, d=40 rows)       strictly. The first column is admissible"      2l > d s^2; for these rows
+                                                                                   sigma^2 = lambda, so
+                                                                                   d sigma^2 = 10 lambda or
+                                                                                   40 lambda > 2 lambda: the
+                                                                                   stated inequality is false;
+                                                                                   Riedl's 2l > s^2 holds
+  A2   tex 547                      "\emph{Admissibility does not imply            r = 0.75 cells (Sec 7.15)   yes       MISMATCH
+                                    observability.}"
+  A3   tex 547                      "anisotropic Ackley at $d=40$ and $d=80$ ...   r = 0.75, stated as         no        MISMATCH
+                                    all at $r=0.75$ where $2\lambda>d\sigma^2$     2l > d s^2; sigma^2 = 1.5
+                                    holds with margin"; "Among the $30$            lambda, d sigma^2 = 60 or
+                                    admissible cells"                              120 lambda: false. Riedl's
+                                                                                   2l > s^2 holds (1.5 < 2)
+  A4   tex 549                      "multiplied by the one admissible value of     r = 0.5 (Table 7 grid)      yes       MISMATCH
+                                    $r$"
+  A5   tex 549                      "and by the four non-admissible values"        r = 1, 1.5, 2, 3            yes       MISMATCH
+  A6   tex 634                      "the non-admissible severity $S(1,3)$"         r = 1 and r = 3             yes       MISMATCH
+  A7   tex 648                      "$r=0.75$ is admissible and $r=3$ is not"      r = 0.75 in, r = 3 out      yes       MISMATCH
+  A8   tex 648                      "variation inside the admissible region"       r < 1                       yes       MISMATCH
+  A9   tex 648                      "The non-admissible contrast $S(1,3)$"         r = 1 and r = 3             yes       MISMATCH
+  A10  tex 648                      "the non-admissible one is the one we rely on" r = 1 and r = 3             yes       MISMATCH
+  A11  tex 685 (Fig 5 caption)      "solid for the non-admissible contrast         r = 1 and r = 3             yes       MISMATCH
+                                    $S(1,3)$"
+  A12  mkfig5.py:69, rendered in    'severity outside the admissible region'       both curves outside r < 1   no        MISMATCH
+       fig7.pdf                                                                    (dashed has r = 0.75)
+  A13  mkfig5.py:1 (docstring)      "non-admissible contrast gamma(1)-gamma(3)"    r = 1 and r = 3             yes       MISMATCH
+  A14  mkfig5.py:83 (print)         "non-admissible contrast primary"              r = 1 and r = 3             yes       MISMATCH
+  A15  rerun_tally.py:31            'r < 1: "admissible"'                          r < 1                       yes       MISMATCH
+  A16  rerun_tally.py:33            "r=0.99 admissible"                            r = 0.99                    yes       MISMATCH
+  A17  rerun_tally.py:168           return "admissible"                            r < 1                       yes       MISMATCH
+  A18  rerun_tally.py:287           "(r<1 admissible, ...)" (log line 269)         r < 1                       yes       MISMATCH
+
+  Lines 547, 549, 634, 648, 685, mkfig5.py and rerun_tally.py each cover both diffusions in one
+  label; they are listed in both tables because the theorem behind the label differs.
+
+  What each anisotropic label would have to say instead:
+  A1   "For anisotropic diffusion $r<1$ is $2\lambda>\sigma^2$, the parameter condition of
+       [Riedl, Theorem 3.6]." The caption's single inequality $2\lambda>d\sigma^2$ is wrong for
+       these rows, not only the word; the caption must give one inequality per diffusion.
+  A2   as I2, with Riedl Theorem 3.6 named for the anisotropic cells.
+  A3   "... (anisotropic: [Riedl, Theorem 3.6], $2\lambda>\sigma^2$) holds with margin"; the
+       sentence's "$2\lambda>d\sigma^2$" is false for the two anisotropic Ackley cells it names, and
+       "the theorem's parameter condition" later in the same paragraph must become "the parameter
+       condition of the theorem for each diffusion type".
+  A4-A18 as I4-I18 with Riedl Theorem 3.6 as the named theorem for anisotropic cells.
+
+----------------------------------------------------------------------------------------------------
+5  Counts
+----------------------------------------------------------------------------------------------------
+  Occurrences of "admiss" in scope: 18 (11 in the tex, 3 in mkfig5.py, 4 in rerun_tally.py);
+  each is read once per diffusion it covers: 18 isotropic, 18 anisotropic.
+  Isotropic:   MATCHES 0, MISMATCH 18, UNCHECKABLE 0. r vs hyp: yes 17, no 1 (I12).
+  Anisotropic: MATCHES 0, MISMATCH 18, UNCHECKABLE 0. r vs hyp: yes 15, no 3 (A1, A3, A12).
+  Tables 9 and 10, Figure 4 caption, mkfig4.py and fig6.pdf: no occurrence.
+
+----------------------------------------------------------------------------------------------------
+6  Observations next to the labels (not "admissible" variants; no verdict given; recorded so
+   that the editing pass finds them)
+----------------------------------------------------------------------------------------------------
+  O1  Figure 4 boundary line. zenodo-v1/mkfig4.py:11 RS = [0.5, 1.0, 1.5, 2.0, 3.0]; line 24
+      imshow; line 25 set_xticks(range(len(RS))), so r = 1.0 is column x = 1, spanning 0.5 to 1.5;
+      line 28 AX[j].axvline(1.5, ...). The dashed line is drawn on the edge between the r = 1.0
+      and r = 1.5 columns. The caption (tex 679) says "The dashed vertical line is the condition
+      boundary $r=1$". As drawn, the r = 1 column is on the same side of the line as r = 0.5.
+  O2  Figure 5 right panel x label. zenodo-v1/mkfig5.py:78 set_xlabel(r'$r=d\sigma^2/(2\lambda)$'),
+      on a panel that plots the anisotropic-minus-isotropic gap; for the anisotropic member of each
+      pair r = sigma^2/(2 lambda) (1c). fig7.pdf text: "r = d 2/(2 )" (Greek dropped by pdftotext).
+  O3  tex 654 (Section 7.15): "Outside the condition \cite[Theorem 3.7]{fkr2024} says nothing" in a
+      paragraph about failures of both diffusion types; for anisotropic cells the theorem is Riedl
+      Theorem 3.6, not FKR Theorem 3.7.
+  O4  tex 80 (Section 1.2, out of scope): "$r$ denotes the dimensionless diffusion-to-drift parameter
+      ratio of \cite[Theorem 3.7]{fkr2024}: $r_{\rm iso}=...$, $r_{\rm aniso}=...$". FKR Theorem 3.7
+      contains no anisotropic ratio (1a); r_aniso is Riedl Theorem 3.6's. Already recorded in R2's
+      STATUS 2026-12-03 as the undrafted Section 1.2 sentence (tex 82 in that entry).
