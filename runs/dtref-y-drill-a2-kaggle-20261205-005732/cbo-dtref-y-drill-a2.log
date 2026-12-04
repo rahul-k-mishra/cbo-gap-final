@@ -1,0 +1,168 @@
+[{"stream_name":"stdout","time":1.4338534649999999,"data":"kgrun runner: job dtref-y-drill-a2\n"}
+,{"stream_name":"stdout","time":1.433983004,"data":"  python   3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n"}
+,{"stream_name":"stdout","time":1.433991345,"data":"  dataset  ericsom/cbo-gap-archive\n"}
+,{"stream_name":"stdout","time":1.433996004,"data":"  archive  /kaggle/input/datasets/ericsom/cbo-gap-archive\n"}
+,{"stream_name":"stdout","time":1.433999557,"data":"  found by candidate 2, /kaggle/input/datasets/\u003cuser\u003e/\u003cdataset\u003e\n"}
+,{"stream_name":"stdout","time":1.543522135,"data":"  listing  152 files in the mounted dataset\n"}
+,{"stream_name":"stdout","time":1.5435594529999999,"data":"  script   /kaggle/input/datasets/ericsom/cbo-gap-archive/dtref.py\n"}
+,{"stream_name":"stdout","time":1.543565265,"data":"  args     --mode run --rows TAU8,SIGMA,ANISO,ONSET-R --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238,runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0 --gate runs/dtref-y-gate1-a1-kaggle-20261205-001919 --shard 0 --nshards 65 --stop-after 150.0\n"}
+,{"stream_name":"stdout","time":9.257766849,"data":"  bundle   6981304c159852a2: 151 files verified against kgrun-bundle-6981304c159852a2.sha256\n"}
+,{"stream_name":"stdout","time":9.258737798,"data":"  shipped folders (rebuilt under /tmp/kgrun-ship, verified against sha256.txt):\n"}
+,{"stream_name":"stdout","time":9.276171846,"data":"    resume  dtref-y-drill-a1-kaggle-20261205-003827  -\u003e  /tmp/kgrun-ship/dtref-y-drill-a1-kaggle-20261205-003827   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.281460188,"data":"        dtref-run-20261204-185308-s0of65/dtref_params.csv: 19 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.281783902,"data":"        dtref-run-20261204-185308-s0of65/dtref_real.csv: 4 rows, 4 with end ok\n"}
+,{"stream_name":"stdout","time":9.292020541,"data":"    data  rerun-plan-20261028-212945  -\u003e  /tmp/kgrun-ship/rerun-plan-20261028-212945   4 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.310230146,"data":"        rerun_archive_check.csv: 3396 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.311032247,"data":"        rerun_onset_control.csv: 10 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.338385301,"data":"        rerun_plan.csv: 2289 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.340080556,"data":"        rerun_plan_params.csv: 25 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.340105953,"data":"        args: runs/rerun-plan-20261028-212945 -\u003e /tmp/kgrun-ship/rerun-plan-20261028-212945 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.345559253,"data":"    data  costprobe2-s0-kaggle-20261010-103952  -\u003e  /tmp/kgrun-ship/costprobe2-s0-kaggle-20261010-103952   4 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.346093331,"data":"        costprobe2-20261010-045924-s0of2/costprobe2_objcheck.csv: 126 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.346253604,"data":"        costprobe2-20261010-045924-s0of2/costprobe2_params.csv: 7 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.349635753,"data":"        costprobe2-20261010-045924-s0of2/costprobe2_results.csv: 218 rows, 218 with end ok\n"}
+,{"stream_name":"stdout","time":9.349690597,"data":"        args: runs/costprobe2-s0-kaggle-20261010-103952 -\u003e /tmp/kgrun-ship/costprobe2-s0-kaggle-20261010-103952 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.354853118,"data":"    data  costprobe2-s1-kaggle-20261011-101343  -\u003e  /tmp/kgrun-ship/costprobe2-s1-kaggle-20261011-101343   4 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.355587719,"data":"        costprobe2-20261011-043521-s1of2/costprobe2_objcheck.csv: 126 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.355726156,"data":"        costprobe2-20261011-043521-s1of2/costprobe2_params.csv: 7 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.358239461,"data":"        costprobe2-20261011-043521-s1of2/costprobe2_results.csv: 165 rows, 165 with end ok\n"}
+,{"stream_name":"stdout","time":9.358263204,"data":"        args: runs/costprobe2-s1-kaggle-20261011-101343 -\u003e /tmp/kgrun-ship/costprobe2-s1-kaggle-20261011-101343 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.384645497,"data":"    data  rerun-cal-s0of2-a1-kaggle-20261025-003238  -\u003e  /tmp/kgrun-ship/rerun-cal-s0of2-a1-kaggle-20261025-003238   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.385063751,"data":"        rerun-s0of2-20261024-152435/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.508888858,"data":"        rerun-s0of2-20261024-152435/rerun_real.csv: 5616 rows, 5616 with end ok\n"}
+,{"stream_name":"stdout","time":9.508924493,"data":"        args: runs/rerun-cal-s0of2-a1-kaggle-20261025-003238 -\u003e /tmp/kgrun-ship/rerun-cal-s0of2-a1-kaggle-20261025-003238 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.535811978,"data":"    data  rerun-cal-s1of2-a1-kaggle-20261025-050238  -\u003e  /tmp/kgrun-ship/rerun-cal-s1of2-a1-kaggle-20261025-050238   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.542405509,"data":"        rerun-s1of2-20261024-192529/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.657303712000001,"data":"        rerun-s1of2-20261024-192529/rerun_real.csv: 5616 rows, 5616 with end ok\n"}
+,{"stream_name":"stdout","time":9.657344855,"data":"        args: runs/rerun-cal-s1of2-a1-kaggle-20261025-050238 -\u003e /tmp/kgrun-ship/rerun-cal-s1of2-a1-kaggle-20261025-050238 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.671802479,"data":"    data  rerun-onsetr-s0of10-a1-kaggle-20261029-024727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s0of10-a1-kaggle-20261029-024727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.678435896,"data":"        rerun-s0of10-20261028-182040/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.726854632,"data":"        rerun-s0of10-20261028-182040/rerun_real.csv: 2449 rows, 2449 with end ok\n"}
+,{"stream_name":"stdout","time":9.726890958,"data":"        args: runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s0of10-a1-kaggle-20261029-024727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.740228903,"data":"    data  rerun-onsetr-s1of10-a1-kaggle-20261029-054727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s1of10-a1-kaggle-20261029-054727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.743126947,"data":"        rerun-s1of10-20261028-213530/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.789651973,"data":"        rerun-s1of10-20261028-213530/rerun_real.csv: 2449 rows, 2449 with end ok\n"}
+,{"stream_name":"stdout","time":9.789683625,"data":"        args: runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s1of10-a1-kaggle-20261029-054727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.802899543,"data":"    data  rerun-onsetr-s2of10-a1-kaggle-20261029-084728  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s2of10-a1-kaggle-20261029-084728   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.805592126,"data":"        rerun-s2of10-20261029-003536/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.852812446,"data":"        rerun-s2of10-20261029-003536/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":9.852843961,"data":"        args: runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728 -\u003e /tmp/kgrun-ship/rerun-onsetr-s2of10-a1-kaggle-20261029-084728 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.866515552,"data":"    data  rerun-onsetr-s3of10-a1-kaggle-20261029-121727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s3of10-a1-kaggle-20261029-121727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.869212513,"data":"        rerun-s3of10-20261029-033533/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.915080607,"data":"        rerun-s3of10-20261029-033533/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":9.915210452,"data":"        args: runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s3of10-a1-kaggle-20261029-121727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.928698795,"data":"    data  rerun-onsetr-s4of10-a1-kaggle-20261029-154728  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s4of10-a1-kaggle-20261029-154728   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.931416776,"data":"        rerun-s4of10-20261029-070516/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":9.978010992,"data":"        rerun-s4of10-20261029-070516/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":9.978049975,"data":"        args: runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728 -\u003e /tmp/kgrun-ship/rerun-onsetr-s4of10-a1-kaggle-20261029-154728 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":9.991543881,"data":"    data  rerun-onsetr-s5of10-a1-kaggle-20261029-191727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s5of10-a1-kaggle-20261029-191727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":9.994294831,"data":"        rerun-s5of10-20261029-103515/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.042476539,"data":"        rerun-s5of10-20261029-103515/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":10.042500926,"data":"        args: runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s5of10-a1-kaggle-20261029-191727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.055986086,"data":"    data  rerun-onsetr-s6of10-a1-kaggle-20261029-223227  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s6of10-a1-kaggle-20261029-223227   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.058741154,"data":"        rerun-s6of10-20261029-140534/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.106498932,"data":"        rerun-s6of10-20261029-140534/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":10.106523669,"data":"        args: runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227 -\u003e /tmp/kgrun-ship/rerun-onsetr-s6of10-a1-kaggle-20261029-223227 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.119963725,"data":"    data  rerun-onsetr-s7of10-a1-kaggle-20261030-020149  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s7of10-a1-kaggle-20261030-020149   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.122751385,"data":"        rerun-s7of10-20261029-172036/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.168564993,"data":"        rerun-s7of10-20261029-172036/rerun_real.csv: 2448 rows, 2448 with end ok\n"}
+,{"stream_name":"stdout","time":10.168588368,"data":"        args: runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149 -\u003e /tmp/kgrun-ship/rerun-onsetr-s7of10-a1-kaggle-20261030-020149 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.182198854,"data":"    data  rerun-onsetr-s8of10-a1-kaggle-20261030-040227  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s8of10-a1-kaggle-20261030-040227   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.184936184,"data":"        rerun-s8of10-20261029-203536/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.230745948,"data":"        rerun-s8of10-20261029-203536/rerun_real.csv: 2447 rows, 2447 with end ok\n"}
+,{"stream_name":"stdout","time":10.230771122,"data":"        args: runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227 -\u003e /tmp/kgrun-ship/rerun-onsetr-s8of10-a1-kaggle-20261030-040227 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.244275794,"data":"    data  rerun-onsetr-s9of10-a1-kaggle-20261030-061727  -\u003e  /tmp/kgrun-ship/rerun-onsetr-s9of10-a1-kaggle-20261030-061727   3 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.247245965,"data":"        rerun-s9of10-20261029-225332/rerun_params.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.294362803,"data":"        rerun-s9of10-20261029-225332/rerun_real.csv: 2447 rows, 2447 with end ok\n"}
+,{"stream_name":"stdout","time":10.294401204,"data":"        args: runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 -\u003e /tmp/kgrun-ship/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.300856865,"data":"    data  dtref-y-gate1-a1-kaggle-20261205-001919  -\u003e  /tmp/kgrun-ship/dtref-y-gate1-a1-kaggle-20261205-001919   5 files, manifest PASS\n"}
+,{"stream_name":"stdout","time":10.303630105,"data":"        dtref-gate-20261204-183407/dtref_gate.csv: 13 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.303693583,"data":"        dtref-gate-20261204-183407/dtref_gate_verdict.csv: 9 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.30388095,"data":"        dtref-gate-20261204-183407/dtref_params.csv: 19 rows, 0 with end ok\n"}
+,{"stream_name":"stdout","time":10.305003444,"data":"        dtref-gate-20261204-183407/dtref_real.csv: 40 rows, 40 with end ok\n"}
+,{"stream_name":"stdout","time":10.305023016,"data":"        args: runs/dtref-y-gate1-a1-kaggle-20261205-001919 -\u003e /tmp/kgrun-ship/dtref-y-gate1-a1-kaggle-20261205-001919 (1 occurrence(s))\n"}
+,{"stream_name":"stdout","time":10.305175760000001,"data":"  command  /usr/bin/python3 /kaggle/input/datasets/ericsom/cbo-gap-archive/dtref.py --archive /kaggle/input/datasets/ericsom/cbo-gap-archive --outdir /kaggle/working --mode run --rows TAU8,SIGMA,ANISO,ONSET-R --plan /tmp/kgrun-ship/rerun-plan-20261028-212945 --timing /tmp/kgrun-ship/costprobe2-s0-kaggle-20261010-103952,/tmp/kgrun-ship/costprobe2-s1-kaggle-20261011-101343 --committed /tmp/kgrun-ship/rerun-cal-s0of2-a1-kaggle-20261025-003238,/tmp/kgrun-ship/rerun-cal-s1of2-a1-kaggle-20261025-050238,/tmp/kgrun-ship/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,/tmp/kgrun-ship/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,/tmp/kgrun-ship/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,/tmp/kgrun-ship/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,/tmp/kgrun-ship/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,/tmp/kgrun-ship/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,/tmp/kgrun-ship/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,/tmp/kgrun-ship/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,/tmp/kgrun-ship/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,/tmp/kgrun-ship/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0 --gate /tmp/kgrun-ship/dtref-y-gate1-a1-kaggle-20261205-001919 --shard 0 --nshards 65 --stop-after 150.0 --resume-from /tmp/kgrun-ship/dtref-y-drill-a1-kaggle-20261205-003827\n"}
+,{"stream_name":"stdout","time":11.113840702,"data":"\n"}
+,{"stream_name":"stdout","time":11.113875181,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.11387998,"data":"CBO-GAP dtref  (ledger N46: time-step refinement, DTREF)  mode run\n"}
+,{"stream_name":"stdout","time":11.113883313,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.113887043,"data":"  python   3.13.18\n"}
+,{"stream_name":"stdout","time":11.113890385,"data":"  numpy    2.1.3\n"}
+,{"stream_name":"stdout","time":11.120132856,"data":"  platform Linux-6.18.55+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":11.120187625,"data":"  workers  4\n"}
+,{"stream_name":"stdout","time":11.121929565,"data":"  dtref.py      sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5\n"}
+,{"stream_name":"stdout","time":11.122715014,"data":"  rerun.py      sha256 52864b4240b4bf0c4e4ef1fabeae1a4ac7ad3342991188e3a487dd1bb55dacbd\n"}
+,{"stream_name":"stdout","time":11.123483928,"data":"  rerunlib.py   sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430\n"}
+,{"stream_name":"stdout","time":11.124581464,"data":"  costprobe2.py sha256 ea5cb2e1d50e393abbbd91e688f850023effa6ac38a4f05e6b63af02b849f64b\n"}
+,{"stream_name":"stdout","time":11.12580038,"data":"  calprec2.py   sha256 3947d7ba86a55eeced69a4ab6694d841a2c6695a6b1eaf1ee55fd14f980e511a\n"}
+,{"stream_name":"stdout","time":11.126672009,"data":"  mode     run   shard 0 of 65\n"}
+,{"stream_name":"stdout","time":11.12668905,"data":"  rows     TAU8,SIGMA,ANISO,ONSET-R\n"}
+,{"stream_name":"stdout","time":11.126693491,"data":"  plan     rerun-plan-20261028-212945\n"}
+,{"stream_name":"stdout","time":11.126697759,"data":"  timing   costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343\n"}
+,{"stream_name":"stdout","time":11.126702091,"data":"  levels   L0 dt 0.01 q 1; L1 dt 0.005 q 2; L2 dt 0.0025 q 4   (run: L1, L2; gate: P0, W0, W1, W2)\n"}
+,{"stream_name":"stdout","time":11.126706174,"data":"  dynamics rerunlib.realise -\u003e archived one_realisation, unmodified; rerunlib.DT set per level; generator wrapped (BridgeRNG)\n"}
+,{"stream_name":"stdout","time":11.126710519,"data":"  seeds    trajectory SeedSequence(rerunlib.traj_key), kind 81, unchanged at every level; bridge SeedSequence((20261016, 101, owner, coord_fields, rep, level))\n"}
+,{"stream_name":"stdout","time":11.126714769,"data":"  checks   gate A1 A2 (A3 diagnostic) B C RSS; run C; bridge tolerance 1e-12\n"}
+,{"stream_name":"stdout","time":11.126718674,"data":"  budget   12000 MB for concurrent tasks\n"}
+,{"stream_name":"stdout","time":11.126977156,"data":"  gate     dtref-y-gate1-a1-kaggle-20261205-001919\n"}
+,{"stream_name":"stdout","time":11.126985153,"data":"\n"}
+,{"stream_name":"stdout","time":11.126988883,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.126993518999999,"data":"G-FORK, G-SRC\n"}
+,{"stream_name":"stdout","time":11.126997313,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.127001631,"data":"  G-FORK PASS  start method fork\n"}
+,{"stream_name":"stdout","time":11.128273164,"data":"\n"}
+,{"stream_name":"stdout","time":11.128291022,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.128317315,"data":"G-SRC  archived one_realisation shape (the wrapper's assumption)\n"}
+,{"stream_name":"stdout","time":11.12832186,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.131729779,"data":"  boundary     PASS\n"}
+,{"stream_name":"stdout","time":11.1346875,"data":"  crossed      PASS\n"}
+,{"stream_name":"stdout","time":11.139371288,"data":"  regimemap    PASS\n"}
+,{"stream_name":"stdout","time":11.142824534,"data":"  sigma        PASS\n"}
+,{"stream_name":"stdout","time":11.142856121,"data":"  G-SRC PASS  4 module(s)\n"}
+,{"stream_name":"stdout","time":11.142861871,"data":"\n"}
+,{"stream_name":"stdout","time":11.142866028,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.142870746,"data":"GATE FOLDER (run is refused without a passing gate)\n"}
+,{"stream_name":"stdout","time":11.14287468,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.145517569,"data":"  gate dtref-y-gate1-a1-kaggle-20261205-001919 PASS for every module of TAU8,SIGMA,ANISO,ONSET-R\n"}
+,{"stream_name":"stdout","time":11.145549345,"data":"\n"}
+,{"stream_name":"stdout","time":11.145554073,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.1455584,"data":"IN  plan, walls\n"}
+,{"stream_name":"stdout","time":11.145562113,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":11.204973786,"data":"  plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)\n"}
+,{"stream_name":"stdout","time":11.205007642,"data":"  walls 331 units from costprobe2-s0-kaggle-20261010-103952,costprobe2-s1-kaggle-20261011-101343\n"}
+,{"stream_name":"stdout","time":12.510448194,"data":"  shard 0 of 65: 1033 tasks, load 10777 s at 4 workers (lower bound)\n"}
+,{"stream_name":"stdout","time":12.510858275,"data":"\n"}
+,{"stream_name":"stdout","time":12.510872932,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.510877426,"data":"T1, STOP, G-STOP\n"}
+,{"stream_name":"stdout","time":12.510881026,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.510885031,"data":"  TIMEOUT_S 936 s; --stop-after 150 s; cap 43200 s\n"}
+,{"stream_name":"stdout","time":12.514981392,"data":"\n"}
+,{"stream_name":"stdout","time":12.515010332,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.515015245,"data":"RS  resume (CLAUDE.md rule 17)\n"}
+,{"stream_name":"stdout","time":12.515019137,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":12.515917223,"data":"  read /tmp/kgrun-ship/dtref-y-drill-a1-kaggle-20261205-003827: shard 0 of 65, 4 rows, 4 complete\n"}
+,{"stream_name":"stdout","time":12.515938878,"data":"  4 complete task(s) read; they are skipped\n"}
+,{"stream_name":"stdout","time":12.521286272,"data":"\n"}
+,{"stream_name":"stdout","time":12.521324013,"data":"  run dir  /kaggle/working/dtref-run-20261204-191218-s0of65\n"}
+,{"stream_name":"stdout","time":12.52731998,"data":"  [run] 1029 task(s) to run, 4 already in the resumed folders\n"}
+,{"stream_name":"stdout","time":162.675317275,"data":"  STOP: --stop-after 150 s exceeded at 150 s in phase run; 1025 task(s) of this phase not started; 4 running task(s) allowed to finish\n"}
+,{"stream_name":"stdout","time":220.412815706,"data":"  [run     1/1029 ] 20261016-81-20-10-1-80-0-100000-3400000-0-0-50000-1000000-0- wall   207.745 s  RSS   591.9 MB  elapsed     208 s\n"}
+,{"stream_name":"stdout","time":225.428886118,"data":"  [run     2/1029 ] 20261016-81-20-10-1-80-0-100000-2800000-0-0-50000-1000000-0- wall   212.727 s  RSS   591.9 MB  elapsed     213 s\n"}
+,{"stream_name":"stdout","time":225.635023939,"data":"  [run     3/1029 ] 20261016-81-20-10-1-80-0-100000-2400000-0-0-50000-1000000-0- wall   212.905 s  RSS   591.9 MB  elapsed     213 s\n"}
+,{"stream_name":"stdout","time":228.844827545,"data":"  [run     4/1029 ] 20261016-81-20-10-1-80-0-100000-350000-0-0-50000-1000000-0-0 wall   216.064 s  RSS   592.0 MB  elapsed     216 s\n"}
+,{"stream_name":"stdout","time":228.846379064,"data":"\n"}
+,{"stream_name":"stdout","time":228.846411899,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":228.846418813,"data":"tasks run by this job: 4   complete, this job and resumed: 8 of 1033\n"}
+,{"stream_name":"stdout","time":228.846424161,"data":"largest per-task peak RSS 592.0 MB\n"}
+,{"stream_name":"stdout","time":228.846429012,"data":"bridge check failures (C): 0\n"}
+,{"stream_name":"stdout","time":228.846433855,"data":"errored or timed-out tasks: 0\n"}
+,{"stream_name":"stdout","time":228.846438396,"data":"STOPPED by --stop-after; resume this shard\n"}
+,{"stream_name":"stdout","time":228.846443171,"data":"files  /kaggle/working/dtref-run-20261204-191218-s0of65\n"}
+,{"stream_name":"stdout","time":229.073063178,"data":"kgrun runner: exit code 5\n"}
+,{"stream_name":"stderr","time":232.366207519,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":232.366245483,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":232.83428228,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":232.834318905,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":235.72106677,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":237.350060682,"data":"[NbConvertApp] Writing 314606 bytes to __results__.html\n"}
+]
