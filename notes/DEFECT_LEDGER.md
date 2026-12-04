@@ -9568,6 +9568,69 @@ instruction of 2026-10-15.
     hk2025 and bez2026, and a version named in the ghkv2025 bib entry.
   tex 450 out of scope (TEX 450 decision stands). Nothing in the
   manuscript was changed. OPEN (hk2025 wording; two PDFs; three versions).
+  LABEL AUDIT EXTENSION (2026-12-05; Rahul's instruction; extends LABEL
+  AUDIT RESULT above). Record: logs/r2-label-audit-ext-20261205.log
+  (read-only; grep, sed, cat -n, wc; no script run). Same theorems,
+  PDFs and pages as the base audit (FKR Thm 3.7, journal page 2985;
+  Riedl Thm 3.6, printed page 30; PDF hashes equal); same verdict rule.
+  With this extension every "admiss" hit in sn-article.tex (lines 38 40
+  508 547 549 634 648 685 698 707) has been audited.
+  - Location: tex 38 and 40 in the ABSTRACT (lines 32 to 40); tex 698
+    and 707 in the CONCLUSIONS (Section 11 from line 696). None in the
+    introduction.
+  - Verdicts, 8 occurrences, each read once per diffusion: isotropic 0
+    MATCHES, 8 MISMATCH; anisotropic 0 MATCHES, 8 MISMATCH; 0
+    UNCHECKABLE. r vs hyp is "yes" everywhere except tex 38 anisotropic,
+    where the same sentence writes 2λ>dσ² and r = dσ²/(2λ) for both
+    diffusions (O5).
+    | id | tex | label | iso | aniso | K dependence |
+    |---|---|---|---|---|---|
+    | E1 | 38 (abstract) | "the non-admissible severity" | MISMATCH | MISMATCH (r: no) | K-8 |
+    | E2 | 40 (abstract) | "admissible cells fail the operational criterion" | MISMATCH | MISMATCH | K-15 (withdrawn Result 4), K-11 (replacement, body) |
+    | E3 | 40 (abstract) | "non-admissible ones pass it" | MISMATCH | MISMATCH | K-15, K-11 |
+    | E4 | 698 (conclusions) | "theorem-admissible" | MISMATCH | MISMATCH | none (Result 4 framing; K-15) |
+    | E5 | 698 (conclusions) | "non-admissible parameter regime" | MISMATCH | MISMATCH | none (Result 4 framing; K-15) |
+    | E6 | 698 (conclusions) | "admissible cells can fail ... three of the thirty" | MISMATCH | MISMATCH | K-15, K-11 |
+    | E7 | 698 (conclusions) | "non-admissible ones can pass it" | MISMATCH | MISMATCH | K-15, K-11 |
+    | E8 | 707 (conclusions) | "on the non-admissible contrast" | MISMATCH | MISMATCH | K-8 |
+    K-8 (ledger 8138) is on the abstract list; its sentence must not
+    carry the label. E2, E3, E6, E7 are round 1's Result 4, withdrawn
+    (K-15, ledger 8188); they go with the withdrawal, not relabelled.
+    No other K entry depends on any of E1 to E8. Recorded without
+    verdict: tex 698 refers "the thirty" to sec:map (7.12), tex 547 to
+    sec:onset (7.15).
+  - DEFECT LBL-D1 (wrong mathematical statement, not a label choice).
+    tex 508, Table 7 caption: "The condition $2\lambda>d\sigma^2$ is
+    $r<1$ strictly", applied to all rows. For anisotropic rows
+    regimemap.sigma_of (zenodo-v1/regimemap.py 160 to 165) gives
+    σ² = 2λr, so 2λ > dσ² is r d < 1, false in every anisotropic cell
+    of Table 7 (r >= 0.5, d 10 and 40), first column included. Needs one
+    inequality per diffusion. OPEN.
+  - DEFECT LBL-D2 (wrong mathematical statement, not a label choice).
+    tex 547: the two anisotropic Ackley cells (d 40, d 80, r = 0.75) are
+    said to be "where $2\lambda>d\sigma^2$ holds with margin". By
+    sigma_of σ² = 1.5λ, dσ² = 60λ and 120λ (ledger 8970 to 8972): false.
+    What holds is 2λ > σ² (Riedl Thm 3.6). OPEN.
+  - O5 (observation; Rahul's to classify): tex 38 in the abstract states
+    the D1 inequality and r = dσ²/(2λ) for a sentence reporting both
+    diffusions.
+  - CORRECTION to the base audit: zenodo-v1/mkfig5.py has 43 lines; the
+    base log and ledger 8950, 8952, 8984 cite mkfig5.py:69, :83, :78 for
+    text that is at lines 29, 43, 38 (40 too many, the length of
+    mkfig4.py; most likely a concatenated listing, not known for
+    certain). Text and verdicts unaffected. mkfig4.py:28 and mkfig5.py:1
+    are right.
+  - Figures. mkfig4.py and mkfig5.py are in zenodo-v1 (r--r--r--) and
+    are never edited (rule 1); no copy exists under scripts/. A round-2
+    copy under scripts/ is required before O1 (mkfig4.py:28), O2
+    (mkfig5.py:38) and row 12 (mkfig5.py:29) can be fixed. Figures to
+    regenerate, exactly two: Figure 4 (manuscript/fig6.pdf, mkfig4.py:39,
+    tex 678) for O1; Figure 5 (manuscript/fig7.pdf, mkfig5.py:42, tex
+    684) for O2 and row 12. Both scripts read round-1 CSVs (mkfig4.py:8
+    regimemap_M_summary.csv, mkfig5.py:8 regimemap_D_real.csv); which
+    data the copies plot is a separate decision, not taken here.
+  Nothing in the manuscript, zenodo-v1 or any script was changed. OPEN
+  (labels, LBL-D1, LBL-D2, O5, figure copies).
 
 ## Checked and found sound
 

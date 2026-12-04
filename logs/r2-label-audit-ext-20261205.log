@@ -1,0 +1,217 @@
+====================================================================================================
+CBO-GAP r2-label-audit-ext -- extension of logs/r2-label-audit-20261203.log: "admissible" and its
+variants at tex 38, 40, 698, 707; claim-sheet dependence; two wrong mathematical statements (tex 508,
+tex 547); the figure scripts that must be copied before O1, O2 and row 12 can be fixed
+====================================================================================================
+  kind          read-only audit, written by Claude (N47, PART 3 of Rahul's instruction of 2026-12-05);
+                not a script run, no experiment; findings only
+  date          2026-12-05 +0530
+  repository    HEAD 013543c, branch main
+  parameters    none (no script executed)
+  seeds         none (no script executed)
+  python        not applicable: no project Python was executed for this log
+  numpy         not applicable
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (grep, sed, cat -n, wc, file, sha256sum only)
+  peak RSS      not applicable (no trajectories)
+  tools         grep, sed, cat -n, wc -l, file, sha256sum, git log
+  sources       manuscript/sn-article.tex   sha256 9e8f8da602c76e1ac605693b970ffb2b9e0bd552f50930e5f8f1a660b1817a61
+                  (the same file the base audit read)
+                manuscript/sn-article.aux   (section and table numbers)
+                zenodo-v1/mkfig4.py         sha256 6c119fa5e3df8132b36d51039723baa96f96c0da1f11429cd2df551dd8e70261  40 lines
+                zenodo-v1/mkfig5.py         sha256 8afc60203135e9169c7e903d2a4452a89b26afa0407dad391072fb6c82650758  43 lines
+                zenodo-v1/regimemap.py      sha256 eb1d704f5cf150a06b82d8eefc672fd62fb3f05aacdc3704a092118da92f14c8
+                  (sigma_of, lines 160 to 165)
+                notes/DEFECT_LEDGER.md      CLAIM SHEET, ledger 8073 to 8204; CLAIM LIST DECIDED 8211 to 8251;
+                  RESULT 4 PLACEMENT DECIDED 7982 to 7992 (line numbers at HEAD 013543c)
+                logs/r2-label-audit-20261203.log   the base audit (theorem quotes: section 1; verdict rule:
+                  section 2)
+                ~/cbo-refs/fkr2024-siopt.pdf         sha256 7f53f110807b50c44bde2df05c0f10e44e57278a3e96216a7e876f39745af6e4
+                ~/cbo-refs/riedl-dissertation.pdf    sha256 5e6d99ac2f648ca762ea50f947a2d9d00fb53df9ab5c666cbc6cbea652d1a724
+                  (both hashes equal those in the base audit's header: the same PDFs)
+  rule          every statement below is quoted from a file or a PDF, with path and line or page;
+                nothing is stated from memory; the base log is not modified (logs are never overwritten)
+  writes        this file only
+
+----------------------------------------------------------------------------------------------------
+0  Scope and location
+----------------------------------------------------------------------------------------------------
+  Search: case-insensitive "admiss" over manuscript/sn-article.tex. Lines with a hit: 38 40 508 547 549
+  634 648 685 698 707. The base audit covered 508 to 685; this extension covers 38, 40, 698, 707, so
+  with it every occurrence in the tex source has been audited.
+  Hits in scope (8 occurrences):
+    tex 38   non-admissible                                     (1)
+    tex 40   admissible, non-admissible                         (2)
+    tex 698  theorem-admissible, non-admissible, admissible, non-admissible   (4)
+    tex 707  non-admissible                                     (1)
+  Location (sn-article.tex): \abstract{ opens at line 32 and closes with "}" at the end of line 40;
+  \section{Introduction} is line 48; \section{Conclusions}\label{sec11} is line 696; \section{
+  Supplementary Material} is line 714.
+    tex 38   ABSTRACT (third result)
+    tex 40   ABSTRACT (fourth result, the last sentence of the abstract)
+    tex 698  CONCLUSIONS (Section 11)
+    tex 707  CONCLUSIONS (Section 11)
+  None is in the introduction.
+
+----------------------------------------------------------------------------------------------------
+1  Theorems and verdict rule (unchanged from the base audit; same PDFs, same pages)
+----------------------------------------------------------------------------------------------------
+  ISOTROPIC: FKR Theorem 3.7, SIAM J. Optim. journal page 2985 (PDF page 13): "choose parameters
+    lambda, sigma > 0 with 2 lambda > d sigma^2" (base log section 1a), with A1-A2, rho_0 in P_4,
+    v* in supp(rho_0), alpha > alpha_0; page 2989: alpha_0 not specified.
+  ANISOTROPIC: Riedl dissertation Theorem 3.6, printed page 30 (PDF page 48): "choose parameters
+    lambda, sigma > 0 with 2 lambda > sigma^2" (base log section 1b), with A1-A2 in the l-infinity
+    norm, rho_0 in P_4, x* in supp(rho_0), V(rho_0) > 0, alpha > alpha_0.
+  r in the runs: zenodo-v1/regimemap.py 160 to 165, sigma_of returns
+    math.sqrt(2.0 * lam * r / (d if diff == "isotropic" else 1.0)), so sigma^2 = 2 lambda r / d
+    (isotropic) and sigma^2 = 2 lambda r (anisotropic); r < 1 is 2 lambda > d sigma^2 for isotropic
+    cells and 2 lambda > sigma^2 for anisotropic cells (its docstring, lines 161 to 162, says so).
+    tex 80 to 83 define r_iso = d sigma^2/(2 lambda), r_aniso = sigma^2/(2 lambda).
+  Verdict rule (base log section 2): MATCHES only if the label asserts exactly that theorem's
+    hypothesis for that diffusion and nothing more. "Admissible" asserts all hypotheses; alpha >
+    alpha_0 cannot be shown; neither theorem owns the J^-1 exponent (N1; CLAUDE.md rule 10). So
+    every "admissible" on r alone, and every "non-admissible" that names no theorem, is MISMATCH.
+    Column "r vs hyp" records separately whether the r split as the text applies it agrees with the
+    parameter hypothesis of the right theorem for that diffusion. Each occurrence covering both
+    diffusions is read once per diffusion.
+
+----------------------------------------------------------------------------------------------------
+2  Verdicts
+----------------------------------------------------------------------------------------------------
+  id  location           label as written (quoted)                         cells          iso r  iso       aniso r  aniso
+  E1  tex 38, abstract   "the non-admissible severity                       r = 1, r = 3   yes    MISMATCH  no(*)    MISMATCH
+                         $\hat\gamma(3)-\hat\gamma(1)$"
+  E2  tex 40, abstract   "admissible cells fail the operational criterion"  r < 1          yes    MISMATCH  yes      MISMATCH
+  E3  tex 40, abstract   "non-admissible ones pass it"                      r > 1          yes    MISMATCH  yes      MISMATCH
+  E4  tex 698, concl.    "separates the theorem-admissible from"            r < 1          yes    MISMATCH  yes      MISMATCH
+  E5  tex 698, concl.    "the non-admissible parameter regime"              r > 1          yes    MISMATCH  yes      MISMATCH
+  E6  tex 698, concl.    "admissible cells can fail the operational         r = 0.75 (**)  yes    MISMATCH  yes      MISMATCH
+                         criterion, as three of the thirty in
+                         Section~\ref{sec:map} do"
+  E7  tex 698, concl.    "non-admissible ones can pass it"                  r > 1          yes    MISMATCH  yes      MISMATCH
+  E8  tex 707, concl.    "on the non-admissible contrast"                   r = 1, r = 3   yes    MISMATCH  yes      MISMATCH
+
+  (*) E1 anisotropic "no": the same sentence of tex 38 writes the condition and the boundary as
+      "outside the parameter condition $2\lambda>d\sigma^2$" and "the boundary $r=d\sigma^2/(2\lambda)
+      =1$", and then reports the anisotropic severity under that label. For anisotropic cells the
+      hypothesis is 2 lambda > sigma^2 (Riedl Thm 3.6) and r is sigma^2/(2 lambda) (tex 80 to 83;
+      sigma_of). The cells' r values (1 and 3) are on the right side of the anisotropic boundary;
+      the condition and formula written are not the anisotropic ones. See observation O5 below.
+  (**) E6: the "thirty" are the 30 cells at r = 0.75 that tex 547 calls "the $30$ admissible cells
+      of Section~\ref{sec:onset}" (the round-1 Result 4 cells; ledger 7970 to 7971 calls them "The
+      withdrawn form's ONSET r = 0.75 cells"). tex 698 refers them to Section~\ref{sec:map} (7.12,
+      aux line 138), tex 547 to Section~\ref{sec:onset} (7.15, aux line 148). Recorded, no verdict:
+      the two cross-references to the same thirty cells disagree.
+  E2 and E4 also say "the theorem" (tex 40: "the parameter region in which the theorem applies";
+      tex 698: "theorem-admissible") without naming it, for both diffusions; FKR Thm 3.7 covers only
+      isotropic and owns no J (base log section 2).
+
+  Totals (this extension): isotropic 0 MATCHES, 8 MISMATCH, 0 UNCHECKABLE; anisotropic 0 MATCHES,
+  8 MISMATCH, 0 UNCHECKABLE. With the base audit: isotropic 0 / 26 / 0, anisotropic 0 / 26 / 0.
+
+  What the labels would have to say instead (same replacements as the base audit, section 3): name
+  the theorem per diffusion and replace the word: "in-condition" / "inside the parameter condition";
+  "out-of-condition", or "S(1,3), from the boundary to r = 3" for the severity contrast (E1, E8).
+  E2, E3, E6, E7 belong to round 1's Result 4, which is withdrawn (section 3); they are replaced by
+  the replacement claim's own wording, not relabelled. E4, E5 need the boundary stated per diffusion:
+  "r = 1, the boundary of 2 lambda > d sigma^2 (isotropic, FKR Thm 3.7) and of 2 lambda > sigma^2
+  (anisotropic, Riedl Thm 3.6)".
+
+----------------------------------------------------------------------------------------------------
+3  Dependence of claim-sheet entries K-1 to K-16 (ledger 8073 to 8204) on each occurrence
+----------------------------------------------------------------------------------------------------
+  E1 (tex 38) -- K-8. K-8 is "ONSET severity S(1,3), trend per doubling of d, pooled: isotropic
+      +0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330, +0.0165]" (ledger 8138 to 8140), on
+      the abstract list (CLAIM LIST DECIDED, ledger 8216). tex 38 is the round-1 abstract sentence
+      that carries this claim, with round-1 values (+0.144, -0.002). The abstract sentence that K-8
+      becomes would carry the label unless it is replaced. K-14 (ledger 8181 to 8186) cites "K-8
+      isotropic" as STABLE under DTREF; it depends on K-8's quantity, not on the label.
+  E2, E3 (tex 40) -- K-15 and K-11. tex 40 is the fourth result, round 1's Result 4. K-15 records its
+      withdrawal: "The withdrawals: round 1's Result 4 on the N1 ground" (ledger 8188). K-11 is "The
+      Result 4 replacement count" (ledger 8159), body only (CLAIM LIST DECIDED, ledger 8217 to 8218;
+      RESULT 4 PLACEMENT DECIDED, ledger 7982 to 7986: the replacement claim is that "cells inside
+      the hypotheses of GHV Theorem 2.6 can fail the finite-window criterion"). No abstract-list
+      entry carries tex 40's sentence forward; it is removed with the withdrawal, not relabelled.
+  E4, E5 (tex 698, boundary sentence) -- no K entry depends on the label. The sentence's claim
+      (the two regions are different) is the Result 4 framing, so it falls with K-15 and is
+      restated, if at all, from K-11. K-10 (ledger 8152 to 8158, the ONSET-R crossing relative to
+      r = 1) uses the boundary r = 1 but not the word.
+  E6, E7 (tex 698, "three of the thirty") -- K-15 and K-11, as E2 and E3: the thirty are the
+      withdrawn form's r = 0.75 cells (ledger 7970 to 7971).
+  E8 (tex 707) -- K-8, as E1 (same contrast, same +0.144 and -0.002 round-1 values).
+  K-1 to K-7, K-9, K-12, K-13, K-16: no dependence on any of E1 to E8.
+
+----------------------------------------------------------------------------------------------------
+4  Two wrong mathematical statements (defects, not label choices)
+----------------------------------------------------------------------------------------------------
+  D1  tex 508, Table 7 caption: "The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first
+      column is admissible, $r=1$ is the boundary itself, and $r=1.5,2,3$ are outside." Table 7 has
+      rows "aniso, $d=10$" and "aniso, $d=40$" (tex 507 to 538, rows at 525 and 531). For an
+      anisotropic cell regimemap.sigma_of gives sigma^2 = 2 lambda r (section 1), so d sigma^2 =
+      2 lambda r d, and 2 lambda > d sigma^2 is r d < 1. Every anisotropic cell of Table 7 has
+      r >= 0.5 and d >= 10, so r d >= 5 and 2 lambda > d sigma^2 is FALSE in every anisotropic cell,
+      including the first column. The caption's equivalence "2 lambda > d sigma^2 is r < 1" is true
+      for the isotropic rows only. For the anisotropic rows r < 1 is 2 lambda > sigma^2 (Riedl Thm
+      3.6, printed page 30). WRONG MATHEMATICAL STATEMENT. Needs one inequality per diffusion (base
+      log A1).
+  D2  tex 547: "anisotropic Ackley at $d=40$ and $d=80$, slopes $-0.734$ and $-0.733$, and isotropic
+      Ackley at $d=40$, slope $-0.797$, all at $r=0.75$ where $2\lambda>d\sigma^2$ holds with
+      margin." For the two anisotropic cells sigma_of gives sigma^2 = 2 lambda x 0.75 = 1.5 lambda,
+      so d sigma^2 = 60 lambda (d 40) and 120 lambda (d 80) (the base audit recorded the same,
+      ledger 8970 to 8972); 2 lambda > d sigma^2 is FALSE for both. It holds for the isotropic cell
+      (sigma^2 = 1.5 lambda / 40). For the anisotropic cells the condition that holds is 2 lambda >
+      sigma^2 (2 lambda > 1.5 lambda), Riedl Thm 3.6. WRONG MATHEMATICAL STATEMENT. The same
+      paragraph's "the theorem's parameter condition" needs the theorem for each diffusion.
+  Both are wrong statements whatever word replaces "admissible"; relabelling alone does not fix
+  them.
+
+  Next to the labels (observation, no defect number; Rahul's to classify):
+  O5  tex 38 (abstract) writes "outside the parameter condition $2\lambda>d\sigma^2$" and "the
+      boundary $r=d\sigma^2/(2\lambda)=1$" in a sentence that reports both diffusions' severities
+      (section 2, E1 (*)). For the anisotropic cells both are the isotropic forms (tex 80 to 83;
+      sigma_of). It is the D1 statement in the abstract.
+
+----------------------------------------------------------------------------------------------------
+5  Figure scripts, and which figures must be regenerated
+----------------------------------------------------------------------------------------------------
+  zenodo-v1/mkfig4.py and zenodo-v1/mkfig5.py are in the deposited archive (ls -l: -r--r--r--) and
+  are never edited (CLAUDE.md rule 1). Neither exists under scripts/ (ls scripts: no mkfig). A
+  round-2 copy under scripts/ is required before O1, O2 and row 12 can be fixed; under rule 4 it
+  imports nothing it can take from the archive and retypes no dynamics (these scripts plot CSVs and
+  evolve nothing).
+
+  CORRECTION TO THE BASE AUDIT'S LINE NUMBERS FOR mkfig5.py. zenodo-v1/mkfig5.py has 43 lines (wc
+  -l; ASCII, no CR). The base log and ledger cite mkfig5.py:69, :78 and :83 (base log lines 56, 175,
+  180, 244, 247, 285; ledger 8950, 8952, 8984). The text cited is at lines 29, 38 and 43:
+    mkfig5.py:29  ax[0].set_title('severity outside the admissible region', fontsize=8)   (row 12, I12/A12)
+    mkfig5.py:38  ax[1].set_xlabel(r'$r=d\sigma^2/(2\lambda)$')                           (O2)
+    mkfig5.py:43  print("fig7.pdf rebuilt: non-admissible contrast primary, all finite")  (I14/A14)
+  Each cited number is 40 more than the true line; mkfig4.py has 40 lines, so the base audit
+  most likely numbered mkfig5.py after mkfig4.py in one concatenated listing. Not known for
+  certain. The quoted text and the verdicts are unaffected; only the line numbers are wrong.
+  mkfig5.py:1 (I13/A13) and mkfig4.py:28 (O1) are correct.
+
+  O1    zenodo-v1/mkfig4.py:28  AX[j].axvline(1.5, color='r', ls='--', lw=1.0) on an index axis
+        (mkfig4.py:25 set_xticks(range(len(RS))), RS = [0.5, 1.0, 1.5, 2.0, 3.0] at line 11), so the
+        dashed line sits between the r = 1.0 and r = 1.5 columns, while the caption (tex 679) calls
+        it "the condition boundary r=1".
+  O2    zenodo-v1/mkfig5.py:38  x label r = d sigma^2/(2 lambda) on a panel that plots both
+        diffusions (mkfig5.py:33 pairs anisotropic and isotropic cells).
+  row12 zenodo-v1/mkfig5.py:29  left-panel title "severity outside the admissible region", while
+        mkfig5.py:21 and 24 to 25 plot the dashed S(0.75, 3) curve, which starts at r = 0.75, inside
+        the condition.
+
+  FIGURES TO REGENERATE (exactly two):
+    Figure 4  file manuscript/fig6.pdf, written by mkfig4.py (savefig("fig6.pdf"), mkfig4.py:39;
+              \includegraphics{fig6.pdf} at tex 678)                       -- for O1
+    Figure 5  file manuscript/fig7.pdf, written by mkfig5.py (savefig('fig7.pdf'), mkfig5.py:42;
+              \includegraphics{fig7.pdf} at tex 684)                       -- for O2 and row 12
+  No other figure is touched by O1, O2 or row 12: fig1.pdf to fig5.pdf (tex 658 to 672) come from
+  other scripts. The files named fig4.pdf and fig5.pdf are Figure 3, not Figures 4 and 5 (base log
+  section 0).
+  Not decided here, recorded only: mkfig4.py reads regimemap_M_summary.csv (line 8) and mkfig5.py
+  regimemap_D_real.csv (line 8), both round-1 archive files. If the revised manuscript reports the
+  fixed-beta rerun (GAMMAFIT DECISION, pending confirmation), which data the round-2 copies plot is a
+  separate decision.
+
+  Nothing in the manuscript, in zenodo-v1 or in any script was changed.
