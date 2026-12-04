@@ -9341,6 +9341,196 @@ instruction of 2026-10-15.
   conflict (i) settled, (ii) open as DEFECT R4-UNTESTED (N46);
   dtref_shape on the DTREF-2 shards still decides the branch. No
   manuscript text. OPEN.
+  GAMMAFIT READINGS (2026-12-05; Rahul's instruction; recorded by Claude;
+  nothing computed: every number below is copied from the log line
+  named). Logs: S = logs/gammafit-selftest-20261203.log; X =
+  logs/gammafit-real-20261203.log (the exit-7 run; the name
+  "gammafit-real-20261203-exit7.log" used in an earlier instruction does
+  not exist, as GAMMAFIT R2 PRECONDITION already recorded); R1 =
+  logs/gammafit-real-round1-20261203.log; R2 =
+  logs/gammafit-real-rerun-20261205.log. S, X and R1 ran gammafit sha256
+  2360ced5... (S 4, X 4, R1 4); R2 ran the fixed 2d62bea8... (R2 4),
+  whose only change is the R2 cell-pair invariant. All four: python
+  3.12.3, numpy 2.5.3, Linux, 2 workers (line 6 of each); the laptop
+  detcheck v3 pass for that environment is ENVIRONMENT.md 22. X's R1
+  tables are identical to R1's (diff of the two R1 sections: no
+  difference in any table row); X stops at X 168 to 169 before its R1
+  C2/C3 block, so R1 is the R1 record. R2 exit 0 (R2 359), R1 exit 0
+  (R1 122), S exit 0 (S 44).
+  (1) C4 identity. "C4 identity failures: 0" in both branches (R1 120,
+  R2 357). The two checks are different:
+    - R2 against L2 (logs/rerun-analysis21-20261030-1446.log 9537 to
+      9632): every gamma-hat point and interval is the exact mirror of
+      the deficit fit, "I2: 96 comparisons, 0 failed" (R2 336), e.g. R2
+      239: gamma +0.1965 [+0.1559, +0.2397] | L2 -0.1965 [-0.2397,
+      -0.1559]. Reason: the R2 branch reuses rerun_analysis's kind-71
+      resample streams (R2 13), so the resamples are the same and the
+      negation carries to the endpoints.
+    - R1 against L1 (round1-zip/cbo-gap/logs_reboot.log 91 to 94): the
+      points mirror (I1 sums within tolerance, R1 104 to 107) but the
+      intervals do not, e.g. R1 106: gamma -0.0213 [-0.0399, -0.0026]
+      against L1 +0.0213 [-0.0002, +0.0428]. Reason: the resampling
+      changed from round 1's joint 36-key panel resampling to
+      within-cell resampling per objective under ANALYSIS_CRITERIA items
+      3 and 6 and R6 (GAMMAFIT, design, above; seed rule R1 12).
+    So the negation is exact when the resampling is held fixed, and the
+    intervals move when it is not.
+  (2) C2 and C3. R1: "intervals excluding 0: 2 of 4 -> NOT RESOLVED",
+  "C3: SURVIVES" (R1 112, 114). R2 W-full: "1 of 4 -> NOT RESOLVED",
+  "C3: SURVIVES" (R2 349, 351). Round 1 itself: 1 of 4 (R1 113, R2 350).
+  On the instruction that "at a 2-of-4 threshold the round-1 verdict
+  would have flipped": that holds only for a count-only rule. C2 also
+  requires "every panel that excludes 0 has the same sign" (gammafit.py
+  128 to 131; R1 15 "with one sign"). The two R1 panels that exclude 0
+  are isotropic d40 +0.0180 [+0.0086, +0.0271] (R1 61) and anisotropic
+  d10 -0.0213 [-0.0399, -0.0026] (R1 78), opposite signs. Under C2 with
+  the threshold lowered to 2 of 4 and its sign condition kept, the R1
+  verdict stays NOT RESOLVED. Recorded as a correction to the
+  instruction; the verdict and SURVIVES are unaffected.
+  (3) W-full pooled gamma-hat coefficients (mean of 3 units):
+    panel           R1 b1   R1 b2   R1 b3                     R2 b1   R2 b2                      R2 b3
+    isotropic 10    +0.1122 +0.0275 +0.0048 [-0.0087,+0.0177] +0.1096 +0.0143 [-0.0019,+0.0306] +0.0131 [-0.0010,+0.0273]
+    isotropic 40    +0.2018 +0.1238 +0.0180 [+0.0086,+0.0271] +0.1921 +0.1257                  +0.0191 [+0.0106,+0.0275]
+    anisotropic 10  +0.1883 +0.0998 -0.0213 [-0.0399,-0.0026] +0.1647 +0.0770                  +0.0050 [-0.0157,+0.0254]
+    anisotropic 40  +0.2540 +0.0900 -0.0038 [-0.0201,+0.0123] +0.2403 +0.0707                  +0.0114 [-0.0050,+0.0277]
+    Sources: R1 36, 40, 44; 53, 57, 61; 70, 74, 78; 87, 91, 95. R2 100,
+    104, 108; 117, 121, 125; 134, 138, 142; 151, 155, 159. Every R1 b1
+    and b2 pooled interval excludes 0 (same lines). R1 is labelled
+    "window archived J grid" (R1 26), R2 "window W-full" (R2 90).
+    Readings:
+    - Pooled b3 at anisotropic d10 moves from -0.0213, interval
+      excluding 0, on round-1 data (R1 78) to +0.0050 [-0.0157, +0.0254],
+      containing 0, on round-2 data (R2 142): a sign change with loss of
+      resolution. Precisely: anisotropic d10 is the panel that resolved
+      in the round-1 gamma-hat refit and not in round 1's own fit (L1
+      line 93, "no", R1 106) nor in the fixed-beta rerun. It does not
+      reproduce. Isotropic d40 is the only panel resolved in all three
+      (R1 61 +0.0180, R2 125 +0.0191; L1 line 92 "YES", R1 105).
+    - Pooled b2 at isotropic d10 on round-2 data is +0.0143 [-0.0019,
+      +0.0306], "95% interval contains 0" (R2 104). Three of four pooled
+      b2 resolve on round-2 W-full (R2 121, 138, 155), not four.
+    - Pooled b3 changes sign between W-full and W-ge in three of four
+      panels on round-2 data: W-full +0.0131, +0.0191, +0.0050, +0.0114
+      (R2 108, 125, 142, 159) against W-ge -0.0162, +0.0260, -0.0192,
+      -0.0126 (R2 181, 198, 215, 232); isotropic d40 keeps its sign. W-ge
+      is pre-registered "sensitivity, no verdict" (gammafit.py 115, every
+      W-ge row), so this is a description of point signs, not a test.
+    - Round-1 pooled b1 points run from +0.1122 (R1 36) to +0.2540 (R1
+      87) and b2 from +0.0275 (R1 40) to +0.1238 (R1 57); to three
+      places 0.112 to 0.254 and 0.028 to 0.124, the magnitudes of tex
+      545's b1 range "-0.112 to -0.254" and b2 range "-0.028 to -0.124"
+      on the deficit scale (tex 545). This closes the rule 2 provenance
+      gap for those two ranges' point values (discovery log; ledger
+      N47 above, "NO LOG ... contains them"). It does not close it for
+      "individually resolved under the stated panel bootstrap": R1's
+      intervals are within-cell, not round 1's joint 36-key resampling.
+  (4) Heterogeneity, round-2 W-full pooled b1 and b2 (k 3 in every row):
+    row                 sd_units  tau2_mm   Q         I2      pooled   line
+    isotropic 10 b1     0.0804    0.006084  33.2175   0.9398  +0.1096  R2 100
+    isotropic 10 b2     0.0103    0.000000   1.0063   0.0000  +0.0143  R2 104 (tau2 truncated at 0)
+    isotropic 40 b1     0.1875    0.035009 412.0743   0.9951  +0.1921  R2 117
+    isotropic 40 b2     0.1071    0.011412 411.6559   0.9951  +0.1257  R2 121
+    anisotropic 10 b1   0.0857    0.006838  26.8354   0.9255  +0.1647  R2 134
+    anisotropic 10 b2   0.0097    0.000000   0.4323   0.0000  +0.0770  R2 138 (tau2 truncated at 0)
+    anisotropic 40 b1   0.0597    0.003322  30.3930   0.9342  +0.2403  R2 151
+    anisotropic 40 b2   0.0131    0.000000   1.4082   0.0000  +0.0707  R2 155 (tau2 truncated at 0)
+    The extremes are isotropic d40: b1 I2 0.9951, sd_units 0.1875, Q
+    412.07 (R2 117), and b2 I2 0.9951, Q 411.66 (R2 121). At the b1 row
+    sd_units 0.1875 is of the same size as the pooled coefficient
+    +0.1921; at the b2 row sd_units 0.1071 against +0.1257. The units
+    there: b1 ackley +0.3519, rastrigin -0.0143 (interval contains 0),
+    sphere +0.2388 (R2 114 to 116); b2 ackley +0.1746, rastrigin +0.0030
+    (contains 0), sphere +0.1997 (R2 118 to 120).
+  (5) C1 null rates, measured by the selftest null fixture (S 24 to 26):
+    pooled b1 101 of 1600 = 0.0631, b2 113 of 1600 = 0.0706, b3 108 of
+    1600 = 0.0675; all three above 0.05, consistent with the argued
+    0.0605 (gammafit.py 118 to 123). Measured at fixture B 2000 (S 10),
+    NF 400 (S 16), not at the real run's B 10000. The survival verdict
+    rests on C2, whose null is argued at about 0.0002 (gammafit.py 138
+    to 141); the fixture measured "C2 RESOLVED in 0 of 400 replications"
+    (S 27), which is consistent with that value but does not measure it
+    at that size. No unit-level (per-objective) null rate was measured:
+    T3 reports pooled coefficients only (S 24 to 27).
+  GAMMAFIT DECISION (Claude, 2026-12-05, on Rahul's standing instruction;
+  TO BE CONFIRMED BY RAHUL). Supersedes the two earlier decisions given
+  on this item. Recorded as instructed; the points marked NOTE are
+  Claude's and do not change the decision.
+  - The revised manuscript reports the fixed-beta rerun. Tex 545 quotes
+    round-2 W-full coefficients (R2). The round-1 ranges 0.112 to 0.254
+    and 0.028 to 0.124 are replaced; their reproduction on round-1 data
+    (reading (3), last item) serves only to close the rule 2
+    provenance gap in the old text.
+  - Coefficients are quoted per objective; any pooled mean is reported
+    beside its I2, because at I2 0.9951 (R2 117, 121) a pooled mean over
+    three disagreeing objectives summarises nothing.
+  - "The marginal effects are individually resolved under the stated
+    panel bootstrap" is removed: false on the data the paper reports
+    (isotropic d10 pooled b2 contains 0, R2 104).
+  - The b1 range becomes 0.110 to 0.240 (R2 100 +0.1096, R2 151 +0.2403)
+    and the b2 range 0.014 to 0.126 (R2 104 +0.0143, R2 121 +0.1257), on
+    gamma-hat, each with its measured null rate (b1 0.0631, b2 0.0706;
+    S 24, 25).
+  - The interaction remains not resolved, no sign claimed; the W-ge
+    sign instability (reading (3)) is given as the reason, not power
+    alone.
+  NOTE 1. The two ranges are of pooled means, while the second point
+    says coefficients are quoted per objective. The proposed wording
+    gives both. NOTE 2. The lower end of the b2 range, +0.0143, is a
+    coefficient whose interval contains 0; the wording must say so, or
+    the range implies resolution the data do not give. NOTE 3. The
+    measured null rates 0.0631 and 0.0706 are for pooled intervals at B
+    2000; per-objective intervals carry no measured null rate (reading
+    (5)). Quoting per-objective intervals with a null rate needs a unit
+    null fixture first (memory rule, null rate before criterion); until
+    then the per-objective values are quoted as estimates with intervals
+    and no verdict word. NOTE 4. W-ge carries no verdict by
+    pre-registration (gammafit.py 115); the text may describe its point
+    signs but must not call it a test. NOTE 5. The sentence comparing
+    |b3| = 0.0213 with 0.028 ("about 1.3 times smaller") has no
+    round-2 counterpart in any log; it is dropped, not recomputed.
+  PROPOSED TEX 545 WORDING (not applied; replaces the text from "a
+  bootstrap paired on the 36 objective-realization indices" to "we do
+  not claim additivity"; every number from R2 unless marked):
+    "... so that both coordinates vanish at the reference cell
+    $(\tau_0,r)=(0.5,0.5)$. The model is fitted to $\hat\gamma$ on the
+    fixed-$\beta$ rerun, separately for each objective, with a bootstrap
+    that resamples realizations within each cell. For the interaction
+    the pooled $b_3$, the unweighted mean over the three objectives, is
+    $+0.0131$ with interval $[-0.0010,+0.0273]$ for isotropic $d=10$,
+    $+0.0191$ with $[+0.0106,+0.0275]$ for isotropic $d=40$, $+0.0050$
+    with $[-0.0157,+0.0254]$ for anisotropic $d=10$, and $+0.0114$ with
+    $[-0.0050,+0.0277]$ for anisotropic $d=40$. One of four intervals
+    excludes zero; the rule fixed before execution required three of
+    four with a consistent sign, so the interaction is not resolved and
+    we claim no sign for it. The reason is not only power: on the
+    sensitivity window that drops the smallest $J$, the pooled point
+    estimate changes sign in three of the four panels ($-0.0162$,
+    $+0.0260$, $-0.0192$, $-0.0126$), and that window carries no
+    verdict. The marginal coefficients are larger. Pooled $b_1$ ranges
+    from $0.110$ to $0.240$ per decade of concentration and pooled $b_2$
+    from $0.014$ to $0.126$ per doubling of $r$; the pooled $b_2$ for
+    isotropic $d=10$ has an interval containing zero, $[-0.0019,
+    +0.0306]$, so three of the four are resolved. Under a null fixture
+    the pooled intervals excluded zero at rates $0.0631$ ($b_1$) and
+    $0.0706$ ($b_2$), not $0.05$. The pooled values hide large
+    disagreement between objectives: for isotropic $d=40$, $b_1$ is
+    $+0.3519$ on Ackley, $-0.0143$ on Rastrigin and $+0.2388$ on Sphere,
+    with $I^2=0.9951$, and $b_2$ has $I^2=0.9951$ there as well; the
+    per-objective coefficients are in Table [S-new]. Failure to detect
+    an interaction is not evidence of additivity, and we do not claim
+    additivity."
+    Table [S-new] would carry R2 93 to 159 (W-full, a, b1, b2, b3 per
+    objective and pooled, with sd_units, Q, I2) and no verdict column on
+    unit rows until a unit null rate is measured (NOTE 3). The round-1
+    reproduction is cited only in the supplement's provenance note.
+    Knock-on checks before applying (rule 8): tex 542 (response named
+    as gamma-hat, sign of b1, b2 now positive), abstract, conclusions,
+    and any caption quoting the old ranges.
+  STATUS (2026-12-05, GAMMAFIT READINGS): rerun log committed; readings
+  (1) to (5) recorded; decision recorded, awaiting Rahul's confirmation;
+  NOTES 1 to 5 open; wording proposed, not applied. Logs S, X and R1 are
+  quoted here but are not yet committed (only R2 was in the
+  instruction). No manuscript text. OPEN.
 
 ## Checked and found sound
 

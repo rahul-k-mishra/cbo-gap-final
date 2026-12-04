@@ -1,0 +1,359 @@
+====================================================================================================
+CBO-GAP gammafit -- tex 542 panel model refitted on gamma-hat (N47)
+====================================================================================================
+  gammafit sha256 2d62bea8a219c96d15746cbabacf34643ff80f09b58633e0843e29415b7381a8
+  rerun_analysis sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  model: gamma-hat = a + b1 g + b2 h + b3 g h; g = log10(0.5/tau_0), h = log2(r/0.5); rows [1, g, h, g h];
+         OLS (lstsq), unweighted, 20 cell S-slopes per (diffusion, d, objective); not mean-centred
+  grid: diffs ['isotropic', 'anisotropic']  objs ['ackley', 'rastrigin', 'sphere']  d [10, 40]  tau_0 [0.5, 0.1, 0.03, 0.01]  r [0.5, 1.0, 1.5, 2.0, 3.0]  reps 12
+  B 10000 (fixture B -)  NCHUNK 20  interval two-sided 95% percentile [2.5, 97.5]; DIFFERENCE iff it excludes 0
+  pooled = unweighted mean of k 3 objective coefficients; item 6 heterogeneity (k, sd_units, vbar, tau2_mm, Q, I2)
+  seeds: R1 default_rng(SeedSequence((20261204, 107, block, rep, di, oi, d, ti, ri, chunk))).integers(0, n, (b1 - b0, n)), block 0 rep 0 for data
+         R2 rerun_analysis.boot_idx: default_rng(SeedSequence(boot key, kind 71))
+         fixtures: data SeedSequence((20261204, 108, block, rep, di, oi, d, ti, ri)), blocks 1 to 4
+  C2 rule: RESOLVED iff >= 3 of 4 pooled b3 intervals exclude 0 with one sign; C4 TOL 0.000050001
+  source rerun   plan runs/rerun-plan-20261028-212945   nf -
+  run  runs/rerun-arch-s0of4-a1-kaggle-20261024-020220
+  run  runs/rerun-arch-s1of4-a1-kaggle-20261024-133226
+  run  runs/rerun-arch-s2of4-a1-kaggle-20261024-160215
+  run  runs/rerun-arch-s3of4-a1-kaggle-20261024-200233
+  run  runs/rerun-cal-s0of2-a1-kaggle-20261025-003238
+  run  runs/rerun-cal-s1of2-a1-kaggle-20261025-050238
+  run  runs/rerun-cal3-s0of2-a1-kaggle-20261027-011714
+  run  runs/rerun-cal3-s1of2-a1-kaggle-20261027-043215
+  run  runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727
+  run  runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727
+  run  runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728
+  run  runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727
+  run  runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728
+  run  runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727
+  run  runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227
+  run  runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149
+  run  runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227
+  run  runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727
+  writes nothing; this console output is the record
+
+----------------------------------------------------------------------------------------------------
+INPUTS
+----------------------------------------------------------------------------------------------------
+  L1 round1-zip/cbo-gap/logs_reboot.log sha256 verified; b3 lines 93, 94, 91, 92
+  L2 logs/rerun-analysis21-20261030-1446.log sha256 verified; 96 lines, lines 9537 to 9632
+
+------------------------------------------------------------------------------------------------
+P1  archive identity
+------------------------------------------------------------------------------------------------
+  boundary     93d2eb0452fc0e42...  ok
+  cliff        017082fac66327d6...  ok
+  control      4f50bbe5e94cfcf2...  ok
+  crossed      21ff6d389ec89147...  ok
+  ess_surface  e02f5287834bd100...  ok
+  exactcal     b17e1be3c024ec4d...  ok
+  law          2003d65b72abb86c...  ok
+  mechanism    74fee417de088b6d...  ok
+  regime       b671a58c63f0ba7d...  ok
+  regimemap    eb1d704f5cf150a0...  ok
+  sigma        414c61c3f8dfa3ab...  ok
+  visibility   7971bbcc93b7be82...  ok
+  finitej      5b7a81ef54433369...  ok
+  R2 plan runs/rerun-plan-20261028-212945  rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea
+
+----------------------------------------------------------------------------------------------------
+R2 A0  reading run folders (rerun_analysis.load_runs)
+----------------------------------------------------------------------------------------------------
+  read runs/rerun-arch-s0of4-a1-kaggle-20261024-020220  complete realizations 4767
+  read runs/rerun-arch-s1of4-a1-kaggle-20261024-133226  complete realizations 4767
+  read runs/rerun-arch-s2of4-a1-kaggle-20261024-160215  complete realizations 4767
+  read runs/rerun-arch-s3of4-a1-kaggle-20261024-200233  complete realizations 4767
+  read runs/rerun-cal-s0of2-a1-kaggle-20261025-003238  complete realizations 5616
+  read runs/rerun-cal-s1of2-a1-kaggle-20261025-050238  complete realizations 5616
+  read runs/rerun-cal3-s0of2-a1-kaggle-20261027-011714  complete realizations 3096
+  read runs/rerun-cal3-s1of2-a1-kaggle-20261027-043215  complete realizations 3096
+  read runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727  complete realizations 2449
+  read runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727  complete realizations 2449
+  read runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728  complete realizations 2448
+  read runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727  complete realizations 2448
+  read runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728  complete realizations 2448
+  read runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727  complete realizations 2448
+  read runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227  complete realizations 2448
+  read runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149  complete realizations 2448
+  read runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227  complete realizations 2447
+  read runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727  complete realizations 2447
+  RMAP cells 120  realizations 2880  present 2880
+
+----------------------------------------------------------------------------------------------------
+R2 phase 1  per-cell S-slopes and kind-71 resamples (rerun_analysis.phase1, Pool over cells)
+----------------------------------------------------------------------------------------------------
+  180 cell-window instances, 180 distinct computations, 2 workers
+
+----------------------------------------------------------------------------------------------------
+R2 round-2 rerun RMAP  gamma-hat = a + b1 g + b2 h + b3 g h, window W-full
+----------------------------------------------------------------------------------------------------
+  diffusion    d        level   unit             estimate  95% interval         verdict                    non-finite / heterogeneity
+  isotropic    10   a   unit    ackley            -1.0526  [-1.0976, -1.0093]  DIFFERENCE                 0 of 10000
+  isotropic    10   a   unit    rastrigin         -1.0922  [-1.1377, -1.0474]  DIFFERENCE                 0 of 10000
+  isotropic    10   a   unit    sphere            -1.0224  [-1.0628, -0.9834]  DIFFERENCE                 0 of 10000
+  isotropic    10   a   pooled  mean of 3 units   -1.0557  [-1.0804, -1.0306]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0350 vbar +0.000486 tau2_mm +0.000738 Q +5.1041 I2 0.6082  
+  isotropic    10   b1  unit    ackley            +0.1965  [+0.1559, +0.2397]  DIFFERENCE                 0 of 10000
+  isotropic    10   b1  unit    rastrigin         +0.0944  [+0.0560, +0.1329]  DIFFERENCE                 0 of 10000
+  isotropic    10   b1  unit    sphere            +0.0379  [+0.0043, +0.0718]  DIFFERENCE                 0 of 10000
+  isotropic    10   b1  pooled  mean of 3 units   +0.1096  [+0.0876, +0.1318]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0804 vbar +0.000381 tau2_mm +0.006084 Q +33.2175 I2 0.9398  
+  isotropic    10   b2  unit    ackley            +0.0194  [-0.0064, +0.0453]  95% interval contains 0    0 of 10000
+  isotropic    10   b2  unit    rastrigin         +0.0211  [-0.0092, +0.0513]  95% interval contains 0    0 of 10000
+  isotropic    10   b2  unit    sphere            +0.0025  [-0.0246, +0.0318]  95% interval contains 0    0 of 10000
+  isotropic    10   b2  pooled  mean of 3 units   +0.0143  [-0.0019, +0.0306]  95% interval contains 0    0 of 10000  k 3 sd_units +0.0103 vbar +0.000207 tau2_mm +0.000000 Q +1.0063 I2 0.0000 tau2 truncated at 0 (s2 0.000105245 < vbar 0.000207275) 
+  isotropic    10   b3  unit    ackley            +0.0273  [+0.0011, +0.0518]  DIFFERENCE                 0 of 10000
+  isotropic    10   b3  unit    rastrigin         -0.0122  [-0.0372, +0.0123]  95% interval contains 0    0 of 10000
+  isotropic    10   b3  unit    sphere            +0.0243  [-0.0002, +0.0475]  95% interval contains 0    0 of 10000
+  isotropic    10   b3  pooled  mean of 3 units   +0.0131  [-0.0010, +0.0273]  95% interval contains 0    0 of 10000  k 3 sd_units +0.0220 vbar +0.000158 tau2_mm +0.000325 Q +6.0217 I2 0.6679  
+
+  isotropic    40   a   unit    ackley            -1.1323  [-1.1554, -1.1087]  DIFFERENCE                 0 of 10000
+  isotropic    40   a   unit    rastrigin         -1.0764  [-1.0988, -1.0534]  DIFFERENCE                 0 of 10000
+  isotropic    40   a   unit    sphere            -1.1816  [-1.2025, -1.1609]  DIFFERENCE                 0 of 10000
+  isotropic    40   a   pooled  mean of 3 units   -1.1301  [-1.1430, -1.1172]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0526 vbar +0.000130 tau2_mm +0.002639 Q +44.9369 I2 0.9555  
+  isotropic    40   b1  unit    ackley            +0.3519  [+0.3289, +0.3751]  DIFFERENCE                 0 of 10000
+  isotropic    40   b1  unit    rastrigin         -0.0143  [-0.0415, +0.0127]  95% interval contains 0    0 of 10000
+  isotropic    40   b1  unit    sphere            +0.2388  [+0.2161, +0.2618]  DIFFERENCE                 0 of 10000
+  isotropic    40   b1  pooled  mean of 3 units   +0.1921  [+0.1779, +0.2063]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.1875 vbar +0.000155 tau2_mm +0.035009 Q +412.0743 I2 0.9951  
+  isotropic    40   b2  unit    ackley            +0.1746  [+0.1615, +0.1879]  DIFFERENCE                 0 of 10000
+  isotropic    40   b2  unit    rastrigin         +0.0030  [-0.0122, +0.0185]  95% interval contains 0    0 of 10000
+  isotropic    40   b2  unit    sphere            +0.1997  [+0.1875, +0.2122]  DIFFERENCE                 0 of 10000
+  isotropic    40   b2  pooled  mean of 3 units   +0.1257  [+0.1179, +0.1337]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.1071 vbar +0.000050 tau2_mm +0.011412 Q +411.6559 I2 0.9951  
+  isotropic    40   b3  unit    ackley            -0.0179  [-0.0318, -0.0043]  DIFFERENCE                 0 of 10000
+  isotropic    40   b3  unit    rastrigin         +0.0727  [+0.0555, +0.0893]  DIFFERENCE                 0 of 10000
+  isotropic    40   b3  unit    sphere            +0.0026  [-0.0100, +0.0154]  95% interval contains 0    0 of 10000
+  isotropic    40   b3  pooled  mean of 3 units   +0.0191  [+0.0106, +0.0275]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0475 vbar +0.000055 tau2_mm +0.002199 Q +70.0188 I2 0.9714  
+
+  anisotropic  10   a   unit    ackley            -1.1043  [-1.1504, -1.0584]  DIFFERENCE                 0 of 10000
+  anisotropic  10   a   unit    rastrigin         -1.0620  [-1.1089, -1.0168]  DIFFERENCE                 0 of 10000
+  anisotropic  10   a   unit    sphere            -1.0322  [-1.0833, -0.9829]  DIFFERENCE                 0 of 10000
+  anisotropic  10   a   pooled  mean of 3 units   -1.0662  [-1.0941, -1.0394]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0362 vbar +0.000590 tau2_mm +0.000721 Q +4.3801 I2 0.5434  
+  anisotropic  10   b1  unit    ackley            +0.2526  [+0.2073, +0.2968]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b1  unit    rastrigin         +0.1599  [+0.1214, +0.2007]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b1  unit    sphere            +0.0815  [+0.0357, +0.1299]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b1  pooled  mean of 3 units   +0.1647  [+0.1398, +0.1900]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0857 vbar +0.000503 tau2_mm +0.006838 Q +26.8354 I2 0.9255  
+  anisotropic  10   b2  unit    ackley            +0.0856  [+0.0491, +0.1217]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b2  unit    rastrigin         +0.0788  [+0.0450, +0.1139]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b2  unit    sphere            +0.0665  [+0.0227, +0.1107]  DIFFERENCE                 0 of 10000
+  anisotropic  10   b2  pooled  mean of 3 units   +0.0770  [+0.0548, +0.0991]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0097 vbar +0.000388 tau2_mm +0.000000 Q +0.4323 I2 0.0000 tau2 truncated at 0 (s2 9.39462e-05 < vbar 0.000387639) 
+  anisotropic  10   b3  unit    ackley            +0.0032  [-0.0333, +0.0397]  95% interval contains 0    0 of 10000
+  anisotropic  10   b3  unit    rastrigin         +0.0020  [-0.0266, +0.0297]  95% interval contains 0    0 of 10000
+  anisotropic  10   b3  unit    sphere            +0.0096  [-0.0324, +0.0495]  95% interval contains 0    0 of 10000
+  anisotropic  10   b3  pooled  mean of 3 units   +0.0050  [-0.0157, +0.0254]  95% interval contains 0    0 of 10000  k 3 sd_units +0.0041 vbar +0.000329 tau2_mm +0.000000 Q +0.0915 I2 0.0000 tau2 truncated at 0 (s2 1.65291e-05 < vbar 0.000328927) 
+
+  anisotropic  40   a   unit    ackley            -0.9763  [-1.0080, -0.9429]  DIFFERENCE                 0 of 10000
+  anisotropic  40   a   unit    rastrigin         -1.0599  [-1.0858, -1.0342]  DIFFERENCE                 0 of 10000
+  anisotropic  40   a   unit    sphere            -1.0668  [-1.1009, -1.0332]  DIFFERENCE                 0 of 10000
+  anisotropic  40   a   pooled  mean of 3 units   -1.0343  [-1.0522, -1.0165]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0504 vbar +0.000251 tau2_mm +0.002286 Q +19.1533 I2 0.8956  
+  anisotropic  40   b1  unit    ackley            +0.3076  [+0.2766, +0.3378]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b1  unit    rastrigin         +0.1938  [+0.1647, +0.2230]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b1  unit    sphere            +0.2196  [+0.1880, +0.2519]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b1  pooled  mean of 3 units   +0.2403  [+0.2228, +0.2582]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0597 vbar +0.000242 tau2_mm +0.003322 Q +30.3930 I2 0.9342  
+  anisotropic  40   b2  unit    ackley            +0.0640  [+0.0288, +0.0959]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b2  unit    rastrigin         +0.0622  [+0.0390, +0.0846]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b2  unit    sphere            +0.0858  [+0.0530, +0.1187]  DIFFERENCE                 0 of 10000
+  anisotropic  40   b2  pooled  mean of 3 units   +0.0707  [+0.0530, +0.0877]  DIFFERENCE                 0 of 10000  k 3 sd_units +0.0131 vbar +0.000240 tau2_mm +0.000000 Q +1.4082 I2 0.0000 tau2 truncated at 0 (s2 0.000172742 < vbar 0.000240043) 
+  anisotropic  40   b3  unit    ackley            +0.0234  [-0.0039, +0.0523]  95% interval contains 0    0 of 10000
+  anisotropic  40   b3  unit    rastrigin         +0.0042  [-0.0204, +0.0282]  95% interval contains 0    0 of 10000
+  anisotropic  40   b3  unit    sphere            +0.0064  [-0.0241, +0.0362]  95% interval contains 0    0 of 10000
+  anisotropic  40   b3  pooled  mean of 3 units   +0.0114  [-0.0050, +0.0277]  95% interval contains 0    0 of 10000  k 3 sd_units +0.0105 vbar +0.000199 tau2_mm +0.000000 Q +1.1222 I2 0.0000 tau2 truncated at 0 (s2 0.000110299 < vbar 0.000199345) 
+
+
+----------------------------------------------------------------------------------------------------
+R2 round-2 rerun RMAP  gamma-hat = a + b1 g + b2 h + b3 g h, window W-ge
+----------------------------------------------------------------------------------------------------
+  diffusion    d        level   unit             estimate  95% interval         verdict                    non-finite / heterogeneity
+  isotropic    10   a   unit    ackley            -1.0529  [-1.1012, -1.0057]  sensitivity, no verdict    0 of 10000
+  isotropic    10   a   unit    rastrigin         -1.0550  [-1.1031, -1.0075]  sensitivity, no verdict    0 of 10000
+  isotropic    10   a   unit    sphere            -1.0264  [-1.0681, -0.9861]  sensitivity, no verdict    0 of 10000
+  isotropic    10   a   pooled  mean of 3 units   -1.0448  [-1.0715, -1.0181]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0159 vbar +0.000554 tau2_mm +0.000000 Q +1.0119 I2 0.0000 tau2 truncated at 0 (s2 0.000252722 < vbar 0.000554183) 
+  isotropic    10   b1  unit    ackley            +0.2101  [+0.1442, +0.2769]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b1  unit    rastrigin         -0.0120  [-0.0658, +0.0436]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b1  unit    sphere            +0.0449  [+0.0022, +0.0890]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b1  pooled  mean of 3 units   +0.0810  [+0.0488, +0.1135]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.1154 vbar +0.000790 tau2_mm +0.012518 Q +27.3723 I2 0.9269  
+  isotropic    10   b2  unit    ackley            +0.0261  [-0.0015, +0.0534]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b2  unit    rastrigin         +0.0254  [-0.0060, +0.0569]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b2  unit    sphere            +0.0133  [-0.0149, +0.0431]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b2  pooled  mean of 3 units   +0.0216  [+0.0044, +0.0384]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0072 vbar +0.000225 tau2_mm +0.000000 Q +0.4685 I2 0.0000 tau2 truncated at 0 (s2 5.13606e-05 < vbar 0.000225287) 
+  isotropic    10   b3  unit    ackley            -0.0012  [-0.0361, +0.0329]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b3  unit    rastrigin         -0.0401  [-0.0731, -0.0082]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b3  unit    sphere            -0.0072  [-0.0361, +0.0204]  sensitivity, no verdict    0 of 10000
+  isotropic    10   b3  pooled  mean of 3 units   -0.0162  [-0.0343, +0.0024]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0209 vbar +0.000262 tau2_mm +0.000176 Q +3.2182 I2 0.3785  
+
+  isotropic    40   a   unit    ackley            -1.1246  [-1.1504, -1.0988]  sensitivity, no verdict    0 of 10000
+  isotropic    40   a   unit    rastrigin         -1.0345  [-1.0652, -1.0021]  sensitivity, no verdict    0 of 10000
+  isotropic    40   a   unit    sphere            -1.1629  [-1.1866, -1.1393]  sensitivity, no verdict    0 of 10000
+  isotropic    40   a   pooled  mean of 3 units   -1.1073  [-1.1233, -1.0915]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0659 vbar +0.000195 tau2_mm +0.004149 Q +40.5227 I2 0.9506  
+  isotropic    40   b1  unit    ackley            +0.3174  [+0.2810, +0.3547]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b1  unit    rastrigin         -0.1336  [-0.1979, -0.0757]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b1  unit    sphere            +0.1678  [+0.1313, +0.2057]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b1  pooled  mean of 3 units   +0.1172  [+0.0902, +0.1444]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.2297 vbar +0.000569 tau2_mm +0.052204 Q +152.8419 I2 0.9869  
+  isotropic    40   b2  unit    ackley            +0.1664  [+0.1522, +0.1806]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b2  unit    rastrigin         +0.0117  [-0.0075, +0.0307]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b2  unit    sphere            +0.1905  [+0.1769, +0.2043]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b2  pooled  mean of 3 units   +0.1229  [+0.1138, +0.1321]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0970 vbar +0.000066 tau2_mm +0.009344 Q +236.3316 I2 0.9915  
+  isotropic    40   b3  unit    ackley            +0.0090  [-0.0108, +0.0283]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b3  unit    rastrigin         +0.0340  [+0.0022, +0.0685]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b3  unit    sphere            +0.0350  [+0.0155, +0.0541]  sensitivity, no verdict    0 of 10000
+  isotropic    40   b3  pooled  mean of 3 units   +0.0260  [+0.0119, +0.0403]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0147 vbar +0.000159 tau2_mm +0.000058 Q +3.8866 I2 0.4854  
+
+  anisotropic  10   a   unit    ackley            -1.1078  [-1.1564, -1.0600]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   a   unit    rastrigin         -1.0353  [-1.0835, -0.9875]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   a   unit    sphere            -1.0304  [-1.0823, -0.9792]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   a   pooled  mean of 3 units   -1.0578  [-1.0866, -1.0294]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0433 vbar +0.000627 tau2_mm +0.001249 Q +6.0644 I2 0.6702  
+  anisotropic  10   b1  unit    ackley            +0.2689  [+0.2137, +0.3250]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b1  unit    rastrigin         +0.0730  [+0.0249, +0.1205]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b1  unit    sphere            +0.0623  [+0.0089, +0.1160]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b1  pooled  mean of 3 units   +0.1348  [+0.1046, +0.1642]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.1163 vbar +0.000706 tau2_mm +0.012826 Q +36.0097 I2 0.9445  
+  anisotropic  10   b2  unit    ackley            +0.0862  [+0.0491, +0.1227]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b2  unit    rastrigin         +0.0825  [+0.0459, +0.1195]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b2  unit    sphere            +0.0805  [+0.0361, +0.1249]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b2  pooled  mean of 3 units   +0.0831  [+0.0602, +0.1059]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0029 vbar +0.000409 tau2_mm +0.000000 Q +0.0405 I2 0.0000 tau2 truncated at 0 (s2 8.32266e-06 < vbar 0.000409173) 
+  anisotropic  10   b3  unit    ackley            -0.0090  [-0.0482, +0.0306]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b3  unit    rastrigin         -0.0167  [-0.0584, +0.0257]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b3  unit    sphere            -0.0320  [-0.0764, +0.0122]  sensitivity, no verdict    0 of 10000
+  anisotropic  10   b3  pooled  mean of 3 units   -0.0192  [-0.0436, +0.0049]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0117 vbar +0.000455 tau2_mm +0.000000 Q +0.5869 I2 0.0000 tau2 truncated at 0 (s2 0.000136877 < vbar 0.000455343) 
+
+  anisotropic  40   a   unit    ackley            -0.9781  [-1.0106, -0.9441]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   a   unit    rastrigin         -1.0369  [-1.0694, -1.0051]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   a   unit    sphere            -1.0666  [-1.1027, -1.0318]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   a   pooled  mean of 3 units   -1.0272  [-1.0468, -1.0081]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0450 vbar +0.000296 tau2_mm +0.001733 Q +13.4817 I2 0.8517  
+  anisotropic  40   b1  unit    ackley            +0.3021  [+0.2687, +0.3349]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b1  unit    rastrigin         +0.1212  [+0.0656, +0.1813]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b1  unit    sphere            +0.2107  [+0.1708, +0.2531]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b1  pooled  mean of 3 units   +0.2113  [+0.1858, +0.2377]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0904 vbar +0.000525 tau2_mm +0.007656 Q +32.1660 I2 0.9378  
+  anisotropic  40   b2  unit    ackley            +0.0719  [+0.0366, +0.1043]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b2  unit    rastrigin         +0.0641  [+0.0386, +0.0899]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b2  unit    sphere            +0.0951  [+0.0621, +0.1288]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b2  pooled  mean of 3 units   +0.0771  [+0.0588, +0.0949]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0161 vbar +0.000258 tau2_mm +0.000002 Q +2.0735 I2 0.0355  
+  anisotropic  40   b3  unit    ackley            +0.0063  [-0.0237, +0.0382]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b3  unit    rastrigin         -0.0166  [-0.0560, +0.0209]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b3  unit    sphere            -0.0274  [-0.0613, +0.0055]  sensitivity, no verdict    0 of 10000
+  anisotropic  40   b3  pooled  mean of 3 units   -0.0126  [-0.0329, +0.0068]  sensitivity, no verdict    0 of 10000  k 3 sd_units +0.0172 vbar +0.000306 tau2_mm +0.000000 Q +2.2316 I2 0.1038 tau2 truncated at 0 (s2 0.000295302 < vbar 0.000305605) 
+
+
+----------------------------------------------------------------------------------------------------
+R2: gamma-hat fit beside the round-2 deficit fit (L2 logs/rerun-analysis21-20261030-1446.log)
+----------------------------------------------------------------------------------------------------
+  I2: point sum, lo_gamma + hi_L2, hi_gamma + lo_L2, each within 0.000050001
+  W-full  isotropic    d=10  b1  ackley     gamma  +0.1965 [+0.1559, +0.2397] | L2 line  9537  -0.1965 [-0.2397, -0.1559] | opposite  |g| 0.1965 |L2| 0.1965 | sums +0.000016 -0.000042 -0.000003 pass
+  W-full  isotropic    d=10  b1  rastrigin  gamma  +0.0944 [+0.0560, +0.1329] | L2 line  9538  -0.0944 [-0.1329, -0.0560] | opposite  |g| 0.0944 |L2| 0.0944 | sums -0.000044 -0.000048 +0.000009 pass
+  W-full  isotropic    d=10  b1  sphere     gamma  +0.0379 [+0.0043, +0.0718] | L2 line  9539  -0.0379 [-0.0718, -0.0043] | opposite  |g| 0.0379 |L2| 0.0379 | sums -0.000009 +0.000032 -0.000041 pass
+  W-full  isotropic    d=10  b1  pooled     gamma  +0.1096 [+0.0876, +0.1318] | L2 line  9540  -0.1096 [-0.1318, -0.0876] | opposite  |g| 0.1096 |L2| 0.1096 | sums -0.000012 +0.000030 -0.000041 pass
+  W-full  isotropic    d=10  b2  ackley     gamma  +0.0194 [-0.0064, +0.0453] | L2 line  9541  -0.0194 [-0.0453, +0.0064] | opposite  |g| 0.0194 |L2| 0.0194 | sums -0.000035 +0.000049 +0.000048 pass
+  W-full  isotropic    d=10  b2  rastrigin  gamma  +0.0211 [-0.0092, +0.0513] | L2 line  9542  -0.0211 [-0.0513, +0.0092] | opposite  |g| 0.0211 |L2| 0.0211 | sums -0.000010 -0.000042 +0.000014 pass
+  W-full  isotropic    d=10  b2  sphere     gamma  +0.0025 [-0.0246, +0.0318] | L2 line  9543  -0.0025 [-0.0318, +0.0246] | opposite  |g| 0.0025 |L2| 0.0025 | sums +0.000021 -0.000008 +0.000028 pass
+  W-full  isotropic    d=10  b2  pooled     gamma  +0.0143 [-0.0019, +0.0306] | L2 line  9544  -0.0143 [-0.0306, +0.0019] | opposite  |g| 0.0143 |L2| 0.0143 | sums +0.000025 -0.000014 -0.000041 pass
+  W-full  isotropic    d=10  b3  ackley     gamma  +0.0273 [+0.0011, +0.0518] | L2 line  9545  -0.0273 [-0.0518, -0.0011] | opposite  |g| 0.0273 |L2| 0.0273 | sums -0.000049 +0.000007 -0.000018 pass
+  W-full  isotropic    d=10  b3  rastrigin  gamma  -0.0122 [-0.0372, +0.0123] | L2 line  9546  +0.0122 [-0.0123, +0.0372] | opposite  |g| 0.0122 |L2| 0.0122 | sums +0.000001 -0.000008 +0.000026 pass
+  W-full  isotropic    d=10  b3  sphere     gamma  +0.0243 [-0.0002, +0.0475] | L2 line  9547  -0.0243 [-0.0475, +0.0002] | opposite  |g| 0.0243 |L2| 0.0243 | sums +0.000012 -0.000024 -0.000037 pass
+  W-full  isotropic    d=10  b3  pooled     gamma  +0.0131 [-0.0010, +0.0273] | L2 line  9548  -0.0131 [-0.0273, +0.0010] | opposite  |g| 0.0131 |L2| 0.0131 | sums +0.000021 +0.000043 +0.000017 pass
+  W-full  isotropic    d=40  b1  ackley     gamma  +0.3519 [+0.3289, +0.3751] | L2 line  9561  -0.3519 [-0.3751, -0.3289] | opposite  |g| 0.3519 |L2| 0.3519 | sums +0.000016 -0.000041 -0.000007 pass
+  W-full  isotropic    d=40  b1  rastrigin  gamma  -0.0143 [-0.0415, +0.0127] | L2 line  9562  +0.0143 [-0.0127, +0.0415] | opposite  |g| 0.0143 |L2| 0.0143 | sums -0.000008 -0.000010 -0.000016 pass
+  W-full  isotropic    d=40  b1  sphere     gamma  +0.2388 [+0.2161, +0.2618] | L2 line  9563  -0.2388 [-0.2618, -0.2161] | opposite  |g| 0.2388 |L2| 0.2388 | sums +0.000031 -0.000016 +0.000021 pass
+  W-full  isotropic    d=40  b1  pooled     gamma  +0.1921 [+0.1779, +0.2063] | L2 line  9564  -0.1921 [-0.2063, -0.1779] | opposite  |g| 0.1921 |L2| 0.1921 | sums +0.000047 +0.000009 -0.000048 pass
+  W-full  isotropic    d=40  b2  ackley     gamma  +0.1746 [+0.1615, +0.1879] | L2 line  9565  -0.1746 [-0.1879, -0.1615] | opposite  |g| 0.1746 |L2| 0.1746 | sums -0.000047 -0.000031 -0.000031 pass
+  W-full  isotropic    d=40  b2  rastrigin  gamma  +0.0030 [-0.0122, +0.0185] | L2 line  9566  -0.0030 [-0.0185, +0.0122] | opposite  |g| 0.0030 |L2| 0.0030 | sums -0.000022 -0.000006 -0.000014 pass
+  W-full  isotropic    d=40  b2  sphere     gamma  +0.1997 [+0.1875, +0.2122] | L2 line  9567  -0.1997 [-0.2122, -0.1875] | opposite  |g| 0.1997 |L2| 0.1997 | sums -0.000000 +0.000004 +0.000037 pass
+  W-full  isotropic    d=40  b2  pooled     gamma  +0.1257 [+0.1179, +0.1337] | L2 line  9568  -0.1257 [-0.1337, -0.1179] | opposite  |g| 0.1257 |L2| 0.1257 | sums +0.000044 -0.000050 +0.000047 pass
+  W-full  isotropic    d=40  b3  ackley     gamma  -0.0179 [-0.0318, -0.0043] | L2 line  9569  +0.0179 [+0.0043, +0.0318] | opposite  |g| 0.0179 |L2| 0.0179 | sums +0.000047 +0.000043 -0.000006 pass
+  W-full  isotropic    d=40  b3  rastrigin  gamma  +0.0727 [+0.0555, +0.0893] | L2 line  9570  -0.0727 [-0.0893, -0.0555] | opposite  |g| 0.0727 |L2| 0.0727 | sums -0.000028 +0.000015 +0.000042 pass
+  W-full  isotropic    d=40  b3  sphere     gamma  +0.0026 [-0.0100, +0.0154] | L2 line  9571  -0.0026 [-0.0154, +0.0100] | opposite  |g| 0.0026 |L2| 0.0026 | sums -0.000000 -0.000036 -0.000023 pass
+  W-full  isotropic    d=40  b3  pooled     gamma  +0.0191 [+0.0106, +0.0275] | L2 line  9572  -0.0191 [-0.0275, -0.0106] | opposite  |g| 0.0191 |L2| 0.0191 | sums +0.000040 +0.000032 -0.000032 pass
+  W-full  anisotropic  d=10  b1  ackley     gamma  +0.2526 [+0.2073, +0.2968] | L2 line  9585  -0.2526 [-0.2968, -0.2073] | opposite  |g| 0.2526 |L2| 0.2526 | sums +0.000043 +0.000006 -0.000003 pass
+  W-full  anisotropic  d=10  b1  rastrigin  gamma  +0.1599 [+0.1214, +0.2007] | L2 line  9586  -0.1599 [-0.2007, -0.1214] | opposite  |g| 0.1599 |L2| 0.1599 | sums -0.000019 +0.000006 +0.000040 pass
+  W-full  anisotropic  d=10  b1  sphere     gamma  +0.0815 [+0.0357, +0.1299] | L2 line  9587  -0.0815 [-0.1299, -0.0357] | opposite  |g| 0.0815 |L2| 0.0815 | sums -0.000022 +0.000043 +0.000010 pass
+  W-full  anisotropic  d=10  b1  pooled     gamma  +0.1647 [+0.1398, +0.1900] | L2 line  9588  -0.1647 [-0.1900, -0.1398] | opposite  |g| 0.1647 |L2| 0.1647 | sums -0.000033 +0.000046 +0.000009 pass
+  W-full  anisotropic  d=10  b2  ackley     gamma  +0.0856 [+0.0491, +0.1217] | L2 line  9589  -0.0856 [-0.1217, -0.0491] | opposite  |g| 0.0856 |L2| 0.0856 | sums +0.000015 -0.000024 -0.000034 pass
+  W-full  anisotropic  d=10  b2  rastrigin  gamma  +0.0788 [+0.0450, +0.1139] | L2 line  9590  -0.0788 [-0.1139, -0.0450] | opposite  |g| 0.0788 |L2| 0.0788 | sums -0.000014 -0.000028 +0.000010 pass
+  W-full  anisotropic  d=10  b2  sphere     gamma  +0.0665 [+0.0227, +0.1107] | L2 line  9591  -0.0665 [-0.1107, -0.0227] | opposite  |g| 0.0665 |L2| 0.0665 | sums -0.000011 -0.000018 +0.000011 pass
+  W-full  anisotropic  d=10  b2  pooled     gamma  +0.0770 [+0.0548, +0.0991] | L2 line  9592  -0.0770 [-0.0991, -0.0548] | opposite  |g| 0.0770 |L2| 0.0770 | sums -0.000037 -0.000033 +0.000041 pass
+  W-full  anisotropic  d=10  b3  ackley     gamma  +0.0032 [-0.0333, +0.0397] | L2 line  9593  -0.0032 [-0.0397, +0.0333] | opposite  |g| 0.0032 |L2| 0.0032 | sums +0.000012 -0.000015 +0.000022 pass
+  W-full  anisotropic  d=10  b3  rastrigin  gamma  +0.0020 [-0.0266, +0.0297] | L2 line  9594  -0.0020 [-0.0297, +0.0266] | opposite  |g| 0.0020 |L2| 0.0020 | sums +0.000046 -0.000048 +0.000014 pass
+  W-full  anisotropic  d=10  b3  sphere     gamma  +0.0096 [-0.0324, +0.0495] | L2 line  9595  -0.0096 [-0.0495, +0.0324] | opposite  |g| 0.0096 |L2| 0.0096 | sums -0.000002 -0.000025 +0.000050 pass
+  W-full  anisotropic  d=10  b3  pooled     gamma  +0.0050 [-0.0157, +0.0254] | L2 line  9596  -0.0050 [-0.0254, +0.0157] | opposite  |g| 0.0050 |L2| 0.0050 | sums -0.000048 +0.000036 +0.000001 pass
+  W-full  anisotropic  d=40  b1  ackley     gamma  +0.3076 [+0.2766, +0.3378] | L2 line  9609  -0.3076 [-0.3378, -0.2766] | opposite  |g| 0.3076 |L2| 0.3076 | sums +0.000049 +0.000000 -0.000038 pass
+  W-full  anisotropic  d=40  b1  rastrigin  gamma  +0.1938 [+0.1647, +0.2230] | L2 line  9610  -0.1938 [-0.2230, -0.1647] | opposite  |g| 0.1938 |L2| 0.1938 | sums -0.000029 +0.000036 +0.000036 pass
+  W-full  anisotropic  d=40  b1  sphere     gamma  +0.2196 [+0.1880, +0.2519] | L2 line  9611  -0.2196 [-0.2519, -0.1880] | opposite  |g| 0.2196 |L2| 0.2196 | sums -0.000002 +0.000044 -0.000008 pass
+  W-full  anisotropic  d=40  b1  pooled     gamma  +0.2403 [+0.2228, +0.2582] | L2 line  9612  -0.2403 [-0.2582, -0.2228] | opposite  |g| 0.2403 |L2| 0.2403 | sums +0.000039 -0.000035 -0.000008 pass
+  W-full  anisotropic  d=40  b2  ackley     gamma  +0.0640 [+0.0288, +0.0959] | L2 line  9613  -0.0640 [-0.0959, -0.0288] | opposite  |g| 0.0640 |L2| 0.0640 | sums +0.000001 +0.000009 +0.000013 pass
+  W-full  anisotropic  d=40  b2  rastrigin  gamma  +0.0622 [+0.0390, +0.0846] | L2 line  9614  -0.0622 [-0.0846, -0.0390] | opposite  |g| 0.0622 |L2| 0.0622 | sums -0.000006 +0.000048 +0.000003 pass
+  W-full  anisotropic  d=40  b2  sphere     gamma  +0.0858 [+0.0530, +0.1187] | L2 line  9615  -0.0858 [-0.1187, -0.0530] | opposite  |g| 0.0858 |L2| 0.0858 | sums +0.000008 -0.000011 -0.000015 pass
+  W-full  anisotropic  d=40  b2  pooled     gamma  +0.0707 [+0.0530, +0.0877] | L2 line  9616  -0.0707 [-0.0877, -0.0530] | opposite  |g| 0.0707 |L2| 0.0707 | sums -0.000032 -0.000011 -0.000031 pass
+  W-full  anisotropic  d=40  b3  ackley     gamma  +0.0234 [-0.0039, +0.0523] | L2 line  9617  -0.0234 [-0.0523, +0.0039] | opposite  |g| 0.0234 |L2| 0.0234 | sums +0.000014 +0.000021 +0.000028 pass
+  W-full  anisotropic  d=40  b3  rastrigin  gamma  +0.0042 [-0.0204, +0.0282] | L2 line  9618  -0.0042 [-0.0282, +0.0204] | opposite  |g| 0.0042 |L2| 0.0042 | sums +0.000008 +0.000025 +0.000028 pass
+  W-full  anisotropic  d=40  b3  sphere     gamma  +0.0064 [-0.0241, +0.0362] | L2 line  9619  -0.0064 [-0.0362, +0.0241] | opposite  |g| 0.0064 |L2| 0.0064 | sums +0.000046 -0.000014 +0.000011 pass
+  W-full  anisotropic  d=40  b3  pooled     gamma  +0.0114 [-0.0050, +0.0277] | L2 line  9620  -0.0114 [-0.0277, +0.0050] | opposite  |g| 0.0114 |L2| 0.0114 | sums -0.000044 +0.000003 -0.000007 pass
+  W-ge    isotropic    d=10  b1  ackley     gamma  +0.2101 [+0.1442, +0.2769] | L2 line  9549  -0.2101 [-0.2769, -0.1442] | opposite  |g| 0.2101 |L2| 0.2101 | sums +0.000012 +0.000016 -0.000036 pass
+  W-ge    isotropic    d=10  b1  rastrigin  gamma  -0.0120 [-0.0658, +0.0436] | L2 line  9550  +0.0120 [-0.0436, +0.0658] | opposite  |g| 0.0120 |L2| 0.0120 | sums +0.000023 +0.000015 +0.000009 pass
+  W-ge    isotropic    d=10  b1  sphere     gamma  +0.0449 [+0.0022, +0.0890] | L2 line  9551  -0.0449 [-0.0890, -0.0022] | opposite  |g| 0.0449 |L2| 0.0449 | sums +0.000032 -0.000048 +0.000031 pass
+  W-ge    isotropic    d=10  b1  pooled     gamma  +0.0810 [+0.0488, +0.1135] | L2 line  9552  -0.0810 [-0.1135, -0.0488] | opposite  |g| 0.0810 |L2| 0.0810 | sums +0.000023 -0.000037 +0.000050 pass
+  W-ge    isotropic    d=10  b2  ackley     gamma  +0.0261 [-0.0015, +0.0534] | L2 line  9553  -0.0261 [-0.0534, +0.0015] | opposite  |g| 0.0261 |L2| 0.0261 | sums -0.000035 -0.000026 -0.000035 pass
+  W-ge    isotropic    d=10  b2  rastrigin  gamma  +0.0254 [-0.0060, +0.0569] | L2 line  9554  -0.0254 [-0.0569, +0.0060] | opposite  |g| 0.0254 |L2| 0.0254 | sums -0.000022 -0.000048 -0.000033 pass
+  W-ge    isotropic    d=10  b2  sphere     gamma  +0.0133 [-0.0149, +0.0431] | L2 line  9555  -0.0133 [-0.0431, +0.0149] | opposite  |g| 0.0133 |L2| 0.0133 | sums +0.000023 +0.000050 -0.000022 pass
+  W-ge    isotropic    d=10  b2  pooled     gamma  +0.0216 [+0.0044, +0.0384] | L2 line  9556  -0.0216 [-0.0384, -0.0044] | opposite  |g| 0.0216 |L2| 0.0216 | sums -0.000012 -0.000012 +0.000001 pass
+  W-ge    isotropic    d=10  b3  ackley     gamma  -0.0012 [-0.0361, +0.0329] | L2 line  9557  +0.0012 [-0.0329, +0.0361] | opposite  |g| 0.0012 |L2| 0.0012 | sums +0.000023 +0.000039 +0.000025 pass
+  W-ge    isotropic    d=10  b3  rastrigin  gamma  -0.0401 [-0.0731, -0.0082] | L2 line  9558  +0.0401 [+0.0082, +0.0731] | opposite  |g| 0.0401 |L2| 0.0401 | sums +0.000022 +0.000041 +0.000003 pass
+  W-ge    isotropic    d=10  b3  sphere     gamma  -0.0072 [-0.0361, +0.0204] | L2 line  9559  +0.0072 [-0.0204, +0.0361] | opposite  |g| 0.0072 |L2| 0.0072 | sums -0.000034 -0.000007 +0.000038 pass
+  W-ge    isotropic    d=10  b3  pooled     gamma  -0.0162 [-0.0343, +0.0024] | L2 line  9560  +0.0162 [-0.0024, +0.0343] | opposite  |g| 0.0162 |L2| 0.0162 | sums +0.000037 +0.000015 -0.000044 pass
+  W-ge    isotropic    d=40  b1  ackley     gamma  +0.3174 [+0.2810, +0.3547] | L2 line  9573  -0.3174 [-0.3547, -0.2810] | opposite  |g| 0.3174 |L2| 0.3174 | sums -0.000003 +0.000029 +0.000015 pass
+  W-ge    isotropic    d=40  b1  rastrigin  gamma  -0.1336 [-0.1979, -0.0757] | L2 line  9574  +0.1336 [+0.0757, +0.1979] | opposite  |g| 0.1336 |L2| 0.1336 | sums -0.000010 +0.000035 -0.000023 pass
+  W-ge    isotropic    d=40  b1  sphere     gamma  +0.1678 [+0.1313, +0.2057] | L2 line  9575  -0.1678 [-0.2057, -0.1313] | opposite  |g| 0.1678 |L2| 0.1678 | sums +0.000011 +0.000030 +0.000007 pass
+  W-ge    isotropic    d=40  b1  pooled     gamma  +0.1172 [+0.0902, +0.1444] | L2 line  9576  -0.1172 [-0.1444, -0.0902] | opposite  |g| 0.1172 |L2| 0.1172 | sums -0.000000 +0.000049 +0.000014 pass
+  W-ge    isotropic    d=40  b2  ackley     gamma  +0.1664 [+0.1522, +0.1806] | L2 line  9577  -0.1664 [-0.1806, -0.1522] | opposite  |g| 0.1664 |L2| 0.1664 | sums -0.000031 +0.000032 -0.000006 pass
+  W-ge    isotropic    d=40  b2  rastrigin  gamma  +0.0117 [-0.0075, +0.0307] | L2 line  9578  -0.0117 [-0.0307, +0.0075] | opposite  |g| 0.0117 |L2| 0.0117 | sums +0.000024 +0.000006 +0.000039 pass
+  W-ge    isotropic    d=40  b2  sphere     gamma  +0.1905 [+0.1769, +0.2043] | L2 line  9579  -0.1905 [-0.2043, -0.1769] | opposite  |g| 0.1905 |L2| 0.1905 | sums -0.000002 +0.000003 -0.000005 pass
+  W-ge    isotropic    d=40  b2  pooled     gamma  +0.1229 [+0.1138, +0.1321] | L2 line  9580  -0.1229 [-0.1321, -0.1138] | opposite  |g| 0.1229 |L2| 0.1229 | sums -0.000036 -0.000004 -0.000046 pass
+  W-ge    isotropic    d=40  b3  ackley     gamma  +0.0090 [-0.0108, +0.0283] | L2 line  9581  -0.0090 [-0.0283, +0.0108] | opposite  |g| 0.0090 |L2| 0.0090 | sums -0.000000 -0.000017 -0.000023 pass
+  W-ge    isotropic    d=40  b3  rastrigin  gamma  +0.0340 [+0.0022, +0.0685] | L2 line  9582  -0.0340 [-0.0685, -0.0022] | opposite  |g| 0.0340 |L2| 0.0340 | sums +0.000045 +0.000037 -0.000044 pass
+  W-ge    isotropic    d=40  b3  sphere     gamma  +0.0350 [+0.0155, +0.0541] | L2 line  9583  -0.0350 [-0.0541, -0.0155] | opposite  |g| 0.0350 |L2| 0.0350 | sums -0.000013 -0.000008 +0.000003 pass
+  W-ge    isotropic    d=40  b3  pooled     gamma  +0.0260 [+0.0119, +0.0403] | L2 line  9584  -0.0260 [-0.0403, -0.0119] | opposite  |g| 0.0260 |L2| 0.0260 | sums +0.000011 +0.000049 -0.000019 pass
+  W-ge    anisotropic  d=10  b1  ackley     gamma  +0.2689 [+0.2137, +0.3250] | L2 line  9597  -0.2689 [-0.3250, -0.2137] | opposite  |g| 0.2689 |L2| 0.2689 | sums +0.000049 +0.000047 +0.000040 pass
+  W-ge    anisotropic  d=10  b1  rastrigin  gamma  +0.0730 [+0.0249, +0.1205] | L2 line  9598  -0.0730 [-0.1205, -0.0249] | opposite  |g| 0.0730 |L2| 0.0730 | sums +0.000019 +0.000035 -0.000031 pass
+  W-ge    anisotropic  d=10  b1  sphere     gamma  +0.0623 [+0.0089, +0.1160] | L2 line  9599  -0.0623 [-0.1160, -0.0089] | opposite  |g| 0.0623 |L2| 0.0623 | sums +0.000029 +0.000035 +0.000048 pass
+  W-ge    anisotropic  d=10  b1  pooled     gamma  +0.1348 [+0.1046, +0.1642] | L2 line  9600  -0.1348 [-0.1642, -0.1046] | opposite  |g| 0.1348 |L2| 0.1348 | sums -0.000034 +0.000011 -0.000046 pass
+  W-ge    anisotropic  d=10  b2  ackley     gamma  +0.0862 [+0.0491, +0.1227] | L2 line  9601  -0.0862 [-0.1227, -0.0491] | opposite  |g| 0.0862 |L2| 0.0862 | sums +0.000020 +0.000010 +0.000019 pass
+  W-ge    anisotropic  d=10  b2  rastrigin  gamma  +0.0825 [+0.0459, +0.1195] | L2 line  9602  -0.0825 [-0.1195, -0.0459] | opposite  |g| 0.0825 |L2| 0.0825 | sums -0.000009 -0.000000 -0.000043 pass
+  W-ge    anisotropic  d=10  b2  sphere     gamma  +0.0805 [+0.0361, +0.1249] | L2 line  9603  -0.0805 [-0.1249, -0.0361] | opposite  |g| 0.0805 |L2| 0.0805 | sums +0.000042 -0.000029 +0.000049 pass
+  W-ge    anisotropic  d=10  b2  pooled     gamma  +0.0831 [+0.0602, +0.1059] | L2 line  9604  -0.0831 [-0.1059, -0.0602] | opposite  |g| 0.0831 |L2| 0.0831 | sums -0.000016 +0.000019 +0.000001 pass
+  W-ge    anisotropic  d=10  b3  ackley     gamma  -0.0090 [-0.0482, +0.0306] | L2 line  9605  +0.0090 [-0.0306, +0.0482] | opposite  |g| 0.0090 |L2| 0.0090 | sums +0.000042 -0.000048 -0.000008 pass
+  W-ge    anisotropic  d=10  b3  rastrigin  gamma  -0.0167 [-0.0584, +0.0257] | L2 line  9606  +0.0167 [-0.0257, +0.0584] | opposite  |g| 0.0167 |L2| 0.0167 | sums -0.000006 -0.000007 -0.000006 pass
+  W-ge    anisotropic  d=10  b3  sphere     gamma  -0.0320 [-0.0764, +0.0122] | L2 line  9607  +0.0320 [-0.0122, +0.0764] | opposite  |g| 0.0320 |L2| 0.0320 | sums +0.000047 +0.000011 +0.000047 pass
+  W-ge    anisotropic  d=10  b3  pooled     gamma  -0.0192 [-0.0436, +0.0049] | L2 line  9608  +0.0192 [-0.0049, +0.0436] | opposite  |g| 0.0192 |L2| 0.0192 | sums -0.000006 +0.000033 +0.000037 pass
+  W-ge    anisotropic  d=40  b1  ackley     gamma  +0.3021 [+0.2687, +0.3349] | L2 line  9621  -0.3021 [-0.3349, -0.2687] | opposite  |g| 0.3021 |L2| 0.3021 | sums -0.000011 +0.000044 -0.000046 pass
+  W-ge    anisotropic  d=40  b1  rastrigin  gamma  +0.1212 [+0.0656, +0.1813] | L2 line  9622  -0.1212 [-0.1813, -0.0656] | opposite  |g| 0.1212 |L2| 0.1212 | sums +0.000001 +0.000028 -0.000018 pass
+  W-ge    anisotropic  d=40  b1  sphere     gamma  +0.2107 [+0.1708, +0.2531] | L2 line  9623  -0.2107 [-0.2531, -0.1708] | opposite  |g| 0.2107 |L2| 0.2107 | sums +0.000029 +0.000034 +0.000028 pass
+  W-ge    anisotropic  d=40  b1  pooled     gamma  +0.2113 [+0.1858, +0.2377] | L2 line  9624  -0.2113 [-0.2377, -0.1858] | opposite  |g| 0.2113 |L2| 0.2113 | sums +0.000040 +0.000004 +0.000046 pass
+  W-ge    anisotropic  d=40  b2  ackley     gamma  +0.0719 [+0.0366, +0.1043] | L2 line  9625  -0.0719 [-0.1043, -0.0366] | opposite  |g| 0.0719 |L2| 0.0719 | sums +0.000035 -0.000049 +0.000048 pass
+  W-ge    anisotropic  d=40  b2  rastrigin  gamma  +0.0641 [+0.0386, +0.0899] | L2 line  9626  -0.0641 [-0.0899, -0.0386] | opposite  |g| 0.0641 |L2| 0.0641 | sums +0.000039 -0.000007 +0.000043 pass
+  W-ge    anisotropic  d=40  b2  sphere     gamma  +0.0951 [+0.0621, +0.1288] | L2 line  9627  -0.0951 [-0.1288, -0.0621] | opposite  |g| 0.0951 |L2| 0.0951 | sums +0.000002 -0.000042 -0.000008 pass
+  W-ge    anisotropic  d=40  b2  pooled     gamma  +0.0771 [+0.0588, +0.0949] | L2 line  9628  -0.0771 [-0.0949, -0.0588] | opposite  |g| 0.0771 |L2| 0.0771 | sums -0.000041 +0.000010 +0.000043 pass
+  W-ge    anisotropic  d=40  b3  ackley     gamma  +0.0063 [-0.0237, +0.0382] | L2 line  9629  -0.0063 [-0.0382, +0.0237] | opposite  |g| 0.0063 |L2| 0.0063 | sums -0.000035 -0.000028 -0.000015 pass
+  W-ge    anisotropic  d=40  b3  rastrigin  gamma  -0.0166 [-0.0560, +0.0209] | L2 line  9630  +0.0166 [-0.0209, +0.0560] | opposite  |g| 0.0166 |L2| 0.0166 | sums -0.000021 -0.000032 +0.000031 pass
+  W-ge    anisotropic  d=40  b3  sphere     gamma  -0.0274 [-0.0613, +0.0055] | L2 line  9631  +0.0274 [-0.0055, +0.0613] | opposite  |g| 0.0274 |L2| 0.0274 | sums +0.000017 +0.000027 -0.000025 pass
+  W-ge    anisotropic  d=40  b3  pooled     gamma  -0.0126 [-0.0329, +0.0068] | L2 line  9632  +0.0126 [-0.0068, +0.0329] | opposite  |g| 0.0126 |L2| 0.0126 | sums +0.000020 -0.000028 +0.000031 pass
+
+  I2: 96 comparisons, 0 failed
+
+----------------------------------------------------------------------------------------------------
+R2: gamma-hat fit (W-full) beside the round-1 deficit fit (L1), different data; no identity check
+----------------------------------------------------------------------------------------------------
+  isotropic    d=10  b3 gamma +0.0131 [-0.0010, +0.0273] 95% interval contains 0    | L1 line 91 b3 -0.0048 [-0.0197, +0.0109] no | opposite |g| 0.0131 |L1| 0.0048 |g|-|L1| +0.0083
+  isotropic    d=40  b3 gamma +0.0191 [+0.0106, +0.0275] DIFFERENCE                 | L1 line 92 b3 -0.0180 [-0.0341, -0.0017] YES | opposite |g| 0.0191 |L1| 0.0180 |g|-|L1| +0.0011
+  anisotropic  d=10  b3 gamma +0.0050 [-0.0157, +0.0254] 95% interval contains 0    | L1 line 93 b3 +0.0213 [-0.0002, +0.0428] no | same |g| 0.0050 |L1| 0.0213 |g|-|L1| -0.0163
+  anisotropic  d=40  b3 gamma +0.0114 [-0.0050, +0.0277] 95% interval contains 0    | L1 line 94 b3 +0.0038 [-0.0140, +0.0211] no | same |g| 0.0114 |L1| 0.0038 |g|-|L1| +0.0076
+
+----------------------------------------------------------------------------------------------------
+C2 / C3  does the round-1 interaction result survive on gamma-hat?
+----------------------------------------------------------------------------------------------------
+  R2 W-full: C2 on gamma-hat pooled b3: intervals excluding 0: 1 of 4 -> NOT RESOLVED
+  R2 W-full: round 1 (L1 lines 96 and 97): 1 of 4, 'NOT RESOLVED under the prespecified rule; no sign is claimed'
+  R2 W-full: C3: SURVIVES
+
+----------------------------------------------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------------------------------------------
+  per-worker peak RSS (resample-chunk workers) max 34.1 MB; main 273.8 MB
+  C4 identity failures: 0
+  wall 387.7 s
+gammafit exit 0
