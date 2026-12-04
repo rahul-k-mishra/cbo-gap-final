@@ -8887,6 +8887,113 @@ instruction of 2026-10-15.
     and the labels "in-condition" and "out-of-condition".
   Nothing in the manuscript or in any script was changed. OPEN (text,
   figures, tally script).
+  DTREF-2 READING LEVELS, PRE-REGISTERED (Rahul's decision, 2026-12-04;
+  recorded by Claude; no experiment run). Source: logs/dtref2-analysis-
+  null-nf12000-20261203.log (committed 97ad9c1; dtref_analysis2.py
+  sha256 3e57b2a3...b9fe, line 9; NF 12000, B 10000, delta 0.01, laws
+  normal, t3, lognormal, 132 rows, lines 62 to 64). "L" below is a line
+  of that log. Every maximum below is a mechanical maximum over the
+  printed rows named, read on 2026-12-04; no number was computed anew.
+  - THE RULE, as printed (L199 to L200): "r = largest rate over the rows
+    that are a null for the criterion in the family; r <= 0.025 used;
+    0.025 < r <= 0.05 used with 'null rate r'; r > 0.05 NOT USED".
+  - AS PRINTED, OVER ALL THREE LAWS (L201 to L206): STABLE cell 0.1298,
+    unit 0.1303, pooled 0.0756, all NOT USED as a verdict; SHIFTED cell
+    0.0499, unit 0.0498, pooled 0.0375, all used with the rate.
+  - FAMILY MAXIMA OVER THE NORMAL AND t3 ROWS. Null rows for STABLE are
+    BOUNDARY and PLANTED; for SHIFTED, BOUNDARY and NO EFFECT (the rows
+    counted at L201 to L206: 15 cell, 54 unit, 47 pooled).
+      STABLE   cell   0.0484  L67 (BOUNDARY C1 n 12 t3) and L70 (C1 n 15
+                              t3), a tie
+      STABLE   unit   0.0507  L116 (BOUNDARY unit PAIR n 12 t3), the
+                              single row that sets it
+      STABLE   pooled 0.0373  L164 (BOUNDARY pooled PAIR k4 n 12 t3)
+      SHIFTED  cell   0.0499  L67 (BOUNDARY C1 n 12 t3)
+      SHIFTED  unit   0.0498  L116 (BOUNDARY unit PAIR n 12 t3)
+      SHIFTED  pooled 0.0375  L159 (BOUNDARY pooled A2R6/all k4 n 12 t3)
+    Under the RULE: STABLE cell 0.0484 and pooled 0.0373 fall in the
+    0.025 to 0.05 band; STABLE unit 0.0507 is above 0.05; all three
+    SHIFTED maxima fall in the 0.025 to 0.05 band. The SHIFTED maxima are
+    the same with lognormal (L204 to L206) and without it.
+  - NULL RATES ABOVE 0.05. Ten null rates in the fixture exceed 0.05,
+    all STABLE: L68 0.1298, L71 0.1189, L74 0.0668, L82 0.0604, L84
+    0.0520, L117 0.1303, L120 0.0511, L122 0.0519, L165 0.0756, all
+    lognormal; and L116 0.0507, t3. So every null rate above 0.05 is a
+    lognormal row EXCEPT L116, the unit STABLE maximum itself. (The
+    instruction for this entry said every rate above 0.05 is lognormal;
+    L116 contradicts that, so the entry records the log. Rates above 0.05
+    in the NO EFFECT STABLE and PLANTED SHIFTED columns, L166 to L197, are
+    power, not null rates.)
+  - THE SHAPE RULE FOR DTREF-2 IS NOT YET APPLIED. Lognormal leaves the
+    DTREF-2 fixture only if dtref_shape.py on the DTREF-2 shards reads
+    OVERALL SYMMETRIC; otherwise lognormal stays (FIXTURE LAW FOR THE
+    REAL RUN in DTREF ANALYSIS 2 DESIGN, N46; F1 to F7 in the
+    dtref_analysis2.py docstring). No DTREF-2 shard exists: runs/ holds
+    no dtref-y folder on 2026-12-04, and notes/queues/dtref2.json says
+    "NOT TO BE LOADED until Rahul approves it and dtref_analysis2.py with
+    its NF 12000 null fixture is committed". If lognormal stays, STABLE
+    is NOT USED in all three families (L201 to L203) and only SHIFTED is
+    read, at all three levels, with the rates of L204 to L206.
+  - DECISION. DTREF-2 is read with pooled as the primary level and cell
+    as secondary. Unit-level STABLE is NOT USED, and no claim may rest on
+    it, whatever dtref_shape decides. SHIFTED is used at all three
+    levels, each verdict quoted with its family's null rate (cell 0.0499,
+    unit 0.0498, pooled 0.0375). STABLE at pooled and cell is used with
+    its rate (0.0373, 0.0484) only if lognormal is dropped by the shape
+    rule; if not, the rule already sets it NOT USED.
+  - REASON 1. The measured STABLE rates at pooled (0.0373, L164) and cell
+    (0.0484, L67, L70) fall in the 0.025 to 0.05 band; unit STABLE
+    (0.0507, L116) does not.
+  - REASON 2. Power (reported, decides nothing; L208): a planted 0.02
+    shift at s 0.02 is detected SHIFTED at rate 0.9251 at pooled D2/all
+    k6 n 15 (L195) against 0.2712 at unit D2/all n 12 (L189). At equal
+    n, unit D2/all n 15 is 0.3120 (L191); pooled D2/all k4 n 12 is
+    0.7123 (L197); cell C1 at s 0.02 is 0.4560 (n 12, L183), 0.5303 (n
+    15, L185), 0.9346 (n 48, L187).
+  - TIMING. This decision was made on synthetic null draws before any
+    DTREF-2 shard existed, so the level choice requires no post-hoc
+    limitation, in contrast to the DTREF-1 fixture law (TIMING OF THE
+    CHOICE, N46). It does not remove that limitation from the DTREF-2
+    fixture LAW: whether lognormal is dropped will still be decided by
+    dtref_shape on the DTREF-2 shards, after they exist, under a rule
+    fixed beforehand, so every DTREF-2 STABLE drawn from a symmetric
+    fixture carries the same timing statement and the same LIMITATION
+    sentence (FIXTURE LAW FOR THE REAL RUN, N46: "The same LIMITATION
+    sentence goes with every STABLE drawn from it").
+  - THE BOUNDARY BLOCK IS NOT NEW. The DTREF-1 fixture, logs/dtref-
+    analysis-null-nf12000-20261128.log, prints 146 BOUNDARY rows (its
+    lines 55 to 200; grep count 146), as recorded at the 2026-11-28
+    correction ("146 BOUNDARY rows (were 48)"). DTREF-2 prints 100 (L66
+    to L165). What is new in DTREF-2 is the PAIR shape (L40, L59;
+    PAIRED SHAPE CORRECTION, N46): the DTREF-1 log has no PAIR row, and
+    PAIR n 12 t3 (L116) is the row that puts unit STABLE above 0.05.
+  - CLAIM SHEET CHECK (K-3, K-9, K-10, read 2026-12-04):
+    K-3 TAU8, "c1 d40 - d5 pooled from A 5063" and "the operating-level
+      counts by tau_0". The contrast is pooled (pooled D2 k6, L43 to
+      L44); the counts are described at each dt without a verdict (DTREF
+      ANALYSIS 2 DESIGN, (c)). Does not require a unit-level STABLE
+      verdict.
+    K-9 SIGMA and ANISO, "c3 aniso - iso, pooled; ... SIGMA d 5 r 0.99
+      tau_0 0.01 ... A 7620". Pooled (PAIR k4, L59). Does not require a
+      unit-level STABLE verdict. A per-objective c3 STABLE could not be
+      quoted in the body either: that is PAIR in family unit, L116.
+    K-10 ONSET-R, "for 26 of 30 units the 95% interval of r_delta lies
+      above r = 1". The crossing itself gets no DTREF verdict; its counts
+      are stated at each dt (DESCRIPTION AT EACH LEVEL (a): "EX5's
+      verdicts are the tested layer beneath it"). EX5 is family unit (L41
+      to L42) and ONSET-R has no pooled level ("No pooling and no trend
+      for ONSET-R (O-R8)"). So K-10's wording requires no verdict
+      literally, but the tested layer the design names for it is
+      unit-level, and its STABLE half is now NOT USED. No pooled-level
+      wording exists for K-10. PROPOSED, not applied: the abstract states
+      the crossing count at each dt as a description; the body names the
+      tested layer as the per-cell arms (cell family, C1 n 48, STABLE
+      0.0484 and SHIFTED 0.0499 if lognormal is dropped) and any EX5
+      SHIFTED verdict with null rate 0.0498; no sentence says EX5 found
+      the excess stable under refinement. Rahul's to decide.
+  STATUS (2026-12-04): reading levels pre-registered; dtref_shape on the
+  DTREF-2 shards still decides the fixture law; K-10 proposal awaiting
+  Rahul. No manuscript text. OPEN.
 
 ## Checked and found sound
 
