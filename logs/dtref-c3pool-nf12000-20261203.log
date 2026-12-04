@@ -1,0 +1,45 @@
+
+====================================================================================================
+CBO-GAP dtref_c3pool  (ledger N46: PAIRED SHAPE CORRECTION, pooled c3)  writes nothing
+====================================================================================================
+  python   3.12.3
+  numpy    2.5.3
+  platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+  workers  4
+  dtref_c3pool.py   sha256 855454fde7eb0410fc4364b00fc7583772e56fc660d8961e6e1c566670ef9a83
+  dtref_analysis.py sha256 944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4
+  rerun_analysis.py sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  rerunlib.py       sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+  shape    POOL3: mean of k 3 single cells, n 12 (GRID ONSET), own index matrix each, mode all
+  rows     BOUNDARY m 0.01 s 0.005 laws normal,t3; NO EFFECT m 0 and PLANTED m 0.02, s 0.005 and 0.02, normal
+  seeds    SeedSequence((20261203, 106, block, law, s index, m index, rep)); NF 12000; B 10000
+  delta 0.01  B 10000  intervals: 95% percentile (2.5, 97.5); FLAG above 1% non-finite
+
+====================================================================================================
+NULL FIXTURE  POOL3 (k 3 paired single cells, n 12)  B 10000  NF 12000 per row  delta 0.01
+====================================================================================================
+  row                                              STABLE  SHIFTED UNRESOLVED no verdict
+  BOUNDARY   POOL3 k3 n  12 normal  s  0.005 m   0.01     0.0376   0.0328     0.9297    0.0000
+  BOUNDARY   POOL3 k3 n  12 t3      s  0.005 m   0.01     0.0410   0.0390     0.9200    0.0000
+  NO EFFECT  POOL3 k3 n  12 normal  s  0.005 m    0.0     1.0000   0.0000     0.0000    0.0000
+  NO EFFECT  POOL3 k3 n  12 normal  s   0.02 m    0.0     0.7325   0.0000     0.2675    0.0000
+  PLANTED    POOL3 k3 n  12 normal  s  0.005 m   0.02     0.0000   1.0000     0.0000    0.0000
+  PLANTED    POOL3 k3 n  12 normal  s   0.02 m   0.02     0.0000   0.8699     0.1301    0.0000
+
+  RULE: r = largest rate over the rows that are a null for the criterion;
+  r <= 0.025 used; 0.025 < r <= 0.05 used with 'null rate r'; r > 0.05 NOT USED
+  NULL RATE STABLE   POOL3 k3 n 12  r 0.0410 over 4 null rows: used, with 'null rate 0.0410'
+  NULL RATE SHIFTED  POOL3 k3 n 12  r 0.0390 over 4 null rows: used, with 'null rate 0.0390'
+  fixture wall time 434 s, 4 workers
+
+====================================================================================================
+READING  DTREF-1 pooled c3 verdict lines under POOL3  (logs/dtref-analysis-real-20261202-2.log, sha256 531812edaf1ecc36f9e931e0f90212420129b828f21db49fa7b4acc34d29c38e)
+====================================================================================================
+  1 line(s) found
+
+  line  1875 as logged: L1 ONSET     c3 aniso-iso               d=80 r=2.0 tau0=0.1                pooled  mean of 3 units        W-full primary     -0.02789 [-0.04310, -0.01271] SHIFTED (null rate 0.0377)  k 3 sd_units +0.0425 I2 0.8723
+  line  1875 under POOL3: SHIFTED (null rate 0.0390)
+
+====================================================================================================
+dtref_c3pool done, exit 0  (nothing written)
+====================================================================================================

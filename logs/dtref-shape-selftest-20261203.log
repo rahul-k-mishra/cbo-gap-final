@@ -1,0 +1,112 @@
+
+====================================================================================================
+CBO-GAP dtref_shape  (ledger N46: SHAPE MEASUREMENT, pre-registered 2026-11-30)  writes nothing
+====================================================================================================
+  python   3.12.3
+  numpy    2.5.3
+  platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+  workers  4
+  dtref_shape.py    sha256 2badac8474c1a3f7788dec10d141f932ae1f4a297258e600b2a34398dd5da5c4
+  dtref_analysis.py sha256 944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4
+  dtref.py          sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+  rerun_analysis.py sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  rerunlib.py       sha256 31f4b3600c7a32c236011fb041adb5ccbf51a029a4e6cc333da26b58a730e430
+  rows     CONC,PROBEARM,ONSET
+  seeds SeedSequence((20261128, 104, ...)); R 2000; q(n) from 200000 t3 draws; n min 8; excluded max 0.05; power max 0.05; alpha 0.05 (Bonferroni over sets)
+  laws normal,t3,lognormal (dtref_analysis.noise)
+  paired units (EXTENSION (2)): rows ONSET,SIGMA,ANISO with both of anisotropic,isotropic; OVERALL = worst set of either kind
+  q(n) = 97.5th pct of |g1| under t3: n 8 1.9312, n 9 2.0620, n 10 2.1758, n 11 2.2826, n 12 2.3827, n 13 2.4740, n 14 2.5613, n 15 2.6328, n 16 2.7086, n 17 2.7828, n 18 2.8407, n 19 2.8950, n 20 2.9704, n 21 3.0324, n 22 3.0852, n 23 3.1409, n 24 3.1731, n 25 3.2255, n 26 3.2720, n 27 3.3265, n 28 3.3591, n 29 3.4116, n 30 3.4732, n 31 3.4824, n 32 3.5370, n 33 3.5766, n 34 3.6141, n 35 3.6402, n 36 3.6894, n 37 3.7369, n 38 3.7612, n 39 3.8136, n 40 3.8320, n 41 3.8296, n 42 3.8526, n 43 3.8900, n 44 3.9325, n 45 3.9577, n 46 4.0138, n 47 4.0198, n 48 4.0673
+
+====================================================================================================
+SELFTEST (synthetic units; no run read)
+====================================================================================================
+
+====================================================================================================
+SELFTEST PAIRING CHECK (units_from on a synthetic slope table)
+====================================================================================================
+  pairing check: paired units 2, arm units 10: agrees
+  sets m 3; envelope percentile P = 100 (1 - 0.05 / m) = 98.3333; R 2000 per law and set
+
+  SET selftest normal M 12: units 180  excluded 0 (0.0000)  used 180
+    measured  T1 0.3648  T2 0.0000  K -0.6610
+    P-th pct under normal     T1 0.4250  T2 0.0038  K -0.5103  (reference only)
+    P-th pct under t3         T1 0.7220  T2 0.0500  K +0.2761
+    P-th pct under lognormal  T1 1.2107  T2 0.0944  K +0.5835
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET selftest normal M 15: units 288  excluded 0 (0.0000)  used 288
+    measured  T1 0.3199  T2 0.0000  K -0.5416
+    P-th pct under normal     T1 0.3848  T2 0.0000  K -0.4411  (reference only)
+    P-th pct under t3         T1 0.7221  T2 0.0486  K +0.5570
+    P-th pct under lognormal  T1 1.3192  T2 0.0833  K +0.9995
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET selftest normal M 48: units 240  excluded 0 (0.0000)  used 240
+    measured  T1 0.2312  T2 0.0000  K -0.1467
+    P-th pct under normal     T1 0.2477  T2 0.0000  K -0.1426  (reference only)
+    P-th pct under t3         T1 0.8107  T2 0.0500  K +2.6675
+    P-th pct under lognormal  T1 1.9336  T2 0.0583  K +4.1351
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SELFTEST law normal    overall SYMMETRIC        expected SYMMETRIC            agrees
+  sets m 3; envelope percentile P = 100 (1 - 0.05 / m) = 98.3333; R 2000 per law and set
+
+  SET selftest t3 M 12: units 180  excluded 0 (0.0000)  used 180
+    measured  T1 0.6755  T2 0.0222  K +0.0690
+    P-th pct under normal     T1 0.4250  T2 0.0038  K -0.5103  (reference only)
+    P-th pct under t3         T1 0.7220  T2 0.0500  K +0.2761
+    P-th pct under lognormal  T1 1.2107  T2 0.0944  K +0.5835
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET selftest t3 M 15: units 288  excluded 0 (0.0000)  used 288
+    measured  T1 0.6413  T2 0.0139  K +0.2829
+    P-th pct under normal     T1 0.3848  T2 0.0000  K -0.4411  (reference only)
+    P-th pct under t3         T1 0.7221  T2 0.0486  K +0.5570
+    P-th pct under lognormal  T1 1.3192  T2 0.0833  K +0.9995
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SET selftest t3 M 48: units 240  excluded 0 (0.0000)  used 240
+    measured  T1 0.7506  T2 0.0125  K +2.0165
+    P-th pct under normal     T1 0.2477  T2 0.0000  K -0.1426  (reference only)
+    P-th pct under t3         T1 0.8107  T2 0.0500  K +2.6675
+    P-th pct under lognormal  T1 1.9336  T2 0.0583  K +4.1351
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH SYMMETRIC
+
+  SELFTEST law t3        overall SYMMETRIC        expected SYMMETRIC            agrees
+  sets m 3; envelope percentile P = 100 (1 - 0.05 / m) = 98.3333; R 2000 per law and set
+
+  SET selftest lognormal M 12: units 180  excluded 0 (0.0000)  used 180
+    measured  T1 1.0326  T2 0.0500  K +0.1575
+    P-th pct under normal     T1 0.4250  T2 0.0038  K -0.5103  (reference only)
+    P-th pct under t3         T1 0.7220  T2 0.0500  K +0.2761
+    P-th pct under lognormal  T1 1.2107  T2 0.0944  K +0.5835
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH LOGNORMAL STAYS: T1 above t3 envelope (skew)
+
+  SET selftest lognormal M 15: units 288  excluded 0 (0.0000)  used 288
+    measured  T1 1.1885  T2 0.0486  K +0.5621
+    P-th pct under normal     T1 0.3848  T2 0.0000  K -0.4411  (reference only)
+    P-th pct under t3         T1 0.7221  T2 0.0486  K +0.5570
+    P-th pct under lognormal  T1 1.3192  T2 0.0833  K +0.9995
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH LOGNORMAL STAYS: T1 above t3 envelope (skew); K above t3 envelope (kurtosis)
+
+  SET selftest lognormal M 48: units 240  excluded 0 (0.0000)  used 240
+    measured  T1 1.8457  T2 0.0333  K +3.5516
+    P-th pct under normal     T1 0.2477  T2 0.0000  K -0.1426  (reference only)
+    P-th pct under t3         T1 0.8107  T2 0.0500  K +2.6675
+    P-th pct under lognormal  T1 1.9336  T2 0.0583  K +4.1351
+    POWER (lognormal sets called symmetric) 0.0000
+    BRANCH LOGNORMAL STAYS: T1 above t3 envelope (skew); K above t3 envelope (kurtosis)
+
+  SELFTEST law lognormal overall LOGNORMAL STAYS  expected not SYMMETRIC        agrees
+
+====================================================================================================
+dtref_shape --selftest agrees, exit 0
+====================================================================================================
