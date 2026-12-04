@@ -9721,7 +9721,8 @@ instruction of 2026-10-15.
     What holds is 2λ > σ² (Riedl Thm 3.6). OPEN.
   - O5 (observation; Rahul's to classify): tex 38 in the abstract states
     the D1 inequality and r = dσ²/(2λ) for a sentence reporting both
-    diffusions.
+    diffusions. (Classified 2026-12-05 by Rahul as DEFECT LBL-D3; see
+    PART 3 RECORDS below.)
   - CORRECTION to the base audit: zenodo-v1/mkfig5.py has 43 lines; the
     base log and ledger 8950, 8952, 8984 cite mkfig5.py:69, :83, :78 for
     text that is at lines 29, 43, 38 (40 too many, the length of
@@ -9739,6 +9740,59 @@ instruction of 2026-10-15.
     data the copies plot is a separate decision, not taken here.
   Nothing in the manuscript, zenodo-v1 or any script was changed. OPEN
   (labels, LBL-D1, LBL-D2, O5, figure copies).
+  PART 3 RECORDS (2026-12-05; Rahul's instruction; records only, no
+  manuscript, bibliography or script edit).
+  - DEFECT LBL-D3 (wrong mathematical statement, not a label choice;
+    same class as LBL-D1 and LBL-D2; observation O5 of
+    logs/r2-label-audit-ext-20261205.log, lines 169 to 172, so
+    classified). tex 38, in the ABSTRACT, reports the severity for
+    isotropic and anisotropic diffusion in one sentence and places both
+    "outside the parameter condition $2\lambda>d\sigma^2$" with "the
+    boundary $r=d\sigma^2/(2\lambda)=1$". Both are the isotropic forms.
+    The mapping that makes them false for the anisotropic cells is
+    regimemap.sigma_of (zenodo-v1/regimemap.py 162 to 167, sha256
+    eb1d704f...), docstring "2 lambda > d sigma^2 isotropic, 2 lambda >
+    sigma^2 anisotropic" (163 to 164), body (167):
+      return math.sqrt(2.0 * lam * r / (d if diff == "isotropic" else 1.0))
+    So for anisotropic cells σ² = 2λr and dσ²/(2λ) = d r: at the boundary
+    r = 1 the abstract's quantity is d, not 1, and its inequality 2λ >
+    dσ² is r d < 1, not r < 1. The body defines r per diffusion (tex 80
+    to 83: r_iso = dσ²/(2λ), r_aniso = σ²/(2λ)); the abstract contradicts
+    it. Fix: one condition and one r formula per diffusion, or the
+    diffusion-free statement r > 1. The most serious of the three: LBL-D1
+    is a table caption and LBL-D2 a body sentence, while LBL-D3 is in the
+    abstract, the text every reader and indexer reads first. Its sentence
+    also carries label E1 (K-8). OPEN.
+    Line-number correction: LBL-D1 above cites sigma_of as regimemap.py
+    160 to 165; the function is at 162 to 167 (def at 162, return at
+    167; grep -n, file sha256 above). Text and verdict unaffected.
+  - EDITING-PASS ITEM (bibliography, ghkv2025). The entry (tex 747 to
+    748) reads "arXiv preprint arXiv:2505.08669 (2025)" and names no
+    version; the PDF read in both audits is v2, stamped 19 Feb 2026
+    (logs/tex52-citations-20261205.log, section 1). The entry must name
+    the version read (v2, 2026) so its citation is checkable under rule 9.
+    Not amended now: manuscript text, bibliography included, changes in a
+    single pass under rule 8. OPEN.
+  - RULE 9 EXPOSURES of the tex 52 citations (state after
+    logs/tex52-citations-ext-20261205.log):
+      hk2025        CLOSED: the published ESAIM COCV 31 (2025) 69 version
+                    was read and matches the entry (ext log sections 1,
+                    2); verdict OVERSTATED, no longer provisional.
+      kwz2024       OPEN, REMOVABLE: the PDF read is arXiv 2409.03518v1;
+                    the cited version (doi 10.1002/mma.70343) is free
+                    under CC BY, per Rahul's instruction of 2026-12-05
+                    (not checked from a file in this session). Closed by
+                    placing that PDF in ~/cbo-refs and re-reading
+                    Theorem 3.3 and Assumptions 2.1, 2.2, 3.2.
+      bez2026       OPEN: arXiv 2502.00582v1 read; the cited Ann. Appl.
+                    Probab. 36(3) version is behind the publisher.
+      beddrich2024  OPEN: arXiv 2410.10361v2 read; the cited J. Global
+                    Optim. (2026) version is behind the publisher.
+      ghkv2025      OPEN, separate cause: the entry names no version
+                    (editing-pass item above); closed when the entry names
+                    v2 (2026), the version read, or the version it names
+                    is read.
+    All four open verdicts stay PROVISIONAL until closed.
 
 ## Checked and found sound
 
