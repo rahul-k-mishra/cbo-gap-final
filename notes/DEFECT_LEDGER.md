@@ -8726,6 +8726,53 @@ instruction of 2026-10-15.
   NF 12000 fixture, dtref_shape --selftest, dtref_c3pool NF 12000.
   Symbols decided (above). R8 SIGN ITEM (with DEFICIT REMOVAL LIST) and
   R2 LABEL AUDIT open. No manuscript text. OPEN.
+- N47 (finding, provenance; 2026-12-04; Rahul's read-only discovery
+  request on tex 545). Record: logs/tex545-discovery-20261203.log
+  (written by Claude from grep, sed, sha256sum and git log; no script or
+  experiment run). Every line below is quoted there with path and line.
+  - Deficit-response fits of the tex 542 panel model: zenodo-v1/reboot.py
+    (response 246, 256: mean of -1.0 - x["slope"]), zenodo-v1/partm.py
+    (212, 256), and round 2's scripts/rerun_analysis.py rmap_panel
+    (1166-1167: -1.0 - p on the S-slope). scripts/n30_reconstruct.py 406
+    converts the tex 392 gamma-hat coefficients to the deficit scale; it
+    does not fit tex 542. No script or log fits tex 542 with gamma-hat as
+    the response.
+  - gamma-hat: zenodo-v1/regimemap.py fit_slope (191-196), the slope of
+    log E on log J, E the mean running maximum of the squared distance
+    (233-238). Deficit: -1.0 - slope (regimemap.py 397, partm.py 212,
+    reboot.py 246). Affine, slope -1, intercept -1. partm and reboot
+    recompute it from "slope"; neither reads the CSV "delta" column.
+  - tex 545's b3 values and intervals are round1-zip/cbo-gap/
+    logs_reboot.log 91-94 (reboot.py; NumPy 1.24.4, Python 3.8.10, log
+    line 4), equal character for character, as N34 already recorded. Two-
+    sided 2.5/97.5 percentile. No standard errors in the code or the log.
+    The log records no worker count; the code draws 4000 // workers per
+    worker, so with 3 workers 3999 resamples, not 4000 (reboot.py 240,
+    258-259). Not known which was used.
+  - tex 545's b1 range (-0.112 to -0.254), b2 range (-0.028 to -0.124)
+    and "the marginal effects are individually resolved under the stated
+    panel bootstrap": NO LOG in zenodo-v1/, round1-zip/ or logs/ contains
+    them. partm.py would print a, b1, b2, b3 (311) but no partm console
+    log exists (grep "P-M2": only partm.py itself). Neither script prints
+    a b1 or b2 interval (partm.py 306 takes the percentile of column 3
+    only; reboot.py 231 bootstraps b3 only). Under rule 2 these three
+    statements currently have no source.
+  - Inputs: reboot and partm read round-1 regimemap_M_real.csv (sha256
+    44d1e67f...a79b5, 2880 rows; zenodo-v1 commit 423a4d4 2026-10-08,
+    round1-zip copy identical, commit bbb8c5c 2026-10-15). The round-2
+    RMAP fit reads the rerun-arch shards (runs/rerun-arch-s0of4 to
+    s3of4-a1-kaggle-20261024-*, commits 2026-10-24) via
+    logs/rerun-analysis21-20261030-1446.log; its pooled W-full b1, b2,
+    b3 (log 9540 to 9620) are a mean of per-objective coefficients and
+    match no tex 545 number.
+  - Formula (reboot.py and partm.py): rows [1, g, h, g h], g =
+    log10(0.5/tau_0), h = log2(r/0.5), anchored to vanish at (0.5, 0.5),
+    not mean-centred; one interaction term; unweighted OLS (lstsq) on the
+    20 cell means of a panel; keys (objective, rep), 3 x 12, resampled
+    jointly across the panel.
+  Bearing on the DEFICIT REMOVAL LIST (R8, tex 545): the b3 numbers
+  have a log, on the deficit response; b1 and b2 have none on either
+  response. Nothing was decided here. OPEN.
 
 ## Checked and found sound
 

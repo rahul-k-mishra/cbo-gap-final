@@ -1,0 +1,236 @@
+====================================================================================================
+CBO-GAP tex545-discovery -- provenance of the interaction coefficients at sn-article.tex line 545
+====================================================================================================
+  kind          read-only discovery, written by Claude (N47); not a script run, no experiment
+  date          2026-12-04 18:26 +0530 (file name carries 20261203, the date the question was raised)
+  repository    HEAD 344e47f, branch main
+  parameters    none (no script executed)
+  seeds         none (no script executed); seeds quoted below are constants read from source
+  python        not applicable: no Python was executed for this log
+  numpy         not applicable: no Python was executed for this log
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (grep, sed, awk, sha256sum, git log only)
+  peak RSS      not applicable (no trajectories)
+  tools         grep, sed, awk, sha256sum, git log, uname
+  rule          every statement below is quoted from a file or a log, with path and line number;
+                where nothing was found, that is said plainly
+  writes        this file only
+
+----------------------------------------------------------------------------------------------------
+0  The manuscript text in question
+----------------------------------------------------------------------------------------------------
+  manuscript/sn-article.tex 540: "Writing the deficit $\Delta=-1-\hat\gamma$ and fitting, within each panel,"
+  manuscript/sn-article.tex 542: "\Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),"
+  manuscript/sn-article.tex 544: "with $g(\tau_0)=\log_{10}(0.5/\tau_0)$ and $h(r)=\log_2(r/0.5)$,"
+  manuscript/sn-article.tex 545 (excerpts):
+    "a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel"
+    "gives $b_3$ equal to $-0.0048$ with interval $[-0.0197,+0.0109]$ for isotropic $d=10$,"
+    "$-0.0180$ with $[-0.0341,-0.0017]$ for isotropic $d=40$,"
+    "$+0.0213$ with $[-0.0002,+0.0428]$ for anisotropic $d=10$,"
+    "and $+0.0038$ with $[-0.0140,+0.0211]$ for anisotropic $d=40$."
+    "$b_1$ ranges from $-0.112$ to $-0.254$ per decade of concentration,"
+    "$b_2$ from $-0.028$ to $-0.124$ per doubling of $r$."
+    "The marginal effects are individually resolved under the stated panel bootstrap"
+
+----------------------------------------------------------------------------------------------------
+1  Scripts that fit a regression whose response is the round-1 deficit (-1 - slope)
+----------------------------------------------------------------------------------------------------
+  Search: grep for "log10(0.5", "log2(r", "b3", "interaction", "-1.0 -" over zenodo-v1/, round1-zip/,
+  scripts/. Three scripts fit the panel model on the deficit. One more converts gamma-hat
+  coefficients to the deficit scale (listed as 1d; it does not fit the deficit).
+
+  1a zenodo-v1/reboot.py (round 1; sha256 d8834cbb921cb3c7abdb4055243b3f0e5c768ba364b50374c5f3b4ea3af31ffc;
+     byte-identical to round1-zip/cbo-gap/reboot.py by diff)
+     response constructed:
+       246  P[(t, r)] = dict(((x["objective"], x["rep"]), -1.0 - x["slope"])
+       247                   for x in M if x["diffusion"] == dif and x["d"] == d
+       248                   and abs(x["r"] - r) < 1e-9 and abs(x["tau"] - t) < 1e-12)
+       256  y.append(float(np.mean([P[(t, r)][k] for k in keys])))
+     bootstrap replicate response (same construction on resampled keys):
+       230  y.append(float(np.mean([P[(t, r)][k] for k in ks])))
+     slope read from CSV: 84  "rep": int(x["rep"]), "slope": float(x["slope"])})
+
+  1b zenodo-v1/partm.py (round 1; sha256 1306f97a4e8718c5d49be1f51e1872046e9db0dd8320265f4d474ad1959ba53a;
+     byte-identical to round1-zip/cbo-gap/partm.py by diff)
+     response constructed:
+       204  def panel_matrix(have, dif, d):
+       212                      cell[(obj, x["rep"])] = -1.0 - x["slope"]
+       256              y.append(float(np.mean([cell[k] for k in keys])))
+     docstring 25-27: "the deficit / Delta_c = -1 - gamma_hat_c"
+
+  1c scripts/rerun_analysis.py (round 2; first commit db25e41 2026-10-16, last a1b0653 2026-10-28)
+     function rmap_panel, 1149 onward; response constructed:
+       1166                        pts.append(-1.0 - p)
+       1167                        vecs.append(-1.0 - v)
+     where p, v = ctx.S(...) (1165), and S is the mean per-realization slope:
+       725        r["S"] = float(sl.mean())
+     docstring 226: "8.3 Panel model, RMAP: Delta = -1 - S fitted as a + b1 g + b2 h + b3 g h,"
+
+  1d scripts/n30_reconstruct.py (round 2; commit 698cf3a 2026-10-15). Not the tex 545 model: it is
+     the tex 392 regression (docstring "Regression fit (tex 392): OLS of the 12 cell means on
+     [1, log2 d, log10(1/tau_0), log2 d x log10(1/tau_0)]"). It fits gamma-hat and reports the
+     deficit variant by transforming the coefficients:
+       406  "delta": ends((-1.0 - v[:, j]) if j == 0 else -v[:, j]), "pt": pt[j]})
+     docstring 142: "regression: response gamma-hat (tex 392) or Delta = -1 - gamma-hat"
+
+  No script in zenodo-v1/, round1-zip/ or scripts/ fits the tex 542 panel model with gamma-hat
+  (slope) as the response. grep for "gamma.* = a + b1", "S = a + b1", "slope = a + b1" over logs/,
+  round1-zip/, scripts/: no match.
+
+----------------------------------------------------------------------------------------------------
+2  gamma-hat and the deficit in code; the relation between them
+----------------------------------------------------------------------------------------------------
+  gamma-hat (round 1, the "slope" column of regimemap_M_real.csv) -- zenodo-v1/regimemap.py:
+    191  def fit_slope(J, E):
+    192      m = np.isfinite(E) & (E > 0)
+    195      A = np.vstack([np.log(J[m]), np.ones(m.sum())]).T
+    196      return float(np.linalg.lstsq(A, np.log(E[m]), rcond=None)[0][0])
+    237-238  E = np.array([float(np.mean(runmax[J])) for J in J_list])
+             sl = fit_slope(np.array(J_list, float), E)
+    with runmax the running per-particle maximum of the squared distance (233-234:
+    np.maximum(runmax[J], np.sum((Xsub[J] - Xref[:J]) ** 2, axis=1), out=runmax[J])).
+    Written to CSV:  396  "{:.6f}".format(o["slope"]),
+  The deficit in code:
+    regimemap.py 397  "{:.6f}".format(-1.0 - o["slope"]),   (CSV column "delta")
+    partm.py 212      -1.0 - x["slope"]
+    reboot.py 246     -1.0 - x["slope"]
+    rerun_analysis.py 1166-1167   -1.0 - p,  -1.0 - v   (round 2; p is the S-slope, line 725)
+  partm.py and reboot.py do NOT read the CSV "delta" column; both recompute -1.0 - slope from the
+  "slope" column (reboot.py 84; partm.py load() reads "slope").
+  Relation: AFFINE. deficit = -1 - gamma-hat: slope -1, intercept -1, as written at each line above.
+  The regression response in reboot.py 256 and partm.py 256 is the mean over the panel's keys of
+  per-realization deficits, i.e. a mean of an affine function of the per-realization slope.
+  The only code in the repository that maps panel-type coefficients between the two responses is
+  n30_reconstruct.py 406 (tex 392 model, not tex 545): intercept -> -1 - v, other coefficients -> -v.
+
+----------------------------------------------------------------------------------------------------
+3  The log that produced the tex 545 coefficients
+----------------------------------------------------------------------------------------------------
+  b3 point estimates and intervals: round1-zip/cbo-gap/logs_reboot.log
+    sha256 bc3fb23cf3dd998b2bcf868eb015cbecae7d8aa590f4ff38e69e98ccf4ae616e (equals round1-zip.sha256);
+    the console of zenodo-v1/reboot.py (header line 2: "CBO-GAP ... bootstrap re-analysis at 4000
+    resamples (no simulation)"). Header:
+      4  "  numpy 1.24.4   python 3.8.10"
+      5  "  loaded 2160 Part D rows, 2880 Part M rows"
+    The log carries no run date, no platform line and no worker count.
+    Interaction block, verbatim:
+      86  INTERACTION b3 per panel, 4000 resamples
+      88    Delta = a + b1 log10(0.5/tau_0) + b2 log2(r/0.5) + b3 (product)
+      90    diffusion    d            b3             95% interval excludes 0
+      91    isotropic    10      -0.0048    [-0.0197,+0.0109]        no
+      92    isotropic    40      -0.0180    [-0.0341,-0.0017]        YES
+      93    anisotropic  10      +0.0213    [-0.0002,+0.0428]        no
+      94    anisotropic  40      +0.0038    [-0.0140,+0.0211]        no
+      96    intervals excluding zero: 1 of 4
+      97    NOT RESOLVED under the prespecified rule; no sign is claimed
+    These eight numbers equal tex 545's b3 values and intervals character for character.
+    The same attribution is already in notes/DEFECT_LEDGER.md N34 ("logs_reboot.log: ... the b3
+    intervals of tex 545").
+    Interval: two-sided percentile, reboot.py 271 np.percentile(bs, [2.5, 97.5]).
+    Standard errors: NONE. reboot.py prints no standard error; the log contains none.
+    Resample count: the code draws per = max(1, B_NEW // max(1, workers)) per worker (240) times
+    workers jobs (258-259), B_NEW = 4000 (constant block). With 3 workers that is 3 x 1333 = 3999,
+    not 4000. The log does not record the worker count, so the count actually used is not known
+    from the log.
+    Seeds: SEED = 20260822 (reboot.py constant block); per job SEED + 500 * len(meta) + w (259).
+
+  b1 and b2 (tex 545 "b_1 ranges from -0.112 to -0.254", "b_2 from -0.028 to -0.124"):
+    NO LOG FOUND. reboot.py prints only b3 (276-277). partm.py prints a, b1, b2, b3 (311) but no
+    console log of partm.py exists in zenodo-v1/, round1-zip/ or logs/: grep for "P-M2" in those
+    trees finds only partm.py itself. grep for "0.254" and "-0.112" in round1-zip logs finds no
+    b1/b2 value (only unrelated matches: logs_finitej.log 21, logs_reboot.log 35, logs_M_full.log 94).
+    N34's inventory of the eight round-1 logs attributes no b1 or b2 value to any log.
+  Intervals for b1 and b2 (tex 545 "The marginal effects are individually resolved under the stated
+    panel bootstrap"): NO LOG FOUND, and neither script prints them. partm.py bootstraps all four
+    coefficients (269 out[i] = np.linalg.lstsq(X, y, rcond=None)[0]) but prints a percentile
+    interval for column 3 (b3) only (306 np.percentile(B[:, 3], [2.5, 97.5])). reboot.py bootstraps
+    b3 only (231 ...[0][3]).
+
+  Round-2 comparison (not the source of tex 545; recorded so that it is not mistaken for it):
+    logs/rerun-analysis21-20261030-1446.log (python 3.12.3, numpy 2.5.3, workers 2, B 10000; header
+    line 8-9), block "RMAP  panel model Delta = a + b1 g + b2 h + b3 g h (J3)" at 9535. Pooled
+    W-full rows (pooled = "mean of 3 units", the mean of per-objective coefficients, not a fit on the
+    36-key panel mean):
+      9540  isotropic d=10    b1 -0.1096 [-0.1318, -0.0876]
+      9544  isotropic d=10    b2 -0.0143 [-0.0306, +0.0019]
+      9548  isotropic d=10    b3 -0.0131 [-0.0273, +0.0010]
+      9564  isotropic d=40    b1 -0.1921 [-0.2063, -0.1779]
+      9568  isotropic d=40    b2 -0.1257 [-0.1337, -0.1179]
+      9572  isotropic d=40    b3 -0.0191 [-0.0275, -0.0106]
+      9588  anisotropic d=10  b1 -0.1647 [-0.1900, -0.1398]
+      9592  anisotropic d=10  b2 -0.0770 [-0.0991, -0.0548]
+      9596  anisotropic d=10  b3 -0.0050 [-0.0254, +0.0157]
+      9612  anisotropic d=40  b1 -0.2403 [-0.2582, -0.2228]
+      9616  anisotropic d=40  b2 -0.0707 [-0.0877, -0.0530]
+      9620  anisotropic d=40  b3 -0.0114 [-0.0277, +0.0050]
+    These do not equal any tex 545 number. They are deficit-response fits (1c) and carry no
+    standard errors either.
+
+----------------------------------------------------------------------------------------------------
+4  Inputs consumed by the fits, round 1 or round 2, commit dates
+----------------------------------------------------------------------------------------------------
+  reboot.py and partm.py (round-1 fits; source of tex 545's b3):
+    regimemap_M_real.csv (--m default "regimemap_M_real.csv", reboot.py main; partm.py main),
+    round-1 output of zenodo-v1/regimemap.py Part M.
+      zenodo-v1/regimemap_M_real.csv  sha256 44d1e67fd77a6362fa4079ee7e0b13d3b83687c15573ecaa9d410fce272a79b5,
+        2881 lines (header + 2880 rows; the log's "2880 Part M rows", logs_reboot.log 5);
+        first and last commit 423a4d4 2026-10-08 20:41:42 +0530.
+      round1-zip/cbo-gap/regimemap_M_real.csv  same sha256 (round1-zip.sha256);
+        commit bbb8c5c 2026-10-15 20:39:29 +0530.
+    regimemap_D_real.csv (--d) is also loaded but not used by the interaction functions;
+      zenodo-v1/regimemap_D_real.csv commit 423a4d4 2026-10-08.
+    round1-zip/cbo-gap/logs_reboot.log commit bbb8c5c 2026-10-15 20:39:29 +0530.
+    Commit dates are when each file entered this repository, not when it was produced; the
+    production dates of the round-1 files are not recorded in them.
+  rerun_analysis.py RMAP (round-2 fit, 1c): round-2 rerun outputs. RMAP "realizations 2880 present
+    2880 complete" (rerun-analysis21 log 125); RMAP cells come from the rerun-arch shards read at
+    log lines 89-92:
+      runs/rerun-arch-s0of4-a1-kaggle-20261024-020220  commit 6fbebc6 2026-10-24 02:02:30 +0530
+      runs/rerun-arch-s1of4-a1-kaggle-20261024-133226  commit b3451dd 2026-10-24 13:32:35 +0530
+      runs/rerun-arch-s2of4-a1-kaggle-20261024-160215  commit 26aea07 2026-10-24 16:02:25 +0530
+      runs/rerun-arch-s3of4-a1-kaggle-20261024-200233  commit 8e7ca5c 2026-10-24 20:02:44 +0530
+    (the log header 16-33 lists every run folder read; which shard holds which RMAP cell was not
+    checked here). logs/rerun-analysis21-20261030-1446.log commit 08edb0a 2026-10-30 17:38:22 +0530.
+
+----------------------------------------------------------------------------------------------------
+5  The model formula as written in code
+----------------------------------------------------------------------------------------------------
+  reboot.py and partm.py (identical design):
+    design row   [1.0, g, h, g * h]                       (reboot.py 229 and 255; partm.py 257)
+    g            math.log10(0.5 / t)                      (reboot.py 227, 253; partm.py 253)
+    h            math.log(r / 0.5) / math.log(2.0)        (reboot.py 228, 254; partm.py 254)
+    terms        intercept a, b1 g, b2 h, b3 g h; one interaction term, g x h
+    grid         TAUS_M = [0.5, 0.1, 0.03, 0.01], RS_M = [0.5, 1.0, 1.5, 2.0, 3.0] (20 cells per
+                 panel); panels DIFFS x DIMS_M = [isotropic, anisotropic] x [10, 40]
+    centring     not mean-centred. Both coordinates are anchored so that they vanish at the
+                 reference cell (tau_0, r) = (0.5, 0.5) (partm.py docstring 35: "both coordinates
+                 being zero at the reference cell"); the product term is formed from these
+                 anchored coordinates without further centring.
+    response     per cell, the unweighted mean over the panel's (objective, rep) keys of
+                 -1.0 - slope (reboot.py 256; partm.py 256); keys = 3 objectives x 12 reps
+                 (partm.py OBJS, REPS = 12), taken from the (0.5, 0.5) cell (reboot.py 249;
+                 partm.py 286)
+    estimator    ordinary least squares, np.linalg.lstsq, on the 20 cell means
+                 (reboot.py 257; partm.py 288)
+    weighting    none: unweighted OLS on cell means; every cell has the same keys
+    bootstrap    keys resampled with replacement, jointly across all 20 cells of a panel
+                 (reboot.py 224-230; partm.py docstring "resampled jointly across every cell in
+                 a panel"); percentile 2.5 / 97.5
+  rerun_analysis.py rmap_panel (round 2):
+    X = [1.0, log10(0.5/t), log2(r/0.5), log10(0.5/t) * log2(r/0.5)] over cells_u = (t, r) in
+    GRID["RMAP"] (1152-1155); fitted PER OBJECTIVE on that objective's S-slopes (1161-1168), by
+    ols_coef = np.linalg.lstsq (971-974), unweighted; "pooled" = mean of the per-objective
+    coefficients ("mean of 3 units" in the log). Not centred beyond the same anchoring. Windows
+    W-full (primary) and W-ge (sensitivity) (windows_for, 962-968).
+
+----------------------------------------------------------------------------------------------------
+SUMMARY (each line restates a finding above; nothing new)
+----------------------------------------------------------------------------------------------------
+  - tex 545's b3 values and intervals come from round1-zip/cbo-gap/logs_reboot.log 91-94, a
+    reboot.py run on round-1 regimemap_M_real.csv, Python 3.8.10, NumPy 1.24.4. They are
+    deficit-response coefficients.
+  - tex 545's b1 and b2 ranges, and the claim that b1 and b2 are individually resolved: no log in
+    the repository contains them.
+  - No standard errors exist for any of these coefficients in any log.
+  - The deficit is affine in gamma-hat (-1 - slope) everywhere it is constructed.
+  - No log and no script fits the tex 542 model with gamma-hat as the response.
