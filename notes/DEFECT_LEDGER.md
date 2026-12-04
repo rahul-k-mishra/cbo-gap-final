@@ -8993,7 +8993,184 @@ instruction of 2026-10-15.
       the excess stable under refinement. Rahul's to decide.
   STATUS (2026-12-04): reading levels pre-registered; dtref_shape on the
   DTREF-2 shards still decides the fixture law; K-10 proposal awaiting
-  Rahul. No manuscript text. OPEN.
+  Rahul. No manuscript text. OPEN. [Superseded by the STATUS after
+  LOGNORMAL-STAYS BRANCH, PRE-REGISTERED below.]
+  LOGNORMAL-STAYS BRANCH, PRE-REGISTERED (Rahul's instruction,
+  2026-12-05; recorded by Claude; no experiment run, nothing computed).
+  Sources: "L" is a line of logs/dtref2-analysis-null-nf12000-
+  20261203.log (committed 97ad9c1); "ledger N" is a line of this file
+  as it stood at commit 0847766, before this entry. Every number below
+  is copied from one of those lines.
+  - WHAT DTREF-2 REPORTS IN EACH BRANCH. The branch is set by
+    dtref_shape.py on the DTREF-2 shards (ledger 8424 to 8428: "OVERALL
+    SYMMETRIC drops lognormal and the rates are reread from the
+    committed NF 12000 log without its rows; otherwise lognormal
+    stays"). No DTREF-2 shard exists yet: runs/ holds no dtref-y folder
+    on 2026-12-05; the queue was loaded at 74df949 and its first item,
+    dtref-y-gate1-a1, marked for launch at 0847766. Which branch applies
+    is not known.
+    Branch A, lognormal dropped (ledger 8906 to 8917, 8940 to 8943):
+      STABLE   pooled  used, "null rate 0.0373" (L164)
+      STABLE   cell    used, "null rate 0.0484" (L67, L70)
+      STABLE   unit    NOT USED (0.0507, L116; ledger 8938 to 8939:
+                       "no claim may rest on it, whatever dtref_shape
+                       decides")
+      SHIFTED  cell 0.0499 (L67), unit 0.0498 (L116), pooled 0.0375
+                       (L159), each used with its rate; the same maxima
+                       as with lognormal (ledger 8916 to 8917; L204 to
+                       L206).
+      Every STABLE drawn from the symmetric fixture carries the timing
+      statement and the LIMITATION sentence (ledger 8957 to 8962).
+    Branch B, lognormal stays (ledger 8934 to 8936; L201 to L206):
+      STABLE   cell 0.1298 (L201), unit 0.1303 (L202), pooled 0.0756
+                       (L203): "NOT USED as a verdict" at all three
+                       levels.
+      SHIFTED  cell "used, with 'null rate 0.0499'" (L204), unit "used,
+                       with 'null rate 0.0498'" (L205), pooled "used,
+                       with 'null rate 0.0375'" (L206). Only SHIFTED is
+                       read.
+      The 95% interval of each mean Delta is still printed under NOT
+      USED (ledger 8420: "> 0.05 NOT USED, interval still printed").
+  - WHAT AN ABSENCE OF SHIFTED MEANS IN BRANCH B. The criterion (ledger
+    6328 to 6336): "STABLE if the 95% paired bootstrap interval of the
+    cell mean Delta lies inside (-delta, +delta); SHIFTED if it lies
+    entirely outside [-delta, +delta]; otherwise UNRESOLVED", delta 0.01.
+    A quantity that is not SHIFTED has an interval that is not wholly
+    beyond 0.01; that is a non-significant difference. CLAUDE.md rule 10:
+    "a non-significant difference is never called equivalence". In
+    branch B, therefore, no TAU8, SIGMA, ANISO or ONSET-R quantity may be
+    called stable, unchanged, robust or insensitive under step
+    refinement, at any level, however many quantities are not SHIFTED.
+    The K-14 form ("the quantities in K-1, K-2 and K-8 isotropic are
+    STABLE under halving and quartering the step", ledger 8181 to 8182)
+    has no branch-B counterpart for these four rows. The only true
+    sentence about a not-SHIFTED quantity is a non-finding, and Rahul's
+    ruling on K-13 (ledger 8217: "a non-finding has no place there")
+    keeps it out of the abstract; it goes in the body, labelled as a
+    non-finding. CLAIM LIST DECIDED's "nothing the abstract quotes is
+    left untested" (ledger 8229) stays true in branch B (the rows
+    are tested), but "tested" may not be written as "found stable".
+  - THE FOUR REOPENED FAMILIES IN BRANCH B. Levels per row from DTREF
+    ANALYSIS 2 DESIGN (ledger 8381 to 8394, 8399 to 8406) and the shape
+    list (L25 to L59).
+    TAU8. Cell arms C1 n 15 (cell); c1, c2, CON4, TMM6, RG8d/t/dt (unit,
+      n 15); the same at k 6 (pooled). Can be written: the dt 0.01
+      estimates as A prints them; per level (dt 0.005, 0.0025) the number
+      of TAU8 quantities SHIFTED, each with its family's rate (cell
+      0.0499, unit 0.0498, pooled 0.0375); the operating-level counts by
+      tau_0 at each dt, as counts with no verdict (DESCRIPTION AT EACH
+      LEVEL (c), ledger 8445 to 8448). Cannot be written: that the
+      concentration dependence, any contrast, any REGF coefficient or
+      any operating-level count is stable under refinement; that equal
+      counts at the three dt show the counts are stable.
+    SIGMA. Cell arms C1 n 12; c3 aniso - iso is PAIR (unit, n 12; ledger
+      8407 to 8412); c2 D2 and the A2R6 coefficient (unit); PAIR, D2,
+      A2R6 at k 4 (pooled). Can be written: the dt 0.01 gaps; SHIFTED
+      counts per level with their rates. Cannot be written: that any
+      calibrated diffusion gap, per objective or pooled, is stable under
+      refinement.
+    ANISO. As SIGMA: cell C1 n 12; c3 PAIR and c2 D2 (unit); k 4
+      (pooled). Same can and cannot.
+    ONSET-R. Cell arms C1 n 48 (cell); EX5 (unit, n 48); no pooled level
+      ("No pooling and no trend for ONSET-R (O-R8)", ledger 8394). Can be
+      written: the crossing counts and per-unit point r_delta at each dt
+      as description (DESCRIPTION AT EACH LEVEL (a), ledger 8430 to
+      8439: "NULL RATE: none, no criterion"); EX5 SHIFTED verdicts with
+      "null rate 0.0498" (L205); cell-arm SHIFTED verdicts with "null
+      rate 0.0499" (L204). Cannot be written: that the excess, the
+      crossing or any cell slope is stable under refinement. (In branch
+      A a cell-arm STABLE at 0.0484 becomes usable, but it concerns a
+      cell slope, not the excess; EX5's STABLE is NOT USED in both
+      branches.)
+  - THE CLAIM-SHEET ENTRIES IN BRANCH B. None of the three entries as
+    recorded contains a sentence asserting stability under refinement:
+    each reads "DTREF: none" (K-3, ledger 8102 to 8103; K-9, ledger 8148;
+    K-10, ledger 8155). The sentence that must not be written is the one
+    the DTREF-2 result would add to each. What follows is PROPOSED, NOT
+    APPLIED; [a], [b], [n], [N] are placeholders for numbers that exist
+    only once DTREF-2 has run and its log is committed.
+    K-3 (TAU8, "c1 d40 - d5 pooled from A 5063, e.g. tau_0 0.1 +0.0912
+      [+0.0630, +0.1186] DIFFERENCE, A 5077", ledger 8099 to 8101).
+      Drop: any clause of the form "stable when the step is halved and
+      quartered". Proposed abstract form: the dt 0.01 statement
+      unchanged, with no refinement clause if no quantity it quotes is
+      SHIFTED; if one is, the abstract states that it moved, with the
+      dt 0.005 and 0.0025 values and the pooled rate 0.0375. Proposed
+      body form: "At dt 0.005 and 0.0025, [n] of [N] TAU8 quantities
+      were shifted by more than 0.01 (null rates: pooled 0.0375, unit
+      0.0498, cell 0.0499). For the others the refinement test cannot
+      show stability: the criterion for stability had a measured null
+      rate above 0.05 in every family (cell 0.1298, unit 0.1303, pooled
+      0.0756) and was not used." The operating-level counts are stated
+      at each dt with no verdict.
+    K-9 (SIGMA and ANISO, "c3 aniso - iso, pooled; ... SIGMA d 5 r 0.99
+      tau_0 0.01 +0.1383 [+0.0963, +0.1819] DIFFERENCE, A 7620", ledger
+      8146 to 8148). Drop: any clause saying the calibrated diffusion
+      gaps survive, persist or are stable under refinement. Proposed
+      abstract and body forms: as K-3, with SIGMA and ANISO named
+      separately and the pooled c3 SHIFTED verdicts quoted with 0.0375,
+      per-objective c3 (PAIR, unit) with 0.0498.
+    K-10 (ONSET-R, "for 26 of 30 units the 95% interval of r_delta lies
+      above r = 1 (A 12517 to 12521 ...)", ledger 8152 to 8155). Drop:
+      any clause saying the crossing, the excess or the count is stable
+      or unchanged under refinement, and any clause presenting EX5 as
+      having confirmed the excess. Proposed abstract form: "for 26 of 30
+      units at dt 0.01 ([a] and [b] of 30 at dt 0.005 and 0.0025) the
+      95% interval of r_delta lies above r = 1", counts only. Proposed
+      body form: the crossing classes at each dt; "[n] of [N] unit
+      excesses were shifted by more than 0.01 under refinement (null
+      rate 0.0498); for the others no statement about stability is
+      possible", and the cell-arm SHIFTED count with 0.0499.
+  - K-10 DECISION (Claude, 2026-12-05, on Rahul's standing instruction;
+    TO BE CONFIRMED BY RAHUL). (1) K-10 keeps its round-2 crossing count
+    in the abstract (26 of 30, A 12517 to 12521): the count is evidence
+    in its own right and needs no DTREF verdict (DESCRIPTION AT EACH
+    LEVEL (a), ledger 8434 to 8439). (2) ONSET-R's counts are described
+    at each step size, and any SHIFTED verdict is quoted with null rate
+    0.0498 (L205, the unit family, which is EX5's; ledger 8983 to 8984).
+    A cell-arm SHIFTED verdict, if quoted, carries the cell family's
+    0.0499 (L204), not 0.0498; the decision as given names only 0.0498,
+    so that is recorded here and not changed. (3) No sentence in the
+    abstract or the body says the ONSET-R excess was stable under
+    refinement: EX5 is unit-level (L41 to L42), ONSET-R has no pooled
+    level (ledger 8394), and unit STABLE is NOT USED in both branches
+    (L202; ledger 8938 to 8939), so no admissible level can support such
+    a sentence. This replaces the earlier PROPOSED text for K-10 (ledger
+    8988 to 8993) in one respect: that text named cell STABLE 0.0484 as
+    part of the tested layer in branch A; under (3) no cell-arm STABLE is
+    used to speak about the excess.
+  - CONFLICT WITH RESULT 4 PLACEMENT DECIDED: YES, OPEN. Checked before
+    recording the decision above.
+    (i) RESULT 4 PLACEMENT DECIDED (ledger 7985 to 7987): "the new
+      abstract quotes no ONSET-R number, so the REOPENING CONDITION is
+      not triggered and ONSET-R gets no DTREF run". K-10 in the abstract
+      (CLAIM LIST DECIDED, ledger 8216) quotes an ONSET-R number, 26 of
+      30. The two statements contradict each other as recorded. Later
+      text bears on it but does not withdraw the sentence: the same
+      decision says "If a later draft of the abstract quotes a number
+      from any row outside CONC, PROBEARM and ONSET, the reopening
+      condition applies again" (ledger 7991 to 7992); SCOPE OF
+      "MEASURING IS FINISHED" says the decision "was decided on Result
+      4 alone" (ledger 7997 to 8001); CLAIM LIST DECIDED fires the
+      reopening condition for ONSET-R (K-10) (ledger 8227 to 8228). No
+      entry records Rahul withdrawing or amending "the new abstract
+      quotes no ONSET-R number".
+    (ii) RESULT 4 PLACEMENT DECIDED also says "The body states that its
+      cell verdicts are at dt 0.01 and untested under step refinement"
+      (ledger 7987 to 7988). DTREF-2 runs every ONSET-R cell arm, all 17
+      r (ledger 8389), and K2 on the 120 baseline arms at each level
+      (DESCRIPTION AT EACH LEVEL (b), ledger 8440 to 8444). Once DTREF-2
+      has run, "untested under step refinement" is false as worded.
+    Neither is resolved here. Rahul's to decide: whether RESULT 4
+    PLACEMENT DECIDED's abstract sentence is amended to exclude K-10's
+    count, and how the body describes Result 4's step-refinement status
+    once DTREF-2 exists.
+  STATUS (2026-12-05, LOGNORMAL-STAYS BRANCH): both branches stated;
+  branch-B wording for TAU8, SIGMA, ANISO, ONSET-R and K-3, K-9, K-10
+  proposed, not applied; K-10 decision recorded, awaiting Rahul's
+  confirmation; conflict with RESULT 4 PLACEMENT DECIDED OPEN for Rahul;
+  dtref_shape on the DTREF-2 shards still decides the branch. No
+  manuscript text. OPEN.
 
 ## Checked and found sound
 
