@@ -9272,7 +9272,7 @@ instruction of 2026-10-15.
   STATUS (2026-12-05, LOGNORMAL-STAYS BRANCH): both branches stated;
   branch-B wording for TAU8, SIGMA, ANISO, ONSET-R and K-3, K-9, K-10
   proposed, not applied; K-10 decision recorded, awaiting Rahul's
-  confirmation; conflict with RESULT 4 PLACEMENT DECIDED OPEN for Rahul;
+  confirmation [confirmed 2026-12-05: K-10 CONFIRMATION below]; conflict with RESULT 4 PLACEMENT DECIDED OPEN for Rahul;
   dtref_shape on the DTREF-2 shards still decides the branch. No
   manuscript text. OPEN. [Superseded by the STATUS after K-10 DECISION
   CORRECTED below.]
@@ -9316,7 +9316,31 @@ instruction of 2026-10-15.
   proposed, not applied; K-10 DECISION part (2) corrected, parts (1) and
   (3) as recorded; conflict (i) settled, (ii) open as DEFECT
   R4-UNTESTED (N46); dtref_shape on the DTREF-2 shards still decides the
-  branch. No manuscript text. OPEN.
+  branch. No manuscript text. OPEN. [Superseded by the STATUS after K-10
+  CONFIRMATION below.]
+  K-10 CONFIRMATION (2026-12-05; Rahul's confirmation, recorded by
+  Claude; nothing computed). "ledger N" is a line of this file at commit
+  4f64c7a. The confirmation is Rahul's, not Claude's: the K-10 DECISION
+  was Claude's on the standing instruction (ledger 9228 to 9229, "TO BE
+  CONFIRMED BY RAHUL"); Rahul now confirms it.
+  - Part (1) CONFIRMED, unchanged (ledger 9229 to 9232): K-10 keeps its
+    round-2 crossing count in the abstract, because that count is
+    evidence in its own right and needs no DTREF verdict.
+  - Part (3) CONFIRMED, unchanged (ledger 9237 to 9242): no sentence in
+    the abstract or the body says the ONSET-R excess was stable under
+    refinement, because EX5 is unit-level and ONSET-R has no pooled
+    level, so no admissible level can support such a sentence.
+  - Part (2) stands as corrected by K-10 DECISION CORRECTED (ledger 9279
+    to 9296): each SHIFTED verdict quoted with its own family's null rate
+    (unit 0.0498, cell 0.0499, pooled 0.0375 where a pooled level
+    exists; ONSET-R has none).
+  STATUS (2026-12-05, K-10 CONFIRMATION): K-10 DECISION confirmed by
+  Rahul, parts (1) and (3) as recorded, part (2) as corrected; no longer
+  awaiting confirmation. Both branches stated; branch-B wording for TAU8,
+  SIGMA, ANISO, ONSET-R and K-3, K-9, K-10 proposed, not applied;
+  conflict (i) settled, (ii) open as DEFECT R4-UNTESTED (N46);
+  dtref_shape on the DTREF-2 shards still decides the branch. No
+  manuscript text. OPEN.
 
 ## Checked and found sound
 
