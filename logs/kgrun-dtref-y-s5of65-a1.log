@@ -1,0 +1,223 @@
+==============================================================================
+kgrun  action launch  job dtref-y-s5of65-a1  dataset ericsom/cbo-gap-archive
+  repository /home/runner/work/cbo-gap-final/cbo-gap-final
+==============================================================================
+GIT GUARD  runs/ committed, HEAD pushed
+  runs/ clean, HEAD pushed
+ASSEMBLE BUNDLE  /home/runner/work/cbo-gap-final/cbo-gap-final/.kaggle-bundle
+  ship data   rerun-plan-20261028-212945   5 files, manifest verified, tracked and clean in git
+  ship data   costprobe2-s0-kaggle-20261010-103952   5 files, manifest verified, tracked and clean in git
+  ship data   costprobe2-s1-kaggle-20261011-101343   5 files, manifest verified, tracked and clean in git
+  ship data   rerun-cal-s0of2-a1-kaggle-20261025-003238   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-cal-s1of2-a1-kaggle-20261025-050238   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s0of10-a1-kaggle-20261029-024727   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s1of10-a1-kaggle-20261029-054727   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s2of10-a1-kaggle-20261029-084728   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s3of10-a1-kaggle-20261029-121727   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s4of10-a1-kaggle-20261029-154728   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s5of10-a1-kaggle-20261029-191727   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s6of10-a1-kaggle-20261029-223227   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s7of10-a1-kaggle-20261030-020149   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s8of10-a1-kaggle-20261030-040227   4 files, manifest verified, tracked and clean in git
+  ship data   rerun-onsetr-s9of10-a1-kaggle-20261030-061727   4 files, manifest verified, tracked and clean in git
+  ship data   dtref-y-gate1-a1-kaggle-20261205-001919   6 files, manifest verified, tracked and clean in git
+  bundle id dcc432af08eef480  (kgrun-bundle-dcc432af08eef480.sha256, 147 files listed)
+  26 archive files + 51 round-2 scripts + 16 shipped folder(s); bundle 149 files, 38.1 MB
+  dataset id ericsom/cbo-gap-archive
+DATASET REUSE CHECK  bundle dcc432af08eef480  (mode on; ledger K9)
+  $ kaggle datasets status ericsom/cbo-gap-archive --format json
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+{"status": "ready", "current_version_number": 192}
+  C1: status ready, current version 192
+  $ kaggle datasets files ericsom/cbo-gap-archive/192 --page-size 200
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+name                                                   size  creationDate                
+--------------------------------------------------  -------  --------------------------  
+adapt0.py                                             17717  2026-12-05 00:13:35.303000  
+audit.py                                              18819  2026-12-05 00:13:35.201000  
+boundary.py                                           20168  2026-12-05 00:13:35.244000  
+c5_analysis.py                                        44984  2026-12-05 00:13:35.250000  
+c5_headline_nf.py                                     15435  2026-12-05 00:13:35.197000  
+c5_nfcheck.py                                         15724  2026-12-05 00:13:35.403000  
+c5bitcmp.py                                           14166  2026-12-05 00:13:35.180000  
+c5price.py                                            14370  2026-12-05 00:13:35.245000  
+c5run.py                                              32717  2026-12-05 00:13:35.431000  
+c6.py                                                 11509  2026-12-05 00:13:35.465000  
+calprec.py                                            20285  2026-12-05 00:13:35.829000  
+calprec2.py                                           74692  2026-12-05 00:13:35.413000  
+calprec2_hashaudit.py                                 21288  2026-12-05 00:13:35.365000  
+cbopaths.py                                            3445  2026-12-05 00:13:35.451000  
+cliff.py                                              21241  2026-12-05 00:13:35.496000  
+control.py                                            22663  2026-12-05 00:13:35.456000  
+costprobe.py                                          11037  2026-12-05 00:13:35.628000  
+costprobe2.py                                         77006  2026-12-05 00:13:35.474000  
+crossed.py                                            23357  2026-12-05 00:13:35.617000  
+depositcheck.py                                       35473  2026-12-05 00:13:35.533000  
+detcheck.py                                           15562  2026-12-05 00:13:35.617000  
+dtref.py                                              54664  2026-12-05 00:13:35.463000  
+dtref_analysis.py                                     76882  2026-12-05 00:13:35.540000  
+dtref_analysis2.py                                    54594  2026-12-05 00:13:35.548000  
+dtref_c3pool.py                                       14186  2026-12-05 00:13:35.565000  
+dtref_precision.py                                    26069  2026-12-05 00:13:35.589000  
+dtref_shape.py                                        25856  2026-12-05 00:13:35.583000  
+dtref_spread.py                                       19011  2026-12-05 00:13:35.499000  
+ess_extend.py                                         13945  2026-12-05 00:13:35.630000  
+ess_panel.py                                          17625  2026-12-05 00:13:35.631000  
+ess_surface.py                                        16586  2026-12-05 00:13:35.609000  
+exactcal.py                                           16596  2026-12-05 00:13:35.600000  
+exactcal_real.csv                                    423255  2026-12-05 00:13:35.948000  
+finitej.py                                             9895  2026-12-05 00:13:35.589000  
+gammafit.py                                           58426  2026-12-05 00:13:35.678000  
+h1null.py                                             30928  2026-12-05 00:13:35.598000  
+jinfprobe.py                                          48220  2026-12-05 00:13:35.609000  
+kgrun-bundle-dcc432af08eef480.sha256                  13383  2026-12-05 00:13:35.685000  
+kgrun-ship-000-0000-sha256.txt                          349  2026-12-05 00:13:35.368000  
+kgrun-ship-000-0001-rerun_archive_check.csv          549202  2026-12-05 00:13:35.991000  
+kgrun-ship-000-0002-rerun_onset_control.csv            1953  2026-12-05 00:13:36.008000  
+kgrun-ship-000-0003-rerun_plan.csv                   930988  2026-12-05 00:13:36.022000  
+kgrun-ship-000-0004-rerun_plan_params.csv               956  2026-12-05 00:13:36.047000  
+kgrun-ship-001-0000-sha256.txt                          454  2026-12-05 00:13:35.384000  
+kgrun-ship-001-0001-cbo-costprobe2-s0.log             76814  2026-12-05 00:13:35.769000  
+kgrun-ship-001-0002-costprobe2_objcheck.csv            5644  2026-12-05 00:13:36.123000  
+kgrun-ship-001-0003-costprobe2_params.csv               273  2026-12-05 00:13:36.600000  
+kgrun-ship-001-0004-costprobe2_results.csv           107620  2026-12-05 00:13:36.647000  
+kgrun-ship-002-0000-sha256.txt                          454  2026-12-05 00:13:35.699000  
+kgrun-ship-002-0001-cbo-costprobe2-s1.log             66018  2026-12-05 00:13:35.527000  
+kgrun-ship-002-0002-costprobe2_objcheck.csv            5644  2026-12-05 00:13:36.660000  
+kgrun-ship-002-0003-costprobe2_params.csv               273  2026-12-05 00:13:36.691000  
+kgrun-ship-002-0004-costprobe2_results.csv            81722  2026-12-05 00:13:36.662000  
+kgrun-ship-003-0000-sha256.txt                          313  2026-12-05 00:13:35.700000  
+kgrun-ship-003-0001-cbo-rerun-cal-s0of2-a1.log      1079734  2026-12-05 00:13:35.699000  
+kgrun-ship-003-0002-rerun_params.csv                    559  2026-12-05 00:13:36.665000  
+kgrun-ship-003-0003-rerun_real.csv                  4504794  2026-12-05 00:13:36.823000  
+kgrun-ship-004-0000-sha256.txt                          313  2026-12-05 00:13:35.668000  
+kgrun-ship-004-0001-cbo-rerun-cal-s1of2-a1.log      1080220  2026-12-05 00:13:35.701000  
+kgrun-ship-004-0002-rerun_params.csv                    559  2026-12-05 00:13:36.809000  
+kgrun-ship-004-0003-rerun_real.csv                  4505048  2026-12-05 00:13:36.815000  
+kgrun-ship-005-0000-sha256.txt                          319  2026-12-05 00:13:35.705000  
+kgrun-ship-005-0001-cbo-rerun-onsetr-s0of10-a1.log   478321  2026-12-05 00:13:35.693000  
+kgrun-ship-005-0002-rerun_params.csv                    544  2026-12-05 00:13:36.772000  
+kgrun-ship-005-0003-rerun_real.csv                  1931270  2026-12-05 00:13:36.887000  
+kgrun-ship-006-0000-sha256.txt                          319  2026-12-05 00:13:35.842000  
+kgrun-ship-006-0001-cbo-rerun-onsetr-s1of10-a1.log   478265  2026-12-05 00:13:35.736000  
+kgrun-ship-006-0002-rerun_params.csv                    544  2026-12-05 00:13:36.742000  
+kgrun-ship-006-0003-rerun_real.csv                  1931141  2026-12-05 00:13:36.778000  
+kgrun-ship-007-0000-sha256.txt                          319  2026-12-05 00:13:35.309000  
+kgrun-ship-007-0001-cbo-rerun-onsetr-s2of10-a1.log   478081  2026-12-05 00:13:35.773000  
+kgrun-ship-007-0002-rerun_params.csv                    544  2026-12-05 00:13:36.817000  
+kgrun-ship-007-0003-rerun_real.csv                  1930542  2026-12-05 00:13:36.873000  
+kgrun-ship-008-0000-sha256.txt                          319  2026-12-05 00:13:35.630000  
+kgrun-ship-008-0001-cbo-rerun-onsetr-s3of10-a1.log   478267  2026-12-05 00:13:35.369000  
+kgrun-ship-008-0002-rerun_params.csv                    544  2026-12-05 00:13:37.308000  
+kgrun-ship-008-0003-rerun_real.csv                  1930728  2026-12-05 00:13:37.083000  
+kgrun-ship-009-0000-sha256.txt                          319  2026-12-05 00:13:35.391000  
+kgrun-ship-009-0001-cbo-rerun-onsetr-s4of10-a1.log   478417  2026-12-05 00:13:35.518000  
+kgrun-ship-009-0002-rerun_params.csv                    544  2026-12-05 00:13:37.009000  
+kgrun-ship-009-0003-rerun_real.csv                  1930787  2026-12-05 00:13:37.116000  
+kgrun-ship-010-0000-sha256.txt                          319  2026-12-05 00:13:35.812000  
+kgrun-ship-010-0001-cbo-rerun-onsetr-s5of10-a1.log   478306  2026-12-05 00:13:35.805000  
+kgrun-ship-010-0002-rerun_params.csv                    544  2026-12-05 00:13:37.115000  
+kgrun-ship-010-0003-rerun_real.csv                  1930635  2026-12-05 00:13:37.403000  
+kgrun-ship-011-0000-sha256.txt                          319  2026-12-05 00:13:35.761000  
+kgrun-ship-011-0001-cbo-rerun-onsetr-s6of10-a1.log   478092  2026-12-05 00:13:35.901000  
+kgrun-ship-011-0002-rerun_params.csv                    544  2026-12-05 00:13:37.409000  
+kgrun-ship-011-0003-rerun_real.csv                  1930324  2026-12-05 00:13:37.247000  
+kgrun-ship-012-0000-sha256.txt                          319  2026-12-05 00:13:35.823000  
+kgrun-ship-012-0001-cbo-rerun-onsetr-s7of10-a1.log   478459  2026-12-05 00:13:35.791000  
+kgrun-ship-012-0002-rerun_params.csv                    544  2026-12-05 00:13:37.105000  
+kgrun-ship-012-0003-rerun_real.csv                  1930515  2026-12-05 00:13:37.098000  
+kgrun-ship-013-0000-sha256.txt                          319  2026-12-05 00:13:35.775000  
+kgrun-ship-013-0001-cbo-rerun-onsetr-s8of10-a1.log   477844  2026-12-05 00:13:35.753000  
+kgrun-ship-013-0002-rerun_params.csv                    544  2026-12-05 00:13:37.109000  
+kgrun-ship-013-0003-rerun_real.csv                  1929356  2026-12-05 00:13:37.111000  
+kgrun-ship-014-0000-sha256.txt                          319  2026-12-05 00:13:35.818000  
+kgrun-ship-014-0001-cbo-rerun-onsetr-s9of10-a1.log   477738  2026-12-05 00:13:35.782000  
+kgrun-ship-014-0002-rerun_params.csv                    544  2026-12-05 00:13:37.108000  
+kgrun-ship-014-0003-rerun_real.csv                  1929382  2026-12-05 00:13:37.144000  
+kgrun-ship-015-0000-sha256.txt                          533  2026-12-05 00:13:35.824000  
+kgrun-ship-015-0001-cbo-dtref-y-gate1-a1.log          33957  2026-12-05 00:13:35.789000  
+kgrun-ship-015-0002-dtref_gate.csv                     1957  2026-12-05 00:13:37.124000  
+kgrun-ship-015-0003-dtref_gate_verdict.csv              266  2026-12-05 00:13:37.108000  
+kgrun-ship-015-0004-dtref_params.csv                   1323  2026-12-05 00:13:37.412000  
+kgrun-ship-015-0005-dtref_real.csv                    37574  2026-12-05 00:13:37.177000  
+kgrun-ship-index.json                                 10046  2026-12-05 00:13:35.927000  
+law.py                                                35107  2026-12-05 00:13:35.858000  
+m1_estimands.py                                       11063  2026-12-05 00:13:35.808000  
+m2_window.py                                          14916  2026-12-05 00:13:35.885000  
+m3_bootmc.py                                          10228  2026-12-05 00:13:35.978000  
+m4_slopese.py                                         11750  2026-12-05 00:13:35.862000  
+m5_gapwidth.py                                        12581  2026-12-05 00:13:35.848000  
+m6_hetero.py                                          14514  2026-12-05 00:13:35.858000  
+m7_pairing.py                                         20201  2026-12-05 00:13:35.938000  
+manifest.py                                            8492  2026-12-05 00:13:35.832000  
+measlib.py                                            12338  2026-12-05 00:13:35.886000  
+mechanism.py                                          20139  2026-12-05 00:13:36.011000  
+memprobe.py                                           12538  2026-12-05 00:13:35.920000  
+mkfig2.py                                              1825  2026-12-05 00:13:35.935000  
+mkfig4.py                                              2223  2026-12-05 00:13:35.880000  
+mkfig5.py                                              2391  2026-12-05 00:13:35.888000  
+n30_reconstruct.py                                    37371  2026-12-05 00:13:35.871000  
+onsetclass.py                                         18579  2026-12-05 00:13:35.916000  
+onsetdiag.py                                          25052  2026-12-05 00:13:35.902000  
+onsetr_rehearsal.py                                   15524  2026-12-05 00:13:35.918000  
+partm.py                                              17573  2026-12-05 00:13:35.919000  
+perjcal.py                                            12877  2026-12-05 00:13:35.952000  
+perjcalprobe.py                                       29928  2026-12-05 00:13:35.909000  
+r4count.py                                            27785  2026-12-05 00:13:35.933000  
+reboot.py                                             13085  2026-12-05 00:13:35.954000  
+refratio.py                                           17319  2026-12-05 00:13:35.989000  
+refratio2.py                                          18430  2026-12-05 00:13:35.950000  
+refscale.py                                           35973  2026-12-05 00:13:35.963000  
+regime.py                                             26398  2026-12-05 00:13:35.927000  
+regimemap.py                                          27824  2026-12-05 00:13:35.991000  
+rerun.py                                              55270  2026-12-05 00:13:35.972000  
+rerun_analysis.py                                    109437  2026-12-05 00:13:35.960000  
+rerun_tally.py                                        12415  2026-12-05 00:13:36         
+rerunlib.py                                           44427  2026-12-05 00:13:35.974000  
+rerunqwatch.py                                        16829  2026-12-05 00:13:35.962000  
+rmapj.py                                              11680  2026-12-05 00:13:36.116000  
+rmapj_real.csv                                       379782  2026-12-05 00:13:37.121000  
+sigma.py                                              20661  2026-12-05 00:13:36.004000  
+sizetest.py                                           66953  2026-12-05 00:13:35.998000  
+verify.py                                             15711  2026-12-05 00:13:35.994000  
+visibility.py                                         20942  2026-12-05 00:13:36.050000
+  C2: version 192 lists 148 file(s)
+  C3: version 192 holds kgrun-bundle-dcc432af08eef480.sha256 and no other identity file
+  C4: version 192 lists exactly the 148 names this launch would upload
+  $ kaggle datasets status ericsom/cbo-gap-archive --format json
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+{"status": "ready", "current_version_number": 192}
+  C5: status again ready, current version still 192
+  verdict: PASS, version 192 holds exactly this bundle's 148 files
+DATASET PATH: SKIPPED UPLOAD  bundle dcc432af08eef480 already in the current dataset version (version 192 holds exactly this bundle's 148 files); no new version created, no wait; the runner verifies bundle dcc432af08eef480 before the script starts
+GENERATE KERNEL  ericsom/cbo-dtref-y-s5of65-a1
+  wrote /home/runner/work/cbo-gap-final/cbo-gap-final/.kaggle-push/run.py and kernel-metadata.json
+  runner requires bundle dcc432af08eef480 in the mounted dataset, every file hashing as listed
+  private True  internet False  gpu False
+  runner will search /kaggle/input/cbo-gap-archive, then /kaggle/input/datasets/ericsom/cbo-gap-archive, then a walk of /kaggle/input to depth 3
+  runner will call: dtref.py --archive <found path> --outdir /kaggle/working --mode run --rows TAU8,SIGMA,ANISO,ONSET-R --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238,runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0 --gate runs/dtref-y-gate1-a1-kaggle-20261205-001919 --shard 5 --nshards 65
+  runner will rebuild rerun-plan-20261028-212945 under /tmp/kgrun-ship and replace runs/rerun-plan-20261028-212945 in the args
+  runner will rebuild costprobe2-s0-kaggle-20261010-103952 under /tmp/kgrun-ship and replace runs/costprobe2-s0-kaggle-20261010-103952 in the args
+  runner will rebuild costprobe2-s1-kaggle-20261011-101343 under /tmp/kgrun-ship and replace runs/costprobe2-s1-kaggle-20261011-101343 in the args
+  runner will rebuild rerun-cal-s0of2-a1-kaggle-20261025-003238 under /tmp/kgrun-ship and replace runs/rerun-cal-s0of2-a1-kaggle-20261025-003238 in the args
+  runner will rebuild rerun-cal-s1of2-a1-kaggle-20261025-050238 under /tmp/kgrun-ship and replace runs/rerun-cal-s1of2-a1-kaggle-20261025-050238 in the args
+  runner will rebuild rerun-onsetr-s0of10-a1-kaggle-20261029-024727 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727 in the args
+  runner will rebuild rerun-onsetr-s1of10-a1-kaggle-20261029-054727 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727 in the args
+  runner will rebuild rerun-onsetr-s2of10-a1-kaggle-20261029-084728 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728 in the args
+  runner will rebuild rerun-onsetr-s3of10-a1-kaggle-20261029-121727 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727 in the args
+  runner will rebuild rerun-onsetr-s4of10-a1-kaggle-20261029-154728 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728 in the args
+  runner will rebuild rerun-onsetr-s5of10-a1-kaggle-20261029-191727 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727 in the args
+  runner will rebuild rerun-onsetr-s6of10-a1-kaggle-20261029-223227 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227 in the args
+  runner will rebuild rerun-onsetr-s7of10-a1-kaggle-20261030-020149 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149 in the args
+  runner will rebuild rerun-onsetr-s8of10-a1-kaggle-20261030-040227 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227 in the args
+  runner will rebuild rerun-onsetr-s9of10-a1-kaggle-20261030-061727 under /tmp/kgrun-ship and replace runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 in the args
+  runner will rebuild dtref-y-gate1-a1-kaggle-20261205-001919 under /tmp/kgrun-ship and replace runs/dtref-y-gate1-a1-kaggle-20261205-001919 in the args
+PUSH KERNEL (this starts a batch run; 12 hour cap)
+  $ kaggle kernels push -p /home/runner/work/cbo-gap-final/cbo-gap-final/.kaggle-push
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/ericsom/cbo-dtref-y-s5of65-a1
+  kaggle kernels push exit code 0 (printed; the reply decides, PUSH VERDICT)
+PUSH VERDICT: PUSHED version 1 of ericsom/cbo-dtref-y-s5of65-a1
+LAUNCHED ericsom/cbo-dtref-y-s5of65-a1; not polled, not fetched. Check it with:
+  python scripts/kgrun.py status --job dtref-y-s5of65-a1
+==============================================================================
