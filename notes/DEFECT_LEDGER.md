@@ -9967,6 +9967,48 @@ instruction of 2026-10-15.
   CLOSED, kwz2024 CLOSED, bez2026 OPEN, beddrich2024 OPEN, ghkv2025 OPEN
   (separate cause). Nothing in the manuscript was changed. OPEN (hk2025
   and kwz2024 wording; three exposures).
+  REFERENCE VERIFICATION (2026-12-06; Rahul's instruction, PART 3; plan,
+  no result). Cause: three line-reference errors in two days (LINE-NUMBER
+  CORRECTION above, bibliography lines two high; LABEL AUDIT EXTENSION,
+  mkfig5.py forty high; PART 3 RECORDS, sigma_of 160 to 165 for 162 to
+  167). Script: scripts/refcheck.py (new, sha256 2aa8aa2b...). Design:
+  logs/refcheck-design-20261206.log.
+  - Scope: every log under logs/ whose first 60 lines carry the rule 5
+    header words (python, numpy, platform, worker) and N46 or N47; the
+    script's own logs and design note ("CBO-GAP refcheck" in the header)
+    are excluded; every other N46/N47 log is listed OUT with its reason.
+  - Extraction (pool over logs): PATH:N, PATH N, ranges "N-M" and "N to
+    M", "line(s) N", lists, the aliases tex and ledger, and aliases a log
+    defines ("R2 = logs/..."). Bare names resolve through the nearest
+    earlier full path in the log, else a unique path in the tree.
+  - Resolution (pool over citations) with git show at a named commit:
+    --commit REV, or --commit added (each log's adding commit).
+  - Classes: MATCH (quoted text on the cited lines), MISMATCH (beyond end
+    of file, reversed range, or quote not on the cited lines; printed with
+    cited line, actual line, file, and where the quote does occur),
+    UNRESOLVABLE (file not identifiable), NOQUOTE (nothing quoted; actual
+    lines printed for reading, not verified). The three counts asked for
+    plus NOQUOTE, summing to all citations. CLEAN iff MISMATCH 0 and
+    UNRESOLVABLE 0. NULL RATE lines in the docstring; selftest T2 requires
+    0 MATCH among planted wrong quoted citations.
+  - Known gap: a file name separated from its line number by other words
+    ("regimemap.py fit_slope (191-196)") is not extracted; such citations
+    are checked by hand where the editing pass uses them.
+  - Selftest (synthetic git repository in a temp directory; T1 scope, T2
+    classification of planted correct and incorrect citations, T3 named
+    commit, T4 pool against serial, T5 exit codes). Pre-run: ast 3.8 parse
+    only. The selftest has NOT been executed by Claude (refused by the
+    session's permission layer, as Rahul's instruction intends); no line
+    of the script has run yet.
+  - Runs (Rahul): selftest, then the real pass --commit added (was each
+    log right when written), then --commit at HEAD (may the editing pass
+    rely on it now); commands in the design note, section 7.
+  - RULE: no citation in any N46 or N47 log may be relied on in the
+    editing pass until refcheck has run clean at the editing commit
+    (MISMATCH 0, UNRESOLVABLE 0), every NOQUOTE citation the pass uses has
+    been read against its printed content, and every citation the script
+    cannot extract has been checked by hand where the pass uses it. This
+    covers the ledger's own copies of those citations. OPEN.
 
 ## Checked and found sound
 

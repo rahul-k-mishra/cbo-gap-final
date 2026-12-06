@@ -1,0 +1,150 @@
+====================================================================================================
+CBO-GAP refcheck design note -- mechanical verification of file-and-line citations in the N46 and
+N47 logs (N47 REFERENCE VERIFICATION)
+====================================================================================================
+  kind          design note, written by Claude (PART 3 of Rahul's instruction of 2026-12-06);
+                not a script run; no project data read; no number below is a result
+  date          2026-12-06 +0530
+  repository    HEAD ae43008 before this change, branch main
+  script        scripts/refcheck.py (new)   sha256 2aa8aa2ba0cd4d52bae60f213f099c67ac1db540183d79622323ea4829f77df8
+  parameters    --commit REV | --commit added (required for a real pass); --logs-dir (default logs);
+                --repo (default: the repository holding the script); --workers (default min(4, cpus));
+                --selftest. Fixed in code: header window 60 lines; quote fragment minimum 8 chars;
+                quoted span at most 3 log lines and 400 chars; table form at least 3 spaces; ranges
+                longer than 12 lines printed as first 6 and last 3; at most 5 "found at" lines
+  seeds         none: the script is deterministic
+  python        the script prints it at run time (Python 3.8 to 3.11 syntax; ast parse with
+                feature_version (3, 8) passed, the only check run)
+  numpy         printed at run time; not used (standard library only)
+  platform      printed at run time
+  workers       multiprocessing.Pool over logs (extraction) and over citations (resolution);
+                results sorted by (log, line, column), so output does not depend on the worker count
+  peak RSS      not measured: no trajectories
+  writes        the script writes nothing; its console output is the record. --selftest writes only
+                into a new tempfile.mkdtemp directory, removed at the end
+  pre-run       ast 3.8 parse ok. The selftest was NOT executed by Claude: the attempt was refused
+                by the session's permission layer, consistent with Rahul's instruction that he runs
+                it. No line of the script has been executed. The first execution is Rahul's selftest.
+
+----------------------------------------------------------------------------------------------------
+1  Purpose
+----------------------------------------------------------------------------------------------------
+  Three line-reference errors in two days (ledger N47: bibliography lines two high in
+  logs/tex52-citations-20261205.log and copied onward; mkfig5.py lines forty high in
+  logs/r2-label-audit-20261203.log; regimemap.sigma_of cited 160 to 165 for 162 to 167). The editing
+  pass will be driven by citations in the N46 and N47 logs, so every such citation is checked by a
+  program against the cited file at a named commit.
+
+----------------------------------------------------------------------------------------------------
+2  Scope rule (which logs)
+----------------------------------------------------------------------------------------------------
+  A file directly under logs/ is in scope iff its first 60 lines contain, case ignored, "python",
+  "numpy", "platform" and "worker" (the CLAUDE.md rule 5 header) and the token N46 or N47. Every
+  other log that mentions N46 or N47 anywhere is printed as OUT with its reason; the script's list
+  is the record. Excluded by rule: a log whose header contains "CBO-GAP refcheck", i.e. this
+  script's own console logs and this design note. They report or describe citations rather than
+  make them, and the selftest log prints synthetic paths that are not in the repository, which would
+  otherwise make every real pass UNRESOLVABLE. They are listed as OUT with that reason.
+
+----------------------------------------------------------------------------------------------------
+3  What counts as a citation
+----------------------------------------------------------------------------------------------------
+  Forms recognised (full rules and worked examples in the script docstring, item 2):
+    PATH:N, PATH:N-M                 zenodo-v1/mkfig5.py:69
+    PATH N, PATH N-M, PATH N to M    zenodo-v1/regimemap.py 162 to 167
+    PATH line(s) N, PATH (line N     scripts/rerunlib.py (line 430
+    lists with "," and "and"         partm.py 212, 256
+    ALIAS N                          tex 545, ledger 8950, and per-log aliases such as R2 104 where
+                                     the log defines "R2 = logs/gammafit-real-rerun-20261205.log"
+  Defaults: tex = manuscript/sn-article.tex, ledger = notes/DEFECT_LEDGER.md.
+  Not line numbers: decimals (1.24), dates (2026-12-05), hashes and units (2d62bea8, 5MB),
+    counts ("43 lines").
+  Bare or partial names (mkfig5.py, cbo-gap/logs_reboot.log) resolve to the nearest earlier full
+    path in the same log ending in that name, else to the only path in the tree ending in it, else
+    UNRESOLVABLE (ambiguous or missing).
+  Not recognised, by design: PDF page citations (~/cbo-refs; not repository files); absolute and
+    home paths; a file name separated from its number by other words ("regimemap.py fit_slope
+    (191-196)", "reboot.py (response 246"). Such citations are not checked; the report cannot list
+    what it does not extract. This is the main known gap.
+
+----------------------------------------------------------------------------------------------------
+4  What is compared
+----------------------------------------------------------------------------------------------------
+  Quoted text attributed to a citation: "..." or “...” (within a line, or across at most 3 lines
+  when a line has an odd count of quotes), '...' within a line with non-word characters outside,
+  and the table form (citation first on its line, 3 or more spaces, then text). A quote goes to
+  the citation on its line that ends nearest before it, else the nearest after it. Quotes are
+  split at ellipses; fragments under 8 characters are dropped; whitespace is collapsed.
+  The cited file is read with git show COMMIT:PATH, never from the working tree.
+    --commit REV    one named commit for every log
+    --commit added  for each log, the commit that added it: the files as they stood when the log
+                    was committed. A log not yet committed gives UNRESOLVABLE.
+
+----------------------------------------------------------------------------------------------------
+5  Classes and counts (pre-specified)
+----------------------------------------------------------------------------------------------------
+  MATCH         resolved and matching: file found, every range inside it, at least one quote,
+                every quote's fragments all inside one cited range. Marked "text not unique"
+                when the quoted text also occurs outside the cited lines.
+  MISMATCH      resolved but mismatched: a line beyond the end of the file or below 1, a reversed
+                range, or a quote not found on the cited lines. Printed with the cited line(s), the
+                actual line(s), the file, and up to 5 lines where the quote does occur ("found
+                at"), which exposes offsets such as the forty-line one.
+  UNRESOLVABLE  file not identifiable at the commit (missing, ambiguous, alias target missing,
+                binary, git error, log not committed under --commit added).
+  NOQUOTE       resolved, inside the file, nothing quoted: the actual lines are printed for reading.
+                Not verified by the script.
+  The three counts asked for are MATCH, MISMATCH and UNRESOLVABLE. A fourth, NOQUOTE, is printed
+  beside them because a citation without a quote can be neither matching nor mismatched; folding it
+  into either would misstate what was checked. The four sum to the number of citations.
+  CLEAN iff MISMATCH = 0 and UNRESOLVABLE = 0. Exit 0 clean, 1 not clean, 2 usage or input error.
+  NULL RATE (MATCH): under "the citation is wrong", MATCH needs every fragment of 8 or more
+    characters to occur on the wrong line too; possible only for repeated text, which is marked
+    "text not unique". Selftest T2 requires 0 MATCH among the planted wrong quoted citations.
+  NULL RATE (MISMATCH): under "the citation is right", a MISMATCH arises from a quote attributed to
+    the wrong citation, a paraphrase, or rendered rather than source text (e.g. a PDF-rendered
+    label). Not bounded; every MISMATCH is printed in full, so a false one costs a reading, not a
+    wrong reliance. A list continuation can take a following count as a line number ("24 to 26, 400
+    replications"); such a false citation appears as MISMATCH or NOQUOTE, never as MATCH.
+  NULL RATE (UNRESOLVABLE, scope): deterministic rules, no sampling.
+
+----------------------------------------------------------------------------------------------------
+6  Selftest (--selftest), synthetic only
+----------------------------------------------------------------------------------------------------
+  A git repository in a new temporary directory, two commits (the second inserts one line at the top
+  of src/alpha.py), files with known lines, and four synthetic logs:
+    a.log  in scope (header, N47), 23 lines with planted citations: correct and wrong quoted
+           citations, a range, an ellipsis quote, a quote over two log lines, the table form (right
+           and wrong), beyond end of file, a bare unique name, a bare ambiguous name, a bare name
+           resolved by an earlier full path, a missing file, the tex and ledger aliases, a log-defined
+           alias (right and wrong), a list, and lines that must give no citation (date, decimal,
+           hash, count, absolute and home paths, apostrophes).
+    b.log  N47 but no header: OUT.   c.log  header, N47 only after line 60: OUT.
+    d.log  in scope, not committed: UNRESOLVABLE under --commit added.
+    e.log  header and N47 but "CBO-GAP refcheck" in its header: OUT.
+  T1 scope exactly as planted. T2 every tagged line's classes equal the planted ones, no citation on
+  any other line, 0 MATCH among planted wrong quoted citations, "found at" equal to the planted true
+  line. T3 at the second commit the first correct citation becomes MISMATCH, found one line lower.
+  T4 pool against serial, results equal. T5 exit 1 on the fixture, exit 0 on a clean fixture.
+  SELFTEST PASS iff T1 to T5 pass; exit 0, else 1.
+
+----------------------------------------------------------------------------------------------------
+7  Commands (Rahul; Claude runs nothing)
+----------------------------------------------------------------------------------------------------
+  Working directory ~/Research/cbo-gap-final, shell with set -o noclobber.
+    1. selftest:   .venv/bin/python scripts/refcheck.py --selftest --workers 2 2>&1 | tee logs/refcheck-selftest-20261206.log
+    2. real pass, files as each log saw them:
+                   .venv/bin/python scripts/refcheck.py --commit added --workers 2 2>&1 | tee logs/refcheck-added-20261206.log
+    3. real pass, files as they stand for the editing pass (named commit = HEAD at run time):
+                   .venv/bin/python scripts/refcheck.py --commit "$(git rev-parse HEAD)" --workers 2 2>&1 | tee logs/refcheck-head-20261206.log
+  Step 2 answers "was the log right when written". Step 3 answers "may the editing pass rely on it
+  now": they differ only for files changed after a log was committed (the ledger above all, whose
+  line numbers move when entries are inserted). Step 2 runs only after step 1 prints SELFTEST PASS.
+
+----------------------------------------------------------------------------------------------------
+8  Consequence (recorded in the ledger, N47 REFERENCE VERIFICATION)
+----------------------------------------------------------------------------------------------------
+  No citation in any N46 or N47 log is relied on in the editing pass until this has run clean:
+  MISMATCH 0 and UNRESOLVABLE 0 in step 3, every NOQUOTE citation the pass uses read against its
+  printed content, and the citations the script cannot extract (section 3) checked by hand where
+  the pass uses them.
