@@ -1,0 +1,262 @@
+====================================================================================================
+CBO-GAP -- FIGURE AND TABLE COVERAGE: which round-2 rerun rows cover the grids of Table 7, Figure 4,
+Table 9, Table 10 and Figure 5 (ledger N47; Rahul's instruction 2026-12-06; read-only)
+====================================================================================================
+  kind          hand determination by Claude, 2026-12-06. Read-only: git pull --rebase, sed -n,
+                grep -n, awk, sha256sum. No script of the project was run, no experiment, no fit,
+                no resample, no average. Row and line counts below were read with awk/grep from
+                committed files and are cross-checked against lines of Rahul's logs where one
+                exists. No manuscript text and no script changed. No recommendation, no decision.
+  python        not applicable (no Python run)
+  numpy         not applicable (not imported)
+  platform      Linux 7.0.0-43-generic x86_64, the laptop
+  workers       not applicable (one shell; no pool)
+  seeds         none
+  peak RSS      not applicable (no trajectories)
+  writes        this file; notes/DEFECT_LEDGER.md (N47, FIGURE AND TABLE COVERAGE).
+  resolved at   f185c1c72970c3cb034a2a08f89f6fcd869319eb (HEAD after git pull --rebase,
+                "rerun queue: launched dtref-y-s11of65-a1 (N46, K6)").
+  identity      scripts/costprobe2.py sha256 ea5cb2e1...f64b, scripts/rerunlib.py 31f4b360...e430,
+                scripts/rerun_analysis.py f5c1dbef...d7 at HEAD: equal to the hashes printed in
+                logs/rerun-analysis21-20261030-1446.log 4 to 7, so the GRID read here is the GRID
+                that analysis ran on.
+                runs/rerun-plan-20261028-212945/rerun_plan.csv sha256 5fc3b0b2...842ea: equal to
+                runs/rerun-plan-20261028-212945/sha256.txt 3 and to
+                logs/rerun-analysis21-20261030-1446.log 51 ("plan rerun_plan.csv sha256 ...").
+                manuscript/fig6.pdf and zenodo-v1/fig6.pdf: same sha256 (abe22f24...); manuscript/
+                fig7.pdf and zenodo-v1/fig7.pdf: same sha256 (012f60d9...).
+  convention    full path from the repository root, line number directly after its file.
+                "A" below is logs/rerun-analysis21-20261030-1446.log (the ledger's own
+                abbreviation, notes/DEFECT_LEDGER.md 8081); "D" is
+                logs/dtref-analysis-real-20261202-2.log (notes/DEFECT_LEDGER.md 8082).
+                Plan line numbers are file lines of runs/rerun-plan-20261028-212945/rerun_plan.csv
+                (line 1 is the header).
+
+----------------------------------------------------------------------------------------------------
+1  THE GRID DEFINITIONS AT HEAD
+----------------------------------------------------------------------------------------------------
+  scripts/costprobe2.py 349   OBJ3 = ["ackley", "rastrigin", "sphere"]
+  scripts/costprobe2.py 360   DIFF2 = ["isotropic", "anisotropic"]
+  scripts/costprobe2.py 426   "RMAP": {"diffs": DIFF2, "objs": OBJ3, "dims": [10, 40], "rs": [0.5, 1.0, 1.5, 2.0, 3.0],
+  scripts/costprobe2.py 427            "taus": [0.5, 0.1, 0.03, 0.01], "M": 12, "jgrid": J10},
+  scripts/costprobe2.py 431   "ONSET": {"diffs": DIFF2, "objs": OBJ3, "dims": [5, 10, 20, 40, 80],
+  scripts/costprobe2.py 432             "rs": [0.75, 1.0, 1.25, 1.5, 2.0, 3.0], "tau": 0.1, "M": 12, "jgrid": J10},
+  scripts/costprobe2.py 394   ... "RMAP": (240, 2880),
+  scripts/costprobe2.py 395   "CLIFF": (144, 1728), "ONSET": (180, 2160),
+                              (TABLE2, scripts/costprobe2.py 389; comment 385: "(cells, realizations)")
+  scripts/rerunlib.py 168     EXT_BASE = {"RMAP-CAL": "RMAP", "CLIFF-CAL": "CLIFF", "ONSET-CAL": "ONSET"}
+  scripts/rerunlib.py 172     GRID = dict(cp.GRID)
+  scripts/rerunlib.py 173-174 for _r in EXT_ROWS: GRID[_r] = cp.GRID[EXT_BASE[_r]]
+  scripts/rerunlib.py 176     ONSETR_RS = [0.3, 0.35, 0.42, 0.5, 0.6, 0.7, 0.85, 1.0, 1.2, 1.4, 1.7, 2.0, 2.4, 2.8, 3.4, 4.0, 4.8]
+  scripts/rerunlib.py 177     GRID["ONSET-R"] = dict(cp.GRID["ONSET"], rs=list(ONSETR_RS), M=48)
+  So RMAP-CAL has RMAP's grid, ONSET-CAL has ONSET's grid, and ONSET-R has ONSET's diffusions,
+  objectives, dimensions and tau_0 with the 17-point r grid and M 48.
+  Calibration protocol per row (scripts/rerunlib.py 187 to 209, BETA_SOURCE): RMAP and ONSET
+  "regimemap probe (regimemap.py 337-344)"; RMAP-CAL, ONSET-CAL, ONSET-R "calprec2_beta.csv".
+  The plan's column beta_source (runs/rerun-plan-20261028-212945/rerun_plan.csv 1, column 24)
+  carries the same strings on every row named below.
+
+----------------------------------------------------------------------------------------------------
+2  THE PLAN ROWS (runs/rerun-plan-20261028-212945/rerun_plan.csv)
+----------------------------------------------------------------------------------------------------
+  Column 1 "row" is the manuscript row; column 2 "owner" is the row whose task runs the cell;
+  column 3 "rows_sharing" lists every row a cell serves.
+  row RMAP       lines 1472 to 1591  (120 lines): ackley, rastrigin, sphere x d 10, 40 x tau0 0.5,
+                 0.1, 0.03, 0.01 x r 0.5, 1.0, 1.5, 2.0, 3.0; diffusions "isotropic;anisotropic"
+                 on every line; M 12; J10; J_inf 50000; law centred; beta_source regimemap probe.
+  row ONSET      lines 1664 to 1753  (90 lines): ackley, rastrigin, sphere x d 5, 10, 20, 40, 80 x
+                 r 0.75, 1.0, 1.25, 1.5, 2.0, 3.0; tau0 0.1; diffusions "isotropic;anisotropic";
+                 M 12; J10; beta_source regimemap probe. 24 of the 90 have owner RMAP and
+                 rows_sharing "RMAP;ONSET": lines 1671 1673 1674 1675 1683 1685 1686 1687 1701
+                 1703 1704 1705 1713 1715 1716 1717 1731 1733 1734 1735 1743 1745 1746 1747, the
+                 cells d 10 and 40, tau0 0.1, r 1.0, 1.5, 2.0, 3.0; they are run once, under RMAP,
+                 and serve both rows. The other 66 have owner ONSET.
+  row RMAP-CAL   lines 1754 to 1873  (120 lines): the RMAP grid; beta_source calprec2_beta.csv.
+  row ONSET-CAL  lines 1946 to 2035  (90 lines): the ONSET grid; beta_source calprec2_beta.csv;
+                 24 shared with RMAP-CAL as above.
+  row ONSET-R    lines 2036 to 2290  (255 lines): d 5, 10, 20, 40, 80; tau0 0.1; r 0.3 to 4.8
+                 (17 values, scripts/rerunlib.py 176); M 48; beta_source calprec2_beta.csv.
+
+  Executed and complete (Rahul's analysis log):
+    A 16 to 19   run  runs/rerun-arch-s0of4 .. s3of4  (the four shards whose rerun_real.csv
+                 hold the RMAP and ONSET owner rows)
+    A 22 to 23   run  runs/rerun-cal3-s0of2, s1of2  (RMAP-CAL, CLIFF-CAL, ONSET-CAL owner rows)
+    A 125        RMAP      realizations  2880 present  2880  complete
+    A 127        ONSET     realizations  2160 present  2160  complete
+    A 128        RMAP-CAL  realizations  2880 present  2880  complete
+    A 130        ONSET-CAL realizations  2160 present  2160  complete
+  These equal scripts/costprobe2.py 394 to 395 (RMAP 2880, ONSET 2160).
+
+----------------------------------------------------------------------------------------------------
+3  COVERAGE, OBJECT BY OBJECT
+----------------------------------------------------------------------------------------------------
+  3.1 Table 7, manuscript/sn-article.tex 507 to 538 (label tab:map, 508)
+      Displayed grid: header manuscript/sn-article.tex 511 "& $\tau_0$ & $r=0.5$ & $r=1.0$ &
+      $r=1.5$ & $r=2.0$ & $r=3.0$"; panels 513 to 536 "iso, $d=10$", "iso, $d=40$", "aniso,
+      $d=10$", "aniso, $d=40$", each tau_0 0.50, 0.10, 0.03, 0.01; caption 508 "mean over three
+      objectives, $12$ realizations per cell, $J_\infty=5\times10^4$".
+      Covering rows: RMAP (plan 1472 to 1591, probe beta) and RMAP-CAL (plan 1754 to 1873,
+      calprec2 beta). Grid of each: diffusions iso, aniso; d 10, 40; tau_0 0.5, 0.1, 0.03, 0.01;
+      r 0.5, 1.0, 1.5, 2.0, 3.0; the three objectives; M 12; J_inf 50000.
+      Difference: none in any dimension, r or tau_0. COVERAGE: COMPLETE (both rows).
+      The two rows differ from each other in calibration only (section 1).
+
+  3.2 Figure 4, manuscript/fig6.pdf (manuscript/sn-article.tex 678; caption 679), from
+      zenodo-v1/mkfig4.py
+      Displayed grid: zenodo-v1/mkfig4.py 11 "TAUS = [0.5, 0.1, 0.03, 0.01]; RS = [0.5, 1.0, 1.5,
+      2.0, 3.0]"; zenodo-v1/mkfig4.py 13 "PANELS = [('isotropic', 10), ('isotropic', 40),
+      ('anisotropic', 10), ('anisotropic', 40)]"; zenodo-v1/mkfig4.py 14 to 18 average the
+      slope over every objective present for (diffusion, d, tau, r).
+      Covering rows: RMAP and RMAP-CAL, grids as in 3.1.
+      Difference: none. COVERAGE: COMPLETE (both rows).
+
+  3.3 Table 9, manuscript/sn-article.tex 601 to 622 (label tab:onset, 602)
+      Displayed grid: header manuscript/sn-article.tex 605 "& $d$ & $0.75$ & $1.0$ & $1.25$ &
+      $1.5$ & $2.0$ & $3.0$ & $r_{\rm onset}$ & $95\%$ CI"; rows 607 to 620, iso and aniso,
+      d 5, 10, 20, 40, 80; caption 602 "Fitted slope, mean over three objectives, $\tau_0=0.1$",
+      with the free breakpoint and its bootstrap interval.
+      Covering rows: ONSET (plan 1664 to 1753, probe beta; 24 cells owned by RMAP) and
+      ONSET-CAL (plan 1946 to 2035, calprec2 beta). Grid of each: iso, aniso; d 5, 10, 20, 40,
+      80; r 0.75, 1.0, 1.25, 1.5, 2.0, 3.0; tau_0 0.1; three objectives; M 12.
+      Difference: none. COVERAGE: COMPLETE (both rows).
+      ONSET-R (plan 2036 to 2290) has the same d, diffusions and tau_0 but its r grid
+      (scripts/rerunlib.py 176) lacks r 0.75, 1.25, 1.5 and 3.0, and its M is 48, not 12:
+      PARTIAL for this table's r columns (it has 1.0 and 2.0 only).
+
+  3.4 Table 10, manuscript/sn-article.tex 636 to 646 (label tab:severity, 637)
+      Displayed grid: header manuscript/sn-article.tex 640 "& $d=5$ & $d=10$ & $d=20$ & $d=40$ &
+      $d=80$"; rows 642 isotropic, 643 anisotropic; caption 637 "$S(0.75,3)=\hat\gamma(3)-
+      \hat\gamma(0.75)$ at $\tau_0=0.1$". Needs r 0.75 and 3.0 at every d.
+      Covering rows: ONSET and ONSET-CAL, grids as in 3.3.
+      Difference: none. COVERAGE: COMPLETE (both rows).
+      ONSET-R lacks r 0.75 and r 3.0 (scripts/rerunlib.py 176): ABSENT for this quantity.
+
+  3.5 Figure 5, manuscript/fig7.pdf (manuscript/sn-article.tex 684; caption 685), from
+      zenodo-v1/mkfig5.py
+      Displayed grid: zenodo-v1/mkfig5.py 11 "D = [5, 10, 20, 40, 80]; RS = [0.75, 1.0, 1.25,
+      1.5, 2.0, 3.0]"; 19 both diffusions; left panel 20 to 21 S(1,3) and S(0.75,3) per
+      (diffusion, d); right panel 30 to 35 anisotropic minus isotropic per (d, r) over RS.
+      Covering rows: ONSET and ONSET-CAL, grids as in 3.3.
+      Difference: none. COVERAGE: COMPLETE (both rows). ONSET-R: as in 3.3 and 3.4.
+
+  SUMMARY TABLE
+  | object   | displayed grid                                  | covering rows (plan lines)            | coverage | lacks |
+  | Table 7  | iso, aniso x d 10, 40 x tau0 .5 .1 .03 .01 x r .5 1 1.5 2 3; 3 obj; M 12 | RMAP 1472-1591; RMAP-CAL 1754-1873 | COMPLETE | none |
+  | Figure 4 | same (mkfig4.py 11, 13)                         | RMAP; RMAP-CAL                         | COMPLETE | none |
+  | Table 9  | iso, aniso x d 5 10 20 40 80 x r .75 1 1.25 1.5 2 3; tau0 .1; 3 obj; M 12 | ONSET 1664-1753; ONSET-CAL 1946-2035 | COMPLETE | none |
+  | Table 10 | iso, aniso x d 5 10 20 40 80; S(0.75,3); tau0 .1 | ONSET; ONSET-CAL                       | COMPLETE | none |
+  | Figure 5 | as Table 9 (mkfig5.py 11, 19)                   | ONSET; ONSET-CAL                       | COMPLETE | none |
+  | (any)    | ONSET-R 2036-2290 against Tables 9, 10, Fig 5   | ONSET-R                                | PARTIAL / ABSENT | r 0.75, 1.25, 1.5, 3.0 |
+  No covering row lacks a dimension; RMAP's d 10 and 40 is also exactly Table 7's and Figure 4's.
+
+----------------------------------------------------------------------------------------------------
+4  INPUT FILES: ROUND 1 AND THE ROUND-2 SOURCE OF THE SAME QUANTITY
+----------------------------------------------------------------------------------------------------
+  Round-2 estimand (scripts/rerun_analysis.py 56 to 59): "Each realization's slope is
+  regimemap.fit_slope on the window. S-slope = the mean of the realization slopes (primary;
+  every verdict). S-curve = fit_slope of the mean curve". Pooled values are "mean of 3 units"
+  (the objectives). Severity (scripts/rerun_analysis.py 219 to 222): "S(1, 3) = S(r 3) - S(r 1),
+  sensitivity S(0.75, 3) = S(r 3) - S(r 0.75), per (diffusion, objective, d), pooled per
+  (diffusion, d)". This log states the definitions side by side and compares no value.
+
+  4.1 Table 7. No figure script. The archived script that prints this table body is
+      zenodo-v1/partm.py 387 to 410 (latex(): "TABLE BODY -- paste into the manuscript
+      verbatim"; 403 to 406 the mean of the realization slopes over the three objectives),
+      reading regimemap_M_real.csv (zenodo-v1/partm.py 86, 416). Whether the printed Table 7
+      was produced by that function: no console log of it is in the repository's logs/ that
+      this determination found; I do not know.
+      Round 2: per-objective, per-cell S-slopes for RMAP, A 2679 to 3038 (Phase 1; 240 W-full
+      lines, plus W-ge lines for tau_0 0.03 and 0.01), the same in
+      runs/rerun-analysis-20261030-144722/analysis_cells.csv (rows with row RMAP). RMAP-CAL:
+      A 9839 to 10198. The mean over the three objectives per (diffusion, d, tau_0, r) is not
+      printed (section 6).
+
+  4.2 Figure 4. Round 1: zenodo-v1/mkfig4.py 8 reads regimemap_M_summary.csv (one slope per
+      diffusion, objective, d, r, tau; header zenodo-v1/regimemap_M_summary.csv 1) and averages
+      over objectives at zenodo-v1/mkfig4.py 14 to 18.
+      Round 2: as 4.1, A 2679 to 3038 (RMAP), A 9839 to 10198 (RMAP-CAL).
+
+  4.3 Table 9. No figure script. Archived scripts that compute these quantities from
+      regimemap_D_real.csv: zenodo-v1/regimemap.py 487 to 494 (Part D, "P11.2 -- THE ONSET
+      CURVE", columns "r_onset", "95% CI"); zenodo-v1/reboot.py 192 to 194 (onset(),
+      recomputed at 4000 resamples; zenodo-v1/reboot.py 19 calls these "Table 8", the
+      numbering of that time). Which run printed the published values: I do not know.
+      Round 2, slope columns: per-objective S-slopes for ONSET, A 3183 to 3362 (180 W-full
+      lines: 90 cells x 2 diffusions); the objective mean is not printed (section 6).
+      Round 2, r_onset and CI: A 9637 block, pooled ("(onset of the mean curve, not the mean of
+      onsets)", A 9679) at A 9644 to 9648 (anisotropic) and A 9664 to 9668 (isotropic);
+      per objective A 9639 to 9678 (the lines other than the pooled ones); heterogeneity
+      A 9679 to 9688; file runs/rerun-analysis-20261030-144722/analysis_onsets.csv.
+      ONSET-CAL: A 10343 to 10522 (cells), A 11272 to 11276 and 11292 to 11296 (pooled onsets),
+      runs/rerun-analysis-20261030-144722/analysis_onsets_calibrated.csv.
+      DTREF: D 3704 to 3876 (ONSET at L0, dt 0.01), D 3878 (L1, dt 0.005), D 4052 (L2,
+      dt 0.0025).
+
+  4.4 Table 10. No figure script. Archived: zenodo-v1/reboot.py 146 to 159 (severity(),
+      "the severity drops on both contrasts", zenodo-v1/reboot.py 17 to 18) from
+      regimemap_D_real.csv (zenodo-v1/reboot.py 50).
+      Round 2: S(0.75,3) pooled per (diffusion, d), A 9760, 9764, 9768, 9772, 9776 (isotropic,
+      d 5 to 80) and A 9784, 9788, 9792, 9796, 9800 (anisotropic); per objective on the lines
+      between; ONSET-CAL A 11388 to 11404 and 11412 to 11428. DTREF L0: D 3778 block.
+
+  4.5 Figure 5. Round 1: zenodo-v1/mkfig5.py 8 reads regimemap_D_real.csv; left panel
+      zenodo-v1/mkfig5.py 15 to 17 (drop(): the negated mean over the (objective, rep) pairs
+      common to r_1 and r = 3), right panel 30 to 34 (mean over common pairs of anisotropic
+      minus isotropic).
+      Round 2, left: S(1,3) pooled A 9712, 9716, 9720, 9724, 9728 (isotropic) and A 9736, 9740,
+      9744, 9748, 9752 (anisotropic); S(0.75,3) as 4.4. Right: ONSET contrast 3, A 8425 to
+      8548, pooled W-full lines A 8430 to 8546, one per (d, r), 30 lines (5 d x 6 r).
+      ONSET-CAL: severity A 11340 to 11432, contrast 3 A 10880 to 10996 (30 pooled W-full
+      lines). DTREF: D 1758 (ONSET contrast 3, lines marked L1), D 1882 (severity, L1), D 3444
+      and D 3568 (the same, L2).
+
+----------------------------------------------------------------------------------------------------
+5  K-8 AND THE DIMENSIONS OF ONSET AND RMAP
+----------------------------------------------------------------------------------------------------
+  notes/DEFECT_LEDGER.md 8138 to 8140: "K-8 ONSET severity S(1,3), trend per doubling of d,
+  pooled: isotropic +0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330, +0.0165] (D
+  3803, 3827, L0)".
+  D 3803 "L0 ONSET severity S(1,3) trend per isotropic ... pooled mean of 3 units W-full
+  +0.1292 [+0.1148, +0.1432]"; D 3827 "... anisotropic ... -0.0078 [-0.0330, +0.0165]".
+  The same strings stand in A 9732 and A 9756.
+  The ONSET row's dimensions are d 5, 10, 20, 40, 80 (scripts/costprobe2.py 431; plan 1664 to
+  1753); the trend's inputs are the pooled severities per d at A 9712 to 9728 and A 9736 to
+  9752, which name d=5, 10, 20, 40, 80. RMAP's dimensions are d 10 and 40 only
+  (scripts/costprobe2.py 426).
+  Both statements are true together: ONSET is a separate row with its own five dimensions; it
+  shares 24 cells with RMAP (d 10 and 40, tau_0 0.1, r 1.0, 1.5, 2.0, 3.0; plan lines listed in
+  section 2), and its d 5, 20 and 80 cells, and its r 0.75 and 1.25 cells at d 10 and 40, are
+  owned by ONSET itself. The round-2 ONSET row covers d 5, 20 and 80: YES.
+
+----------------------------------------------------------------------------------------------------
+6  CAN TABLE 7 OR TABLE 10 BE REBUILT FROM AN EXISTING ROUND-2 LOG?
+----------------------------------------------------------------------------------------------------
+  Searched: A (all section headers, A 135 to 12541); logs/rerun-analysis20-20261027.log;
+  logs/rerun-tally-20261025-0622.log (verdict counts, e.g. 58 to 59, 229 onward);
+  logs/gammafit-real-rerun-20261205.log (RMAP panel coefficients a, b1, b2, b3, 90 to 163 and
+  163 onward; no cell values); D (no RMAP line: grep count 0); and the analysis files of
+  runs/rerun-analysis-20261030-144722 (analysis_stats.csv carries for RMAP only "c2 target
+  0.01-0.5", "c3 aniso-iso" and "panel b1/b2/b3" quantities; analysis_cells.csv one row per
+  objective cell).
+  Table 7: NO. No round-2 log or analysis file prints the slope per (diffusion, d, tau_0, r)
+  averaged over the three objectives, which is what Table 7 displays (caption 508). What exists
+  is every per-objective S-slope with its interval (A 2679 to 3038; analysis_cells.csv). A
+  rebuilt table needs an averaging step over those values that no committed log has printed;
+  it needs no trajectory. Under CLAUDE.md rule 2 that step is a script Rahul runs.
+  Table 10: YES for the quantity. The ten values S(0.75,3) per (diffusion, d) are printed,
+  pooled as "mean of 3 units", W-full, to four decimals, with intervals, at A 9760 to 9776 and
+  A 9784 to 9800 (ONSET, probe beta), and at A 11388 to 11404 and A 11412 to 11428 (ONSET-CAL).
+  Table 10 prints three decimals (manuscript/sn-article.tex 642 to 643). Round 2's pooled value
+  is the mean of three per-objective S-slope differences (section 4); zenodo-v1/mkfig5.py 15 to
+  17 and zenodo-v1/reboot.py 146 to 159 work on per-realization pairs; this log does not
+  establish whether the two estimators coincide on this design.
+  Table 9 and Figure 4 (asked only for 7 and 10, recorded for completeness): Table 9's onset
+  columns exist (A 9644 to 9668), its slope columns do not (objective means not printed, as
+  Table 7); Figure 4 needs Table 7's means. Figure 5's quantities all exist (4.5).
+
+----------------------------------------------------------------------------------------------------
+7  WHAT THIS LOG DOES NOT DO
+----------------------------------------------------------------------------------------------------
+  It compares no round-2 value with a round-1 value, decides no data source for any figure or
+  table, recommends nothing, and computes no number. The open figure items O1 and O2 (notes/
+  DEFECT_LEDGER.md 9738, 10443) are unchanged by it.

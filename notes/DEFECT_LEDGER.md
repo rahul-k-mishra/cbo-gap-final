@@ -10452,6 +10452,44 @@ instruction of 2026-10-15.
     record and real pass (logs/refcheck-triage-exclusion-20261206.log,
     section 5) have not been committed; that entry stays OPEN until
     they are. It changes no verdict of the audits.
+  FIGURE AND TABLE COVERAGE (2026-12-06; Rahul's instruction; read-only;
+  record: logs/figure-coverage-20261206.log, resolved at f185c1c). Which
+  round-2 rerun rows cover the grids of the five objects of REMAINS (1)
+  and of Tables 7, 9, 10. Coverage only: no decision, no recommendation,
+  no number computed, no value compared. Plan
+  runs/rerun-plan-20261028-212945/rerun_plan.csv (sha256 verified);
+  GRID scripts/costprobe2.py 426 to 427 (RMAP), 431 to 432 (ONSET);
+  scripts/rerunlib.py 172 to 177 (-CAL rows and ONSET-R). A =
+  logs/rerun-analysis21-20261030-1446.log.
+    | object | displayed grid (source) | covering rows (plan lines) | coverage | lacks |
+    | Table 7, tex 507-538 | iso, aniso x d 10, 40 x tau0 0.5, 0.1, 0.03, 0.01 x r 0.5, 1, 1.5, 2, 3; 3 obj mean (tex 508, 511) | RMAP 1472-1591 (probe); RMAP-CAL 1754-1873 (calprec2) | COMPLETE | none |
+    | Figure 4, fig6.pdf | same (zenodo-v1/mkfig4.py 11, 13) | RMAP; RMAP-CAL | COMPLETE | none |
+    | Table 9, tex 601-622 | iso, aniso x d 5, 10, 20, 40, 80 x r 0.75, 1, 1.25, 1.5, 2, 3; tau0 0.1 (tex 605) | ONSET 1664-1753 (24 cells owned by RMAP); ONSET-CAL 1946-2035 | COMPLETE | none |
+    | Table 10, tex 636-646 | iso, aniso x d 5 to 80; S(0.75,3); tau0 0.1 (tex 640) | ONSET; ONSET-CAL | COMPLETE | none |
+    | Figure 5, fig7.pdf | as Table 9 (zenodo-v1/mkfig5.py 11, 19) | ONSET; ONSET-CAL | COMPLETE | none |
+    | (ONSET-R 2036-2290) | against Tables 9, 10, Figure 5 | ONSET-R, M 48 | PARTIAL (T9), ABSENT (T10) | r 0.75, 1.25, 1.5, 3.0 |
+  - Round-1 inputs: Table 7 body printed by zenodo-v1/partm.py 387 to
+    410 from regimemap_M_real.csv; Figure 4 zenodo-v1/mkfig4.py 8,
+    regimemap_M_summary.csv; Tables 9 and 10 from regimemap_D_real.csv
+    (zenodo-v1/regimemap.py 487 to 494; zenodo-v1/reboot.py 146 to 159,
+    192 to 194); Figure 5 zenodo-v1/mkfig5.py 8, regimemap_D_real.csv.
+    Which run printed the published Tables 7, 9, 10: not established.
+  - Round-2 sources (log section 4): RMAP per-objective S-slopes A 2679
+    to 3038; ONSET A 3183 to 3362; onsets A 9644 to 9648, 9664 to 9668
+    (pooled); S(1,3) A 9712 to 9752; S(0.75,3) A 9760 to 9800; ONSET
+    contrast 3 A 8430 to 8546 (pooled W-full); -CAL mirrors A 9839 to
+    11432; DTREF ONSET blocks in logs/dtref-analysis-real-20261202-2.log.
+  - K-8 (8138): its trend is the ONSET row's, d 5, 10, 20, 40, 80
+    (costprobe2.py 431; A 9712 to 9756; D 3803, 3827 equal A 9732,
+    9756). RMAP has d 10 and 40 (costprobe2.py 426). Both true: ONSET
+    is a separate row sharing 24 cells with RMAP. ONSET covers d 5, 20,
+    80: YES.
+  - Rebuild without new trajectories: Table 7 NO log prints the
+    objective-mean per cell (per-objective S-slopes only; an averaging
+    script run is needed, rule 2). Table 10 YES for the quantity: A 9760
+    to 9776 and 9784 to 9800 (ONSET), A 11388 to 11428 (ONSET-CAL),
+    pooled "mean of 3 units", four decimals; whether that estimator
+    equals the round-1 per-pair mean is not established.
 
 ## Checked and found sound
 
