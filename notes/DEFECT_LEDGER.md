@@ -10256,6 +10256,73 @@ instruction of 2026-10-15.
     the record): SELFTEST PASS; with the triage test deleted, T1 FAIL.
     Pending (Rahul): selftest of record and the real pass, commands in
     the log, section 5. OPEN until those are committed.
+  R8 SIGN AUDIT (2026-12-06; Rahul's instruction, PART 2; read-only;
+  record: logs/r8-sign-audit-20261206.log, resolved at 8c230b1). The 25
+  signed definitions of the R8 SIGN ITEM (A1 to A13, B1 to B12, lines
+  285 to 353) against DELTA NAMING DECIDED as superseded by SYMBOLS
+  DECIDED (8642 to 8724). Verdict rules, the quotes, each convention as
+  written and the N46 reading are in the log, sections 1 and 2; every
+  quote was checked mechanically against its line at 8c230b1. No
+  manuscript text and no script changed.
+    | id | defined at 8c230b1 | convention as written | verdict |
+    | A1 | manuscript/sn-article.tex 348 (and 66) | E_J ~ C J^{-gamma}; exponent 1; fitted slope near -1 | CONFLICTS |
+    | A2 | manuscript/sn-article.tex 66 | Delta = -1 - gamma-hat (deficit) | CONFLICTS |
+    | A3 | manuscript/sn-article.tex 477 | delta = -1 - gamma-hat; threshold delta = -0.15 | CONFLICTS |
+    | A4 | manuscript/sn-article.tex 540, 542, 545 | Delta = a + b_1 g + b_2 h + b_3 gh; positive b steeper | CONFLICTS |
+    | A5 | manuscript/sn-article.tex 392 | gamma-hat = a + b_d ... ; positive b flatter | AGREES |
+    | A6 | manuscript/sn-article.tex 366 (caption 363) | header change 2 -> 40; no formula, no sign sentence | UNDEFINED |
+    | A7 | manuscript/sn-article.tex 487 | coefficient of gamma-hat on r | AGREES |
+    | A8 | manuscript/sn-article.tex 497, 650, 685 | anisotropic-minus-isotropic gap; quantity not named | UNDEFINED |
+    | A9 | manuscript/sn-article.tex 632, 634, 637, 685 | S = gamma-hat(r_2) - gamma-hat(r_1); positive flattened | AGREES |
+    | A10 | manuscript/sn-article.tex 673 | -gamma-hat plotted as a magnitude | AGREES |
+    | A11 | manuscript/sn-article.tex 356, 690 | |gamma-hat| = c d^-p (withdrawn) | AGREES |
+    | A12 | manuscript/sn-article.tex 416 (meaning: 66, 634) | adaptive flatter than fixed | AGREES |
+    | A13 | manuscript/sn-article.tex 446 | gamma-hat(J_inf) = gamma_inf + a/J_inf | AGREES |
+    | B1 | scripts/rerun_analysis.py 57 | S-slope = mean of realization slopes | AGREES |
+    | B2 | scripts/rerun_analysis.py 219, 1280; scripts/dtref_analysis.py 147 | S(r 3) - S(r 1), S(r 3) - S(r 0.75) | AGREES |
+    | B3 | scripts/dtref_analysis.py 138; scripts/dtref_analysis2.py 68 to 69; scripts/dtref.py 60 to 62 | Delta_r(l) = s_r(l) - s_r(0), level 0 = dt 0.01 | AGREES |
+    | B4 | scripts/dtref_analysis2.py 90 | EX(r) = S(r) - mean baseline S | AGREES |
+    | B5 | scripts/rerunlib.py 605, 622, 624 | gamma - base >= level (paper: theta) | AGREES |
+    | B6 | scripts/r4count.py 75 to 76 | flatter iff lower bound > -1 | AGREES |
+    | B7 | scripts/rerun_analysis.py 114 to 116; scripts/c5_analysis.py 127 | upper bound <= -1 | AGREES |
+    | B8 | scripts/rerun_analysis.py 175, 177, 179, 181, 204, 208 | second level minus first; CON; TMM | AGREES |
+    | B9 | scripts/rerun_analysis.py 210, 251 | OLS of S-slopes on regressors / on r | AGREES |
+    | B10 | scripts/c5_analysis.py 128, 132 | s_r(W-hi) - s_r(W-arch); D-ref | AGREES |
+    | B11 | scripts/rerun_analysis.py 242 to 248 | ratio(J; d40) - ratio(J; d2 or d5) | AGREES |
+    | B12 | scripts/refratio.py 17, 60 to 61 | achieved / target; above 1 less concentrated | AGREES |
+  - COUNTS: AGREES 19, CONFLICTS 4 (A1, A2, A3, A4), UNDEFINED 2 (A6,
+    A8); total 25. Every script definition agrees.
+  - WHAT EACH CONFLICTS WOULD HAVE TO SAY (not applied): A1, E_J ~ C
+    J^{gamma} with benchmark gamma = -1 and the exponent -1
+    asymptotically (R8's proposed fix). A2, the Delta clause dropped,
+    rate-consistent at tolerance eta = 0.15 when the upper end for
+    gamma-hat is at most -1 + eta. A3, a slope flatter than -1 has
+    gamma-hat > -1, threshold gamma-hat = -0.85, tau_crit the crossing
+    of gamma-hat = -0.85 interpolating gamma-hat, the worked example
+    on the gamma-hat values already printed. A4, left side gamma-hat,
+    positive b flatter, every b and interval from a log of a script
+    that fits gamma-hat directly, or removed.
+  - WHAT EACH UNDEFINED WOULD HAVE TO SAY (not applied; no ledger entry
+    schedules these yet): A6, the Table 3 caption defines change 2 ->
+    40 as gamma-hat(d=40) - gamma-hat(d=2), positive meaning flatter at
+    d=40. A8, the gap is defined once as gamma-hat(anisotropic) -
+    gamma-hat(isotropic), paired on the shared realization index,
+    positive meaning anisotropic flatter; line 495 defines a trace
+    ratio in the same section, so the bare word gap has two candidates.
+  - FINDING (A4, not applied): the round-2 panel model fits the deficit
+    too (scripts/rerun_analysis.py 226, docstring 8.3, and 1166 to
+    1167, pts.append(-1.0 - p)), so its logged b1 to b3 carry the
+    round-1 sign and cannot supply the paper's numbers as printed
+    (SYMBOLS DECIDED, 8686 to 8695).
+  - TRIAGE QUESTION: none of the 25 is cited only in a log; each is
+    listed in this ledger (285 to 353) and was read in the file itself.
+    Four locations also occur among the triaged citations, and for each
+    the location used agrees with the triage table's location column:
+    tex 392 (#38, E), tex 545 (#40, D), tex 685 (#12, #19, C),
+    scripts/rerun_analysis.py 1166 to 1167 (#39, D). None of the 25
+    rests on a class A or B citation.
+  - R8 SIGN ITEM stays OPEN until the editing pass reports each of the
+    25 with its sign as written in the rule 8 diff.
 
 ## Checked and found sound
 

@@ -1,0 +1,339 @@
+====================================================================================================
+CBO-GAP -- R8 SIGN ITEM audit: the 25 signed definitions against N46 DELTA NAMING and SYMBOLS
+DECIDED (ledger R8 SIGN ITEM; N47; Rahul's instruction 2026-12-06, PART 2; read-only)
+====================================================================================================
+  kind          hand audit by Claude, 2026-12-06. Read-only: sed -n, grep -n, git show REV:PATH.
+                A scratch Python checker outside the repository asserted that every quoted
+                string in section 2 occurs on its cited lines at the commit below (git show);
+                it read text and computed no number. No manuscript text and no script changed.
+  python        3.12.3 (the scratch quote checker only)
+  numpy         not applicable (not imported)
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (one shell; no pool)
+  seeds         none
+  peak RSS      not applicable (no trajectories)
+  writes        this file; notes/DEFECT_LEDGER.md (N47, R8 SIGN AUDIT). No committed log edited.
+  resolved at   8c230b129be40e85ff370cd7d7ebddc5b2d55558 (HEAD; N47 TRIAGE EXCLUSION). It
+                changes only scripts/refcheck.py, one new log and the ledger (after line 10235)
+                relative to 33bf2e3, so every manuscript and script line below is the same at
+                both, and every ledger line cited (277 to 386, 8642 to 8724, 10111 to 10151) is
+                before the inserted text.
+  sources       the list: notes/DEFECT_LEDGER.md 277 to 353 (R8 SIGN ITEM, A1 to A13, B1 to B12).
+                the standard: DELTA NAMING DECIDED, notes/DEFECT_LEDGER.md 8642 to 8672, as
+                superseded by SYMBOLS DECIDED, notes/DEFECT_LEDGER.md 8674 to 8724 (Delta_1 and
+                Delta_2 never bare; the deficit symbol removed, not renamed; every statement and
+                regression on gamma-hat; flatter than -1 means gamma-hat > -1; coefficients
+                never negated by hand; scripts, logs and ledger keep their own names).
+  convention    full path from the repository root, line number directly after its file. Quotes
+                are verbatim on the lines named. Proposed wording and paraphrase are written
+                between < and >, never between double quotes, so a refcheck pass cannot take
+                them for quotes of a file (triage class D).
+
+----------------------------------------------------------------------------------------------------
+1  VERDICT RULES (fixed before the definitions were read; worked example each)
+----------------------------------------------------------------------------------------------------
+  Four conditions, judged at the defining location:
+    (a) the quantity is written on gamma-hat or on a fitted slope (S-slope, s_r), or is not a
+        slope at all (a ratio);
+    (b) no deficit -1 - gamma-hat appears;
+    (c) in the manuscript, no bare Delta names a DTREF difference;
+    (d) for a difference or a comparison, which is subtracted from which, and what quantity
+        is differenced, are written there; a direction word (flatter, steeper) counts as
+        written when the paper fixes its meaning on gamma-hat elsewhere, cited.
+  Script and log symbol names (delta, Delta_r, r_delta) are judged by sign, not by name,
+  because SYMBOLS DECIDED keeps code names.
+  AGREES     (a) to (d) hold.
+  CONFLICTS  (a), (b) or (c) fails, or the convention contradicts flatter = larger gamma-hat.
+  UNDEFINED  (a) to (c) hold and (d) fails.
+  Worked examples: S(r_1, r_2) = gamma-hat(r_2) - gamma-hat(r_1), positive = flattened
+  (manuscript line 632): AGREES. Delta = -1 - gamma-hat (manuscript line 540): CONFLICTS by
+  (b). A column headed change 2 -> 40 with no formula and no sign sentence: UNDEFINED.
+  NULL RATE: no sampling; a deterministic reading. The failure mode is misreading, which the
+  mechanical quote check bounds for the location and the quoted text, not for the reading.
+
+----------------------------------------------------------------------------------------------------
+2  THE 25 DEFINITIONS (verdict; R8 entry; where defined, quoted; as written; N46; and for a
+   CONFLICTS or UNDEFINED what the definition would have to say, NOT APPLIED)
+----------------------------------------------------------------------------------------------------
+  A1  CONFLICTS   (R8 entry: notes/DEFECT_LEDGER.md 285 to 287)
+      where       manuscript/sn-article.tex 348: "Throughout we write the measured coupled error as $\mathcal E_J\approx CJ^{-\gamma}$"
+      where       manuscript/sn-article.tex 348: "the exponent, which is $1$ asymptotically in $J$"
+      where       manuscript/sn-article.tex 66: "The $J^{-1}$ benchmark exponent for the squared coupled error is $-1$"
+      as written  The model carries the minus sign, so its gamma is +1 at the benchmark and line
+                  348 says the exponent is 1; line 66 gives the benchmark for the fitted slope
+                  gamma-hat as -1. The letter gamma has opposite signs in the model and in the
+                  fit.
+      N46         SYMBOLS DECIDED requires every statement on gamma-hat with <flatter than -1>
+                  meaning gamma-hat > -1 (notes/DEFECT_LEDGER.md 8681 to 8682), so the benchmark
+                  exponent must be -1 in the model too.
+      must say    E_J ~ C J^{gamma} with the fitted slope gamma-hat and benchmark gamma = -1;
+                  <the exponent, which is -1 asymptotically in J> (R8's proposed fix,
+                  notes/DEFECT_LEDGER.md 286 to 287).
+
+  A2  CONFLICTS   (R8 entry: notes/DEFECT_LEDGER.md 288 to 289)
+      where       manuscript/sn-article.tex 66: "and $\Delta=-1-\hat\gamma$, a cell is \emph{rate-consistent at tolerance $0.15$}"
+      where       manuscript/sn-article.tex 66: "interval for $\hat\gamma$ is at most $-0.85$"
+      as written  Delta = -1 - gamma-hat, the deficit; a slope flatter than -1 gives a negative
+                  Delta (the sign meaning is not written on line 66). The criterion itself is
+                  already written on gamma-hat (upper end at most -0.85).
+      N46         DEFICIT SYMBOL REMOVED (notes/DEFECT_LEDGER.md 8679 to 8685); DEFICIT REMOVAL
+                  LIST item for line 66 (notes/DEFECT_LEDGER.md 362 to 364); bare Delta is
+                  reserved, subscripted, for DTREF (8676 to 8678).
+      must say    drop the clause <and Delta = -1 - gamma-hat>; <rate-consistent at tolerance
+                  eta = 0.15 when the upper end of the interval for gamma-hat is at most -1 +
+                  eta = -0.85> (eta, notes/DEFECT_LEDGER.md 8703 to 8706).
+
+  A3  CONFLICTS   (R8 entry: notes/DEFECT_LEDGER.md 290 to 292)
+      where       manuscript/sn-article.tex 477: "For a cell, $\delta=-1-\hat\gamma$ is computed at each of the eight targets."
+      where       manuscript/sn-article.tex 477: "a slope flatter than $-1$ gives a negative $\delta$, and the failure threshold is $\delta=-0.15$, corresponding to $\hat\gamma=-0.85$"
+      where       manuscript/sn-article.tex 477: "$\tau_{\rm crit}$ is the crossing of $\delta=-0.15$ obtained by linear interpolation of $\delta$ against $\log\tau$"
+      as written  delta = -1 - gamma-hat per target; flatter than -1 gives negative delta;
+                  threshold delta = -0.15, stated equal to gamma-hat = -0.85; tau_crit
+                  interpolates delta.
+      N46         SYMBOLS DECIDED, <(none)> entry (notes/DEFECT_LEDGER.md 8707 to 8713): the
+                  per-target deficit goes with the deficit; no new symbol.
+      must say    <a slope flatter than -1 has gamma-hat > -1>; the failure threshold is
+                  gamma-hat = -1 + eta = -0.85; tau_crit is the crossing of gamma-hat = -0.85 by
+                  linear interpolation of gamma-hat against log tau; the monotonicity condition
+                  is stated on gamma-hat; the worked example keeps the gamma-hat values the
+                  sentence already prints, not recomputed (DEFICIT REMOVAL LIST,
+                  notes/DEFECT_LEDGER.md 368 to 375).
+
+  A4  CONFLICTS   (R8 entry: notes/DEFECT_LEDGER.md 293 to 294)
+      where       manuscript/sn-article.tex 540: "Writing the deficit $\Delta=-1-\hat\gamma$ and fitting, within each panel,"
+      where       manuscript/sn-article.tex 542: "\Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),"
+      where       manuscript/sn-article.tex 545: "gives $b_3$ equal to $-0.0048$ with interval $[-0.0197,+0.0109]$"
+      as written  Regression on the deficit: a positive b means a steeper slope as the regressor
+                  grows, the opposite of A5's convention in the same paper.
+      N46         DEFICIT SYMBOL REMOVED, which names this opposite convention
+                  (notes/DEFECT_LEDGER.md 8682 to 8684); DEFICIT REMOVAL LIST items for lines
+                  540 to 545 (notes/DEFECT_LEDGER.md 376 to 383); the coefficients are never
+                  negated by hand (notes/DEFECT_LEDGER.md 8686 to 8695).
+      must say    left side gamma-hat: <gamma-hat = a + b_1 g(tau_0) + b_2 h(r) + b_3 g(tau_0)
+                  h(r)>, a positive b meaning flatter; every b and interval on line 545 taken
+                  from a log of a script that fits gamma-hat directly, or removed. Finding, not
+                  applied: the round-2 panel model also fits the deficit
+                  (scripts/rerun_analysis.py 226: <8.3 Panel model, RMAP: Delta = -1 - S
+                  fitted>; scripts/rerun_analysis.py 1166: <pts.append(-1.0 - p)>), so its
+                  logged b1 to b3 carry the round-1 sign and cannot supply the paper's numbers
+                  as printed.
+
+  A5  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 295 to 297)
+      where       manuscript/sn-article.tex 392: "Fitting $\hat\gamma=a+b_d\log_2 d+b_\tau\log_{10}(1/\tau_0)+b_{d\tau}\log_2 d\,\log_{10}(1/\tau_0)$"
+      as written  Regression on gamma-hat itself; a positive coefficient means flatter as the
+                  regressor grows (follows from the left side; not written in words).
+      N46         Named by SYMBOLS DECIDED as the form every regression takes (<as tex 392
+                  already is>, notes/DEFECT_LEDGER.md 8681 to 8682).
+
+  A6  UNDEFINED   (R8 entry: notes/DEFECT_LEDGER.md 298)
+      where       manuscript/sn-article.tex 366: "change $2\to40$"
+      where       manuscript/sn-article.tex 363: "\caption{Fitted slope averaged over six objectives and two initial laws."
+      as written  Column header only: an arrow from d 2 to d 40. Neither the caption nor the
+                  body says which is subtracted from which or what a positive value means. The
+                  printed changes are positive where the d=40 entry is closer to zero than the
+                  d=2 entry (e.g. the tau_0 0.5 rows), which fits d 40 minus d 2, but that is
+                  read off the numbers, not written.
+      N46         No conflict of symbol (none used); the convention is not written, so agreement
+                  cannot be checked.
+      must say    caption: <change 2 -> 40 = gamma-hat(d=40) - gamma-hat(d=2); positive means
+                  flatter at d=40>, as rerun_analysis contrast 1 (scripts/rerun_analysis.py 175:
+                  <1  dimension, concentration rows: S(d40) - S(d2)>).
+
+  A7  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 299)
+      where       manuscript/sn-article.tex 487: "the regression coefficient of $\hat\gamma$ on $r$"
+      as written  Coefficient of gamma-hat on r; a negative coefficient means steeper as r grows
+                  (<a small negative dependence> on the same line).
+      N46         On gamma-hat, no deficit.
+
+  A8  UNDEFINED   (R8 entry: notes/DEFECT_LEDGER.md 300 to 301)
+      where       manuscript/sn-article.tex 497: "the anisotropic-minus-isotropic gap is $+0.004$, $+0.009$, $+0.024$"
+      where       manuscript/sn-article.tex 650: "Inside the condition anisotropic is flatter"
+      where       manuscript/sn-article.tex 685: "Right: paired anisotropic-minus-isotropic gap against $r$ by dimension"
+      where       manuscript/sn-article.tex 495: "writing the ratio as anisotropic over isotropic throughout"
+      as written  The order (anisotropic minus isotropic) is written; the quantity differenced
+                  is not named on lines 497, 650 or 685. Line 650 reads positive gaps as
+                  <anisotropic is flatter>, which fits a gamma-hat difference; line 495, in the
+                  same section, defines an anisotropic-over-isotropic ratio of realized traces,
+                  so the bare word <gap> has two candidates.
+      N46         Not a conflict of symbol; the differenced quantity is not written, so
+                  agreement with <on gamma-hat> cannot be confirmed from the text.
+      must say    <gap = gamma-hat(anisotropic) - gamma-hat(isotropic), paired on the shared
+                  realization index; positive means anisotropic is flatter>, as rerun_analysis
+                  item 5a (scripts/rerun_analysis.py 123: <anisotropic minus isotropic,
+                  resampled jointly by key>), once, where Section sec:aniso first uses it.
+
+  A9  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 302 to 304)
+      where       manuscript/sn-article.tex 632: "S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1),"
+      where       manuscript/sn-article.tex 634: "which is positive when the fitted exponent flattens toward zero"
+      where       manuscript/sn-article.tex 637: "Positive values mean the fitted exponent has flattened toward zero."
+      where       manuscript/sn-article.tex 685: "Positive values mean the exponent has flattened toward zero."
+      as written  S(r_1, r_2) = gamma-hat(r_2) - gamma-hat(r_1); positive = flatter at r_2;
+                  stated the same way at all four places.
+      N46         On gamma-hat, no deficit.
+
+  A10  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 305)
+      where       manuscript/sn-article.tex 673: "magnitude of the fitted slope, $-\hat\gamma$"
+      where       manuscript/sn-article.tex 673: "the axis is plotted as a magnitude and every underlying slope is negative"
+      as written  Axis -gamma-hat, declared a magnitude; larger values mean steeper.
+      N46         Written in terms of gamma-hat with its sign explicit; no deficit, no new
+                  symbol.
+
+  A11  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 306)
+      where       manuscript/sn-article.tex 356: "a power law $|\hat\gamma|=cd^{-p}$"
+      where       manuscript/sn-article.tex 690: "a dimension-dependent exponent $|\hat\gamma|\approx cd^{-0.57}$"
+      as written  Modulus of gamma-hat; a withdrawn result reported as withdrawn.
+      N46         Written on gamma-hat with the modulus explicit; no deficit.
+
+  A12  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 307)
+      where       manuscript/sn-article.tex 416: "the adaptive arm is flatter than the fixed arm in $12$ of $18$ cells and steeper in $5$"
+      where       manuscript/sn-article.tex 66: "it is $15\%$ flatter in the exponent"
+      as written  A direction word. Its meaning on gamma-hat is fixed by line 66 (-0.85 is
+                  <flatter> than -1) and line 634 (flattening = gamma-hat increasing toward
+                  zero): adaptive flatter = gamma-hat(adaptive) > gamma-hat(fixed).
+      N46         Matches <flatter> = larger gamma-hat (notes/DEFECT_LEDGER.md 8682). Line 66's
+                  flatter sentence survives A2's deletion, which removes only the Delta clause.
+
+  A13  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 308)
+      where       manuscript/sn-article.tex 446: "fitting $\hat\gamma(J_\infty)=\gamma_\infty+a/J_\infty$"
+      as written  Extrapolation model on gamma-hat; gamma_inf is on the slope scale; the sign of
+                  a is not interpreted in the text.
+      N46         On gamma-hat, no deficit.
+
+  B1  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 310 to 312)
+      where       scripts/rerun_analysis.py 57: "S-slope = the mean of the realization slopes"
+      as written  The estimand is the slope itself (mean of per-realization slopes); about -1;
+                  no difference, so no order.
+      N46         On the slope (the paper's gamma-hat), no deficit.
+
+  B2  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 313 to 316)
+      where       scripts/rerun_analysis.py 219: "8.2 Severity, ONSET: S(1, 3) = S(r 3) - S(r 1), sensitivity S(0.75, 3) ="
+      where       scripts/rerun_analysis.py 1280: "sev[(df, o, d)] = (p3 - p1, v3 - v1)"
+      where       scripts/dtref_analysis.py 147: "Severity S(r 3) - S(r 1) and S(r 3) - S(r 0.75)"
+      as written  Later r minus earlier r on the slope, the same order as A9; the code subtracts
+                  the r 1 (or 0.75) slope from the r 3 slope.
+      N46         On the slope, no deficit; same order as A9.
+
+  B3  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 317 to 329)
+      where       scripts/dtref_analysis.py 138: "Delta_r(a, l, w) = s_r(a, l, w) - s_r(a, 0, w), l = 1, 2."
+      where       scripts/dtref_analysis2.py 68 to 69: "Delta_r = s_r(l) -"
+      where       scripts/dtref.py 60 to 62: "0  1  0.01    100"
+      as written  Level l (dt 0.005 at l 1, 0.0025 at l 2) minus level 0 (dt 0.01) on the
+                  per-realization slope; positive = flatter at the finer step (follows from the
+                  order; not written in words).
+      N46         Carries its level l, as Delta_1 and Delta_2 require (notes/DEFECT_LEDGER.md
+                  8676 to 8678); scripts keep their names (8720). The bare-Delta collision is in
+                  the manuscript (A2, A4), not here.
+
+  B4  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 330 to 331)
+      where       scripts/dtref_analysis2.py 90: "EX(r) = S(r) - (S(0.3) + S(0.35) + S(0.42) + S(0.5)) / 4,"
+      as written  Slope at r minus the mean baseline slope; positive = flatter than baseline.
+      N46         On the slope, no deficit.
+
+  B5  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 332 to 333)
+      where       scripts/rerunlib.py 605: "y: gamma at the grid points rs"
+      where       scripts/rerunlib.py 622: "g = [v - base for v in yy]"
+      where       scripts/rerunlib.py 624: "if all(x >= delta for x in g[k:]):"
+      as written  gamma minus the baseline mean, crossing where it stays at or above the level:
+                  flattening by the level.
+      N46         On the slope; the script's <delta> is the paper's theta and r_delta is r_theta
+                  (notes/DEFECT_LEDGER.md 8717 to 8719; code names stay, 8720).
+
+  B6  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 334 to 336)
+      where       scripts/r4count.py 75 to 76: "K2  FLATTER, the claim's criterion: L = S - t95 * se > -1, the one-sided"
+      as written  Flatter than -1 iff the one-sided 95% lower bound of the mean slope is above
+                  -1.
+      N46         Exactly <flatter than -1 is gamma-hat > -1> (notes/DEFECT_LEDGER.md 8682),
+                  applied to a lower bound.
+
+  B7  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 337 to 339)
+      where       scripts/rerun_analysis.py 114 to 116: "the one-sided 95% upper bound (95th percentile) of the cell's resampled"
+      where       scripts/c5_analysis.py 127: "iff m + t(0.95, n-1) sd / sqrt(n) <= -1."
+      as written  Upper bound at or below -1: at least as steep as -1; opposite direction to B6.
+      N46         On the slope, no deficit.
+
+  B8  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 340 to 344)
+      where       scripts/rerun_analysis.py 175: "1  dimension, concentration rows: S(d40) - S(d2)"
+      where       scripts/rerun_analysis.py 177: "2  target: S(0.01) - S(0.5)"
+      where       scripts/rerun_analysis.py 179: "3  diffusion: anisotropic - isotropic per cell, paired"
+      where       scripts/rerun_analysis.py 181: "4  law, CONC and PROBEARM: S(mix-0.1) - S(centred)"
+      where       scripts/rerun_analysis.py 204: "8.1 CON(t1, t2) = change(t1) - change(t2), change(t) = S(d40, t) -"
+      where       scripts/rerun_analysis.py 208: "TMM = change(0.01) - (change(0.5) + change(0.1)) / 2"
+      as written  Second level minus first on the slope; positive = the first-named level is
+                  flatter; CON and TMM differences of those changes.
+      N46         On the slope, no deficit.
+
+  B9  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 345 to 347)
+      where       scripts/rerun_analysis.py 210: "REGF: OLS of the cell S-slopes on [1, log2 d, log10(1/tau_0), log2 d"
+      where       scripts/rerun_analysis.py 251: "L1  audit A2, SIGMA: OLS coefficient of the cell S-slopes on r"
+      as written  Regressions with the slope on the left; positive = flatter as the regressor
+                  grows, as A5.
+      N46         On the slope, as tex 392; no deficit.
+
+  B10  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 348 to 350)
+      where       scripts/c5_analysis.py 128: "R1d  D-win: the paired differences s_r(W-hi) - s_r(W-arch); 95% t"
+      where       scripts/c5_analysis.py 132: "D-ref S(W-arch, 4000000) - S(W-arch, 50000)"
+      as written  W-hi slope minus W-arch slope, paired; negative = steeper on W-hi. D-ref:
+                  larger reference minus smaller.
+      N46         On the slope, no deficit.
+
+  B11  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 351 to 352)
+      where       scripts/rerun_analysis.py 242 to 243: "ratio(J) ="
+      where       scripts/rerun_analysis.py 245: "ratio(J; d40) - ratio(J; d2 or d5) per (unit, tau_0, J)"
+      where       scripts/rerun_analysis.py 248: "Round 1 printed d2 - d40, the negative."
+      as written  An ESS ratio, not a slope; d 40 minus d 2 (or d 5); positive = higher ratio at
+                  d 40; round 1's opposite order recorded.
+      N46         Not a slope; uses no deficit and no Delta, so nothing in the two decisions
+                  bears on it.
+
+  B12  AGREES   (R8 entry: notes/DEFECT_LEDGER.md 353)
+      where       scripts/refratio.py 17: "audit_ref_ratio = ESS_0(J_inf) / J_inf / tau_0"
+      where       scripts/refratio.py 60 to 61: "iff lo > 1 (the reference is less concentrated than the"
+      as written  Achieved over target reference fraction; above 1 = less concentrated than the
+                  target.
+      N46         Not a slope; uses no deficit and no Delta.
+
+  COUNTS  AGREES 19   CONFLICTS 4   UNDEFINED 2   total 25
+  CONFLICTS: A1, A2, A3, A4   UNDEFINED: A6, A8
+
+----------------------------------------------------------------------------------------------------
+3  IS ANY OF THE 25 CITED ONLY IN A TRIAGED LOG?
+----------------------------------------------------------------------------------------------------
+  No. Each of the 25 is listed in the ledger itself, notes/DEFECT_LEDGER.md 285 to 353, by
+  manuscript line or by script and function name, and each location in section 2 was read in
+  the file at 8c230b1, not taken from any log line.
+  Four locations used in section 2 also occur among the 41 triaged citations. For each, the
+  location used here agrees with the location column of the triage table, which is what the
+  RULE (2026-12-06, TRIAGE) says to use; none rests on the log line:
+    manuscript line 392 (A5): triage #38, logs/refcheck-triage-20261206.log 281, class E; the
+      quote of that log line is the docstring of scripts/n30_reconstruct.py, and line 392
+      holds the regression (ledger table row notes/DEFECT_LEDGER.md 10149).
+    manuscript line 545 (A4): triage #40, logs/refcheck-triage-20261206.log 296, class D,
+      545 right (notes/DEFECT_LEDGER.md 10151).
+    manuscript line 685 (A8, A9): triage #12 and #19, logs/refcheck-triage-20261206.log 145
+      and 178, class C, 685 right (notes/DEFECT_LEDGER.md 10123 and 10130).
+    scripts/rerun_analysis.py 1166 (A4, the finding): triage #39,
+      logs/refcheck-triage-20261206.log 290, class D, 1166 to 1167 right
+      (notes/DEFECT_LEDGER.md 10150).
+  None of the 25 rests on a class A or B citation.
+
+----------------------------------------------------------------------------------------------------
+4  OUTSIDE THE 25 (recorded, not audited here)
+----------------------------------------------------------------------------------------------------
+  - Manuscript line 421, Table 6 caption: the tolerance is written delta (3 uses). It is not
+    one of the 25; it is on the DEFICIT REMOVAL LIST (notes/DEFECT_LEDGER.md 365 to 367),
+    renamed eta.
+  - The round-2 panel model computes the deficit (A4, the finding). Whether the interaction
+    of manuscript lines 540 to 545 is kept is undecided (notes/DEFECT_LEDGER.md 8694 to
+    8695); if it is kept, its numbers need a log of a script that fits gamma-hat directly,
+    and no such log was looked for in this audit.
+
+----------------------------------------------------------------------------------------------------
+5  RESULT
+----------------------------------------------------------------------------------------------------
+  AGREES 19 (A5, A7, A9 to A13, B1 to B12), CONFLICTS 4 (A1, A2, A3, A4), UNDEFINED 2 (A6, A8);
+  total 25. Every CONFLICTS is a manuscript definition that the N46 decisions already
+  schedule for the editing pass (A1 by R8 itself; A2 to A4 by the DEFICIT REMOVAL LIST). The
+  two UNDEFINED are manuscript definitions that no ledger entry yet schedules: the editing
+  pass writes each once, in the wording given in section 2. Every script definition agrees.
+  Nothing was changed. The R8 SIGN ITEM stays OPEN until the editing pass reports each of
+  the 25 with its sign as written in the rule 8 diff.
