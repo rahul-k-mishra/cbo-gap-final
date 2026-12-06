@@ -645,30 +645,13 @@
       "ledger": "N46"
     }
   ],
-  "status": "RUNNING",
-  "index": 10,
+  "status": "READY",
+  "index": 11,
   "attempt": 1,
   "resume_dirs": [],
-  "job": "dtref-y-s8of65-a1",
-  "args": "--mode run --rows TAU8,SIGMA,ANISO,ONSET-R --plan runs/rerun-plan-20261028-212945 --timing runs/costprobe2-s0-kaggle-20261010-103952,runs/costprobe2-s1-kaggle-20261011-101343 --committed runs/rerun-cal-s0of2-a1-kaggle-20261025-003238,runs/rerun-cal-s1of2-a1-kaggle-20261025-050238,runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727,runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727,runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728,runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727,runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728,runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727,runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227,runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149,runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227,runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727 --workers 4 --budget-mb 12000.0 --gate runs/dtref-y-gate1-a1-kaggle-20261205-001919 --shard 8 --nshards 65",
-  "data_dirs": [
-    "runs/rerun-plan-20261028-212945",
-    "runs/costprobe2-s0-kaggle-20261010-103952",
-    "runs/costprobe2-s1-kaggle-20261011-101343",
-    "runs/rerun-cal-s0of2-a1-kaggle-20261025-003238",
-    "runs/rerun-cal-s1of2-a1-kaggle-20261025-050238",
-    "runs/rerun-onsetr-s0of10-a1-kaggle-20261029-024727",
-    "runs/rerun-onsetr-s1of10-a1-kaggle-20261029-054727",
-    "runs/rerun-onsetr-s2of10-a1-kaggle-20261029-084728",
-    "runs/rerun-onsetr-s3of10-a1-kaggle-20261029-121727",
-    "runs/rerun-onsetr-s4of10-a1-kaggle-20261029-154728",
-    "runs/rerun-onsetr-s5of10-a1-kaggle-20261029-191727",
-    "runs/rerun-onsetr-s6of10-a1-kaggle-20261029-223227",
-    "runs/rerun-onsetr-s7of10-a1-kaggle-20261030-020149",
-    "runs/rerun-onsetr-s8of10-a1-kaggle-20261030-040227",
-    "runs/rerun-onsetr-s9of10-a1-kaggle-20261030-061727",
-    "runs/dtref-y-gate1-a1-kaggle-20261205-001919"
-  ],
+  "job": "",
+  "args": "",
+  "data_dirs": [],
   "anomaly": null,
   "halt_reason": "",
   "kernel_check": null,
@@ -834,6 +817,21 @@
         "resume_dirs": [],
         "fetched_run": "47592896663.1",
         "fetched_at": "2026-12-06T06:54:38+05:30",
+        "accepted": true
+      }
+    ],
+    "dtref2-s8of65": [
+      {
+        "attempt": 1,
+        "job": "dtref-y-s8of65-a1",
+        "folder": "runs/dtref-y-s8of65-a1-kaggle-20261206-112016",
+        "kaggle_status": "COMPLETE",
+        "runner_exit": 0,
+        "completed": 1033,
+        "d_smoke": null,
+        "resume_dirs": [],
+        "fetched_run": "47614935007.1",
+        "fetched_at": "2026-12-06T11:20:17+05:30",
         "accepted": true
       }
     ]
@@ -1162,6 +1160,15 @@
       "attempt": 1,
       "job": "dtref-y-s8of65-a1",
       "note": "logs/kgrun-dtref-y-s8of65-a1.log"
+    },
+    {
+      "at": "2026-12-06T11:20:17+05:30",
+      "run": "47614935007.1",
+      "event": "fetched",
+      "item": "dtref2-s9of65",
+      "attempt": 1,
+      "job": "",
+      "note": "runs/dtref-y-s8of65-a1-kaggle-20261206-112016: runner exit 0; now READY"
     }
   ],
   "definition": {
