@@ -10009,6 +10009,70 @@ instruction of 2026-10-15.
     been read against its printed content, and every citation the script
     cannot extract has been checked by hand where the pass uses it. This
     covers the ledger's own copies of those citations. OPEN.
+  - SELFTEST 1 FAILED (2026-12-06; record:
+    logs/refcheck-selftest-20261206.log, committed ddda1b8; script sha256
+    2aa8aa2b..., the bf7e261 version, as the log's header line 4 shows).
+    Line 18: "T2 classification at --commit added: 21 citations, 24
+    markers checked, planted wrong-but-quoted classified MATCH 1 of 4
+    FAIL". The selftest failed before any real pass was run; no real pass
+    has been run.
+    Cause, from the log and the bf7e261 code, not from a rerun: the T2
+    count was wrong, not the classifier. T2 prints one line per
+    misclassified keyed line (bf7e261 refcheck.py 877-878) and none
+    follows line 18, so all 24 keyed lines got exactly their planted
+    classes. The wrong-but-quoted count (bf7e261 refcheck.py 869) was
+    keyed by (log, line), not by citation. Fixture line a.log:15 ([T11])
+    holds two planted citations, "Q 7" (right, planted MATCH) and "Q 6"
+    (wrong, planted MISMATCH); the count took the right Q 7 as a planted
+    wrong citation classified MATCH. All four planted wrong-but-quoted
+    citations are MISMATCH in the log: a.log:6 [src/alpha.py:3], a.log:15
+    [Q 6], a.log:20 [src/alpha.py 6] (table form), a.log:27
+    [src/alpha.py 8]. So the selftest did not catch a false negative of
+    the classifier; it caught a defect in its own bookkeeping, which would
+    equally have hidden a real one on a line shared with a right
+    citation. None of the four was misattributed, attributed to another
+    citation, dropped by the length or table-form rule, or compared
+    against the wrong lines.
+    "24 markers checked" counted keyed lines, not markers or citations
+    (23 a.log lines, three of them unmarked and keyed by number, plus one
+    d.log line). 24 - 21 = 3 is a net figure: five keyed lines were
+    planted to yield no citation (a.log:14 [T10] alias definition, :17
+    [T13] date, decimal, hash, :18 [T14] count, :23 [T18b] second line of
+    a quote, :26 [T21] absolute and home paths) and two yield two each
+    (a.log:11 [T07], :15 [T11]). None of the five is the known extraction
+    gap (the fixture held no instance of that form) and none is a
+    defect: each yielded none as planted. In the bf7e261 version an
+    unextracted citation is reported as nothing at all: under-extraction
+    was a silent failure.
+    Fix (scripts/refcheck.py, sha256 60a59294...; docstring items 2, 6
+    and SELFTEST): (1) T2 counts per citation, (log, line, position on
+    the line); the requirement is unchanged, 0 MATCH among planted
+    wrong-but-quoted citations, and it now also requires every one to be
+    extracted and MISMATCH, so a dropped citation cannot pass as 0 MATCH.
+    No planted case or expected class was removed, weakened or re-marked;
+    lines 5 to 27 of a.log are unchanged. (2) NOT EXTRACTED, a fifth count
+    beside the four classes, outside their sum and the verdict: every log
+    line holding a file token or alias word with a number near it that
+    yielded no citation is listed with its text (rule and worked examples
+    in docstring item 2). (3) The known gap is closed: the WORDS FORM, a
+    path, one to three words, then "(" and line numbers ("regimemap.py
+    fit_slope (191-196)", "rerun_analysis.py rmap_panel (1166-1167)"), is
+    extracted; a file or alias word among the words blocks it. Those two
+    example citations are in this ledger (8811-8812, 8816); in the logs
+    the form occurs at least at logs/tex545-discovery-20261203.log 138
+    ("reboot.py prints only b3 (276-277)"). Fixture lines added after
+    a.log:27: words form right with quote (T24, T28, T29), wrong with
+    quote (T25, T30; both planted wrong-but-quoted, so 6 in all), right
+    without quote (T26, T31), beyond end (T27), a file word blocking the
+    form (T34), four words (T32), a file name ending its line with the
+    number on the next (T33). New check T6: NOT EXTRACTED lines equal the
+    planted ones (T13, T14, T21, T29, T32, T33, T34) and the clean fixture
+    lists none. Pre-run: ast 3.8 parse only; Claude executed nothing.
+    The selftest of record is Rahul's; nothing above is a selftest result.
+    The RULE above is unchanged: no N46 or N47 citation is relied on until
+    refcheck has passed its selftest and run clean at the editing commit,
+    with every NOQUOTE and every NOT EXTRACTED line the pass uses read by
+    hand. OPEN.
 
 ## Checked and found sound
 

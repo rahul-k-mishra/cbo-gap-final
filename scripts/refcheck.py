@@ -36,7 +36,31 @@ WHAT IT DOES
      PATH N  PATH N-M  PATH N to M          e.g. zenodo-v1/regimemap.py 162 to 167
      PATH line N  PATH lines N to M  PATH (line N   e.g. scripts/rerunlib.py (line 430
      lists: PATH N, M, K-L and P            e.g. partm.py 212, 256
+     WORDS FORM: PATH W1 [W2 [W3]] (N ...   e.g. regimemap.py fit_slope (191-196)
+                                                 rerun_analysis.py rmap_panel (1166-1167)
      ALIAS N (same number forms, no colon)  e.g. tex 545, ledger 8950, R2 104
+   WORDS FORM (added 2026-12-06, after the first selftest). Tried only when
+   neither PATH:N nor PATH N matches right after the path. One to three
+   WORDS, each a run of letters, digits, "_" and "." that starts with a
+   letter or "_", separated from the path, from each other and from the
+   opening "(" by spaces or tabs; then "(" and the same number forms as
+   PATH N (optionally "line"/"lines" first), lists included. Rejected if
+   any word is a file name (ends in one of the extensions below) or an
+   alias of the log, so a number is never given to a file named before
+   another file ("mkfig4.py reads regimemap_M_summary.csv (line 8)" cites
+   regimemap_M_summary.csv 8 only). Not on PATH: aliases, and no "(":
+   "partm.py docstring 35" is not extracted (it is listed under NOT
+   EXTRACTED). Worked examples: "regimemap.py fit_slope (191-196)" gives
+   regimemap.py 191 to 196; "src/alpha.py the sigma_of helper (5)" gives
+   src/alpha.py 5 (three words); "src/alpha.py is the sigma_of helper (5)"
+   gives nothing (four words) and is listed under NOT EXTRACTED;
+   "rerun_analysis.py rmap_panel (round 2)" gives nothing ("round" is not
+   a number). NULL RATE (words form): under the null "the number is not a
+   line of that file" the form fires on any PATH W (N pattern, e.g.
+   "gammafit.py with feature_version (3, 8)" gives gammafit.py 3 and 8.
+   Not bounded; such a false citation carries no quote of that file, so it
+   is MISMATCH or NOQUOTE and printed in full, never MATCH unless the
+   attributed quote is on those lines.
    PATH is a token of letters, digits, "_", ".", "-" and "/" ending in one
    of the extensions .py .log .tex .csv .md .txt .json .yml .yaml .sh
    .service .timer .sha256 .lock .bib .cfg .toml, not preceded by "/",
@@ -66,6 +90,42 @@ WHAT IT DOES
    Worked example: a log that says "zenodo-v1/mkfig5.py:42" on line 20 and
    "mkfig5.py:69" on line 56 resolves the second to zenodo-v1/mkfig5.py by
    (b), even if round1-zip/ also holds a mkfig5.py.
+   NOT EXTRACTED (added 2026-12-06). A citation the rules above do not
+   recognise yields no citation, so without this list it would appear
+   nowhere in the report: under-extraction would be silent. Every
+   CANDIDATE that yields no citation is therefore listed, by log line.
+   A candidate is
+     (a) a file token: letters, digits, "_", ".", "-", "~" and "/" ending
+         in one of the extensions, absolute and home paths included
+         (/kaggle/x.py, ~/x/alpha.py), not itself the path of an
+         extracted citation; listed iff a NUMBER occurs on its log line
+         outside the token, or on the next log line when the token is the
+         last text on its line (only spaces or , ; : ( after it), or on
+         the previous log line when the token is the first text on its
+         line;
+     (b) an alias word (as matched for citations, outside file tokens),
+         not the start of an extracted citation; listed iff a NUMBER
+         occurs after it on its log line.
+   A NUMBER is a run of digits with no letter, digit, "_" or "." directly
+   before it and no letter, digit or "_" directly after it ("[T10]",
+   "2d62bea8" and "N47" hold none; "2026-12-05", "1.5", "(5" do).
+   Worked examples: "src/alpha.py 10 lines long" (a count) is listed;
+   "partm.py docstring 35:" is listed; "zenodo-v1/partm.py" ending a line
+   whose next line is "    (212, 256)" is listed; "Q = src/alpha.py
+   defines an alias  [T10]" is not (no number).
+   The count of listed log lines is printed beside the four classes; it is
+   not a class and does not enter the CLEAN verdict, because real logs
+   hold many lines naming a file next to a number that is not a line
+   number (versions, dates, counts), so a verdict on it would never be
+   clean and would say nothing. The list is the instrument: every listed
+   line that the editing pass uses is checked by hand.
+   NULL RATE (NOT EXTRACTED): under the null "this candidate is not a
+   citation" it is listed whenever a number is near it: not bounded, a
+   false listing costs one reading. Under the null "this candidate is a
+   citation the rules miss" it is missed only if no number is on its
+   line or, at the line's edge, on the adjacent line: a citation whose
+   number is two or more log lines away from the file name. Measured on
+   the selftest fixture: planted unextracted lines, all listed (T6).
 
 3. QUOTES. A quote is attributed to a citation, and the citation is then
    checked against it, as follows.
@@ -161,10 +221,13 @@ WHAT IT DOES
    range(s), each failed quote, the actual cited lines, "found at"); every
    UNRESOLVABLE with its reason; every MATCH marked "text not unique";
    every NOQUOTE with its actual lines (ranges longer than 12 lines: first
-   6 and last 3); then the totals: MATCH (resolved and matching), MISMATCH
+   6 and last 3); every NOT EXTRACTED log line with its candidates and its
+   text; then the totals: MATCH (resolved and matching), MISMATCH
    (resolved but mismatched), UNRESOLVABLE, NOQUOTE (resolved, nothing to
-   compare), and their sum. Output lines are sorted by (log, line, column),
-   so the report does not depend on the worker count or scheduling.
+   compare), and their sum, and the fifth count, NOT EXTRACTED (log
+   lines; outside the sum). Per-log counts carry all five. Output lines
+   are sorted by (log, line, column), so the report does not depend on
+   the worker count or scheduling.
 
    CLEAN iff MISMATCH = 0 and UNRESOLVABLE = 0. Exit 0 clean, 1 not clean,
    2 usage or input error (no repository, bad --commit, no log in scope).
@@ -176,22 +239,33 @@ line at the top of src/alpha.py) and synthetic logs carrying planted
 correct and incorrect citations, each line tagged with a marker [Tnn] and
 its expected classes. Checks:
   T1 scope: in-scope and excluded logs exactly as planted.
-  T2 classification at --commit added: for every marker the classes found
-     equal the planted ones, in order; no citation on an unmarked line;
-     planted wrong-but-quoted citations: 0 MATCH; "found at" equals the
-     planted true line where planted.
+  T2 classification at --commit added: for every keyed line (a line with a
+     marker, or an unmarked fixture line keyed by its line number) the
+     classes found equal the planted ones, in order of column; no citation
+     on any other line; planted wrong-but-quoted citations, each
+     identified by (log, line, position among the citations of that line):
+     every one extracted, every one MISMATCH, 0 MATCH; "found at" equals
+     the planted true line where planted. The count is per citation, not
+     per line (the first selftest, logs/refcheck-selftest-20261206.log,
+     counted per line and so counted the correct Q 7 of the T11 line, which
+     shares its line with the wrong Q 6).
   T3 named commit: at the second commit the shifted-file citation of T2
      that was MATCH becomes MISMATCH with "found at" one line lower.
   T4 worker invariance: the sorted results through a pool of --workers
      equal those of a serial in-process run.
   T5 exit code: the fixture is not clean, so a full report run returns 1;
      a fixture restricted to the correct citations returns 0.
-Exit 0 iff T1 to T5 pass, else 1.
+  T6 NOT EXTRACTED: the listed lines of the fixture, with their number of
+     candidates, equal the planted ones exactly; the clean fixture lists
+     none.
+Exit 0 iff T1 to T6 pass, else 1.
 
 NOT IN SCOPE. Page citations of PDFs (~/cbo-refs) are not file-and-line
-citations and are not read. Citations whose file name is separated from
-its line number by other words ("regimemap.py fit_slope (191-196)",
-"reboot.py (response 246") are not recognised; the design note says so.
+citations and are not read. Forms other than those of item 2 are not
+extracted, e.g. "reboot.py (response 246" (a word inside the
+parenthesis), "partm.py docstring 35" (no parenthesis), a file name and
+its number on different log lines; each such line is listed under NOT
+EXTRACTED when item 2's candidate rule reaches it.
 
 Writes nothing: the console output is the record (tee it to logs/ under
 noclobber). No randomness: no seeds. No trajectories: no RSS measurement.
@@ -225,6 +299,10 @@ NUM = r"(\d+)(?:[-\u2013](\d+)|[ \t]+to[ \t]+(\d+))?"
 COLON_RE = re.compile(r":(\d+)(?:[-\u2013](\d+))?")
 SPACE_RE = re.compile(r"[ \t]+\(?(?:lines?[ \t]+)?" + NUM)
 LIST_RE = re.compile(r"(?:,[ \t]+and[ \t]+|,[ \t]*|[ \t]+and[ \t]+):?" + NUM)
+WORDS_RE = re.compile(r"((?:[ \t]+[A-Za-z_][\w.]*){1,3})[ \t]+\((?:lines?[ \t]+)?" + NUM)
+EXT_END_RE = re.compile(r"\.(?:" + EXTS + r")$")
+CAND_RE = re.compile(r"(?<![\w.\-/~])((?:~?/)?(?:[\w.\-~]+/)*[\w\-][\w.\-]*\.(?:" + EXTS + r"))(?![\w/])")
+DIGIT_RE = re.compile(r"(?<![\w.])\d+(?!\w)")
 COUNT_WORDS = ("lines", "line", "rows", "pages", "bytes", "files", "entries", "chars", "MB", "KB", "GB", "s")
 HEAD_WORDS = ("python", "numpy", "platform", "worker")
 TAG_RE = re.compile(r"\bN4[67]\b")
@@ -304,8 +382,13 @@ def _range(m, i):
     return (a, int(b) if b else a)
 
 
-def _linespec(text, pos, allow_colon):
-    """Parse line numbers starting at pos. Return (ranges, end) or (None, pos)."""
+def _linespec(text, pos, allow_colon, words_ok=None):
+    """Parse line numbers starting at pos. Return (ranges, end) or (None, pos).
+
+    words_ok: None, or a function of the intervening words that says whether
+    the WORDS FORM (docstring item 2) is accepted; tried only when neither
+    the colon nor the space form matches at pos.
+    """
     ranges = []
     end = pos
     m = COLON_RE.match(text, pos) if allow_colon else None
@@ -313,9 +396,15 @@ def _linespec(text, pos, allow_colon):
         r = (int(m.group(1)), int(m.group(2)) if m.group(2) else int(m.group(1)))
     else:
         m = SPACE_RE.match(text, pos)
-        if not m:
+        if m:
+            r = _range(m, 1)
+        elif words_ok is not None:
+            m = WORDS_RE.match(text, pos)
+            if not m or not words_ok(m.group(1)):
+                return None, pos
+            r = _range(m, 2)
+        else:
             return None, pos
-        r = _range(m, 1)
     if not _num_ok(text, m.end()):
         return None, pos
     ranges.append(r)
@@ -406,25 +495,60 @@ def extract(job):
         if m.group(1) not in ("tex", "ledger"):
             aliases[m.group(1)] = m.group(2)
 
+    def words_ok(words):
+        for w in words.split():
+            if w in aliases or EXT_END_RE.search(w):
+                return False
+        return True
+
     cits = []
     mentions = []
     spans = []
+    cited_path_ends = set()
+    cited_alias_starts = set()
     for m in PATH_RE.finditer(text):
         tok = m.group(1)
         mentions.append((m.start(), tok))
         spans.append((m.start(), m.end()))
-        ranges, end = _linespec(text, m.end(), True)
+        ranges, end = _linespec(text, m.end(), True, words_ok)
         if ranges:
             cits.append({"start": m.start(), "end": end, "kind": "path", "token": tok, "ranges": ranges})
+            cited_path_ends.add(m.end())
+    alias_words = []
     for name, target in aliases.items():
         are = re.compile(r"(?<![\w.\-])" + re.escape(name) + r"(?=[ \t])")
         for m in are.finditer(text):
             if any(s <= m.start() < e for (s, e) in spans):
                 continue
+            alias_words.append((m.start(), m.end(), name))
             ranges, end = _linespec(text, m.end(), False)
             if ranges:
                 cits.append({"start": m.start(), "end": end, "kind": "alias", "token": name,
                              "target": target, "ranges": ranges})
+                cited_alias_starts.add(m.start())
+    # NOT EXTRACTED candidates (docstring item 2)
+    unext = {}
+    for m in CAND_RE.finditer(text):
+        if m.end() in cited_path_ends:
+            continue
+        i = line_of(m.start()) - 1
+        ln = lines[i]
+        ts, te = m.start() - starts[i], m.end() - starts[i]
+        hit = DIGIT_RE.search(ln[:ts] + " " + ln[te:]) is not None
+        if not hit and not ln[te:].strip(" \t,;:(") and i + 1 < len(lines):
+            hit = DIGIT_RE.search(lines[i + 1]) is not None
+        if not hit and not ln[:ts].strip() and i > 0:
+            hit = DIGIT_RE.search(lines[i - 1]) is not None
+        if hit:
+            unext.setdefault(i + 1, []).append(m.group(1))
+    for (s, e, name) in alias_words:
+        if s in cited_alias_starts:
+            continue
+        i = line_of(s) - 1
+        if DIGIT_RE.search(lines[i][e - starts[i]:]) is not None:
+            unext.setdefault(i + 1, []).append(name)
+    unext_list = [{"log": log, "line": k, "tokens": v, "text": lines[k - 1].strip()[:200]}
+                  for k, v in sorted(unext.items())]
     cits.sort(key=lambda c: c["start"])
     for c in cits:
         c["log"] = log
@@ -475,7 +599,7 @@ def extract(job):
                 short += 1
     for c in cits:
         del c["start"], c["end"]
-    return {"log": log, "cits": cits, "short": short, "aliases": sorted(aliases.items())}
+    return {"log": log, "cits": cits, "short": short, "aliases": sorted(aliases.items()), "unext": unext_list}
 
 
 # ----------------------------------------------------------------------------- resolution
@@ -684,7 +808,8 @@ def run_check(repo, logs_dir, commit_arg, workers, serial=False, quiet=False, on
         pool.close()
         pool.join()
     res.sort(key=lambda r: (r["log"], r["line"], r["col"]))
-    info = {"short": short, "commits": commits, "aliases": {e["log"]: e["aliases"] for e in ext}}
+    unext = sorted((u for e in ext for u in e["unext"]), key=lambda u: (u["log"], u["line"]))
+    info = {"short": short, "commits": commits, "aliases": {e["log"]: e["aliases"] for e in ext}, "unext": unext}
     if not quiet:
         report(res, scope_in, scope_out, info)
     bad = sum(1 for r in res if r["cls"] in ("MISMATCH", "UNRESOLVABLE"))
@@ -707,14 +832,19 @@ def report(res, scope_in, scope_out, info):
         extra = [a for a in al if a[0] not in ("tex", "ledger")]
         if extra:
             say("  {}: {}".format(rel, ", ".join("{} = {}".format(a, b) for a, b in extra)))
-    hdr("PER-LOG COUNTS  (MATCH / MISMATCH / UNRESOLVABLE / NOQUOTE)")
+    hdr("PER-LOG COUNTS  (MATCH / MISMATCH / UNRESOLVABLE / NOQUOTE / NOT EXTRACTED lines)")
+    zero = {"MATCH": 0, "MISMATCH": 0, "UNRESOLVABLE": 0, "NOQUOTE": 0, "NOTEXT": 0}
     per = {}
     for r in res:
-        d = per.setdefault(r["log"], {"MATCH": 0, "MISMATCH": 0, "UNRESOLVABLE": 0, "NOQUOTE": 0})
+        d = per.setdefault(r["log"], dict(zero))
         d[r["cls"]] += 1
+    for u in info["unext"]:
+        d = per.setdefault(u["log"], dict(zero))
+        d["NOTEXT"] += 1
     for rel, _ in scope_in:
-        d = per.get(rel, {"MATCH": 0, "MISMATCH": 0, "UNRESOLVABLE": 0, "NOQUOTE": 0})
-        say("  {:<60s} {:6d} {:6d} {:6d} {:6d}".format(rel, d["MATCH"], d["MISMATCH"], d["UNRESOLVABLE"], d["NOQUOTE"]))
+        d = per.get(rel, zero)
+        say("  {:<60s} {:6d} {:6d} {:6d} {:6d} {:6d}".format(rel, d["MATCH"], d["MISMATCH"], d["UNRESOLVABLE"],
+                                                             d["NOQUOTE"], d["NOTEXT"]))
 
     def head(r):
         return "  {}:{}  [{}]  {}".format(r["log"], r["line"], r["raw"], r.get("path", r["token"]))
@@ -747,6 +877,10 @@ def report(res, scope_in, scope_out, info):
         say(head(r) + "   cited " + fmt_ranges(r["ranges"]))
         for s in r["show"]:
             say(s)
+    hdr("NOT EXTRACTED  (a file or alias token with a number near it that yielded no citation; read each line)")
+    for u in info["unext"]:
+        say("  {}:{}  candidates: {}".format(u["log"], u["line"], ", ".join(u["tokens"])))
+        say("        | {}".format(u["text"]))
     n = {k: sum(1 for r in res if r["cls"] == k) for k in ("MATCH", "MISMATCH", "UNRESOLVABLE", "NOQUOTE")}
     hdr("TOTALS")
     say("  resolved and matching (MATCH)          {:6d}   of which text not unique {}".format(
@@ -755,6 +889,9 @@ def report(res, scope_in, scope_out, info):
     say("  unresolvable (UNRESOLVABLE)            {:6d}".format(n["UNRESOLVABLE"]))
     say("  resolved, nothing to compare (NOQUOTE) {:6d}   (not verified by this script; read the content above)".format(n["NOQUOTE"]))
     say("  citations                              {:6d}".format(len(res)))
+    say("  NOT EXTRACTED (log lines)              {:6d}   ({} candidates; not citations, outside the sum and the verdict;"
+        " every listed line the editing pass uses is checked by hand)".format(
+            len(info["unext"]), sum(len(u["tokens"]) for u in info["unext"])))
     say("  short quotes ignored (< {} chars)       {:6d}".format(MIN_FRAG, info["short"]))
     say("  verdict: {}".format("CLEAN" if n["MISMATCH"] == 0 and n["UNRESOLVABLE"] == 0 else "NOT CLEAN"))
 
@@ -812,9 +949,23 @@ def build_fixture(root):
         ("  sn-article.tex 3 'quantitative theory'  and Rahul's note, it's fine  [T20]", ["MATCH"]),
         ('  /abs/src/alpha.py 5 and ~/x/alpha.py 5 are outside the repository  [T21]', []),
         ('  src/alpha.py 8 "def sigma_of(d, lam):"  [T22]', ["MISMATCH"]),
+        # added 2026-12-06: the WORDS FORM (right and wrong) and NOT EXTRACTED lines
+        ('  src/alpha.py sigma_of (5-7): "return math.sqrt(2.0 * lam)"  [T24]', ["MATCH"]),
+        ('  src/alpha.py sigma_of (8-10): "return math.sqrt(2.0 * lam)"  [T25]', ["MISMATCH"]),
+        ('  src/alpha.py other helper (9-10) is cited  [T26]', ["NOQUOTE"]),
+        ('  src/alpha.py other helper (40-41)  [T27]', ["MISMATCH"]),
+        ('  src/alpha.py sigma_of (line 5): "def sigma_of(d, lam):"  [T28]', ["MATCH"]),
+        ('  src/alpha.py reads zen/beta.py (line 2): "zen beta line two"  [T29]', ["MATCH"]),
+        ('  alpha.py fit_slope (6): "def sigma_of(d, lam):"  [T30]', ["MISMATCH"]),
+        ('  src/alpha.py the sigma_of helper (5)  [T31]', ["NOQUOTE"]),
+        ('  src/alpha.py is the sigma_of helper (5)  [T32]', []),
+        ('  wrapped citation src/alpha.py', []),
+        ('  (5) on the next log line  [T33]', []),
+        ('  zen/beta.py near alpha.py (line 7)  [T34]', ["NOQUOTE"]),
     ]
     # The two table-form lines and the first line of the two-line quote carry no marker,
-    # because a marker would become part of the quote; every line is keyed by its line number.
+    # because a marker would become part of the quote; nor does the first line of T33, whose
+    # file name must end its line; every line is keyed by its line number.
     body = "\n".join(t for t, _ in lines_a) + "\n"
     _w(os.path.join(root, "logs/a.log"), HEAD5.format(tag="(N47)") + body)
     _w(os.path.join(root, "logs/b.log"), "SYNTHETIC LOG without header (N47)\n  src/alpha.py 5\n")
@@ -837,10 +988,31 @@ def build_fixture(root):
     for i, (t, cls) in enumerate(lines_a):
         expected[("logs/a.log", hl + i + 1)] = cls
     expected[("logs/d.log", hl + 1)] = ["UNRESOLVABLE"]
-    wrong_quoted = [("logs/a.log", hl + i + 1) for i, (t, cls) in enumerate(lines_a)
-                    if "[T02]" in t or "[T11]" in t or "[T22]" in t or t.startswith("  src/alpha.py 6 ")]
-    found_expect = {("logs/a.log", hl + 2): [5], ("logs/a.log", hl + 23): [5]}
-    return c1, c2, expected, wrong_quoted, found_expect, hl
+    def ln_of(pred):
+        hits = [hl + i + 1 for i, (t, _) in enumerate(lines_a) if pred(t)]
+        if len(hits) != 1:
+            raise RuntimeError("selftest fixture key matches {} lines, not 1".format(len(hits)))
+        return hits[0]
+
+    # Planted wrong-but-quoted citations, each as (log, line, position among the citations of
+    # that line in column order). T11 holds two citations: Q 7 (right, position 0) and Q 6
+    # (wrong, position 1); only position 1 is planted wrong.
+    wq_pos = {"[T02]": 0, "[T11]": 1, "[T22]": 0, "[T25]": 0, "[T30]": 0}
+    wrong_quoted = [("logs/a.log", ln_of(lambda t, m=m: m in t), p) for m, p in sorted(wq_pos.items())]
+    wrong_quoted.append(("logs/a.log", ln_of(lambda t: t.startswith("  src/alpha.py 6 ")), 0))
+    wrong_quoted.sort()
+    found_expect = {("logs/a.log", hl + 2): [5], ("logs/a.log", hl + 23): [5],
+                    ("logs/a.log", ln_of(lambda t: "[T25]" in t)): [5],
+                    ("logs/a.log", ln_of(lambda t: "[T30]" in t)): [5]}
+    # NOT EXTRACTED: (log, line) -> number of candidates listed on that line
+    unext_expect = {("logs/a.log", ln_of(lambda t: "[T13]" in t)): 3,
+                    ("logs/a.log", ln_of(lambda t: "[T14]" in t)): 1,
+                    ("logs/a.log", ln_of(lambda t: "[T21]" in t)): 2,
+                    ("logs/a.log", ln_of(lambda t: "[T29]" in t)): 1,
+                    ("logs/a.log", ln_of(lambda t: "[T32]" in t)): 1,
+                    ("logs/a.log", ln_of(lambda t: t == "  wrapped citation src/alpha.py")): 1,
+                    ("logs/a.log", ln_of(lambda t: "[T34]" in t)): 1}
+    return c1, c2, expected, wrong_quoted, found_expect, hl, unext_expect
 
 
 def selftest(workers):
@@ -848,7 +1020,7 @@ def selftest(workers):
     say("  fixture repository: {} (temporary, synthetic; removed at the end)".format(root))
     allpass = True
     try:
-        c1, c2, expected, wrong_quoted, found_expect, hl = build_fixture(root)
+        c1, c2, expected, wrong_quoted, found_expect, hl, unext_expect = build_fixture(root)
         # T1
         code, res, sin, sout, info = run_check(root, "logs", "added", workers, quiet=True)
         ins = sorted(r for r, _ in sin)
@@ -866,14 +1038,29 @@ def selftest(workers):
         for k in sorted(got):
             if k not in expected:
                 errs.append("{}:{} unexpected citation(s) {}".format(k[0], k[1], got[k]))
-        wm = sum(1 for r in res if (r["log"], r["line"]) in wrong_quoted and r["cls"] == "MATCH")
+        # per citation: (log, line, position among that line's citations in column order)
+        bypos = {}
+        for r in res:  # res is sorted by (log, line, col)
+            k = (r["log"], r["line"])
+            bypos[k + (sum(1 for kk in bypos if kk[:2] == k),)] = r
+        wq_res = [bypos.get(k) for k in wrong_quoted]
+        wq_ext = sum(1 for r in wq_res if r is not None)
+        wm = sum(1 for r in wq_res if r is not None and r["cls"] == "MATCH")
+        wmis = sum(1 for r in wq_res if r is not None and r["cls"] == "MISMATCH")
+        for k, r in zip(wrong_quoted, wq_res):
+            if r is None or r["cls"] != "MISMATCH":
+                errs.append("{}:{} position {} planted wrong-but-quoted, got {}".format(
+                    k[0], k[1], k[2], r["cls"] if r is not None else "NOT EXTRACTED"))
         for k, fe in found_expect.items():
             fr = [r for r in res if (r["log"], r["line"]) == k and r["cls"] == "MISMATCH"]
             if not fr or fr[0]["found"][:len(fe)] != fe:
                 errs.append("{}:{} found-at expected {} got {}".format(k[0], k[1], fe, fr[0]["found"] if fr else None))
-        t2 = not errs and wm == 0
-        say("  T2 classification at --commit added: {} citations, {} markers checked, planted wrong-but-quoted "
-            "classified MATCH {} of {}  {}".format(len(res), len(expected), wm, len(wrong_quoted), "PASS" if t2 else "FAIL"))
+        t2 = not errs and wm == 0 and wq_ext == len(wrong_quoted) and wmis == len(wrong_quoted)
+        say("  T2 classification at --commit added: {} citations on {} keyed lines ({} keyed to yield none, {} to yield"
+            " two); planted wrong-but-quoted citations {}: extracted {}, MISMATCH {}, MATCH {}  {}".format(
+                len(res), len(expected), sum(1 for v in expected.values() if not v),
+                sum(1 for v in expected.values() if len(v) == 2), len(wrong_quoted), wq_ext, wmis, wm,
+                "PASS" if t2 else "FAIL"))
         for e in errs:
             say("     " + e)
         # T3
@@ -884,22 +1071,31 @@ def selftest(workers):
         say("  T3 named commit {}: T01 at the second commit -> {} found at {}  {}".format(
             c2[:12], r1[0]["cls"] if r1 else None, r1[0]["found"] if r1 else None, "PASS" if t3 else "FAIL"))
         # T4
-        _, res_s, _, _, _ = run_check(root, "logs", "added", workers, serial=True, quiet=True)
+        _, res_s, _, _, info_s = run_check(root, "logs", "added", workers, serial=True, quiet=True)
         key = lambda r: (r["log"], r["line"], r["col"], r["cls"], r.get("path"), tuple(r["found"]), tuple(r["show"]))
-        t4 = [key(r) for r in res] == [key(r) for r in res_s]
-        say("  T4 worker invariance: pool of {} against serial, {} results bitwise equal {}  {}".format(
-            workers, len(res), t4, "PASS" if t4 else "FAIL"))
+        t4 = [key(r) for r in res] == [key(r) for r in res_s] and info["unext"] == info_s["unext"]
+        say("  T4 worker invariance: pool of {} against serial, {} results and {} NOT EXTRACTED lines equal {}  {}".format(
+            workers, len(res), len(info["unext"]), t4, "PASS" if t4 else "FAIL"))
         # T5
         say("  T5: a full report on the fixture follows (expected NOT CLEAN, exit 1)")
         code5, _, _, _, _ = run_check(root, "logs", "added", workers)
         good = os.path.join(root, "goodlogs")
         _w(os.path.join(good, "g.log"), HEAD5.format(tag="(N47)") + '  src/alpha.py 6: "def sigma_of(d, lam):"\n'
            '  tex 3: "The quantitative theory has moved."\n')
-        code5b, _, _, _, _ = run_check(root, "goodlogs", c2, workers, quiet=True)
+        code5b, _, _, _, info5b = run_check(root, "goodlogs", c2, workers, quiet=True)
         t5 = code5 == 1 and code5b == 0 and code == 1
         say("  T5 exit codes: fixture {} (expected 1), clean fixture {} (expected 0)  {}".format(
             code5, code5b, "PASS" if t5 else "FAIL"))
-        allpass = t1 and t2 and t3 and t4 and t5
+        # T6
+        got6 = {(u["log"], u["line"]): len(u["tokens"]) for u in info["unext"]}
+        t6 = got6 == unext_expect and info5b.get("unext") == []
+        say("  T6 NOT EXTRACTED: {} lines listed ({} planted), candidates per line equal {}, clean fixture lists {}  {}".format(
+            len(got6), len(unext_expect), got6 == unext_expect, len(info5b.get("unext", [])), "PASS" if t6 else "FAIL"))
+        for k in sorted(set(got6) | set(unext_expect)):
+            if got6.get(k) != unext_expect.get(k):
+                say("     {}:{} NOT EXTRACTED candidates expected {} got {}".format(k[0], k[1], unext_expect.get(k, 0),
+                                                                                  got6.get(k, 0)))
+        allpass = t1 and t2 and t3 and t4 and t5 and t6
     finally:
         shutil.rmtree(root, ignore_errors=True)
     say("")
@@ -936,6 +1132,9 @@ def main():
         platform.python_version(), npv, platform.platform(), a.workers))
     say("  scope: first {} lines contain python, numpy, platform, worker (case ignored) and N46 or N47".format(HEADER_LINES))
     say("  default aliases: {}".format(", ".join("{} = {}".format(k, v) for k, v in DEFAULT_ALIASES)))
+    say("  extraction: PATH:N, PATH N, PATH line(s) N, lists, ALIAS N, and PATH W1..W3 (N (1 to 3 words, no file or alias word)")
+    say("  NOT EXTRACTED: file token with a number on its line (or the adjacent line at a line edge), alias with a"
+        " number after it; listed, outside the verdict")
     say("  quotes: fragments >= {} chars; quoted span <= {} log lines and {} chars; table form >= 3 spaces".format(
         MIN_FRAG, MAX_QUOTE_LINES, MAX_QUOTE_CHARS))
     say("  classes: MATCH, MISMATCH, UNRESOLVABLE, NOQUOTE; CLEAN iff MISMATCH = 0 and UNRESOLVABLE = 0")
