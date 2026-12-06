@@ -1,0 +1,100 @@
+====================================================================================================
+CBO-GAP refcheck -- file-and-line citations in the N46 and N47 logs (N47 REFERENCE VERIFICATION)  SELFTEST
+====================================================================================================
+  refcheck sha256 2aa8aa2ba0cd4d52bae60f213f099c67ac1db540183d79622323ea4829f77df8
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  scope: first 60 lines contain python, numpy, platform, worker (case ignored) and N46 or N47
+  default aliases: tex = manuscript/sn-article.tex, ledger = notes/DEFECT_LEDGER.md
+  quotes: fragments >= 8 chars; quoted span <= 3 log lines and 400 chars; table form >= 3 spaces
+  classes: MATCH, MISMATCH, UNRESOLVABLE, NOQUOTE; CLEAN iff MISMATCH = 0 and UNRESOLVABLE = 0
+  seeds: none (deterministic)   writes nothing; this console output is the record
+  mode selftest (synthetic repository; no project file read)
+
+  fixture repository: /tmp/refcheck-selftest-th3hvhob (temporary, synthetic; removed at the end)
+  T1 scope: in ['logs/a.log', 'logs/d.log'] out ['logs/b.log', 'logs/c.log', 'logs/e.log']  PASS
+  T2 classification at --commit added: 21 citations, 24 markers checked, planted wrong-but-quoted classified MATCH 1 of 4  FAIL
+  T3 named commit b5c7bf7450fe: T01 at the second commit -> MISMATCH found at [6]  PASS
+  T4 worker invariance: pool of 2 against serial, 21 results bitwise equal True  PASS
+  T5: a full report on the fixture follows (expected NOT CLEAN, exit 1)
+----------------------------------------------------------------------------------------------------
+SCOPE  (2 logs in, 3 logs mentioning N46/N47 out)
+----------------------------------------------------------------------------------------------------
+  IN   logs/a.log   commit 7bd4ee2013ce
+  IN   logs/d.log   commit NONE (not committed)
+  OUT  logs/b.log   (no rule 5 header (missing in the first 60 lines: python, numpy, platform, worker))
+  OUT  logs/c.log   (rule 5 header but no N46/N47 in the first 60 lines)
+  OUT  logs/e.log   (this script's own output or design note ('CBO-GAP refcheck' in the header))
+----------------------------------------------------------------------------------------------------
+ALIASES PER LOG (defaults tex, ledger; others defined in the log)
+----------------------------------------------------------------------------------------------------
+  logs/a.log: Q = src/alpha.py
+----------------------------------------------------------------------------------------------------
+PER-LOG COUNTS  (MATCH / MISMATCH / UNRESOLVABLE / NOQUOTE)
+----------------------------------------------------------------------------------------------------
+  logs/a.log                                                       10      5      2      3
+  logs/d.log                                                        0      0      1      0
+----------------------------------------------------------------------------------------------------
+MISMATCH  (resolved but mismatched)
+----------------------------------------------------------------------------------------------------
+  logs/a.log:6  [src/alpha.py:3]  src/alpha.py
+      cited 3   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  def sigma_of(d, lam):
+      actual cited line(s):
+        L3: 
+      quote found at: 5
+  logs/a.log:8  [src/alpha.py 40]  src/alpha.py
+      cited 40   file has 10 lines   reason: line 40 beyond end of file (10 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/a.log:15  [Q 6]  src/alpha.py
+      cited 6   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  return math.sqrt(2.0 * lam)
+      actual cited line(s):
+        L6:     # docstring line
+      quote found at: 7
+  logs/a.log:20  [src/alpha.py 6]  src/alpha.py
+      cited 6   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  return math.sqrt(2.0 * lam)
+      actual cited line(s):
+        L6:     # docstring line
+      quote found at: 7
+  logs/a.log:27  [src/alpha.py 8]  src/alpha.py
+      cited 8   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  def sigma_of(d, lam):
+      actual cited line(s):
+        L8: 
+      quote found at: 5
+----------------------------------------------------------------------------------------------------
+UNRESOLVABLE
+----------------------------------------------------------------------------------------------------
+  logs/a.log:10  [beta.py 2]  beta.py   reason: ambiguous name beta.py: 2 candidates (other/beta.py, zen/beta.py)
+  logs/a.log:12  [src/missing.py 3]  src/missing.py   reason: src/missing.py not in tree
+  logs/d.log:5  [src/alpha.py 5]  src/alpha.py   reason: log not committed (--commit added)
+----------------------------------------------------------------------------------------------------
+MATCH, TEXT NOT UNIQUE IN FILE  (MATCH, but the quoted text also occurs outside the cited lines)
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+NOQUOTE  (resolved, no quote to compare: actual content for reading)
+----------------------------------------------------------------------------------------------------
+  logs/a.log:9  [alpha.py 7]  src/alpha.py   cited 7
+        L7:     return math.sqrt(2.0 * lam)
+  logs/a.log:11  [zen/beta.py 1]  zen/beta.py   cited 1
+        L1: x = 1
+  logs/a.log:16  [src/alpha.py 5, 7 and 9-10]  src/alpha.py   cited 5, 7, 9-10
+        L5: def sigma_of(d, lam):
+        L7:     return math.sqrt(2.0 * lam)
+        L9: def other():
+        L10:     return 0
+----------------------------------------------------------------------------------------------------
+TOTALS
+----------------------------------------------------------------------------------------------------
+  resolved and matching (MATCH)              10   of which text not unique 0
+  resolved but mismatched (MISMATCH)          5
+  unresolvable (UNRESOLVABLE)                 3
+  resolved, nothing to compare (NOQUOTE)      3   (not verified by this script; read the content above)
+  citations                                  21
+  short quotes ignored (< 8 chars)            0
+  verdict: NOT CLEAN
+  T5 exit codes: fixture 1 (expected 1), clean fixture 0 (expected 0)  PASS
+
+  SELFTEST FAIL
