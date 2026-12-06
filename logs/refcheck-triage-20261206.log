@@ -1,0 +1,540 @@
+====================================================================================================
+CBO-GAP refcheck triage -- the 41 MISMATCH, 3 UNRESOLVABLE and the missed citations among the 138
+NOT EXTRACTED lines of logs/refcheck-head-20261206.log (ledger N47 REFERENCE VERIFICATION)
+====================================================================================================
+  kind          hand triage by Claude, 2026-12-06, at Rahul's instruction; no script was written or
+                run. Read-only shell commands only: sed -n, grep -n, awk, wc -l, diff, sha256sum,
+                git show REV:PATH, git diff -U0, git log. Every file line below was printed by one
+                of them at the commit named in "resolved at".
+  python        not applicable (no Python executed)
+  numpy         not applicable (no NumPy executed)
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (one shell; no pool)
+  seeds         none
+  peak RSS      not applicable (no trajectories)
+  writes        this file; notes/DEFECT_LEDGER.md (N47 REFERENCE VERIFICATION, TRIAGE). No
+                committed log is edited (rule 8; CLAUDE.md workflow step 4).
+  inputs        logs/refcheck-head-20261206.log  (HEAD 74e964abc1a9, 41 MISMATCH, 3 UNRESOLVABLE,
+                                                  138 NOT EXTRACTED lines; "verdict: NOT CLEAN")
+                logs/refcheck-added-20261206.log (each log's adding commit, 40 MISMATCH,
+                                                  5 UNRESOLVABLE, 138 NOT EXTRACTED lines)
+                logs/refcheck-selftest-20261206-2.log ("SELFTEST PASS", line 146)
+                all three committed in f17c4fecdbf5 before this triage
+  resolved at   f17c4fecdbf52ea6efa64f9e41770d0030469da5. f17c4fe adds only the three logs above
+                to 74e964a, so every cited file is byte-identical to the HEAD pass. sha256 at
+                f17c4fe: manuscript/sn-article.tex 9e8f8da6..., scripts/gammafit.py 258d75f2...,
+                scripts/rerun_analysis.py f5c1dbef..., scripts/rerun_tally.py 0594a212...,
+                zenodo-v1/mkfig5.py 8afc6020...; notes/DEFECT_LEDGER.md 0333867a... before this
+                triage's edit. The edit inserts a two-line supersession note after line
+                10011 and the triage entry after line 10075; every ledger line this log
+                cites (8073 to 8253, 8950 to 8984, 9800 to 9813) is before 10011 and does
+                not move.
+  abbreviations base = logs/r2-label-audit-20261203.log; ext = logs/r2-label-audit-ext-20261205.log;
+                pre = logs/gammafit-r2-precondition-20261205.log; t52 = logs/tex52-citations-
+                20261205.log; t52x = logs/tex52-citations-ext-20261205.log; t545 = logs/tex545-
+                discovery-20261203.log; tex = manuscript/sn-article.tex; ledger =
+                notes/DEFECT_LEDGER.md. "L<n>" is a line of the cited file at f17c4fe.
+  note          This log repeats the 41 cited forms verbatim. A later refcheck pass that takes
+                this log in scope (its header carries python, numpy, platform, workers and N47)
+                will class those repetitions MISMATCH again here; they are the entries of this
+                table, not new citations.
+
+----------------------------------------------------------------------------------------------------
+0  CLASSES (fixed before classifying; one class per entry; worked example each)
+----------------------------------------------------------------------------------------------------
+  A REAL. The cited line or range does not hold the quoted or described text at f17c4fe, and
+    did not at the adding commit either. Includes a cited range that holds only part of a
+    quote that continues on a following line; the correction is then the range that holds
+    all of it. Example: base:56 cites mkfig5.py:69; zenodo-v1/mkfig5.py has 43 lines; the
+    quoted title is at L29. Correction: 29.
+  B STALE. MATCH at the adding commit, MISMATCH at HEAD, because the cited file changed
+    between them. Identified by the difference between the two passes: an entry in the HEAD
+    MISMATCH list that is absent from the added MISMATCH list. Example: pre:102.
+  C TABLE ARTIFACT. The quote refcheck compared is a stitch of adjacent table cells of the
+    log (the quoted label plus text from the next column), so it occurs nowhere in the file;
+    the cited line does hold the quoted label. Example: base:153; tex L508 holds "The
+    condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admissible".
+  D PARAPHRASE. The quoted text is the log's own description, rendering, or proposed
+    replacement wording, not text of the file; the cited line holds what is described.
+    Example: t52:111, the wording "tex 52 would need (not applied)".
+  E MISATTRIBUTED QUOTE. The quote belongs to another file or line that the log names next
+    to it; refcheck paired it with the citation that opens the log line. Example: ext:130,
+    the quote "The Result 4 replacement count" is cited by the log to ledger 8159.
+  Count check: A + B + C + D + E must be 41, the HEAD MISMATCH total.
+
+----------------------------------------------------------------------------------------------------
+1  DIFFERENCE BETWEEN THE TWO PASSES (the class B test)
+----------------------------------------------------------------------------------------------------
+  HEAD MISMATCH list: 41 entries. Added MISMATCH list: 40 entries. The 40 are the HEAD list
+  less one entry: pre:102 [gammafit.py line 622]. Every other entry is MISMATCH in both passes,
+  so none of the other 40 is class B. The added pass's PER-LOG COUNTS line for pre reads
+  "2      1      1     10     11" (MATCH, MISMATCH, UNRESOLVABLE, NOQUOTE, NOT EXTRACTED);
+  the HEAD line reads "1      2      0     11     11". refcheck lists a MATCH by entry only when
+  its text is not unique, so pre:102 is not printed in the added pass; the counts show one
+  MATCH fewer and one MISMATCH more at HEAD, and pre:102 is the one entry added to the
+  MISMATCH list. (pre:40 moved from UNRESOLVABLE, "not in tree" at 41074c4, to NOQUOTE.)
+  manuscript/sn-article.tex: git log lists one commit, 423a4d4 (initial import); it has not
+  changed since any log in scope was added, so no tex entry can be class B.
+
+----------------------------------------------------------------------------------------------------
+2  THE 41 MISMATCH ENTRIES
+----------------------------------------------------------------------------------------------------
+  #   log:line     cited                       file                          class
+  1   pre:102      gammafit.py line 622        scripts/gammafit.py           B
+      log:  "The R1 branch's own "cells 240 x 12 reps" (gammafit.py line 622, docstring line 188)"
+      at 41074c4 (the log's adding commit) L622: say("  R1 read {}  sha256 {}  rows {}  cells 240
+            x 12 reps, all finite, part M".format(path, got, n))
+      at f17c4fe L622: "    return out"; the quoted line is at L686 (refcheck "quote found at: 686").
+      changed by aea799c (git log 41074c4..HEAD -- scripts/gammafit.py lists only aea799c).
+      git diff -U0 41074c4 HEAD hunks: "@@ -84 +84,2 @@", "@@ -177,0 +179,56 @@",
+      "@@ -217,0 +275,6 @@", "@@ -262,0 +326 @@", then hunks from -772 on. Old lines 263 to
+      771 are therefore 64 lines lower at HEAD (+1 +56 +6 +1). 622 + 64 = 686.
+  2   pre:112      rerun_analysis.py 130-132   scripts/rerun_analysis.py     A
+      log:  "rerun_analysis.py lines 130 to 132 (item 5b): "over every cell arm of the five
+            paired rows; a cell shared by RMAP and ONSET counts once.""
+      L130: "  - S = the median of the per-cell bootstrap SDs (numpy.nanstd, ddof 1, of"
+      L131: "    the B resampled S-slopes, W-full; M4's se_boot_slope) over every cell"
+      L132: "    arm of the five paired rows; a cell shared by RMAP and ONSET counts"
+      L133: "    once. m = 3 x S."
+      correction: the quoted text is at 131 to 133 (the item it belongs to is 130 to 133).
+  3   base:55      mkfig5.py lines 1, 69, 83   zenodo-v1/mkfig5.py           A
+      log:  "Figure 5: caption tex 685; mkfig5.py lines 1, 69, 83; fig7.pdf text "severity
+            outside the"
+      file: 43 lines (wc -l). L29: "ax[0].set_title('severity outside the admissible region',
+            fontsize=8)"; L43: "print("fig7.pdf rebuilt: non-admissible contrast primary, all
+            finite")"; L1 holds "non-admissible".
+      correction: 1, 29, 43 (the "admiss" lines of the file: grep -n -i gives 1, 29, 43).
+  4   base:56      mkfig5.py:69                zenodo-v1/mkfig5.py           A
+      log:  "admissible region" (the left panel title, from mkfig5.py:69)."
+      correction: 29 (L29 as in #3).
+  5   base:153     tex 508                     manuscript/sn-article.tex     C
+      log:  "I1   tex 508 (Table 7 caption)    "The condition $2\lambda>d\sigma^2$ is $r<1$
+            r = 0.5 column; 2l > d s^2   yes       MISMATCH" / "strictly. The first column is
+            admissible""
+      L508: "...The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is
+            admissible, $r=1$ is the boundary itself..."
+      stitch: "r = 0.5 column; 2l > d s^2 yes MISMATCH" is the next columns. Citation right.
+  6   base:155     tex 547                     manuscript/sn-article.tex     C
+      log:  "I2   tex 547   "\emph{Admissibility does not imply   r = 0.75 cells (Sec 7.15)
+            yes   MISMATCH" / "observability.}""
+      L547: "\emph{Admissibility does not imply observability.} Among the $30$ admissible
+            cells of Section~\ref{sec:onset}, ..."
+  7   base:157     tex 547                     manuscript/sn-article.tex     C
+      log:  "I3   tex 547   "Among the $30$ admissible cells of Section   r = 0.75, "where"
+      L547: as in #6 ("Among the $30$ admissible cells of Section~\ref{sec:onset}").
+  8   base:161     tex 549                     manuscript/sn-article.tex     C
+      log:  "I4   tex 549   "multiplied by the one admissible value of   r = 0.5 (Table 7 grid)
+            yes   MISMATCH" / "$r$""
+      L549: "...multiplied by the one admissible value of $r$ and by the four non-admissible
+            values, the latter comprising the boundary $r=1$ together with $r=1.5,2,3$..."
+  9   base:163     tex 549                     manuscript/sn-article.tex     C
+      log:  "I5   tex 549   "and by the four non-admissible values, the   r = 1, 1.5, 2, 3
+            yes   MISMATCH" / "latter comprising the boundary $r=1$" / "together with
+            $r=1.5,2,3$""
+      L549: as in #8.
+  10  base:169     tex 648                     manuscript/sn-article.tex     C
+      log:  "I9   tex 648   "The non-admissible contrast $S(1,3)$   r = 1 and r = 3   yes
+            MISMATCH" / "isolates the last of these""
+      L648: "...The non-admissible contrast $S(1,3)$ isolates the last of these and is the
+            stronger result..."
+  11  base:171     tex 648                     manuscript/sn-article.tex     C
+      log:  "I10  tex 648   "the non-admissible one is the one we rely   r = 1 and r = 3   yes
+            MISMATCH" / "on""
+      L648: "...Both statements below hold on either contrast and the non-admissible one is
+            the one we rely on..."
+  12  base:173     tex 685                     manuscript/sn-article.tex     C
+      log:  "I11  tex 685 (Fig 5 caption)   "solid for the non-admissible contrast   r = 1 and
+            r = 3   yes   MISMATCH" / "$S(1,3)$""
+      L685: "\caption{Left: severity ... against dimension, solid for the non-admissible
+            contrast $S(1,3)$, which is the result relied on, ..."
+  13  base:175     mkfig5.py:69                zenodo-v1/mkfig5.py           A
+      log:  "I12  mkfig5.py:69, rendered in    'severity outside the admissible region'"
+      correction: 29 (L29 as in #3). refcheck reason "line 69 beyond end of file (43 lines)".
+  14  base:178     mkfig5.py:1                 zenodo-v1/mkfig5.py           C
+      log:  "I13  mkfig5.py:1 (docstring;      "Left panel leads with the non-admissible
+            r = 1 and r = 3   yes   MISMATCH" / "not rendered)   contrast gamma(1)-gamma(3)""
+      L1: """"Figure 5 from regimemap_D_real.csv. Left panel leads with the non-admissible"
+      L2: "contrast gamma(1)-gamma(3), which the text calls the stronger result; the"
+      stitch of table cells; L1 holds the start of the quote, L2 its end (as #21).
+  15  base:180     mkfig5.py:83                zenodo-v1/mkfig5.py           A
+      log:  "I14  mkfig5.py:83 (console        "non-admissible contrast primary""
+      correction: 43 (L43 as in #3).
+  16  base:186     rerun_tally.py:168          scripts/rerun_tally.py        A
+      log:  "I17  rerun_tally.py:168           return "admissible"  (under "if r < 1:")"
+      L167: "    if r < 1:"
+      L168: "        return "admissible""
+      correction: 167 to 168. The label return "admissible" is at 168 as cited; the condition
+      quoted with it, "if r < 1:", is at 167, which the log does not cite. (The same citation
+      at base:250, quoting only return "admissible", is MATCH, text not unique.)
+  17  base:220     tex 508                     manuscript/sn-article.tex     C
+      log:  "A1   tex 508 (Table 7 caption;    "The condition $2\lambda>d\sigma^2$ is $r<1$
+            r = 0.5 column, stated as    no        MISMATCH" / "aniso d=10, d=40 rows)
+            strictly. The first column is admissible""
+      L508: as in #5.
+  18  base:227     tex 547                     manuscript/sn-article.tex     C
+      log:  "A2   tex 547   "\emph{Admissibility does not imply   r = 0.75 cells (Sec 7.15)
+            yes   MISMATCH" / "observability.}""
+      L547: as in #6.
+  19  base:242     tex 685                     manuscript/sn-article.tex     C
+      log:  "A11  tex 685 (Fig 5 caption)   "solid for the non-admissible contrast   r = 1 and
+            r = 3   yes   MISMATCH" / "$S(1,3)$""
+      L685: as in #12.
+  20  base:244     mkfig5.py:69                zenodo-v1/mkfig5.py           A
+      log:  "A12  mkfig5.py:69, rendered in    'severity outside the admissible region'"
+      correction: 29.
+  21  base:246     mkfig5.py:1                 zenodo-v1/mkfig5.py           A
+      log:  "A13  mkfig5.py:1 (docstring)      "non-admissible contrast gamma(1)-gamma(3)""
+      L1 ends "...Left panel leads with the non-admissible"; L2 begins "contrast
+      gamma(1)-gamma(3), which the text calls the stronger result; the".
+      correction: 1 to 2 (the quote crosses the line break; line 1 holds its start).
+  22  base:247     mkfig5.py:83                zenodo-v1/mkfig5.py           A
+      log:  "A14  mkfig5.py:83 (print)         "non-admissible contrast primary""
+      correction: 43.
+  23  base:285     zenodo-v1/mkfig5.py:78      zenodo-v1/mkfig5.py           A
+      log:  "O2  Figure 5 right panel x label. zenodo-v1/mkfig5.py:78
+            set_xlabel(r'$r=d\sigma^2/(2\lambda)$'),"
+      L38: "ax[1].set_xlabel(r'$r=d\sigma^2/(2\lambda)$')"
+      correction: 38.
+  24  base:291     tex 80                      manuscript/sn-article.tex     A
+      log:  "O4  tex 80 (Section 1.2, out of scope): "$r$ denotes the dimensionless
+            diffusion-to-drift parameter" / "ratio of \cite[Theorem 3.7]{fkr2024}:
+            $r_{\rm iso}=...$, $r_{\rm aniso}=...$"."
+      L80: "Finally, $r$ denotes the dimensionless diffusion-to-drift parameter ratio of
+            \cite[Theorem 3.7]{fkr2024}:"
+      L81: "\["   L82: "r_{\rm iso}=\frac{d\sigma^2}{2\lambda},\qquad
+            r_{\rm aniso}=\frac{\sigma^2}{2\lambda},"   L83: "\]"
+      correction: 80 to 82 (the quote, elided with "...", ends in L82; the same log cites
+      "tex 80-83" for the definition at base:120).
+  25  ext:43       tex 38                      manuscript/sn-article.tex     C
+      log:  "tex 38   non-admissible                                     (1)"
+      L38: "...the non-admissible severity $\hat\gamma(3)-\hat\gamma(1)$ grows..."
+      stitch: "(1)" is the count column.
+  26  ext:44       tex 40                      manuscript/sn-article.tex     C
+      log:  "tex 40   admissible, non-admissible                         (2)"
+      L40: "...admissible cells fail the operational criterion and non-admissible ones pass
+            it..."
+  27  ext:50       tex 38                      manuscript/sn-article.tex     D
+      log:  "tex 38   ABSTRACT (third result)"
+      L38 begins "Third, outside the parameter condition"; ext:47 "\abstract{ opens at line
+      32 and closes with "}" at the end of line 40" (checked: tex L32 "\abstract{Consensus-
+      based optimization ...", L40 ends "...not an asymptotic rate.}").
+  28  ext:51       tex 40                      manuscript/sn-article.tex     D
+      log:  "tex 40   ABSTRACT (fourth result, the last sentence of the abstract)"
+      L40 begins "Fourth, the parameter region in which the theorem applies".
+  29  ext:82       tex 38                      manuscript/sn-article.tex     C
+      log:  "E1  tex 38, abstract   "the non-admissible severity   r = 1, r = 3   yes
+            MISMATCH  no(*)    MISMATCH" / "$\hat\gamma(3)-\hat\gamma(1)$""
+      L38: "...the non-admissible severity $\hat\gamma(3)-\hat\gamma(1)$ grows at $+0.144$..."
+  30  ext:88       tex 698                     manuscript/sn-article.tex     C
+      log:  "E6  tex 698, concl.    "admissible cells can fail the operational   r = 0.75 (**)
+            yes    MISMATCH  yes      MISMATCH" / "criterion, as three of the thirty in" /
+            "Section~\ref{sec:map} do""
+      L698: "...admissible cells can fail the operational criterion, as three of the thirty in
+            Section~\ref{sec:map} do, and non-admissible ones can pass it..."
+  31  ext:123      tex 38                      manuscript/sn-article.tex     E
+      log:  "E1 (tex 38) -- K-8. K-8 is "ONSET severity S(1,3), trend per doubling of d, pooled:
+            isotropic" / "+0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330, +0.0165]"
+            (ledger 8138 to 8140), on"
+      ledger L8138: "  - K-8 ONSET severity S(1,3), trend per doubling of d, pooled:"
+      ledger L8139: "    isotropic +0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330,"
+      ledger L8140: "    +0.0165] (D 3803, 3827, L0). DTREF: isotropic STABLE at L1 and L2 (D"
+      the quote is ledger 8138 to 8140, as the log says; tex 38 is cited for E1 (L38 holds
+      "the non-admissible severity", #29).
+  32  ext:130      ledger 8188                 notes/DEFECT_LEDGER.md        E
+      log:  "withdrawal: "The withdrawals: round 1's Result 4 on the N1 ground" (ledger 8188).
+            K-11 is "The" / "Result 4 replacement count" (ledger 8159), body only"
+      ledger L8188: "  - K-15 The withdrawals: round 1's Result 4 on the N1 ground; "nine of"
+      ledger L8159: "  - K-11 The Result 4 replacement count (r4count, pending). Decided:"
+      The 8188 citation is right for its own quote (refcheck: "1 of 2 quotes not on the cited
+      lines"). The second quote opens on ext:130 and is cited on ext:131 to ledger 8159, where
+      it is. Not class A: no line number in this entry is wrong.
+  33  ext:184      mkfig5.py:69, :78 and :83   zenodo-v1/mkfig5.py           A
+      log:  "-l; ASCII, no CR). The base log and ledger cite mkfig5.py:69, :78 and :83 (base log
+            lines 56, 175,"
+      These are the base log's wrong numbers, repeated by ext as wrong; ext:185 to 188 give
+      "The text cited is at lines 29, 38 and 43". correction: 29, 38, 43 (L29, L38, L43 as in
+      #3 and #23), already in the log itself.
+  34  t52:66       tex 747 to 748              manuscript/sn-article.tex     A
+      log:  "bib (tex 747 to 748): Gerber, Hoffmann, Kim, Vaes, "arXiv preprint
+            arXiv:2505.08669 (2025)", no"
+      L745: "\bibitem{ghkv2025}"   L746: "Gerber, N., Hoffmann, F., Kim, D., Vaes, U.: ...
+            arXiv preprint arXiv:2505.08669 (2025)"   L747: (empty)   L748: "\bibitem{hk2025}"
+      correction: 745 to 746. Already recorded: ledger 9800 to 9813 (LINE-NUMBER CORRECTION,
+      "ghkv2025 745 to 746").
+  35  t52:111      tex 52                      manuscript/sn-article.tex     D
+      log:  "Wording tex 52 would need (not applied): "Uniform-in-time mean-field estimates were
+            obtained by" / "Huang and Kouhkouh \cite{hk2025} for a modified CBO in which ..."
+      L52: "...Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh
+            \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026}..."
+      the quote is the proposed replacement; L52 is the sentence it would replace.
+  36  t52x:69      tex 756 to 757              manuscript/sn-article.tex     A
+      log:  "bib (tex 756 to 757): Koss, Weissmann, Zech, "On the mean-field limit of
+            consensus-based methods","
+      L754: "\bibitem{kwz2024}"   L755: "Ko\ss{}, M., Weissmann, S., Zech, J.: On the
+            mean-field limit of consensus-based methods. ..."   L756: (empty)
+            L757: "\bibitem{beddrich2024}"
+      correction: 754 to 755. Already recorded: ledger 9800 to 9813 ("kwz2024 754 to 755").
+  37  t52x:131     tex 52                      manuscript/sn-article.tex     D
+      log:  "Wording tex 52 would need (not applied; as in the base log): "Uniform-in-time
+            mean-field" ..."
+      L52: as in #35.
+  38  t545:70      tex 392                     manuscript/sn-article.tex     E
+      log:  "the tex 392 regression (docstring "Regression fit (tex 392): OLS of the 12 cell
+            means on"
+      scripts/n30_reconstruct.py L153: "  Regression fit (tex 392): OLS of the 12 cell means on
+            [1, log2 d,"   L154: "  log10(1/tau_0), log2 d x log10(1/tau_0)]. With 12 units..."
+      the quote is the docstring of scripts/n30_reconstruct.py, named on t545:69 ("1d
+      scripts/n30_reconstruct.py"); tex L392 is the regression it refers to ("Fitting
+      $\hat\gamma=a+b_d\log_2 d+b_\tau\log_{10}(1/\tau_0)+b_{d\tau}\log_2 d\,
+      \log_{10}(1/\tau_0)$").
+  39  t545:97      rerun_analysis.py 1166-1167 scripts/rerun_analysis.py     D
+      log:  "rerun_analysis.py 1166-1167   -1.0 - p,  -1.0 - v   (round 2; p is the S-slope,
+            line 725)"
+      L1166: "                        pts.append(-1.0 - p)"
+      L1167: "                        vecs.append(-1.0 - v)"
+      the log condenses the two lines into "-1.0 - p,  -1.0 - v" and adds its own note.
+  40  t545:137     tex 545                     manuscript/sn-article.tex     D
+      log:  "b1 and b2 (tex 545 "b_1 ranges from -0.112 to -0.254", "b_2 from -0.028 to
+            -0.124"):"
+      L545: "...$b_1$ ranges from $-0.112$ to $-0.254$ per decade of concentration, $b_2$
+            from $-0.028$ to $-0.124$ per doubling of $r$..."
+      the log renders the text with the TeX markup removed.
+  41  t545:217     reboot.py 224-230           zenodo-v1/reboot.py           E
+      log:  "(reboot.py 224-230; partm.py docstring "resampled jointly across every cell in" /
+            "a panel"); percentile 2.5 / 97.5"
+      zenodo-v1/reboot.py L224 to L230: the bootstrap replicate loop ("X, y = [], []" ...
+            "y.append(float(np.mean([P[(t, r)][k] for k in ks])))"), as cited.
+      zenodo-v1/partm.py L44: "  Bootstrap unit: the (objective, realization) pair, resampled
+            jointly across"   L45: "  every cell in a panel so the design stays balanced. ..."
+      the quote is partm.py's docstring (lines 44 to 45; zenodo-v1/partm.py and both
+      round1-zip copies have sha256 1306f97a...), named on the same log line.
+
+  COUNTS  A 14 (#2, 3, 4, 13, 15, 16, 20, 21, 22, 23, 24, 33, 34, 36)
+          B  1 (#1)
+          C 16 (#5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 18, 19, 25, 26, 29, 30)
+          D  6 (#27, 28, 35, 37, 39, 40)
+          E  4 (#31, 32, 38, 41)
+          total 41 = HEAD MISMATCH 41.
+  Against the expectation stated in the instruction: rerun_tally.py 168 is class A (#16), with
+  correction 167 to 168, because the quoted "if r < 1:" is at 167; ledger 8188 is NOT class A
+  (#32): 8188 holds its own quote, and the quote found at 8159 is the one the log cites to
+  ledger 8159 on the next log line.
+
+----------------------------------------------------------------------------------------------------
+3  CLASS A CORRECTIONS (file, cited, true)
+----------------------------------------------------------------------------------------------------
+  pre:112   scripts/rerun_analysis.py    130 to 132   -> 131 to 133
+  base:55   zenodo-v1/mkfig5.py          1, 69, 83    -> 1, 29, 43
+  base:56   zenodo-v1/mkfig5.py          69           -> 29
+  base:175  zenodo-v1/mkfig5.py          69           -> 29
+  base:180  zenodo-v1/mkfig5.py          83           -> 43
+  base:186  scripts/rerun_tally.py       168          -> 167 to 168
+  base:244  zenodo-v1/mkfig5.py          69           -> 29
+  base:246  zenodo-v1/mkfig5.py          1            -> 1 to 2
+  base:247  zenodo-v1/mkfig5.py          83           -> 43
+  base:285  zenodo-v1/mkfig5.py          78           -> 38
+  base:291  manuscript/sn-article.tex    80           -> 80 to 82
+  ext:184   zenodo-v1/mkfig5.py          69, 78, 83   -> 29, 38, 43 (stated in ext:185 to 188)
+  t52:66    manuscript/sn-article.tex    747 to 748   -> 745 to 746 (ledger 9800 to 9813)
+  t52x:69   manuscript/sn-article.tex    756 to 757   -> 754 to 755 (ledger 9800 to 9813)
+  Found by hand outside the 41 (no quote refcheck could compare; see section 6):
+  pre:57-61 scripts/gammafit.py at 41074c4 "645 by_row", "646 for c", "647 setdefault",
+            "648 rc =", "649 need =" -> 646, 647, 648, 649, 650
+  ext:25    notes/DEFECT_LEDGER.md       CLAIM LIST DECIDED 8211 to 8251 -> 8211 to 8252
+
+----------------------------------------------------------------------------------------------------
+4  CLASS B, AND THE RULE THAT FOLLOWS
+----------------------------------------------------------------------------------------------------
+  #1 pre:102 cites scripts/gammafit.py 622, right at 41074c4 (the commit that added the log),
+  wrong at HEAD because aea799c (N47 GAMMAFIT C5) inserted 64 lines above it. Every other
+  scripts/gammafit.py line number in pre is resolved at 41074c4 (or at 967c35c for "pre-fix")
+  and moves by the same hunks at HEAD, though refcheck flagged only the quoted one:
+  pre:35 "scripts/gammafit.py line 655" and pre:173 "@@ -655 +655 @@": at 41074c4 L655 is
+  "    if pending or have != len(need) or sum(len(c["diffs"]) for c in rc) != 240:"; at HEAD
+  that line is 719 (grep -n). pre:56 to 61 (631, 645 to 649), pre:150 (665 to 672), pre:177
+  (653) likewise; pre:102 "docstring line 188" is past the "+179,56" hunk and also moves.
+  RULE (general): a citation into a file still under edit (scripts/, manuscript/, notes/,
+  logs/ that are not yet committed) names the commit at which it was resolved. The editing
+  pass resolves every citation at one named commit, and a citation resolved at another
+  commit is re-resolved at that one before use. A number without a commit is read against
+  the adding commit of the log that holds it (refcheck --commit added) and relied on only if
+  it also holds at the editing commit or is corrected in a triage table.
+
+----------------------------------------------------------------------------------------------------
+5  UNRESOLVABLE (3) AND THE FULL PATH THAT DISAMBIGUATES EACH
+----------------------------------------------------------------------------------------------------
+  U1 ext:212 [regimemap_M_summary.csv (line 8]
+     log: "Not decided here, recorded only: mkfig4.py reads regimemap_M_summary.csv (line 8)"
+     The line number belongs to the script, not the CSV: zenodo-v1/mkfig4.py line 8,
+     L8 "S = list(csv.DictReader(open('regimemap_M_summary.csv')))". The CSV it opens, by a
+     path relative to the script's directory, is zenodo-v1/regimemap_M_summary.csv. Full
+     citation: zenodo-v1/mkfig4.py:8, reading zenodo-v1/regimemap_M_summary.csv. (All three
+     candidates have sha256 7d8f88d100cc8216fdee9eb8dc5ca97be0476deb88056c8906aede6116dc17a1.)
+  U2 ext:213 [regimemap_D_real.csv (line 8]
+     log: "regimemap_D_real.csv (line 8), both round-1 archive files."
+     zenodo-v1/mkfig5.py line 8, L8 "R = list(csv.DictReader(open('regimemap_D_real.csv')))".
+     Full citation: zenodo-v1/mkfig5.py:8, reading zenodo-v1/regimemap_D_real.csv. (All three
+     candidates have sha256 e641816b024c2e606a52c002c97f7c2d238559cb92663741f3bfccc4304026ab.)
+  U3 t545:2 [sn-article.tex line 545]
+     log: "CBO-GAP tex545-discovery -- provenance of the interaction coefficients at
+           sn-article.tex line 545"
+     manuscript/sn-article.tex: t545:22 to 25 name "manuscript/sn-article.tex 540", "542",
+     "544", "545". diff zenodo-v1/sn-article.tex manuscript/sn-article.tex prints only
+     "728c728", so line 545 is the same text in both. Full citation:
+     manuscript/sn-article.tex:545.
+  The added pass lists 5 UNRESOLVABLE: these 3 and two whose file was "not in tree" at the
+  adding commit (logs/gammafit-selftest-c5-20261205.log from gammafit-c5-design:104, and
+  logs/gammafit-real-20261203.log from pre:40); both are in the tree at HEAD.
+  CONVENTION for future logs: cite a full path relative to the repository root, never a bare
+  file name that occurs in more than one tree (sn-article.tex, partm.py, reboot.py,
+  mkfig5.py, regimemap_*.csv occur in zenodo-v1/ and round1-zip/, some also in manuscript/),
+  and put the line number directly after the file it belongs to.
+
+----------------------------------------------------------------------------------------------------
+6  NOT EXTRACTED: THE LINES THAT HOLD A REAL CITATION, CHECKED BY HAND
+----------------------------------------------------------------------------------------------------
+  Of the 138 listed lines, these hold a file-and-line citation the extractor missed. The rest
+  are sha256 lines, plan lines ("plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv
+  sha256 ..."), headers, command lines, commit hashes, counts, seed kinds (gammafit-c5-
+  design:16 to 17, "101 dtref.py ... 107 and 108 gammafit.py" are SeedSequence kinds) and file
+  names with no line number. Verdict RIGHT means every number on the line was checked and
+  holds at the commit named.
+  N1  gammafit-c5-design:33  "logs/gammafit-real-round1-20261203.log     unit rows 29 to 94
+      (48 rows)"  RIGHT: lines 29 to 94 hold 66 rows, 48 of them "  unit  " rows (awk).
+  N2  gammafit-c5-design:34 to 35  "logs/gammafit-real-rerun-20261205.log      W-full unit rows
+      93 to 158 (48 rows; W-ge rows 166" / "to 231"  RIGHT: 93 to 158 and 166 to 231 each
+      hold 48 unit rows (awk); L166 "isotropic 10 a unit ackley ... sensitivity, no verdict".
+  N3  gammafit-c5-design:36  "logs/rerun-analysis21-20261030-1446.log    RMAP panel W-full unit
+      rows 9537 to 9619 (36 rows,"  RIGHT: 36 W-full unit rows, first 9537, last 9619 (awk).
+  N4  pre:32  "logs/gammafit-real-20261203.log (untracked at HEAD 948cf98); its header line 4
+      prints"  RIGHT: L4 "  gammafit sha256 2360ced5366bb020..."; git show
+      967c35c:scripts/gammafit.py | sha256sum gives 2360ced5 (967c35c = 41074c4^).
+  N5  pre:35 and pre:172 to 173  "scripts/gammafit.py line 655"  RIGHT at 41074c4; STALE at
+      HEAD, where the line is 719 (section 4).
+  N6  pre:44  "gammafit.py (pre-fix) lines 653 to 656:"  RIGHT at 967c35c: L653 "say("  RMAP
+      cells {} ...", L655 "if pending or have != len(need) or len(rc) != 240:", L656
+      "die("R2: RMAP incomplete; nothing computed", 7)".
+  N7  pre:62 to 65  "rerun.py load_plan, one cell per plan row:" 673, 679, 680  RIGHT
+      (scripts/rerun.py): def load_plan at 663; L673 "for r in csv.DictReader(open(path,
+      newline="")):", L679 "diffs=r["diffusions"].split(";"), jg=r["J_grid"])", L680
+      "c["owner"] = r["owner"]".
+  N8  pre:66  "rerunlib.py _cell line 227: "M": int(GRID[row]["M"])"  RIGHT (scripts/rerunlib.py):
+      def _cell at 220; L227 ""diffs": list(diffs or ["none"]), "M": int(GRID[row]["M"]),
+      "jg": jg}".
+  N9  pre:67  "rerunlib.py cells_of, lines 286 to 292: one cell per (objective, d, r, tau) with"
+      RIGHT: def cells_of at 230; L286 "elif row in ("SIGMA", "CLIFF", "RMAP"):", L288 to 291
+      loop objs, dims, rs, taus, L292 "out.append(_cell(row, mod, o, d, tau=t, r=r,
+      diffs=g["diffs"]))".
+  N10 pre:153 to 155  rerun-analysis21 "log line 13", "line 51", "log line 4"  RIGHT: L13
+      "  plan runs/rerun-plan-20261028-212945", L51 "  plan rerun_plan.csv sha256 5fc3b0b2...",
+      L4 "  rerun_analysis sha256 f5c1dbef...".
+  N11 gammafit-real:40, gammafit-real-rerun:40, gammafit-real-round1:22  "L1
+      round1-zip/cbo-gap/logs_reboot.log sha256 verified; b3 lines 93, 94, 91, 92"  RIGHT:
+      L91 to L94 are the b3 rows isotropic 10, isotropic 40, anisotropic 10, anisotropic 40;
+      the printed order is sorted keys (scripts/gammafit.py 1102 to 1103, "sorted(L1[0].items())"),
+      anisotropic first.
+  N12 gammafit-real:41, gammafit-real-rerun:41  "L2 logs/rerun-analysis21-20261030-1446.log
+      sha256 verified; 96 lines, lines 9537 to 9632"  RIGHT: 96 "RMAP      panel" rows, first
+      9537, last 9632 (awk).
+  N13 base:22  "zenodo-v1/regimemap.py      (sigma_of, lines 162 to 167)"  RIGHT: L162 "def
+      sigma_of(diff, d, r, lam=1.0):" to L167 "return math.sqrt(2.0 * lam * r / (d if diff ==
+      "isotropic" else 1.0))".
+  N14 base:49  "tex 485-687"  RIGHT: L485 "\subsection{Inside the parameter condition}\label{
+      sec:sigma}", L688 "\section{Results withdrawn during this work}".
+  N15 base:54  "caption (tex 679)"  RIGHT: L679 "\caption{The regime map: fitted exponent over
+      $\tau_0$ ...", the Figure 4 caption (L678 includes fig6.pdf).
+  N16 base:120  "tex 80-83 defines r_iso"  RIGHT (L80 to L83, as in #24).
+  N17 base:253  "Lines 547, 549, 634, 648, 685"  RIGHT: each is in grep -n -i admiss of tex.
+  N18 ext:25  "ledger 8073 to 8204; CLAIM LIST DECIDED 8211 to 8251"  8073 to 8204 RIGHT (L8073
+      "CLAIM SHEET (Claude, 2026-12-03, ...", L8205 "STATUS (2026-12-03, CLAIM SHEET)");
+      8211 to 8251 ONE SHORT: L8252 "    design is proposed with the queue definition, for
+      Rahul's approval." ends the item begun at 8251; L8253 "STATUS (2026-12-03, CLAIM LIST
+      DECIDED)". Same at f3a82a9, the log's adding commit. True range 8211 to 8252.
+  N19 ext:39 to 40  "Lines with a hit: 38 40 508 547 549" / "634 648 685 698 707"  RIGHT:
+      grep -n -i admiss of tex gives exactly 38 40 508 547 549 634 648 685 698 707.
+  N20 ext:47 to 49  abstract 32 to 40, Introduction 48, Conclusions 696, Supplementary 714
+      RIGHT (grep -n of \abstract{ and \section{).
+  N21 ext:183 to 185  "zenodo-v1/mkfig5.py has 43 lines"; "(base log lines 56, 175, 180, 244,
+      247, 285; ledger 8950, 8952, 8984)"  RIGHT for every number listed (each base line and
+      ledger line holds mkfig5.py:69, :83 or :78); INCOMPLETE: base:55 ("mkfig5.py lines 1,
+      69, 83") also cites 69 and 83 and is not in the list.
+  N22 ext:189  "mkfig4.py has 40 lines"  RIGHT (wc -l zenodo-v1/mkfig4.py: 40).
+  N23 ext:212  "mkfig4.py reads regimemap_M_summary.csv (line 8) and mkfig5.py" /
+      "regimemap_D_real.csv (line 8)"  RIGHT as script lines (U1, U2).
+  N24 t545:44 to 51 (the "reboot.py response 246" listing under t545:42 "1a zenodo-v1/
+      reboot.py")  RIGHT: L246 "P[(t, r)] = dict(((x["objective"], x["rep"]), -1.0 -
+      x["slope"])", L247, L248 as quoted, L256 "y.append(float(np.mean([P[(t, r)][k] for k in
+      keys])))", L230 "y.append(float(np.mean([P[(t, r)][k] for k in ks])))", L84 ""rep":
+      int(x["rep"]), "slope": float(x["slope"])})". NOTE: t545:44 to 51 are NOT in the 138
+      NOT EXTRACTED lines; only t545:42 (the sha256 line) is. See the gap below.
+  N25 t545:55 to 59 (listing under t545:53 "1b zenodo-v1/partm.py")  RIGHT: L204 "def
+      panel_matrix(have, dif, d):", L212 "cell[(obj, x["rep"])] = -1.0 - x["slope"]", L256
+      "y.append(float(np.mean([cell[k] for k in keys])))", docstring L25 "the deficit", L27
+      "Delta_c = -1 - gamma_hat_c". Not in the 138 either.
+  N26 t545:83 to 92 (zenodo-v1/regimemap.py listing)  RIGHT: L191 "def fit_slope(J, E):", L192
+      "m = np.isfinite(E) & (E > 0)", L195 "A = np.vstack([np.log(J[m]), np.ones(m.sum())]).T",
+      L196 "return float(np.linalg.lstsq(A, np.log(E[m]), rcond=None)[0][0])", L233 to 234
+      the np.maximum running max, L237 to 238 "E = ..." and "sl = fit_slope(...)", L396
+      "{:.6f}".format(o["slope"]), L397 "{:.6f}".format(-1.0 - o["slope"]),. Lines 83, 86,
+      87 are in the 138; 84, 85, 88 to 92 are not.
+  N27 t545:111  logs_reboot.log "header line 2"  RIGHT: round1-zip/cbo-gap/logs_reboot.log L2
+      "CBO-GAP ... bootstrap re-analysis at 4000 resamples (no simulation)" (the log's "..."
+      stands for a character that sed prints as U+FFFD after "CBO-GAP").
+  N28 t545:135  "per job SEED + 500 * len(meta) + w (259)"  RIGHT: zenodo-v1/reboot.py L259
+      "jobs.append((P, keys, per, SEED + 500 * len(meta) + w))".
+  N29 t545:138  "reboot.py prints only b3 (276-277). partm.py prints a, b1, b2, b3 (311)"
+      RIGHT: reboot.py L276 to 277 print (dif, d, b3, lo_, hi_, ...); partm.py L311 print
+      whose arguments (L312) are "dif, d, fit[0], fit[1], fit[2], fit[3],".
+  N30 t545:140 to 141  "logs_finitej.log 21, logs_reboot.log 35, logs_M_full.log 94"  RIGHT:
+      grep -n "0.254\|0.112" of the three round1-zip/cbo-gap logs returns exactly those lines.
+  N31 t545:145 to 147  "269 out[i] = np.linalg.lstsq(X, y, rcond=None)[0]", "306
+      np.percentile(B[:, 3], [2.5, 97.5])", reboot.py "231 ...[0][3]"  RIGHT (partm.py L269,
+      L306 "lo, hi = np.percentile(B[:, 3], [2.5, 97.5])"; reboot.py L231 "... rcond=None)[0][3]").
+  N32 t545:150 to 151  rerun-analysis21 "header line 8-9", block "at 9535"  RIGHT: L8 "python
+      3.12.3 numpy 2.5.3 ... workers 2", L9 "B 10000 ...", L9535 "RMAP  panel model Delta = a +
+      b1 g + b2 h + b3 g h (J3)".
+  N33 t545:206  "partm.py docstring 35: "both coordinates" / "being zero at the reference
+      cell""  RIGHT: zenodo-v1/partm.py L35 "     both coordinates being zero at the reference
+      cell (tau_0 = 0.5, r = 0.5),".
+  N34 t545:217  partm.py docstring quote, no line number: at zenodo-v1/partm.py 44 to 45 (#41).
+  N35 base:137, ext:72 "CLAUDE.md rule 10"; ext:178 "CLAUDE.md rule 1"  rule numbers, not
+      lines; RIGHT (rule 10 holds "never called that theorem's admissibility (ledger N1)";
+      rule 1 holds "zenodo-v1 is the deposited archive. Never create, modify, ...").
+  Found while checking N5 to N9, in pre but in neither list:
+  N36 pre:56 to 61  scripts/gammafit.py at 41074c4: "631  pparams, cells, plan_sha =
+      ra.rerun.load_plan(plan)" RIGHT (L631); "645  by_row = {}", "646  for c in cells:",
+      "647      by_row.setdefault(...)", "648  rc = by_row.get(...)", "649  need = [...]"
+      WRONG BY ONE: at 41074c4 (and at 967c35c) L645 "real = ra.load_runs(runs, expected)",
+      L646 "by_row = {}", L647 "for c in cells:", L648 "by_row.setdefault(c["row"],
+      []).append(c)", L649 "rc = by_row.get("RMAP", [])", L650 "need = [(c, df, rep) for c
+      in rc ...]". True: 646 to 650. (Class A by section 0; recorded in section 3.)
+  N37 pre:150  "gammafit's R2 fill (lines 665 to 672)"  RIGHT at 41074c4 (L665 "for di, df in
+      enumerate(DIFFS):" to L672 "Y[di, oi, dd, ti * 5 + ri] = v"); STALE at HEAD (section 4).
+  GAP IN THE NOT EXTRACTED RULE: a code listing whose lines begin with a bare line number,
+  under a header line that names the file (t545:44 to 51, 55 to 59, 84 to 92; pre:56 to 61,
+  63 to 65), is neither extracted nor listed, because the file token is not on the line or
+  the adjacent one. N24 to N26 and N36 were found by reading the logs, not from the list.
+  Such listings are checked by hand where the editing pass uses them (rule, section 7).
+
+----------------------------------------------------------------------------------------------------
+7  RULE (replaces the RULE recorded under REFERENCE VERIFICATION)
+----------------------------------------------------------------------------------------------------
+  No citation in an N46 or N47 log is relied on in the editing pass unless either
+    (i)  refcheck classes it MATCH at the editing commit, or
+    (ii) it appears in a triage table under N47 (this log, section 2, 3, 5 or 6, and its
+         ledger copy) with its class and, for class A, its correction; a class B citation is
+         re-resolved at the editing commit; a class C, D or E citation is used for the
+         location the table states.
+  A NOQUOTE citation, a NOT EXTRACTED line, and a number-first listing (section 6, gap) is
+  relied on only after it has been read by hand against the file at the editing commit and
+  the reading added to a triage table.
+  MISMATCH 0 is not required. It is not achievable without editing committed logs: the 41
+  entries above are text in committed logs (base, ext, pre, t52, t52x, t545), and refcheck
+  reads that text; rule 8 and CLAUDE.md workflow step 4 forbid editing a committed log, and a
+  corrected log would be a new log, not a change to these. Corrections live in the ledger.
+  Every citation is resolved at one named commit (section 4); every new log cites full paths
+  (section 5).
+
+TRIAGE COMPLETE: 41 MISMATCH classified (A 14, B 1, C 16, D 6, E 4); 3 UNRESOLVABLE resolved
+to full paths; 37 NOT EXTRACTED or unlisted citations checked by hand (2 with errors: N18, N36;
+2 stale at HEAD: N5, N37; 1 incomplete list: N21).

@@ -10009,6 +10009,8 @@ instruction of 2026-10-15.
     been read against its printed content, and every citation the script
     cannot extract has been checked by hand where the pass uses it. This
     covers the ledger's own copies of those citations. OPEN.
+    [Superseded by RULE (2026-12-06, TRIAGE) under REFCHECK TRIAGE
+    below.]
   - SELFTEST 1 FAILED (2026-12-06; record:
     logs/refcheck-selftest-20261206.log, committed ddda1b8; script sha256
     2aa8aa2b..., the bf7e261 version, as the log's header line 4 shows).
@@ -10072,7 +10074,165 @@ instruction of 2026-10-15.
     The RULE above is unchanged: no N46 or N47 citation is relied on until
     refcheck has passed its selftest and run clean at the editing commit,
     with every NOQUOTE and every NOT EXTRACTED line the pass uses read by
-    hand. OPEN.
+    hand. OPEN. [Superseded by RULE (2026-12-06, TRIAGE) under REFCHECK
+    TRIAGE below.]
+  - SELFTEST 2 AND REAL PASSES (Rahul, 2026-12-06; committed f17c4fe;
+    refcheck sha256 60a59294..., python 3.12.3, numpy 2.5.3, workers 2).
+    logs/refcheck-selftest-20261206-2.log line 17: "T2 classification
+    at --commit added: 30 citations on 36 keyed lines (8 keyed to yield
+    none, 2 to yield two); planted wrong-but-quoted citations 6:
+    extracted 6, MISMATCH 6, MATCH 0  PASS"; line 146 "SELFTEST PASS".
+    logs/refcheck-added-20261206.log (--commit added): MATCH 53,
+    MISMATCH 40, UNRESOLVABLE 5, NOQUOTE 158, citations 256, NOT
+    EXTRACTED 138, "verdict: NOT CLEAN". logs/refcheck-head-20261206.log
+    (HEAD 74e964a): MATCH 52, MISMATCH 41, UNRESOLVABLE 3, NOQUOTE 160,
+    citations 256, NOT EXTRACTED 138, "verdict: NOT CLEAN". Acceptance:
+    the known offsets are flagged (mkfig5.py :69, :78, :83 and the
+    bibliography 747-748, 756-757 are MISMATCH in both passes).
+  REFCHECK TRIAGE (2026-12-06; Rahul's instruction; record:
+  logs/refcheck-triage-20261206.log, resolved at f17c4fe, which adds
+  only the three refcheck logs to 74e964a). Hand triage by Claude with
+  read-only shell commands; no script run, no committed log edited.
+  - Classes (log section 0): A REAL (cited line or range does not hold
+    the quoted text, at HEAD or at the adding commit; a range holding
+    only part of a quote that continues is A, corrected to the range
+    that holds all of it); B STALE (MATCH at the adding commit, MISMATCH
+    at HEAD, the file changed between); C TABLE ARTIFACT (quote stitched
+    from adjacent table cells; citation right); D PARAPHRASE (log's own
+    description, rendering or proposed wording; cited line holds what is
+    described); E MISATTRIBUTED QUOTE (the quote belongs to another file
+    or line the log names beside it).
+  - TRIAGE TABLE of the 41 HEAD MISMATCH entries (log:line, cited,
+    file, class; abbreviations base = r2-label-audit-20261203, ext =
+    r2-label-audit-ext-20261205, pre = gammafit-r2-precondition-
+    20261205, t52 = tex52-citations-20261205, t52x = tex52-citations-
+    ext-20261205, t545 = tex545-discovery-20261203; quotes and file
+    lines for each in the triage log, section 2):
+    | # | log:line | cited | file | class | correction / location |
+    | 1 | pre:102 | gammafit.py 622 | scripts/gammafit.py | B | 686 at HEAD |
+    | 2 | pre:112 | rerun_analysis.py 130-132 | scripts/rerun_analysis.py | A | 131 to 133 |
+    | 3 | base:55 | mkfig5.py 1, 69, 83 | zenodo-v1/mkfig5.py | A | 1, 29, 43 |
+    | 4 | base:56 | mkfig5.py:69 | zenodo-v1/mkfig5.py | A | 29 |
+    | 5 | base:153 | tex 508 | manuscript/sn-article.tex | C | 508 right |
+    | 6 | base:155 | tex 547 | manuscript/sn-article.tex | C | 547 right |
+    | 7 | base:157 | tex 547 | manuscript/sn-article.tex | C | 547 right |
+    | 8 | base:161 | tex 549 | manuscript/sn-article.tex | C | 549 right |
+    | 9 | base:163 | tex 549 | manuscript/sn-article.tex | C | 549 right |
+    | 10 | base:169 | tex 648 | manuscript/sn-article.tex | C | 648 right |
+    | 11 | base:171 | tex 648 | manuscript/sn-article.tex | C | 648 right |
+    | 12 | base:173 | tex 685 | manuscript/sn-article.tex | C | 685 right |
+    | 13 | base:175 | mkfig5.py:69 | zenodo-v1/mkfig5.py | A | 29 |
+    | 14 | base:178 | mkfig5.py:1 | zenodo-v1/mkfig5.py | C | quote runs 1 to 2 |
+    | 15 | base:180 | mkfig5.py:83 | zenodo-v1/mkfig5.py | A | 43 |
+    | 16 | base:186 | rerun_tally.py:168 | scripts/rerun_tally.py | A | 167 to 168 |
+    | 17 | base:220 | tex 508 | manuscript/sn-article.tex | C | 508 right |
+    | 18 | base:227 | tex 547 | manuscript/sn-article.tex | C | 547 right |
+    | 19 | base:242 | tex 685 | manuscript/sn-article.tex | C | 685 right |
+    | 20 | base:244 | mkfig5.py:69 | zenodo-v1/mkfig5.py | A | 29 |
+    | 21 | base:246 | mkfig5.py:1 | zenodo-v1/mkfig5.py | A | 1 to 2 |
+    | 22 | base:247 | mkfig5.py:83 | zenodo-v1/mkfig5.py | A | 43 |
+    | 23 | base:285 | zenodo-v1/mkfig5.py:78 | zenodo-v1/mkfig5.py | A | 38 |
+    | 24 | base:291 | tex 80 | manuscript/sn-article.tex | A | 80 to 82 |
+    | 25 | ext:43 | tex 38 | manuscript/sn-article.tex | C | 38 right |
+    | 26 | ext:44 | tex 40 | manuscript/sn-article.tex | C | 40 right |
+    | 27 | ext:50 | tex 38 | manuscript/sn-article.tex | D | 38 right |
+    | 28 | ext:51 | tex 40 | manuscript/sn-article.tex | D | 40 right |
+    | 29 | ext:82 | tex 38 | manuscript/sn-article.tex | C | 38 right |
+    | 30 | ext:88 | tex 698 | manuscript/sn-article.tex | C | 698 right |
+    | 31 | ext:123 | tex 38 | manuscript/sn-article.tex | E | quote at ledger 8138 to 8140 |
+    | 32 | ext:130 | ledger 8188 | notes/DEFECT_LEDGER.md | E | 2nd quote at 8159, cited so on ext:131 |
+    | 33 | ext:184 | mkfig5.py:69, :78, :83 | zenodo-v1/mkfig5.py | A | 29, 38, 43 (ext:185-188) |
+    | 34 | t52:66 | tex 747 to 748 | manuscript/sn-article.tex | A | 745 to 746 |
+    | 35 | t52:111 | tex 52 | manuscript/sn-article.tex | D | proposed wording; 52 right |
+    | 36 | t52x:69 | tex 756 to 757 | manuscript/sn-article.tex | A | 754 to 755 |
+    | 37 | t52x:131 | tex 52 | manuscript/sn-article.tex | D | proposed wording; 52 right |
+    | 38 | t545:70 | tex 392 | manuscript/sn-article.tex | E | quote at scripts/n30_reconstruct.py 153 to 154 |
+    | 39 | t545:97 | rerun_analysis.py 1166-1167 | scripts/rerun_analysis.py | D | 1166-1167 right |
+    | 40 | t545:137 | tex 545 | manuscript/sn-article.tex | D | 545 right (TeX removed) |
+    | 41 | t545:217 | reboot.py 224-230 | zenodo-v1/reboot.py | E | quote at zenodo-v1/partm.py 44 to 45 |
+    Counts: A 14, B 1, C 16, D 6, E 4; total 41. Against the
+    expectation in the instruction: rerun_tally.py 168 is A (#16;
+    L167 "    if r < 1:", L168 "        return "admissible""); ledger
+    8188 is E, not A (#32; L8188 holds the withdrawals quote cited to
+    it, and "The Result 4 replacement count" is cited by the log to
+    8159, where it is).
+  - CORRECTION NOTES, class A (cited -> true; committed logs not
+    edited): pre:112 scripts/rerun_analysis.py 130 to 132 -> 131 to
+    133. base:55 zenodo-v1/mkfig5.py 1, 69, 83 -> 1, 29, 43. base:56,
+    base:175, base:244 zenodo-v1/mkfig5.py 69 -> 29. base:180, base:247
+    zenodo-v1/mkfig5.py 83 -> 43. base:285 zenodo-v1/mkfig5.py 78 ->
+    38. base:246 zenodo-v1/mkfig5.py 1 -> 1 to 2. base:186
+    scripts/rerun_tally.py 168 -> 167 to 168. base:291
+    manuscript/sn-article.tex 80 -> 80 to 82. ext:184
+    zenodo-v1/mkfig5.py 69, 78, 83 -> 29, 38, 43 (stated in ext:185 to
+    188 and in LABEL AUDIT EXTENSION, CORRECTION). t52:66
+    manuscript/sn-article.tex 747 to 748 -> 745 to 746; t52x:69 756 to
+    757 -> 754 to 755 (both in LINE-NUMBER CORRECTION above). Found by
+    hand outside the 41: pre:57 to 61, scripts/gammafit.py at 41074c4,
+    "645 by_row = {}" ... "649 need = ..." -> 646 to 650 (L645 is
+    "real = ra.load_runs(runs, expected)"); ext:25, CLAIM LIST DECIDED
+    "8211 to 8251" -> 8211 to 8252 (L8252 ends its last item; L8253 is
+    its STATUS).
+  - CLASS B: #1 pre:102, scripts/gammafit.py 622, right at 41074c4 (the
+    log's adding commit), 686 at HEAD. Changed by aea799c (N47 GAMMAFIT
+    C5), the only commit in git log 41074c4..HEAD -- scripts/gammafit.py;
+    its hunks "@@ -84 +84,2 @@", "@@ -177,0 +179,56 @@", "@@ -217,0
+    +275,6 @@", "@@ -262,0 +326 @@" put old lines 263 to 771 64 lower.
+    The same holds for every other scripts/gammafit.py number in pre,
+    refcheck flagged only the quoted one: line 655 (719 at HEAD), 631,
+    645 to 649, 653, 665 to 672, docstring 188. GENERAL RULE: a citation
+    into a file still under edit names the commit at which it was
+    resolved; the editing pass resolves every citation at one named
+    commit, and a citation resolved at another commit is re-resolved at
+    that one before use.
+  - UNRESOLVABLE (3), full paths: ext:212 [regimemap_M_summary.csv (line
+    8] -> zenodo-v1/mkfig4.py:8, L8 "S =
+    list(csv.DictReader(open('regimemap_M_summary.csv')))", reading
+    zenodo-v1/regimemap_M_summary.csv (the line number is the script's).
+    ext:213 [regimemap_D_real.csv (line 8] -> zenodo-v1/mkfig5.py:8, L8
+    "R = list(csv.DictReader(open('regimemap_D_real.csv')))", reading
+    zenodo-v1/regimemap_D_real.csv. t545:2 [sn-article.tex line 545] ->
+    manuscript/sn-article.tex:545 (t545:22 to 25 name it; zenodo-v1's
+    copy differs only at line 728). The three copies of each CSV share
+    one sha256 (7d8f88d1... and e641816b...). CONVENTION for future
+    logs: cite a full path from the repository root, never a bare file
+    name that occurs in more than one tree, with the line number
+    directly after the file it belongs to.
+  - NOT EXTRACTED: of the 138 lines, those holding a real citation are
+    listed and checked in the triage log, section 6 (N1 to N35, with
+    N36, N37 found beside them). RIGHT: gammafit-c5-design:33 to 36 (log
+    row ranges), pre:32 (header line 4), pre:44 (pre-fix 653 to 656 at
+    967c35c), pre:62 to 65 (rerun.py 673, 679, 680), pre:66 (rerunlib.py
+    _cell 227), pre:67 (rerunlib.py cells_of 286 to 292), pre:153 to 155,
+    the b3 lines 93, 94, 91, 92 of logs_reboot.log, lines 9537 to 9632
+    of rerun-analysis21, base:22 (regimemap.py sigma_of 162 to 167),
+    base:49, 54, 120, 253, ext:39 to 40, 47 to 49, 189, 212, t545:111,
+    135, 138, 140 to 141, 145 to 147, 150 to 151, 206 (partm.py
+    docstring 35), the CLAUDE.md rule numbers, and the code listings
+    t545:44 to 51 (reboot.py response 246 to 248, 256, 230, 84), 55 to
+    59, 83 to 92. STALE at HEAD: pre:35 and 172 to 173 (gammafit.py 655,
+    719 at HEAD), pre:150 (665 to 672). WRONG: pre:57 to 61 and ext:25
+    (corrections above). INCOMPLETE: ext:184 lists base log lines 56,
+    175, 180, 244, 247, 285 and omits base:55, which also cites 69 and
+    83. GAP: number-first code listings under a header that names the
+    file (t545:44 to 51, 55 to 59, 84 to 92; pre:56 to 61, 63 to 65) are
+    neither extracted nor listed as NOT EXTRACTED; reboot.py response
+    246 is one of them, not one of the 138.
+  - RULE (2026-12-06, TRIAGE), replacing the RULE above. No citation in
+    an N46 or N47 log is relied on in the editing pass unless either (i)
+    refcheck classes it MATCH at the editing commit, or (ii) it appears
+    in a triage table under N47 (this entry and
+    logs/refcheck-triage-20261206.log) with its class and, for class A,
+    its correction; a class B citation is re-resolved at the editing
+    commit, and a class C, D or E citation is used for the location the
+    table gives. NOQUOTE citations, NOT EXTRACTED lines and
+    number-first listings are relied on only after a hand reading at
+    the editing commit is added to a triage table. MISMATCH 0 is not
+    required and is not achievable without editing committed logs: the
+    41 entries are text in committed logs that refcheck reads, and rule
+    8 and CLAUDE.md workflow step 4 forbid editing a committed log. The
+    corrections live here. This covers the ledger's own copies of those
+    citations. OPEN (editing pass not begun).
 
 ## Checked and found sound
 
