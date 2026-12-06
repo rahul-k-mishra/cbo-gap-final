@@ -10570,7 +10570,64 @@ instruction of 2026-10-15.
     Interval NOT USED.
   - Status: readings recorded; the entry's run is complete. CLOSED as a
     record; item (1) is carried to CALIBRATION CHOICE, INPUTS.
-
+  REFERENCE VERIFICATION HEAD (2026-12-06; Rahul's instruction, PART 2;
+  hand triage by Claude, read-only shell commands; no script run).
+  Input: logs/refcheck-head-20261206-4.log (refcheck sha256 c5739656...,
+  line 4; HEAD 777297e, line 14; workers 4, line 5), committed b855cfa:
+  "resolved but mismatched (MISMATCH)         45" (line 1959),
+  "unresolvable (UNRESOLVABLE)                 4" (line 1960), "verdict:
+  NOT CLEAN". Compared with logs/refcheck-triage-20261206.log (41
+  MISMATCH, section 2, lines 83 to 302; 3 UNRESOLVABLE, section 5, lines
+  366 to 384), by citation (log:line and cited form), not by count.
+  - DIFF. MISMATCH: 41 of the 45 are the 41 already classified, each with
+    the same log, log line and cited form (pre:102, 112; base:55, 56,
+    153, 155, 157, 161, 163, 169, 171, 173, 175, 178, 180, 186, 220, 227,
+    242, 244, 246, 247, 285, 291; ext:43, 44, 50, 51, 82, 88, 123, 130,
+    184; t52:66, 111; t52x:69, 131; t545:70, 97, 137, 217). 4 are new,
+    all in logs/figure-coverage-20261206.log (committed ec96890, after
+    the triage). UNRESOLVABLE: 3 of the 4 are U1 to U3 of the triage
+    (ext:212, ext:213, t545:2; refcheck-head-4 lines 404 to 406); 1 is
+    new, figure-coverage:55 (line 403). No previously classified citation
+    has disappeared from either list. Every other log in scope, the
+    table7means logs included, has MISMATCH 0 and UNRESOLVABLE 0 (PER-LOG
+    COUNTS, lines 73 to 109).
+  - NEW CITATIONS, classes of the triage log section 0 (lines 45 to 63).
+    "cited" is the log line; "file" is the file line at HEAD 777297e.
+    | # | citation (refcheck-head-4 line) | cited line | file line | class |
+    | N1 | figure-coverage:46 [scripts/costprobe2.py 389] (113) | FC 46: "(TABLE2, scripts/costprobe2.py 389; comment 385: "(cells, realizations)")" | costprobe2.py L389 "TABLE2 = {"; L385 "# Table 2 of the submitted manuscript, printed page 12: (cells, realizations)." | E |
+    | N2 | figure-coverage:108 [zenodo-v1/mkfig4.py 14 to 18] (119) | FC 107 to 108: "zenodo-v1/mkfig4.py 13 "PANELS = [('isotropic', 10), ('isotropic', 40), ('anisotropic', 10), ('anisotropic', 40)]"; zenodo-v1/mkfig4.py 14 to 18 average the slope over every objective present" | mkfig4.py L13 "PANELS = [('isotropic', 10), ('isotropic', 40), ('anisotropic', 10), ('anisotropic', 40)]"; L14 to 18 def cell(...) ... "return float(np.mean(v))" | E |
+    | N3 | figure-coverage:163 [zenodo-v1/partm.py 387 to 410] (130) | FC 163: "zenodo-v1/partm.py 387 to 410 (latex(): "TABLE BODY -- paste into the manuscript verbatim"" | partm.py L388 'hdr("TABLE BODY — paste into the manuscript verbatim; do not retype")' (em dash) | D |
+    | N4 | figure-coverage:180 [zenodo-v1/regimemap.py 487 to 494] (145) | FC 180: "zenodo-v1/regimemap.py 487 to 494 (Part D, "P11.2 -- THE ONSET CURVE"" | regimemap.py L487 'print("P11.2 — THE ONSET CURVE: does the degradation onset move with d?")' (em dash) | D |
+    | N5 | figure-coverage:55 [regimemap.py 337-344] (403), UNRESOLVABLE | FC 54 to 55: "Calibration protocol per row (scripts/rerunlib.py 187 to 209, BETA_SOURCE): RMAP and ONSET "regimemap probe (regimemap.py 337-344)"" | scripts/rerunlib.py L202 '"RMAP": "regimemap probe (regimemap.py 337-344)",'; zenodo-v1/regimemap.py L337 to 344 "def getbeta(name, d, tau):" ... "return beta[k]" | E |
+    Reasons. N1: the quote is the comment the log itself cites to 385,
+    named beside 389; 389 holds TABLE2 as cited. N2: both "anisotropic"
+    quotes are the PANELS quote the log cites to mkfig4.py 13 (FC 107);
+    refcheck paired them with the next citation, 14 to 18, which holds
+    the averaging the log describes. N3, N4: the log rendered the file's
+    em dash as "--"; the cited ranges hold the described lines. N5: the
+    quoted string is rerunlib.py's (named at FC 54, BETA_SOURCE, L202),
+    which carries the bare name; lines 337 to 344 are byte-identical in
+    all three candidates (sha256 of the 8 lines 52930026... each), so
+    the citation resolves to zenodo-v1/regimemap.py 337 to 344, the
+    archive, and that range holds getbeta. Class A: none. B: none
+    (figure-coverage is unchanged since ec96890 and every cited file is
+    the HEAD file). C: none.
+  - COUNTS: new 5 (MISMATCH 4, UNRESOLVABLE 1): A 0, B 0, C 0, D 2, E 3.
+    With the triage: MISMATCH 45 = A 14, B 1, C 16, D 8, E 6;
+    UNRESOLVABLE 4, each resolved to a full path.
+  - VERDICT: no new class A. No new correction is needed. No class A
+    among the new citations touches a log the editing pass will cite;
+    the 14 class A of the triage stand as recorded there (corrections in
+    its section 2). Read while checking N3, outside the MISMATCH list: FC
+    164 cites partm.py "403 to 406 the mean of the realization slopes";
+    partm.py L407 is 'vals.append("$%+.3f$" % float(np.mean(v)))' and
+    L403 'for r in RS_M:', so the mean is formed at 404 to 407, as
+    logs/table7-objective-means-20261206.log 551 cites it. FC 164 is
+    NOQUOTE in refcheck and was not classed; the editing pass cites
+    404 to 407, not FC 164. Not triaged here: the NOT EXTRACTED list
+    (195 lines, refcheck-head-4 line 1963) and NOQUOTE (354).
+  - The RULE (2026-12-06, TRIAGE) is unchanged: refcheck is still NOT
+    CLEAN at HEAD. OPEN.
 ## Checked and found sound
 
 Theorem 4 (seven steps) and Corollary 5; Lemma 6; Proposition 1 (Levy);
