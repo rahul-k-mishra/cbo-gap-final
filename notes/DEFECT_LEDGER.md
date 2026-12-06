@@ -10233,6 +10233,29 @@ instruction of 2026-10-15.
     8 and CLAUDE.md workflow step 4 forbid editing a committed log. The
     corrections live here. This covers the ledger's own copies of those
     citations. OPEN (editing pass not begun).
+  - TRIAGE EXCLUSION (2026-12-06; Rahul's instruction, PART 1; record:
+    logs/refcheck-triage-exclusion-20261206.log). scripts/refcheck.py
+    (sha256 60a59294... -> c5739656...) excludes by header marker, not
+    by file name, a log whose first 60 lines contain "CBO-GAP refcheck
+    triage" (line 2 of logs/refcheck-triage-20261206.log), tested before
+    the self marker "CBO-GAP refcheck" and listed OUT with its own
+    reason. Why: a triage log records citations rather than making
+    them; re-reading it produces mismatches that are copies of ones
+    already classified, and each later triage log would do the same to
+    its predecessor. FINDING: the instruction's premise does not hold.
+    The triage marker contains the self marker, so the 33bf2e3 code
+    (scripts/refcheck.py at 33bf2e3, lines 310 and 354 to 355) already
+    put the triage log OUT, under the wrong reason ("this script's own
+    output or design note"). The change corrects the reason and puts
+    the case under test; it does not change which real logs are in
+    scope. Selftest: fixture log f.log (triage marker, rule 5 header,
+    N47, a wrong citation); T1 now requires f.log OUT with the triage
+    reason and e.log OUT with the self reason. Nothing else changed: T2
+    to T6, planted cases, classes, verdict; refcheck has no seeds.
+    Pre-check by Claude on the synthetic selftest only (scratchpad, not
+    the record): SELFTEST PASS; with the triage test deleted, T1 FAIL.
+    Pending (Rahul): selftest of record and the real pass, commands in
+    the log, section 5. OPEN until those are committed.
 
 ## Checked and found sound
 

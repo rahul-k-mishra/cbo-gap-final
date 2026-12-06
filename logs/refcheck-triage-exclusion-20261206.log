@@ -1,0 +1,113 @@
+====================================================================================================
+CBO-GAP -- refcheck scope: excluding triage logs by their header marker
+(ledger N47 REFERENCE VERIFICATION, TRIAGE EXCLUSION; Rahul's instruction 2026-12-06, PART 1)
+====================================================================================================
+  kind          design and change record, written by Claude, 2026-12-06. No project data read by
+                any script. Read-only shell commands on the repository: sed -n, grep -n,
+                git show REV:PATH, git diff, sha256sum.
+  python        3.12.3 (the laptop's python3; used only for the pre-check in section 3)
+  numpy         2.5.3 (printed by refcheck's header in the pre-check; refcheck does not use it)
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       2 (pre-check selftest only)
+  seeds         none (refcheck is deterministic)
+  peak RSS      not applicable (no trajectories)
+  writes        this file; scripts/refcheck.py; notes/DEFECT_LEDGER.md (N47 REFERENCE
+                VERIFICATION, TRIAGE EXCLUSION). No committed log is edited.
+  resolved at   33bf2e3691200bdc9db4dc62b12991167878c610 (HEAD before this change) for the old
+                code, written "old L<n>"; the new code's lines are those of scripts/refcheck.py
+                in the commit that adds this log.
+  refcheck      sha256 before 60a59294c8710817a83a7b80883e6ad7b532c7bdd6216894db49f436e22c70e6
+                sha256 after  c57396564fd55d99e6bc54146aefe5b1e95fd4258f3c4497ca520f658031a599
+  scope note    This log has a rule 5 header and N47, so refcheck takes it in scope: it makes
+                citations and they should be checked. To stay in scope it does not write either
+                exclusion marker in its first 60 lines; section 4 quotes them below line 60.
+                Lines that name an old line number are not citations of the new file (they
+                carry no path and line number together).
+
+----------------------------------------------------------------------------------------------------
+1  WHY THE EXCLUSION EXISTS
+----------------------------------------------------------------------------------------------------
+  A triage log records citations rather than making them. It repeats verbatim the cited form of
+  each entry it classifies (logs/refcheck-triage-20261206.log, section 2, all 41 entries), so a
+  refcheck pass that read it would produce MISMATCH entries that are copies of entries already
+  classified, and every later triage log would do the same to its predecessor. The triage log
+  says so itself in its header note (logs/refcheck-triage-20261206.log 37 to 40: "This log
+  repeats the 41 cited forms verbatim.").
+
+----------------------------------------------------------------------------------------------------
+2  THE PREMISE OF THE INSTRUCTION, CHECKED AGAINST THE CODE: THE TRIAGE LOG WAS ALREADY OUT
+----------------------------------------------------------------------------------------------------
+  The instruction said a future pass would treat the triage log as in scope. Under the code at
+  33bf2e3 it would not. Old L310 defines the self marker; old L353 takes the first 60 lines;
+  old L354 to 355 return OUT when the self marker is a substring of them. Line 2 of the triage
+  log begins with the self marker followed by the word "triage" (quoted in section 4), so the
+  substring test already matched and the log was OUT, under the reason "this script's own
+  output or design note", which is wrong for it. The scope was right; the reason was wrong and
+  the case was untested. The triage log's note (lines 37 to 40) is conditional ("A later
+  refcheck pass that takes this log in scope") and describes what would happen without the
+  rule; it is not edited.
+  What the change does: it makes the triage case explicit, with its own marker, its own reason
+  and a selftest case. It does not change which real logs are in scope.
+
+----------------------------------------------------------------------------------------------------
+3  PRE-CHECK BY CLAUDE (synthetic data only; not the record)
+----------------------------------------------------------------------------------------------------
+  Rahul's instruction was to run nothing on project data. The selftest builds its own
+  repository in a temporary directory and reads no project file (docstring SELFTEST), so
+  Claude ran it once as a pre-handover check, output in the session scratchpad, not here.
+    T1 scope: in ['logs/a.log', 'logs/d.log'] out ['logs/b.log', 'logs/c.log', 'logs/e.log',
+      'logs/f.log']  PASS; T2 to T6 PASS with the same counts as
+      logs/refcheck-selftest-20261206-2.log 17, 19, 143, 144; SELFTEST PASS, exit 0.
+  Mutation check: the same script with the two triage lines (376 to 377) deleted gave
+    "T1 ... FAIL" with f.log OUT under the self reason, and "SELFTEST FAIL", exit 1. So the
+    new case fails when the triage rule is absent, and the old code would have kept the log
+    OUT (section 2).
+  The selftest of record and the real passes are Rahul's (section 5).
+
+----------------------------------------------------------------------------------------------------
+4  THE MARKER AND THE CHANGE (quotes from the files)
+----------------------------------------------------------------------------------------------------
+  Marker actually in the triage log header, not its file name:
+    logs/refcheck-triage-20261206.log 2: "CBO-GAP refcheck triage -- the 41 MISMATCH"
+  Old code at 33bf2e3 (git show 33bf2e3:scripts/refcheck.py, old L310 and old L354 to 355):
+    SELF_MARK = "CBO-GAP refcheck"
+        if SELF_MARK in head:
+            return False, "this script's own output or design note ('{}' in the header)".format(SELF_MARK)
+  New code:
+    scripts/refcheck.py 330: TRIAGE_MARK = "CBO-GAP refcheck triage"
+    scripts/refcheck.py 376 to 379: the triage test comes first, then the self test:
+        if TRIAGE_MARK in head:
+            return False, TRIAGE_WHY
+        if SELF_MARK in head:
+            return False, SELF_WHY
+    Order matters: the triage marker contains the self marker, so the self test placed first
+    would catch the triage log under the wrong reason, as it did before.
+  Docstring: scripts/refcheck.py 28 to 43, a new EXCLUDED paragraph in item 1 (reason above,
+    matched by header marker never by file name, a worked example of each marker);
+    scripts/refcheck.py 257 to 260, T1 extended.
+  Header print: scripts/refcheck.py 1165 names both markers and their order.
+  Selftest fixture: scripts/refcheck.py 1000 to 1002 plant logs/f.log in the synthetic
+    repository: line 1 is the triage marker with "(N47)", then the same rule 5 header as the
+    in-scope fixture logs, then a wrong citation in triage-table form (a colon citation of
+    line 3 of the synthetic alpha file, quoting the text of its line 5). Without either
+    marker it would be in scope and that citation MISMATCH.
+  T1 (scripts/refcheck.py 1055 to 1060): in-scope logs a.log, d.log as before; OUT logs b.log,
+    c.log, e.log and f.log; and the reasons: e.log has SELF_WHY, f.log has TRIAGE_WHY. The
+    reason check is what makes the case discriminating: f.log is OUT under the old code too.
+  Unchanged: every other criterion and planted case (T2 to T6, a.log to e.log, expected
+    classes), HEADER_LINES 60, the rule 5 words, the N46/N47 tag, extraction, resolution,
+    classes, verdict, exit codes. refcheck has no seeds; no seed stream exists to change.
+  NULL RATE (triage exclusion): deterministic substring test on the first 60 lines; no
+    sampling. It fires on any log that writes the triage marker in its first 60 lines,
+    including one that merely quotes it there (the self marker has the same property). That
+    is why this log keeps both markers below line 60.
+
+----------------------------------------------------------------------------------------------------
+5  COMMANDS FOR RAHUL (working directory first; noclobber shell)
+----------------------------------------------------------------------------------------------------
+  cd ~/Research/cbo-gap-final
+  .venv/bin/python scripts/refcheck.py --selftest --workers 2 2>&1 | tee logs/refcheck-selftest-20261206-3.log
+  .venv/bin/python scripts/refcheck.py --commit "$(git rev-parse HEAD)" --workers 2 2>&1 | tee logs/refcheck-head-20261206-2.log
+  Expected, pre-stated: the selftest prints T1 PASS with the two reasons and SELFTEST PASS;
+  in the real pass, logs/refcheck-triage-20261206.log is listed OUT with the triage reason,
+  the earlier refcheck logs OUT with the self reason, and this log IN.

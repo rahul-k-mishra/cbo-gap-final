@@ -25,6 +25,22 @@ WHAT IT DOES
    own console logs and its design note). They report citations rather
    than make them, and the selftest log quotes synthetic paths that are
    not in the repository; they are listed as OUT with that reason.
+   EXCLUDED: a log whose header contains "CBO-GAP refcheck triage" (a hand
+   triage of a refcheck pass, e.g. logs/refcheck-triage-20261206.log, line
+   2 of which begins with that marker). It is tested before the marker
+   above and listed as OUT with its own reason. Why it exists: a triage
+   log records citations rather than making them; it repeats verbatim the
+   cited forms it classifies, so re-reading it would produce mismatches
+   that are copies of ones already classified, and every later triage
+   log would do the same to its predecessor. Matched by the header marker,
+   never by file name (added 2026-12-06, ledger N47 REFERENCE
+   VERIFICATION, TRIAGE EXCLUSION; logs/refcheck-triage-exclusion-
+   20261206.log). The marker contains "CBO-GAP refcheck", so the triage
+   log was already OUT before this rule, under the wrong reason; the rule
+   changes the reason and puts the case under test, not the scope.
+   Worked example: a log whose line 1 is "CBO-GAP refcheck triage (N47)"
+   followed by a rule 5 header is OUT with the triage reason; a log whose
+   line 1 is "CBO-GAP refcheck (N47)" is OUT with the self reason.
    Worked example: a log whose line 6 reads "python 3.12.3  numpy 2.5.3
    platform Linux ...  workers 2" and whose line 2 reads "... (N47)" is in
    scope; a kgrun log with no "numpy" in its first 60 lines is not, even
@@ -238,7 +254,10 @@ written or read), with known files, two commits (the second inserts one
 line at the top of src/alpha.py) and synthetic logs carrying planted
 correct and incorrect citations, each line tagged with a marker [Tnn] and
 its expected classes. Checks:
-  T1 scope: in-scope and excluded logs exactly as planted.
+  T1 scope: in-scope and excluded logs exactly as planted; the planted
+     triage log (header "CBO-GAP refcheck triage", rule 5 header, N47, a
+     wrong citation) is OUT with the triage reason, and the planted
+     self-output log is OUT with the self reason.
   T2 classification at --commit added: for every keyed line (a line with a
      marker, or an unmarked fixture line keyed by its line number) the
      classes found equal the planted ones, in order of column; no citation
@@ -308,6 +327,9 @@ HEAD_WORDS = ("python", "numpy", "platform", "worker")
 TAG_RE = re.compile(r"\bN4[67]\b")
 ANYTAG_RE = re.compile(r"\bN4[67]\b")
 SELF_MARK = "CBO-GAP refcheck"
+TRIAGE_MARK = "CBO-GAP refcheck triage"
+TRIAGE_WHY = "a refcheck triage log; it records citations, it does not make them ('{}' in the header)".format(TRIAGE_MARK)
+SELF_WHY = "this script's own output or design note ('{}' in the header)".format(SELF_MARK)
 
 
 def say(s=""):
@@ -351,8 +373,10 @@ def tree_paths(repo, commit):
 def scope_of(text):
     """Return (in_scope, reason). Pre-specified rule: docstring item 1."""
     head = "\n".join(text.split("\n")[:HEADER_LINES])
+    if TRIAGE_MARK in head:
+        return False, TRIAGE_WHY
     if SELF_MARK in head:
-        return False, "this script's own output or design note ('{}' in the header)".format(SELF_MARK)
+        return False, SELF_WHY
     low = head.lower()
     missing = [w for w in HEAD_WORDS if w not in low]
     tagged = TAG_RE.search(head) is not None
@@ -973,6 +997,9 @@ def build_fixture(root):
        + "  N47 mentioned only after the header; src/alpha.py 5\n")
     _w(os.path.join(root, "logs/e.log"), "CBO-GAP refcheck (N47)\n" + HEAD5.format(tag="(N47)")
        + "  src/missing.py 3\n")
+    # triage log (added 2026-12-06): in scope by header but for the triage marker
+    _w(os.path.join(root, "logs/f.log"), "CBO-GAP refcheck triage (N47)\n" + HEAD5.format(tag="(N47)")
+       + '  src/alpha.py:3: "def sigma_of(d, lam):"  class A, correction 5\n')
     subprocess.run(g + ["add", "-A"], check=True)
     subprocess.run(g + ["commit", "-q", "-m", "fixture 1"], check=True)
     c1 = rev_hash(root, "HEAD")
@@ -1025,8 +1052,12 @@ def selftest(workers):
         code, res, sin, sout, info = run_check(root, "logs", "added", workers, quiet=True)
         ins = sorted(r for r, _ in sin)
         outs = sorted(r for r, _ in sout)
-        t1 = ins == ["logs/a.log", "logs/d.log"] and outs == ["logs/b.log", "logs/c.log", "logs/e.log"]
+        why = dict(sout)
+        t1 = (ins == ["logs/a.log", "logs/d.log"]
+              and outs == ["logs/b.log", "logs/c.log", "logs/e.log", "logs/f.log"]
+              and why.get("logs/e.log") == SELF_WHY and why.get("logs/f.log") == TRIAGE_WHY)
         say("  T1 scope: in {} out {}  {}".format(ins, outs, "PASS" if t1 else "FAIL"))
+        say("  T1 reasons: e.log ({}), f.log ({})".format(why.get("logs/e.log"), why.get("logs/f.log")))
         # T2
         got = {}
         for r in res:
@@ -1131,6 +1162,7 @@ def main():
     say("  python {}   numpy {}   platform {}   workers {}".format(
         platform.python_version(), npv, platform.platform(), a.workers))
     say("  scope: first {} lines contain python, numpy, platform, worker (case ignored) and N46 or N47".format(HEADER_LINES))
+    say("  excluded by header marker: '{}' (triage log), then '{}' (own output)".format(TRIAGE_MARK, SELF_MARK))
     say("  default aliases: {}".format(", ".join("{} = {}".format(k, v) for k, v in DEFAULT_ALIASES)))
     say("  extraction: PATH:N, PATH N, PATH line(s) N, lists, ALIAS N, and PATH W1..W3 (N (1 to 3 words, no file or alias word)")
     say("  NOT EXTRACTED: file token with a number on its line (or the adjacent line at a line edge), alias with a"
