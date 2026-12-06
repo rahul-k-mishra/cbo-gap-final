@@ -9905,6 +9905,68 @@ instruction of 2026-10-15.
   STATUS (2026-12-06): GAMMAFIT C5 CLOSED (selftest of record committed,
   exit 0). GAMMAFIT UNIT VERDICTS UNCALIBRATED CLOSED for the gamma-hat
   fits. GAMMAFIT DECISION open as above.
+  TEX 52 CITATIONS KWZ (2026-12-06; Rahul's instruction, PART 2; extends
+  TEX 52 CITATIONS EXTENSION). Record: K =
+  logs/tex52-citations-kwz-20261206.log (pdftotext, pdfinfo, pdftoppm,
+  grep, sha256sum; no script run). Pages are journal pages with the PDF
+  page in brackets.
+  - Gate passed: ~/cbo-refs/kwz2024.pdf (sha256 d5f8e37b..., 27 pages)
+    states "Mathematical Methods in the Applied Sciences, 2026;
+    49:4214–4240", doi 10.1002/mma.70343, issue 5, open access CC BY (K
+    section 1; p. 4214 [1]): volume 49, pages 4214 to 4240, year 2026,
+    as the entry (tex 754 to 755). The extension audit's PDF (0d646874...)
+    is now kwz2024-arxiv-2409.03518v1.pdf, same hash.
+  - Theorem 3.3 keeps its number and statement word for word (preprint p.
+    8; published p. 4220 [7]); still the main result; still a qualitative
+    mean-field limit on [0, T], no rate, which the published version now
+    says itself: "the obtained result is weaker, being qualitative instead
+    of providing a quantitative rate" (p. 4217 [4], new). Assumptions 2.2
+    and 3.2 unchanged.
+  - CHANGED in the revision (K section 3): C1, CBO as the paper writes it,
+    (3) and (4), was diagonal-noise in the preprint (p. 2, diag_d) and is
+    isotropic in the published version (p. 4215 [2], Euclidean norm). C2,
+    new endnote 1 (p. 4224 [11]): λ = 1 "does not mean that this parameter
+    choice leads to “CBO” as recalled in Equation (4)"; it is a parameter
+    choice of CBS. The abstract, conclusion and p. 4220 [7] still say "CBO
+    (λ = 1)". C3, Assumption 2.1(1) weakened from Lip(f)(|x| + |y|)|x - y|
+    to Lip(f)(1 + |x| + |y|)|x - y| (p. 4218 [5]). C4, the qualitative
+    sentence above. C5, Lemma 3.4 restated (proof step, not a hypothesis).
+  - So CBO is no longer the λ = 1 member of the covariance-noise class:
+    by the authors' endnote that member is not CBO as in (4), and (4) is
+    now isotropic CBO; the diagonal-noise CBO is gone from the paper.
+    Theorem 3.3 covers neither diffusion the manuscript runs.
+  - VERDICT changed: SUPPORTED (PROVISIONAL) -> OVERSTATED. tex 52's
+    clause repeats the paper's abstract, so it is no misquotation, but as
+    a statement of what is proved it says more than the published text
+    supports. Wording needed (not applied), K section 4: "Ko\ss{},
+    Weissmann and Zech \cite{kwz2024} prove a qualitative mean-field limit
+    on finite time intervals for a class of consensus methods with
+    covariance-matrix noise that contains consensus-based sampling; its
+    optimization mode is, in their words, not CBO itself,".
+  - RULE 9 EXPOSURE for kwz2024: CLOSED (cited version read; published
+    numbering used: Theorem 3.3 p. 4220, Assumption 2.1 p. 4218,
+    Assumption 3.2 p. 4220).
+  - Editing-pass point (extension log): the lead "The quantitative theory
+    has moved considerably since" does not describe this work. STILL
+    HOLDS, now in the paper's own words (p. 4217 [4]).
+  - Lesson: the theorem's number and statement survived the revision
+    while the definition of "CBO" around it did not. A matching theorem
+    number is no evidence for the surrounding definitions; the three open
+    exposures stay PROVISIONAL for that reason.
+
+  | work | PDF read | cited (tex 744 to 758) | version match | verdict |
+  |---|---|---|---|---|
+  | hk2025 | ESAIM COCV 31 (2025) 69, published | ESAIM COCV 31, No. 69 (2025) | YES: rule 9 exposure CLOSED | OVERSTATED |
+  | bez2026 | arXiv 2502.00582v1 | Ann. Appl. Probab. 36(3) (2026) | no: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | ghkv2025 | arXiv 2505.08669v2 (19 Feb 2026) | arXiv 2505.08669 (2025), no version | not determinable: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+  | kwz2024 | MMA 49 (2026) 4214-4240, published | Math. Methods Appl. Sci. 49, 4214-4240 (2026) | YES: rule 9 exposure CLOSED | OVERSTATED |
+  | beddrich2024 | arXiv 2410.10361v2 (12 Jan 2026) | J. Global Optim. (2026) | no: RULE 9 EXPOSURE | SUPPORTED (PROVISIONAL) |
+
+  (Supersedes the table under TEX 52 CITATIONS EXTENSION; only kwz2024
+  was re-read.) RULE 9 EXPOSURES (PART 3 RECORDS above) now: hk2025
+  CLOSED, kwz2024 CLOSED, bez2026 OPEN, beddrich2024 OPEN, ghkv2025 OPEN
+  (separate cause). Nothing in the manuscript was changed. OPEN (hk2025
+  and kwz2024 wording; three exposures).
 
 ## Checked and found sound
 

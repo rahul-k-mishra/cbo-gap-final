@@ -1,0 +1,218 @@
+====================================================================================================
+CBO-GAP tex52-citations-kwz -- kwz2024 re-audited on the published Mathematical Methods in the
+Applied Sciences version; extends logs/tex52-citations-ext-20261205.log
+====================================================================================================
+  kind          read-only audit, written by Claude (N47, PART 2 of Rahul's instruction of 2026-12-06);
+                not a script run, no experiment
+  date          2026-12-06 10:03 +0530
+  repository    HEAD 46b218c, branch main
+  parameters    none (no script executed)
+  seeds         none (no script executed)
+  python        not applicable: no project Python was executed for this log (python3 -I was used only
+                to split pdftotext output at form feeds, to give page numbers)
+  numpy         not applicable
+  platform      Linux 7.0.0-43-generic x86_64 (uname -srm), the laptop
+  workers       not applicable (pdftotext, pdfinfo, pdftoppm, grep, sed, sha256sum only)
+  peak RSS      not applicable (no trajectories)
+  tools         pdftotext 24.02.0 (-layout), pdfinfo, pdftoppm (pages rendered at 110 dpi to read
+                equations that text extraction garbles: published PDF pages 2, 3, 5, 7; preprint
+                page 2)
+  sources       manuscript/sn-article.tex   sha256 9e8f8da602c76e1ac605693b970ffb2b9e0bd552f50930e5f8f1a660b1817a61
+                  (unchanged since the base log) line 52 (the sentence audited), lines 754 to 755
+                  (the kwz2024 entry; line numbers as corrected in the ledger, N47 LINE-NUMBER
+                  CORRECTION)
+                ~/cbo-refs/kwz2024.pdf                         sha256 d5f8e37bccfcf0763a1d48cded794bf18933d53f3ffa5d552899543139889a07  27 pages
+                ~/cbo-refs/kwz2024-arxiv-2409.03518v1.pdf      sha256 0d6468741a32e18d420adf9003f9668d58a7be92da14067247aeacbfb6b05297  34 pages
+  file history  kwz2024-arxiv-2409.03518v1.pdf has the sha256 that logs/tex52-citations-ext-20261205.log
+                (line 23) recorded for ~/cbo-refs/kwz2024.pdf: the extension audit's PDF is this
+                preprint, renamed. The present kwz2024.pdf is a different file.
+  pages         published: printed journal page = 4213 + PDF page (PDF page 1 foot "4214", PDF page 2
+                foot "4215", PDF page 7 foot "4220", PDF page 11 foot "4224"). Cited below as journal
+                page with the PDF page in brackets, e.g. "p. 4220 [7]". Preprint: printed page = PDF
+                page, as the extension log recorded.
+  quoting       hypotheses and changed sentences quoted; conclusions paraphrased
+  rule          every statement below is from a file or a PDF, with path and page; nothing from memory
+  scope         kwz2024 only. hk2025, bez2026, ghkv2025, beddrich2024 are not re-read; their rows are
+                carried into the table of section 5 from the extension log and the ledger.
+  writes        this file only
+
+----------------------------------------------------------------------------------------------------
+0  What tex 52 says about kwz2024 (sn-article.tex line 52, unchanged)
+----------------------------------------------------------------------------------------------------
+  lead    "The quantitative theory has moved considerably since."
+  C-kwz   "Ko\ss{}, Weissmann and Zech \cite{kwz2024} treat a class of consensus methods including CBO
+           and CBS,"
+  bib (tex 754 to 755): "Ko\ss{}, M., Weissmann, S., Zech, J.: On the mean-field limit of
+    consensus-based methods. Math. Methods Appl. Sci. \textbf{49}, 4214--4240 (2026).
+    \url{https://doi.org/10.1002/mma.70343}"
+
+----------------------------------------------------------------------------------------------------
+1  Gate: is ~/cbo-refs/kwz2024.pdf the article the bibliography cites?
+----------------------------------------------------------------------------------------------------
+  PDF p. 4214 [1]: header "Mathematical Methods in the Applied Sciences", "RESEARCH ARTICLE", "OPEN
+    ACCESS"; title "On the Mean-Field Limit of Consensus-Based Methods"; authors Marvin Koß, Simon
+    Weissmann, Jakob Zech; "Received: 23 November 2024 | Revised: 22 September 2025 | Accepted: 9
+    November 2025"; foot "Mathematical Methods in the Applied Sciences, 2026; 49:4214–4240" and
+    "https://doi.org/10.1002/mma.70343"; "This is an open access article under the terms of the
+    Creative Commons Attribution License"; "© 2025 The Author(s)".
+  Side stamp on PDF pages 2 onward (e.g. p. 4215 [2]): "10991476, 2026, 5, Downloaded from
+    https://onlinelibrary.wiley.com/doi/10.1002/mma.70343" (issue 5).
+  pdfinfo: Subject "Math Methods in App Sciences 2026.49:4214-4240"; Keywords begin
+    "10.1002/mma.70343"; Pages 27 (4214 to 4240 inclusive is 27 pages; last page foot "4240",
+    PDF page 27).
+  The PDF itself states: volume 49, pages 4214 to 4240, year 2026, doi 10.1002/mma.70343, issue 5.
+  RESULT: authors, title, journal, volume 49, pages 4214 to 4240, year 2026 and doi all match the
+    entry (the entry gives no issue number; none is required). It is the published version of
+    record cited. The audit proceeds on it.
+
+----------------------------------------------------------------------------------------------------
+2  The published version on its own terms
+----------------------------------------------------------------------------------------------------
+  Diffusion type.
+    - CBO as the paper recalls it, (3), p. 4215 [2] (read from the rendered page):
+        dθ = −(θ − M_β(ρ^J)) dt + λ^{-1} |θ − M_β(ρ^J)| dW,
+      the Euclidean norm times a d-dimensional Brownian motion: ISOTROPIC noise. (4), p. 4215 [2],
+      the mean-field SDE, has the same form; (5), p. 4216 [3], its Fokker-Planck equation.
+    - The class the paper treats, (6) and (7), p. 4216 [3]: drift −(θ − M_β), diffusion
+      sqrt(2 λ^{-1} C_β(ρ)) dW, C_β the weighted covariance matrix (p. 4216 [3]), the square root the
+      positive semidefinite one: full covariance-matrix noise. p. 4221 [8]: "our analysis
+      significantly deviates from this work as we consider a complete covariance matrix rather
+      than a diagonal diffusion term".
+    - λ = 1 and CBO. p. 4216 [3]: "the authors identify the scheme as an optimization method
+      (λ = 1)^1 or a sampling method (λ = (1 + β)^{-1})". Endnote 1, p. 4224 [11]: "Note that λ = 1
+      being the “optimization” mode does not mean that this parameter choice leads to “CBO” as
+      recalled in Equation (4). Instead, “optimization” here simply refers to a specific parameter
+      choice of the CBS algorithm as introduced in [10]." p. 4220 [7], after Assumption 3.2, still
+      writes "satisfied for both CBO (λ = 1) and CBS (λ = (1 + β)^{-1}) [10]", and the abstract
+      (p. 4214 [1]) and conclusion (p. 4224 [11]) still say "including CBO and CBS" and "the system
+      of CBO and CBS": the published text names the λ = 1 member "CBO" while its endnote says it is
+      not CBO as in (4).
+  Finite-ensemble or mean-field.
+    - Theorem 2.5, p. 4219 [6]: for all T ≥ 0 a unique strong solution of the J-particle system (6).
+    - Theorem 3.3, p. 4220 [7], called "our following main result" (p. 4220 [7]) and "our main
+      result" (p. 4224 [11]): under Assumptions 2.1, 2.2 and 3.2, for T > 0 and J ≥ 2, with ρ_0^{⊗J}
+      initial data, the laws of the empirical measures of (6) converge pointwise on [0, T], as J
+      tends to infinity, to the Dirac mass at the unique weak solution of the Fokker-Planck
+      equation (12) (p. 4219 [6]). Proof by tightness, Prohorov and uniqueness of the FPE (p. 4224
+      [11], section 3.6).
+    - p. 4217 [4], on the comparison with [9]: "Compactness arguments like the one we employ are
+      more easily applicable to a wider range of processes, while the obtained result is weaker,
+      being qualitative instead of providing a quantitative rate."
+    - Theorems 3.10 and 3.11, p. 4223 [10]: existence and uniqueness for the McKean SDE (11).
+    So: a mean-field limit, on a finite horizon [0, T], qualitative, no rate in J, no uniformity in
+    time, for the covariance-noise system (6).
+  Assumptions on the objective. Assumption 2.1, p. 4218 [5] (read from the rendered page):
+      1. "|f(x) − f(y)| ≤ Lip(f) · (1 + |x| + |y|) · |x − y|";
+      2. f bounded below, f(x) − f_* ≤ c_u (1 + |x|^2);
+      3. f(x) − f_* ≥ c_l |x|^2 for |x| > M.
+    Assumption 2.2, p. 4218 [5]: ρ_0 ∈ P_6. Assumption 3.2, p. 4220 [7] (rendered): "there exists
+    σ̄ > 0 such that C_β(ρ_t) − σ̄ Id ≻ 0, for all t ∈ [0, T]", an assumption on the solution of the
+    McKean SDE (11).
+  What tex 52 relies on: that the paper treats a class of consensus methods including CBO and CBS,
+    i.e. that CBO is a member of the class whose mean-field limit Theorem 3.3 establishes.
+
+----------------------------------------------------------------------------------------------------
+3  Published against preprint (arXiv 2409.03518v1): what changed, by page
+----------------------------------------------------------------------------------------------------
+  UNCHANGED
+    - Theorem 3.3 keeps its number and its statement word for word: preprint p. 8, published p.
+      4220 [7] (hypotheses "Assumptions 2.1, 2.2 and 3.2", T > 0, J ≥ 2, ρ_0^{⊗J} initial data,
+      pointwise convergence to the Dirac mass at the unique weak solution of FPE (12)). It is still
+      the relevant theorem and still the main result.
+    - Assumption 2.2 (ρ_0 ∈ P_6): preprint p. 5, published p. 4218 [5], same.
+    - Assumption 3.2 (C_β(ρ_t) − σ̄ Id ≻ 0 on [0, T]): preprint p. 8, published p. 4220 [7], same; the
+      sentence after it ("satisfied for both CBO (λ = 1) and CBS") is in both.
+    - Assumption 2.1 items 2 and 3: preprint p. 5, published p. 4218 [5], same.
+    - The class (6), (7): preprint p. 3, published p. 4216 [3], same form; "complete covariance
+      matrix rather than a diagonal diffusion" in both (preprint p. 9, published p. 4221 [8]).
+    - Theorems 2.5, 3.10, 3.11 keep their numbers (preprint pp. 7, 12; published pp. 4219 [6],
+      4223 [10]).
+  CHANGED
+    C1 The CBO the paper recalls. Preprint p. 2, (3) (rendered): "λ^{-1} diag_d(|θ − M_β(ρ^J)|) dW",
+       with diag_d(x) = diag(x_1, ..., x_d) (preprint pp. 2 to 3): DIAGONAL (anisotropic) noise; (4)
+       and (5), preprint p. 3, likewise. Published p. 4215 [2], (3) and (4): "λ^{-1} |θ − M_β(ρ^J)| dW",
+       Euclidean norm: ISOTROPIC noise; the diag_d definition is gone.
+    C2 Endnote 1 is new (published p. 4224 [11], attached at p. 4216 [3]): λ = 1 "does not mean that
+       this parameter choice leads to “CBO” as recalled in Equation (4)". The preprint has no such
+       note at the same sentence (preprint p. 4, "an optimization method (λ = 1) or a sampling
+       method").
+    C3 Assumption 2.1, item 1: preprint p. 5 "|f(x) − f(y)| ≤ Lip(f) · (|x| + |y|) · |x − y|";
+       published p. 4218 [5] "≤ Lip(f) · (1 + |x| + |y|) · |x − y|". Claude's reading, not quoted
+       from the paper: the published condition is the weaker one (every f satisfying the preprint
+       form satisfies it, and a globally Lipschitz f need not satisfy the preprint form). It is a
+       hypothesis of Theorem 3.3, through
+       Assumption 2.1.
+    C4 The qualitative-not-quantitative sentence is new (published p. 4217 [4], quoted in section
+       2); grep of the preprint text for "qualitative" and "quantitative" finds neither word.
+    C5 Lemma 3.4 is restated (preprint p. 9 "Let θ0 = (θ0j)j=1,...,J be F0J-measurable such that ρ0
+       satisfies Assumption 2.2"; published p. 4221 [8] "Let p ∈ {1, 2, 3}. Further, for J ≥ 2,
+       ..."). It is a step of the proof, not a hypothesis of Theorem 3.3; not compared further.
+  Answers to the three questions of the instruction:
+    (a) Theorem 3.3 of the preprint is still the relevant theorem, under the same number,
+        Theorem 3.3, published p. 4220 [7], with the same hypotheses except that Assumption 2.1(1)
+        is weakened (C3).
+    (b) Yes: still a qualitative mean-field limit on a finite horizon [0, T], with no rate; the
+        published version now says so itself (C4).
+    (c) No, not as the extension log recorded it. The preprint identified the λ = 1 member of the
+        covariance-noise class as the optimization method and wrote CBO, (3), with diagonal noise.
+        The published version (i) rewrites CBO, (3) and (4), with isotropic noise (C1), and (ii)
+        states in endnote 1 that λ = 1 does not give CBO as in (4); it is a parameter choice of CBS
+        (C2). It still calls λ = 1 "CBO" at p. 4220 [7] and claims "CBO and CBS" in the abstract and
+        conclusion. On the published text, then, Theorem 3.3 covers the covariance-noise system (6);
+        its λ = 1 member is, by the authors' endnote, not CBO as in (3) and (4), which is now the
+        isotropic CBO, and it is not the diagonal-noise CBO either. Neither diffusion of the
+        manuscript's runs (isotropic and anisotropic) is the system Theorem 3.3 is proved for.
+
+----------------------------------------------------------------------------------------------------
+4  Verdict
+----------------------------------------------------------------------------------------------------
+  kwz2024 (published version read; matches the citation)
+    tex 52 attributes to the work a class "including CBO". The published version's theorem is for
+    (6); its own endnote 1 (p. 4224 [11]) says the λ = 1 member is not CBO as in (4). A reader of
+    tex 52 takes "CBO" to be the method the manuscript runs; Theorem 3.3 covers neither of its
+    diffusions. The clause reproduces the paper's abstract (p. 4214 [1], "a class of consensus
+    methods, including CBO and CBS"), so it is not a misquotation, but as a statement of what the
+    paper proves it says more than the published text supports.
+    VERDICT: OVERSTATED (changed from SUPPORTED (PROVISIONAL) in the extension log; the change is
+      caused by C1 and C2, which are in the published version only). PROVISIONAL removed: the
+      version read matches the citation.
+    Wording tex 52 would need (not applied): "Ko\ss{}, Weissmann and Zech \cite{kwz2024} prove a
+      qualitative mean-field limit on finite time intervals for a class of consensus methods with
+      covariance-matrix noise that contains consensus-based sampling; its optimization mode is,
+      in their words, not CBO itself,". (A shorter form: "... treat consensus-based sampling and a
+      covariance-noise optimization variant of it, with a qualitative mean-field limit on finite
+      time intervals,".)
+    RULE 9 EXPOSURE for kwz2024: CLOSED. The version cited (MMA 49, 4214 to 4240, 2026, doi
+      10.1002/mma.70343) is the version read; theorem and assumption numbers above are the
+      published ones (Theorem 3.3 p. 4220; Assumption 2.1 p. 4218; Assumption 3.2 p. 4220).
+    Editing-pass point (recorded in the extension log): the paragraph lead "The quantitative theory
+      has moved considerably since" does not describe this work. It STILL HOLDS, and more firmly:
+      the published version calls its own result "qualitative instead of providing a quantitative
+      rate" (p. 4217 [4]). The lead must not head a sentence that includes kwz2024 unless the
+      sentence says the result is qualitative.
+
+----------------------------------------------------------------------------------------------------
+5  Verdict table, all five works (only kwz2024 re-read here; the other rows are carried)
+----------------------------------------------------------------------------------------------------
+  work          PDF read                          cited version                 match              verdict
+  hk2025        ESAIM COCV 31 (2025) 69, pub.     ESAIM COCV 31, No. 69 (2025)  YES: exposure      OVERSTATED
+                                                                                closed
+  bez2026       arXiv 2502.00582v1                Ann. Appl. Probab. 36(3)      no: RULE 9         SUPPORTED (PROVISIONAL)
+                                                  (2026)                        EXPOSURE
+  ghkv2025      arXiv 2505.08669v2 (19 Feb 2026)  arXiv 2505.08669 (2025),      not determinable:  SUPPORTED (PROVISIONAL)
+                                                  no version                    RULE 9 EXPOSURE
+  kwz2024       MMA 49 (2026) 4214-4240, pub.     Math. Methods Appl. Sci. 49,  YES: exposure      OVERSTATED
+                                                  4214-4240 (2026)              closed
+  beddrich2024  arXiv 2410.10361v2 (12 Jan 2026)  J. Global Optim. (2026)       no: RULE 9         SUPPORTED (PROVISIONAL)
+                                                                                EXPOSURE
+
+  OVERSTATED wording (not applied):
+    hk2025: as in the extension log, "... by Huang and Kouhkouh \cite{hk2025} for a modified CBO in
+      which the consensus point is rescaled by a small parameter $\kappa\in(0,1)$, ..."
+    kwz2024: as in section 4.
+  Exposures still open after this log: bez2026, ghkv2025, beddrich2024.
+  Lesson carried from this log: the revision between preprint and published version changed what
+  "CBO" means in this paper (C1, C2) without changing its theorem's number or statement. A matching
+  theorem number is not evidence that the surrounding definitions survived; the open exposures
+  stay PROVISIONAL for that reason.
+  Nothing in the manuscript was changed.
