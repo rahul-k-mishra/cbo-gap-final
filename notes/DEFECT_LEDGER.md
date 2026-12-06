@@ -10323,6 +10323,135 @@ instruction of 2026-10-15.
     rests on a class A or B citation.
   - R8 SIGN ITEM stays OPEN until the editing pass reports each of the
     25 with its sign as written in the rule 8 diff.
+  TERMINOLOGY DECIDED (Rahul, 2026-12-06; R2 LABEL AUDIT; record only,
+  no manuscript text and no script changed). "Admissible" is replaced
+  by "in-condition" and "non-admissible" by "out-of-condition"
+  throughout.
+  - REASON (evidence, not preference). The paper already uses both
+    terms. manuscript/sn-article.tex 549 at HEAD (90c76e0; the file is
+    unchanged since 9b46369), verbatim:
+      \emph{Rate-consistency across the map.} At tolerances $0.10$, $0.15$ and $0.20$ the counts are $13/15/19$ of $24$ in-condition and $38/49/54$ of $96$ out-of-condition for isotropic diffusion, and $10/12/13$ of $24$ and $7/15/22$ of $96$ for anisotropic; under Bonferroni adjustment they are $13$, $43$, $11$ and $10$. The denominators are $3$ objectives $\times$ $2$ dimensions $\times$ $4$ values of $\tau_0$, multiplied by the one admissible value of $r$ and by the four non-admissible values, the latter comprising the boundary $r=1$ together with $r=1.5,2,3$. Anisotropic diffusion is the weaker of the two here at every tolerance, which is the opposite of its ordering inside the condition in Section~\ref{sec:onset}.
+    It reads as described: "in-condition" with the counts 13/15/19 of 24
+    and "out-of-condition" with 38/49/54 of 96. The same line also
+    carries the older term for the same two sets in its next sentence
+    ("the one admissible value of r", "the four non-admissible
+    values"), so the inconsistency is inside line 549 itself. Elsewhere
+    (grep at HEAD) "in-condition" occurs 4 times (495 once, 549 once,
+    652 twice) and "out-of-condition" 7 times (495, 549 once each, 652
+    three times, 694 twice); "admiss" occurs 19 times in the tex.
+  - MEANING, as 549 uses it: the condition is strict (r < 1), so
+    "out-of-condition" is r >= 1 and includes the boundary (549's 96 =
+    four values, r = 1 among them). Where a three-way split is kept
+    (Table 7 caption, tex 508; scripts/rerun_tally.py: "boundary" r = 1,
+    "outside" r > 1), "admissible" becomes "in-condition" and the other
+    two labels stay; "out-of-condition" is not used for r > 1 alone.
+    (Claude's reading of 549, recorded so the pass does not conflate
+    the two.)
+  - SCOPE: all 26 audited occurrences, each confirmed at HEAD by grep.
+    Citations where REFCHECK TRIAGE classed the log's citation A or B
+    are taken from the triage table, not the log (no B falls in scope).
+    Base log logs/r2-label-audit-20261203.log, 18: rows 1 to 11 in
+    manuscript/sn-article.tex 508, 547 (2), 549 (2), 634, 648 (4), 685
+    (C or untriaged; right at HEAD); row 12 zenodo-v1/mkfig5.py 29
+    (triage #4, #13, #20, A; log says 69); row 13 mkfig5.py 1 to 2
+    (#21, A; log says 1); row 14 mkfig5.py 43 (#15, #22, A; log says
+    83); rows 15, 16, 18 scripts/rerun_tally.py 31, 33, 287
+    (untriaged; right at HEAD); row 17 scripts/rerun_tally.py 167 to
+    168 (#16, A; log says 168). Extension log
+    logs/r2-label-audit-ext-20261205.log, 8: E1 tex 38, E2 and E3 tex
+    40, E4 to E7 tex 698, E8 tex 707 (all C or D, right). E2, E3, E6,
+    E7 (and the Result 4 framing of E4, E5) go with the withdrawal of
+    Result 4 (K-15); the decision applies to whatever of them survives,
+    and does not reinstate them.
+    The rendered figure text: pdftotext of manuscript/fig7.pdf at HEAD
+    gives "severity outside the admissible region" (Fig 5 left title,
+    row 12); manuscript/fig6.pdf has no occurrence. Changing it needs
+    the round-2 copy of mkfig5.py under scripts/ (rule 1; LABEL AUDIT
+    EXTENSION, Figures). A word swap does not fix row 12: the dashed
+    S(0.75,3) starts inside the condition, so "outside the in-condition
+    region" is as wrong as the present title; the title is reworded.
+    scripts/rerun_tally.py 31, 33, 167 to 168, 287: a script edit, made
+    in its own commit with the new sha256 recorded; the ledger cites
+    the old hash (0594a212...d5007) as the producer of
+    logs/rerun-tally-20261025-0622.log, whose line 269 keeps the old
+    word as printed (logs are never edited). The r split is unchanged.
+  - THE VERDICT RULE STILL STANDS (LABEL AUDIT RESULT, log section 2).
+    Replacing the word does not make a label correct. A label MATCHES
+    only if it asserts the named theorem's hypothesis for that diffusion
+    and nothing more. Where the audit found the condition itself wrong,
+    the inequality is stated per diffusion as well: LBL-D1 (tex 508,
+    Table 7 caption), LBL-D2 (tex 547), LBL-D3 (tex 38, abstract):
+    2 lambda > d sigma^2 for isotropic (FKR Thm 3.7), 2 lambda > sigma^2
+    for anisotropic (Riedl Thm 3.6). alpha > alpha_0 cannot be shown and
+    the J^-1 exponent belongs to neither theorem (GHV Thm 2.6 owns it;
+    N1, rule 10), so no label may assert the full hypotheses of either
+    theorem. "In-condition" means inside the parameter inequality of the
+    theorem named for that diffusion, and only that.
+  UNDEFINED FINDINGS SCHEDULED (2026-12-06; Rahul's instruction; R8 SIGN
+  AUDIT, A6 and A8, which no entry scheduled). Proposed wording below,
+  NOT applied; applied in the editing pass under rule 8.
+  - A6, manuscript/sn-article.tex 366 (Table 3, tab:mech; caption 363).
+    The column header "change $2\to40$" has no formula and no sign
+    sentence. Proposed caption sentence: "The column change $2\to40$ is
+    $\hat\gamma(d=40)-\hat\gamma(d=2)$ in the same row; a positive value
+    means the fitted slope is flatter at $d=40$." Optionally the header
+    itself becomes $\hat\gamma_{40}-\hat\gamma_{2}$. Not checked: which
+    quantity the adjacent "95%" column bounds; the caption should name
+    it, and the script that produced the table settles it before the
+    sentence is written. No number moves.
+  - DEFECT A8 (a defect in its own right, not a sign-convention gap).
+    "the anisotropic-minus-isotropic gap" at tex 497, 650 and 685 names
+    no differenced quantity. tex 495, in the same section (sec:aniso,
+    493 to 500) as 497, defines a trace ratio, anisotropic over
+    isotropic; so the sentence is ambiguous between a difference of
+    fitted exponents and a difference of ratios. 650 is in sec:onset
+    and points back to sec:aniso's energy caveat; 685 is the Fig 5
+    caption (fig:severity), which must define it on its own. What the
+    surrounding text implies (650: "Inside the condition anisotropic is
+    flatter" beside positive values) is gamma-hat(aniso) -
+    gamma-hat(iso), positive meaning anisotropic flatter; the wording
+    states it. Proposed, with the subscripts of tex 80 to 82:
+    497: "At matched $\sigma$ and within the condition, the gap in
+    fitted slope $\hat\gamma_{\rm aniso}-\hat\gamma_{\rm iso}$
+    (positive when the anisotropic slope is flatter) is $+0.004$, ..."
+    650: "Paired on the shared realization index, the gap in fitted
+    slope $\hat\gamma_{\rm aniso}-\hat\gamma_{\rm iso}$ at $r=0.75$ is
+    ..." (later bare "gap" in the paragraph then has one referent).
+    685: "Right: paired gap in fitted slope, $\hat\gamma_{\rm
+    aniso}-\hat\gamma_{\rm iso}$, against $r$ by dimension; positive
+    values mean anisotropic diffusion gives the flatter slope; the
+    dashed vertical line ..." (the same caption's "non-admissible
+    contrast" becomes "out-of-condition contrast" under TERMINOLOGY
+    DECIDED; O2, the right axis label, is separate).
+    Caution: the R8 log's proposed A8 definition says "paired on the
+    shared realization index". That fits 650 and 685, which say paired;
+    497 reports unpaired equivalence testing, so "paired" is not added
+    at 497 until the script behind 497 is read.
+  - Both OPEN until applied and shown in the rule 8 diff, with A6 and
+    A8 reported among the 25 of the R8 SIGN ITEM.
+  PHASE A AUDITS COMPLETE (Rahul, 2026-12-06). "Phase A" is not defined
+  elsewhere in this record (grep finds it only in unrelated calprec and
+  sizetest text); the audits it covers, as read here:
+  - CLOSED as audits: LABEL AUDIT (18) and its EXTENSION (8), every
+    "admiss" hit in the tex audited, LBL-D1 to LBL-D3 classified; TEX 52
+    CITATIONS (hk2025 closed, kwz2024 closed by ae43008); TEX 545
+    DISCOVERY (provenance recorded); REFERENCE VERIFICATION and TRIAGE
+    (41 HEAD MISMATCH classified, RULE replaced); R8 SIGN AUDIT (25
+    resolved; CONFLICTS A1 to A4 and UNDEFINED A6, A8 now scheduled);
+    TERMINOLOGY DECIDED above.
+  - REMAINS: (1) the figure scripts: round-2 copies of mkfig4.py and
+    mkfig5.py under scripts/, then Figure 4 (fig6.pdf; O1) and Figure 5
+    (fig7.pdf; O2, row 12, the left title) regenerated, data source to
+    be decided; (2) the scripts/rerun_tally.py label (31, 33, 167 to
+    168, 287); (3) the editing-pass worklist: the 26 labels, LBL-D1 to
+    LBL-D3, O3 and O4, R8 A1 to A4 (DEFICIT REMOVAL LIST, tex 545 b1
+    and b2 without source), A6 and A8, the ghkv2025 bibliography
+    version, and the RULE (2026-12-06, TRIAGE) for every log citation
+    used.
+  - ALSO OPEN, not in the list above: TRIAGE EXCLUSION's selftest of
+    record and real pass (logs/refcheck-triage-exclusion-20261206.log,
+    section 5) have not been committed; that entry stays OPEN until
+    they are. It changes no verdict of the audits.
 
 ## Checked and found sound
 
