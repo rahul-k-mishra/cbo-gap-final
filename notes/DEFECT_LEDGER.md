@@ -10490,6 +10490,20 @@ instruction of 2026-10-15.
     to 9776 and 9784 to 9800 (ONSET), A 11388 to 11428 (ONSET-CAL),
     pooled "mean of 3 units", four decimals; whether that estimator
     equals the round-1 per-pair mean is not established.
+  TABLE 7 OBJECTIVE MEANS (2026-12-06; Rahul's instruction; PENDING the
+  run). Script scripts/table7means.py, sha256 edfb3740...715a8a, commit
+  145236f. It prints, for BOTH RMAP (probe) and RMAP-CAL (calprec2), no
+  calibration chosen: the per-cell objective mean G = (S_ackley +
+  S_rastrigin + S_sphere) / 3, S_o the mean of the kept realization
+  slopes (realizations first, then objectives), with round 1's order P
+  (all realization slopes pooled) beside it; its estimator as a log
+  line; zenodo-v1/partm.py 404 to 407 (round 1's entry, np.mean of the
+  concatenated slopes) and the regimemap.py lines behind them, verbatim
+  after sha256; and rule V's statement per (row, window). Identity
+  checks: I1 every S_o against A's Phase 1 strings; I2 G = P where
+  counts are equal. No manuscript text. Readings: not yet received.
+  Record: logs/table7-objective-means-20261206.log (selftest:
+  logs/table7-objective-means-selftest-20261206.log). OPEN.
 
 ## Checked and found sound
 
