@@ -1,0 +1,73 @@
+====================================================================================================
+CBO-GAP gammafit -- tex 542 panel model refitted on gamma-hat (N47)  SELFTEST
+====================================================================================================
+  gammafit sha256 258d75f23577f3463b32ffd742ce4e95b6b40f488489895ff751abbc7dfa24f4
+  rerun_analysis sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  model: gamma-hat = a + b1 g + b2 h + b3 g h; g = log10(0.5/tau_0), h = log2(r/0.5); rows [1, g, h, g h];
+         OLS (lstsq), unweighted, 20 cell S-slopes per (diffusion, d, objective); not mean-centred
+  grid: diffs ['isotropic', 'anisotropic']  objs ['ackley', 'rastrigin', 'sphere']  d [10, 40]  tau_0 [0.5, 0.1, 0.03, 0.01]  r [0.5, 1.0, 1.5, 2.0, 3.0]  reps 12
+  B 10000 (fixture B 2000)  NCHUNK 20  interval two-sided 95% percentile [2.5, 97.5]; DIFFERENCE iff it excludes 0
+  pooled = unweighted mean of k 3 objective coefficients; item 6 heterogeneity (k, sd_units, vbar, tau2_mm, Q, I2)
+  seeds: R1 default_rng(SeedSequence((20261204, 107, block, rep, di, oi, d, ti, ri, chunk))).integers(0, n, (b1 - b0, n)), block 0 rep 0 for data
+         R2 rerun_analysis.boot_idx: default_rng(SeedSequence(boot key, kind 71))
+         fixtures: data SeedSequence((20261204, 108, block, rep, di, oi, d, ti, ri)), blocks 1 to 4
+         C5 fixture: data SeedSequence((20261204, 109, 0, rep, di, oi, d, ti, ri)), resamples SeedSequence((20261204, 109, 1, rep, di, oi, d, ti, ri, chunk)) (selftest only)
+  C2 rule: RESOLVED iff >= 3 of 4 pooled b3 intervals exclude 0 with one sign; C4 TOL 0.000050001
+  source both   plan None   nf 400
+  writes nothing; this console output is the record
+
+----------------------------------------------------------------------------------------------------
+SELFTEST  synthetic values only; no project data read
+----------------------------------------------------------------------------------------------------
+  T1 exact recovery: largest |coefficient - truth| over points and 2000 resamples: 6.661e-16  PASS
+  T2 worker invariance (20 chunks through a pool of 2 workers against the same chunks serially): bitwise equal True  PASS
+  T3 null fixture: pooled b1 DIFFERENCE 101 of 1600 = 0.0631 (binomial SE 0.0061; expected about 0.0605; pass iff <= 0.10) PASS
+  T3 null fixture: pooled b2 DIFFERENCE 113 of 1600 = 0.0706 (binomial SE 0.0064; expected about 0.0605; pass iff <= 0.10) PASS
+  T3 null fixture: pooled b3 DIFFERENCE 108 of 1600 = 0.0675 (binomial SE 0.0063; expected about 0.0605; pass iff <= 0.10) PASS
+  T3 null fixture: C2 RESOLVED in 0 of 400 replications (expected about 0.0002 x NF; pass iff <= 2) PASS
+  T3c coverage fixture: pooled a interval contains the true pooled value in 1500 of 1600 = 0.9375 (expected about 0.94; pass iff >= 0.90) PASS
+  T3c coverage fixture: pooled b1 interval contains the true pooled value in 1482 of 1600 = 0.9263 (expected about 0.94; pass iff >= 0.90) PASS
+  T3c coverage fixture: pooled b2 interval contains the true pooled value in 1509 of 1600 = 0.9431 (expected about 0.94; pass iff >= 0.90) PASS
+  T3c coverage fixture: pooled b3 interval contains the true pooled value in 1510 of 1600 = 0.9437 (expected about 0.94; pass iff >= 0.90) PASS
+  T4 hetero: tau2_mm 0.001600 I2 0.6400; k 2 case: 'tau2 truncated at 0 (s2 0.0002 < vbar 0.00025)'  PASS
+  T5: two refusals are expected next (malformed synthetic blocks):
+L1: expected 4 panel lines, a count line and a verdict line; found 3 panels
+  STOP: L1: expected 4 panel lines, a count line and a verdict line; found 3 panels
+L2: window W-full has 47 lines, expected 48
+  STOP: L2: window W-full has 47 lines, expected 48
+  T5 log readers: values read back True; malformed blocks refused 2 of 2  PASS
+  T6 decisions: (1, 'NOT RESOLVED') / (3, 'NOT RESOLVED') / (3, 'RESOLVED, b3 > 0 (gamma-hat)'); C3 SURVIVES / DOES NOT SURVIVE; C4 (1.2000000000000725e-05, True) (0.0096, False)  PASS
+
+----------------------------------------------------------------------------------------------------
+C5  PER-OBJECTIVE NULL RATE (unit intervals; synthetic null, kind 109; report only, no pass threshold)
+----------------------------------------------------------------------------------------------------
+  fixture: as T3 (a = -1, b1 = b2 = b3 = 0, no offsets, noise N(0, 0.05), 12 per cell), NF 400, B 2000
+  intervals per coefficient: 2 diffusions x 2 d x 3 objectives x NF = 4800; per objective 1600
+  expected about 0.0605 per interval (C1 argument); rate = DIFFERENCE / intervals; SE = sqrt(r (1 - r) / n)
+
+  coef level                  DIFFERENCE      of     rate       SE
+  b1   unit, all objectives          339    4800   0.0706   0.0037
+  b1   unit, ackley                  105    1600   0.0656   0.0062
+  b1   unit, rastrigin               117    1600   0.0731   0.0065
+  b1   unit, sphere                  117    1600   0.0731   0.0065
+  b1   pooled (C1, T3)               101    1600   0.0631   0.0061   (C1, T3 above, kind 108 fixture)
+
+  b2   unit, all objectives          314    4800   0.0654   0.0036
+  b2   unit, ackley                  101    1600   0.0631   0.0061
+  b2   unit, rastrigin               109    1600   0.0681   0.0063
+  b2   unit, sphere                  104    1600   0.0650   0.0062
+  b2   pooled (C1, T3)               113    1600   0.0706   0.0064   (C1, T3 above, kind 108 fixture)
+
+  b3   unit, all objectives          322    4800   0.0671   0.0036
+  b3   unit, ackley                  105    1600   0.0656   0.0062
+  b3   unit, rastrigin               108    1600   0.0675   0.0063
+  b3   unit, sphere                  109    1600   0.0681   0.0063
+  b3   pooled (C1, T3)               108    1600   0.0675   0.0063   (C1, T3 above, kind 108 fixture)
+
+  T7 C5 fixture: finite unit intervals 14400 of 14400 expected  PASS
+
+  SELFTEST PASS  (T1 pass, T2 pass, T3 pass, T3c pass, T4 pass, T5 pass, T6 pass, T7 pass)
+
+  wall 916.8 s   peak RSS (main process) 49.7 MB
+gammafit selftest exit 0
