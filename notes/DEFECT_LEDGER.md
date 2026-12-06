@@ -9483,7 +9483,8 @@ instruction of 2026-10-15.
     (5)). Quoting per-objective intervals with a null rate needs a unit
     null fixture first (memory rule, null rate before criterion); until
     then the per-objective values are quoted as estimates with intervals
-    and no verdict word. NOTE 4. W-ge carries no verdict by
+    and no verdict word. (NOTE 3 CLOSED 2026-12-06: GAMMAFIT C5
+    READINGS below.) NOTE 4. W-ge carries no verdict by
     pre-registration (gammafit.py 115); the text may describe its point
     signs but must not call it a test. NOTE 5. The sentence comparing
     |b3| = 0.0213 with 0.028 ("about 1.3 times smaller") has no
@@ -9558,6 +9559,8 @@ instruction of 2026-10-15.
   of old and new at NF 3, B 100: the SELFTEST-to-T6 block is identical,
   so no existing stream moved; C5 block and T7 print. Selftest of record
   pending (Rahul): logs/gammafit-selftest-c5-20261205.log. OPEN.
+  (CLOSED 2026-12-06: log committed, exit 0; GAMMAFIT C5 READINGS
+  below.)
   GAMMAFIT UNIT VERDICTS UNCALIBRATED (finding, 2026-12-05; separate from
   C5). The existing logs print a C1 verdict word, "DIFFERENCE" or "95%
   interval contains 0", on per-objective rows whose null rate was never
@@ -9580,7 +9583,8 @@ instruction of 2026-10-15.
   level. The rerun_analysis log prints unit-row verdicts in other blocks
   too (e.g. CONC, line 3383); their calibration is not examined here.
   Nothing in any log is changed; the next text quoting a unit verdict
-  carries the C5 rate. OPEN until the C5 selftest is in.
+  carries the C5 rate. OPEN until the C5 selftest is in. (CLOSED
+  2026-12-06 for the gamma-hat fits: GAMMAFIT C5 READINGS below.)
   TEX 52 CITATIONS (2026-12-05; Rahul's read-only audit request; works
   the five works tex 52 characterises). Record:
   logs/tex52-citations-20261205.log (pdftotext, pdfinfo, grep, sha256sum;
@@ -9807,6 +9811,100 @@ instruction of 2026-10-15.
     range 744 to 758 is right. Entry text, provenance and verdicts are
     unaffected. The committed logs are not edited; this entry is the
     correction.
+  GAMMAFIT C5 READINGS (2026-12-06; Rahul's instruction, PART 1; recorded
+  by Claude; nothing computed: every number is copied from the log line
+  named, and the comparisons below are inequality checks between quoted
+  numbers, no test statistic and no new number). Log: C =
+  logs/gammafit-selftest-c5-20261205.log (committed a0a75c2). It ran
+  gammafit sha256 258d75f2... (C 4), the C5 version (GAMMAFIT C5 above),
+  python 3.12.3, numpy 2.5.3, Linux, 2 workers (C 6); fixture B 2000, NF
+  400 (C 10, 17, 45); the real fits used B 10000 (C 10), so every rate
+  below is measured at B 2000.
+  - Result of record. T1 to T7 all PASS (C 23 to 40, 68); "SELFTEST PASS
+    (T1 pass, T2 pass, T3 pass, T3c pass, T4 pass, T5 pass, T6 pass, T7
+    pass)" (C 70); "gammafit selftest exit 0" (C 73). T7: "finite unit
+    intervals 14400 of 14400 expected  PASS" (C 68).
+  - C5 rates (C 49 to 66; DIFFERENCE of intervals, rate, binomial SE). The
+    unit rates come from the kind 109 fixture, the pooled (C1) rates beside
+    them from T3's kind 108 fixture of the same run (C 54, 60, 66), so the
+    two are independent measurements.
+      coef  unit, all (of 4800)   ackley (1600)    rastrigin (1600)  sphere (1600)    pooled C1 (1600)  lines
+      b1    339  0.0706 0.0037    105 0.0656 0.0062  117 0.0731 0.0065  117 0.0731 0.0065  101 0.0631 0.0061  C 50 to 54
+      b2    314  0.0654 0.0036    101 0.0631 0.0061  109 0.0681 0.0063  104 0.0650 0.0062  113 0.0706 0.0064  C 56 to 60
+      b3    322  0.0671 0.0036    105 0.0656 0.0062  108 0.0675 0.0063  109 0.0681 0.0063  108 0.0675 0.0063  C 62 to 66
+    The pooled rates are those of the first selftest (S 24 to 26 in
+    GAMMAFIT READINGS (5)): same streams, same counts.
+  - READING 1 (unit against pooled). Every unit rate, overall and per
+    objective, lies within twice the pooled rate's SE (0.0061 to 0.0064,
+    C 54, 60, 66) of the pooled rate of the same coefficient. Against the
+    smaller unit-overall SE the b1 gap (0.0706, SE 0.0037, C 50, against
+    0.0631) is just over twice that SE; the SE of a difference of two
+    independent rates is larger than either SE, so measured against it
+    every gap is smaller still. The widest gaps are b1 rastrigin
+    and b1 sphere, 0.0731 (SE 0.0065) against pooled 0.0631 (SE 0.0061)
+    (C 52, 53, 54); in b2 the unit rates lie below the pooled 0.0706 (C 56
+    to 60); in b3 all five rates are 0.0656 to 0.0681 (C 62 to 66). No
+    difference between unit and pooled rates is detectable at this
+    resolution. That is not a demonstration of equality: with SEs about
+    0.006 per objective and 0.0036 to 0.0037 overall, gaps of about one
+    percentage point cannot be excluded. Within that resolution the
+    unit-row verdicts are calibrated at the level of the pooled ones and
+    not measurably worse. GAMMAFIT UNIT VERDICTS UNCALIBRATED (above) is
+    CLOSED by C5: the unit-row verdict words in the logs it lists may be
+    read with the measured unit rates of C 50 to 66 (for the gamma-hat
+    fits, the coefficients C5 measured). Its remark on the other unit-row
+    blocks of logs/rerun-analysis21-20261030-1446.log (CONC and the rest)
+    is not touched by C5, which measured gammafit's fixture only.
+  - READING 2 (level). Every one of the fifteen rates is above 0.05: the
+    smallest are 0.0631 (b1 pooled, C 54; b2 ackley, C 57). Every point
+    estimate is also above the docstring's argued 0.0605 (gammafit.py 119
+    to 126), but not every rate is distinguishable from it: pooled b1
+    0.0631 is within one SE (0.0061, C 54) of 0.0605. The measured range is
+    0.0631 to 0.0731; "about 0.07" describes the upper half of it, so the
+    text should give the range, or "between 0.06 and 0.07", with the
+    per-coefficient figures in the supplement. Consequence, as instructed:
+    no gammafit interval is presented anywhere in the manuscript as a test
+    at the five percent level, and the word "resolved" is not used of any
+    gammafit coefficient (b1, b2, b3, unit or pooled, either window).
+    CORRECTION to the instruction's comparison with DTREF: DTREF's 0.05
+    ceiling (ledger 6729 to 6736: "r <= 0.025 used, <= 0.05 used with the
+    rate printed, above 0.05 NOT USED. That is C5's rule scaled to this
+    criterion's nominal rate") applies to a one-sided rate whose nominal
+    value is 0.025, i.e. twice nominal. gammafit's C1 is two-sided at
+    nominal 0.05, and the same scaling would put its ceiling at 0.10, the
+    T3 pass bound (C 25 to 27, "pass iff <= 0.10"), which every rate
+    meets. So the rates are not above a DTREF-equivalent ceiling; they are
+    above their own nominal 0.05, which is what the consequence rests on.
+    The consequence stands on that ground; "above the 0.05 ceiling used
+    for DTREF" must not be given as its reason.
+  - READING 3 (tex 545). The only obstacle the GAMMAFIT DECISION recorded
+    against quoting per-objective coefficients with a rate was NOTE 3
+    (no unit null rate). C5 removes it: per-objective intervals have a
+    measured rate of the same size as the pooled ones (READING 1), so
+    quoting per-objective coefficients costs nothing in calibration
+    relative to pooled ones.
+  - GAMMAFIT DECISION UPDATE (2026-12-06; applies to the entry above). Its
+    per-objective choice (second point) is now supported by a measured
+    unit null rate (C 50 to 66), not only by the heterogeneity argument
+    (I2 0.9951, R2 117, 121). NOTE 3 is CLOSED. The rate the text states
+    is the measured range 0.063 to 0.073 per interval, unit and pooled,
+    at fixture B 2000 (READING 2 on "about 0.07"), with the per-coefficient
+    figures of C 50 to 66 in the supplement table; the decision's fourth
+    point, which quotes only the pooled b1 and b2 rates (0.0631, 0.0706),
+    takes the unit rates too wherever unit values are quoted. Consequence
+    for the PROPOSED TEX 545 WORDING (not applied; no manuscript text
+    changed): it uses "resolved" twice ("so the interaction is not
+    resolved" and "so three of the four are resolved"); under READING 2
+    each is rewritten as a description of the intervals ("one of four intervals
+    excludes zero", "three of the four intervals exclude zero") with the
+    measured rate beside it. The C2 rule's own output word (C 16, "C2
+    rule: RESOLVED iff ...") is the script's label and is not quoted in
+    the text. Table [S-new] may now carry a unit-row column of interval
+    exclusions with the C5 rates, not a verdict word. STATUS of the
+    decision: still awaiting Rahul's confirmation; NOTES 1, 2, 4, 5 open.
+  STATUS (2026-12-06): GAMMAFIT C5 CLOSED (selftest of record committed,
+  exit 0). GAMMAFIT UNIT VERDICTS UNCALIBRATED CLOSED for the gamma-hat
+  fits. GAMMAFIT DECISION open as above.
 
 ## Checked and found sound
 
