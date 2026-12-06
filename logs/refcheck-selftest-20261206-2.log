@@ -1,0 +1,146 @@
+====================================================================================================
+CBO-GAP refcheck -- file-and-line citations in the N46 and N47 logs (N47 REFERENCE VERIFICATION)  SELFTEST
+====================================================================================================
+  refcheck sha256 60a59294c8710817a83a7b80883e6ad7b532c7bdd6216894db49f436e22c70e6
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  scope: first 60 lines contain python, numpy, platform, worker (case ignored) and N46 or N47
+  default aliases: tex = manuscript/sn-article.tex, ledger = notes/DEFECT_LEDGER.md
+  extraction: PATH:N, PATH N, PATH line(s) N, lists, ALIAS N, and PATH W1..W3 (N (1 to 3 words, no file or alias word)
+  NOT EXTRACTED: file token with a number on its line (or the adjacent line at a line edge), alias with a number after it; listed, outside the verdict
+  quotes: fragments >= 8 chars; quoted span <= 3 log lines and 400 chars; table form >= 3 spaces
+  classes: MATCH, MISMATCH, UNRESOLVABLE, NOQUOTE; CLEAN iff MISMATCH = 0 and UNRESOLVABLE = 0
+  seeds: none (deterministic)   writes nothing; this console output is the record
+  mode selftest (synthetic repository; no project file read)
+
+  fixture repository: /tmp/refcheck-selftest-al_ek8ru (temporary, synthetic; removed at the end)
+  T1 scope: in ['logs/a.log', 'logs/d.log'] out ['logs/b.log', 'logs/c.log', 'logs/e.log']  PASS
+  T2 classification at --commit added: 30 citations on 36 keyed lines (8 keyed to yield none, 2 to yield two); planted wrong-but-quoted citations 6: extracted 6, MISMATCH 6, MATCH 0  PASS
+  T3 named commit 33ffdf1d3521: T01 at the second commit -> MISMATCH found at [6]  PASS
+  T4 worker invariance: pool of 2 against serial, 30 results and 7 NOT EXTRACTED lines equal True  PASS
+  T5: a full report on the fixture follows (expected NOT CLEAN, exit 1)
+----------------------------------------------------------------------------------------------------
+SCOPE  (2 logs in, 3 logs mentioning N46/N47 out)
+----------------------------------------------------------------------------------------------------
+  IN   logs/a.log   commit 616b8924b439
+  IN   logs/d.log   commit NONE (not committed)
+  OUT  logs/b.log   (no rule 5 header (missing in the first 60 lines: python, numpy, platform, worker))
+  OUT  logs/c.log   (rule 5 header but no N46/N47 in the first 60 lines)
+  OUT  logs/e.log   (this script's own output or design note ('CBO-GAP refcheck' in the header))
+----------------------------------------------------------------------------------------------------
+ALIASES PER LOG (defaults tex, ledger; others defined in the log)
+----------------------------------------------------------------------------------------------------
+  logs/a.log: Q = src/alpha.py
+----------------------------------------------------------------------------------------------------
+PER-LOG COUNTS  (MATCH / MISMATCH / UNRESOLVABLE / NOQUOTE / NOT EXTRACTED lines)
+----------------------------------------------------------------------------------------------------
+  logs/a.log                                                       13      8      2      6      7
+  logs/d.log                                                        0      0      1      0      0
+----------------------------------------------------------------------------------------------------
+MISMATCH  (resolved but mismatched)
+----------------------------------------------------------------------------------------------------
+  logs/a.log:6  [src/alpha.py:3]  src/alpha.py
+      cited 3   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  def sigma_of(d, lam):
+      actual cited line(s):
+        L3: 
+      quote found at: 5
+  logs/a.log:8  [src/alpha.py 40]  src/alpha.py
+      cited 40   file has 10 lines   reason: line 40 beyond end of file (10 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/a.log:15  [Q 6]  src/alpha.py
+      cited 6   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  return math.sqrt(2.0 * lam)
+      actual cited line(s):
+        L6:     # docstring line
+      quote found at: 7
+  logs/a.log:20  [src/alpha.py 6]  src/alpha.py
+      cited 6   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  return math.sqrt(2.0 * lam)
+      actual cited line(s):
+        L6:     # docstring line
+      quote found at: 7
+  logs/a.log:27  [src/alpha.py 8]  src/alpha.py
+      cited 8   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  def sigma_of(d, lam):
+      actual cited line(s):
+        L8: 
+      quote found at: 5
+  logs/a.log:29  [src/alpha.py sigma_of (8-10]  src/alpha.py
+      cited 8-10   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  return math.sqrt(2.0 * lam)
+      actual cited line(s):
+        L8: 
+        L9: def other():
+        L10:     return 0
+      quote found at: 5, 6, 7
+  logs/a.log:31  [src/alpha.py other helper (40-41]  src/alpha.py
+      cited 40-41   file has 10 lines   reason: line 41 beyond end of file (10 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/a.log:34  [alpha.py fit_slope (6]  src/alpha.py
+      cited 6   file has 10 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  def sigma_of(d, lam):
+      actual cited line(s):
+        L6:     # docstring line
+      quote found at: 5
+----------------------------------------------------------------------------------------------------
+UNRESOLVABLE
+----------------------------------------------------------------------------------------------------
+  logs/a.log:10  [beta.py 2]  beta.py   reason: ambiguous name beta.py: 2 candidates (other/beta.py, zen/beta.py)
+  logs/a.log:12  [src/missing.py 3]  src/missing.py   reason: src/missing.py not in tree
+  logs/d.log:5  [src/alpha.py 5]  src/alpha.py   reason: log not committed (--commit added)
+----------------------------------------------------------------------------------------------------
+MATCH, TEXT NOT UNIQUE IN FILE  (MATCH, but the quoted text also occurs outside the cited lines)
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+NOQUOTE  (resolved, no quote to compare: actual content for reading)
+----------------------------------------------------------------------------------------------------
+  logs/a.log:9  [alpha.py 7]  src/alpha.py   cited 7
+        L7:     return math.sqrt(2.0 * lam)
+  logs/a.log:11  [zen/beta.py 1]  zen/beta.py   cited 1
+        L1: x = 1
+  logs/a.log:16  [src/alpha.py 5, 7 and 9-10]  src/alpha.py   cited 5, 7, 9-10
+        L5: def sigma_of(d, lam):
+        L7:     return math.sqrt(2.0 * lam)
+        L9: def other():
+        L10:     return 0
+  logs/a.log:30  [src/alpha.py other helper (9-10]  src/alpha.py   cited 9-10
+        L9: def other():
+        L10:     return 0
+  logs/a.log:35  [src/alpha.py the sigma_of helper (5]  src/alpha.py   cited 5
+        L5: def sigma_of(d, lam):
+  logs/a.log:39  [alpha.py (line 7]  src/alpha.py   cited 7
+        L7:     return math.sqrt(2.0 * lam)
+----------------------------------------------------------------------------------------------------
+NOT EXTRACTED  (a file or alias token with a number near it that yielded no citation; read each line)
+----------------------------------------------------------------------------------------------------
+  logs/a.log:17  candidates: src/alpha.py, src/alpha.py, src/alpha.py
+        | src/alpha.py 2026-12-05 is a date, src/alpha.py 1.5 a decimal, src/alpha.py 2d62bea8 a hash  [T13]
+  logs/a.log:18  candidates: src/alpha.py
+        | src/alpha.py 10 lines long is a count  [T14]
+  logs/a.log:26  candidates: /abs/src/alpha.py, ~/x/alpha.py
+        | /abs/src/alpha.py 5 and ~/x/alpha.py 5 are outside the repository  [T21]
+  logs/a.log:33  candidates: src/alpha.py
+        | src/alpha.py reads zen/beta.py (line 2): "zen beta line two"  [T29]
+  logs/a.log:36  candidates: src/alpha.py
+        | src/alpha.py is the sigma_of helper (5)  [T32]
+  logs/a.log:37  candidates: src/alpha.py
+        | wrapped citation src/alpha.py
+  logs/a.log:39  candidates: zen/beta.py
+        | zen/beta.py near alpha.py (line 7)  [T34]
+----------------------------------------------------------------------------------------------------
+TOTALS
+----------------------------------------------------------------------------------------------------
+  resolved and matching (MATCH)              13   of which text not unique 0
+  resolved but mismatched (MISMATCH)          8
+  unresolvable (UNRESOLVABLE)                 3
+  resolved, nothing to compare (NOQUOTE)      6   (not verified by this script; read the content above)
+  citations                                  30
+  NOT EXTRACTED (log lines)                   7   (10 candidates; not citations, outside the sum and the verdict; every listed line the editing pass uses is checked by hand)
+  short quotes ignored (< 8 chars)            0
+  verdict: NOT CLEAN
+  T5 exit codes: fixture 1 (expected 1), clean fixture 0 (expected 0)  PASS
+  T6 NOT EXTRACTED: 7 lines listed (7 planted), candidates per line equal True, clean fixture lists 0  PASS
+
+  SELFTEST PASS

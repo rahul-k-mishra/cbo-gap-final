@@ -1,0 +1,1136 @@
+====================================================================================================
+CBO-GAP refcheck -- file-and-line citations in the N46 and N47 logs (N47 REFERENCE VERIFICATION)
+====================================================================================================
+  refcheck sha256 60a59294c8710817a83a7b80883e6ad7b532c7bdd6216894db49f436e22c70e6
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  scope: first 60 lines contain python, numpy, platform, worker (case ignored) and N46 or N47
+  default aliases: tex = manuscript/sn-article.tex, ledger = notes/DEFECT_LEDGER.md
+  extraction: PATH:N, PATH N, PATH line(s) N, lists, ALIAS N, and PATH W1..W3 (N (1 to 3 words, no file or alias word)
+  NOT EXTRACTED: file token with a number on its line (or the adjacent line at a line edge), alias with a number after it; listed, outside the verdict
+  quotes: fragments >= 8 chars; quoted span <= 3 log lines and 400 chars; table form >= 3 spaces
+  classes: MATCH, MISMATCH, UNRESOLVABLE, NOQUOTE; CLEAN iff MISMATCH = 0 and UNRESOLVABLE = 0
+  seeds: none (deterministic)   writes nothing; this console output is the record
+  repository /home/rahul/Research/cbo-gap-final   HEAD 74e964abc1a9d0de5658833bab839d1ee27b4ca7
+  commit added (each log's adding commit, listed under SCOPE)
+  logs-dir logs
+
+----------------------------------------------------------------------------------------------------
+SCOPE  (32 logs in, 4 logs mentioning N46/N47 out)
+----------------------------------------------------------------------------------------------------
+  IN   logs/dtref-analysis-null-fam-20261128.log   commit 5efaaa22f210
+  IN   logs/dtref-analysis-null-nf12000-20261128.log   commit 5efaaa22f210
+  IN   logs/dtref-analysis-real-20261202-2.log   commit 6bea9aa1ebc7
+  IN   logs/dtref-analysis-real-20261202.log   commit b1f35ba040a5
+  IN   logs/dtref-analysis-selftest-20261128.log   commit 9e683c014a08
+  IN   logs/dtref-c3pool-nf12000-20261203.log   commit 97ad9c1adced
+  IN   logs/dtref-gate-laptop-20261128.log   commit 759f1cf284d1
+  IN   logs/dtref-plan-reopen-20261203.log   commit a86ebb181a83
+  IN   logs/dtref-plan-scope-20261128.log   commit 278d81ceca73
+  IN   logs/dtref-plan-scope-9-20261128.log   commit 278d81ceca73
+  IN   logs/dtref-plan-scope-k2-20261128.log   commit 9e683c014a08
+  IN   logs/dtref-precision-20261202.log   commit d70fd2cec161
+  IN   logs/dtref-shape-20261202-2.log   commit 75858347e727
+  IN   logs/dtref-shape-20261202.log   commit 75858347e727
+  IN   logs/dtref-shape-selftest-20261130.log   commit 75858347e727
+  IN   logs/dtref-shape-selftest-20261203.log   commit 97ad9c1adced
+  IN   logs/dtref-spread-20261202.log   commit 008c9b3ee042
+  IN   logs/dtref2-analysis-null-nf12000-20261203.log   commit 97ad9c1adced
+  IN   logs/dtref2-analysis-selftest-20261203.log   commit 97ad9c1adced
+  IN   logs/gammafit-c5-design-20261205.log   commit aea799c87c8c
+  IN   logs/gammafit-r2-precondition-20261205.log   commit 41074c4c2788
+  IN   logs/gammafit-real-20261203.log   commit aff8b84f7e67
+  IN   logs/gammafit-real-rerun-20261205.log   commit fe2dcbab3a03
+  IN   logs/gammafit-real-round1-20261203.log   commit aff8b84f7e67
+  IN   logs/gammafit-selftest-20261203.log   commit aff8b84f7e67
+  IN   logs/gammafit-selftest-c5-20261205.log   commit a0a75c2109cc
+  IN   logs/r2-label-audit-20261203.log   commit 799ab36bebf4
+  IN   logs/r2-label-audit-ext-20261205.log   commit f3a82a998d6d
+  IN   logs/tex52-citations-20261205.log   commit 013543c6f702
+  IN   logs/tex52-citations-ext-20261205.log   commit 67a59d14707f
+  IN   logs/tex52-citations-kwz-20261206.log   commit ae430081ad5e
+  IN   logs/tex545-discovery-20261203.log   commit 6e70f14a6b8d
+  OUT  logs/refcheck-added-20261206.log   (this script's own output or design note ('CBO-GAP refcheck' in the header))
+  OUT  logs/refcheck-design-20261206.log   (this script's own output or design note ('CBO-GAP refcheck' in the header))
+  OUT  logs/refcheck-selftest-20261206-2.log   (this script's own output or design note ('CBO-GAP refcheck' in the header))
+  OUT  logs/refcheck-selftest-20261206.log   (this script's own output or design note ('CBO-GAP refcheck' in the header))
+----------------------------------------------------------------------------------------------------
+ALIASES PER LOG (defaults tex, ledger; others defined in the log)
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+PER-LOG COUNTS  (MATCH / MISMATCH / UNRESOLVABLE / NOQUOTE / NOT EXTRACTED lines)
+----------------------------------------------------------------------------------------------------
+  logs/dtref-analysis-null-fam-20261128.log                         0      0      0      0      1
+  logs/dtref-analysis-null-nf12000-20261128.log                     0      0      0      0      1
+  logs/dtref-analysis-real-20261202-2.log                           0      0      0      0      5
+  logs/dtref-analysis-real-20261202.log                             0      0      0      0      2
+  logs/dtref-analysis-selftest-20261128.log                         0      0      0      0      2
+  logs/dtref-c3pool-nf12000-20261203.log                            0      0      0      0      2
+  logs/dtref-gate-laptop-20261128.log                               0      0      0      0      2
+  logs/dtref-plan-reopen-20261203.log                               0      0      0      0      3
+  logs/dtref-plan-scope-20261128.log                                0      0      0      0      3
+  logs/dtref-plan-scope-9-20261128.log                              0      0      0      0      3
+  logs/dtref-plan-scope-k2-20261128.log                             0      0      0      0      3
+  logs/dtref-precision-20261202.log                                 0      0      0      0      2
+  logs/dtref-shape-20261202-2.log                                   0      0      0      0      3
+  logs/dtref-shape-20261202.log                                     0      0      0      0      2
+  logs/dtref-shape-selftest-20261130.log                            0      0      0      0      2
+  logs/dtref-shape-selftest-20261203.log                            0      0      0      0      2
+  logs/dtref-spread-20261202.log                                    0      0      0      0      2
+  logs/dtref2-analysis-null-nf12000-20261203.log                    0      0      0      0      3
+  logs/dtref2-analysis-selftest-20261203.log                        0      0      0      0      4
+  logs/gammafit-c5-design-20261205.log                              1      0      1      3      8
+  logs/gammafit-r2-precondition-20261205.log                        2      1      1     10     11
+  logs/gammafit-real-20261203.log                                   0      0      0      1      6
+  logs/gammafit-real-rerun-20261205.log                             0      0      0      1      4
+  logs/gammafit-real-round1-20261203.log                            0      0      0      1      4
+  logs/gammafit-selftest-20261203.log                               0      0      0      1      0
+  logs/gammafit-selftest-c5-20261205.log                            0      0      0      1      0
+  logs/r2-label-audit-20261203.log                                 20     22      0     25     11
+  logs/r2-label-audit-ext-20261205.log                             20      9      2     44     15
+  logs/tex52-citations-20261205.log                                 0      2      0     20      0
+  logs/tex52-citations-ext-20261205.log                             1      2      0      7      0
+  logs/tex52-citations-kwz-20261206.log                             2      0      0      5      1
+  logs/tex545-discovery-20261203.log                                7      4      1     39     31
+----------------------------------------------------------------------------------------------------
+MISMATCH  (resolved but mismatched)
+----------------------------------------------------------------------------------------------------
+  logs/gammafit-r2-precondition-20261205.log:112  [rerun_analysis.py lines 130 to 132]  scripts/rerun_analysis.py
+      cited 130-132   file has 2101 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  over every cell arm of the five paired rows; a cell shared by RMAP and ONSET counts once.
+      actual cited line(s):
+        L130:   - S = the median of the per-cell bootstrap SDs (numpy.nanstd, ddof 1, of
+        L131:     the B resampled S-slopes, W-full; M4's se_boot_slope) over every cell
+        L132:     arm of the five paired rows; a cell shared by RMAP and ONSET counts
+      quote found at: 131
+  logs/r2-label-audit-20261203.log:55  [mkfig5.py lines 1, 69, 83]  zenodo-v1/mkfig5.py
+      cited 1, 69, 83   file has 43 lines   reason: line 69 beyond end of file (43 lines); line 83 beyond end of file (43 lines)
+      actual cited line(s):
+        L1: """Figure 5 from regimemap_D_real.csv. Left panel leads with the non-admissible
+  logs/r2-label-audit-20261203.log:56  [mkfig5.py:69]  zenodo-v1/mkfig5.py
+      cited 69   file has 43 lines   reason: line 69 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/r2-label-audit-20261203.log:153  [tex 508]  manuscript/sn-article.tex
+      cited 508   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  The condition $2\lambda>d\sigma^2$ is $r<1$ r = 0.5 column; 2l > d s^2 yes MISMATCH strictly. The first column is admissible
+      actual cited line(s):
+        L508: \caption{The regime map. Fitted exponent, mean over three objectives, $12$ realizations per cell, $J_\infty=5\times10^4$. The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admi
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:155  [tex 547]  manuscript/sn-article.tex
+      cited 547   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  \emph{Admissibility does not imply r = 0.75 cells (Sec 7.15) yes MISMATCH observability.}
+      actual cited line(s):
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:157  [tex 547]  manuscript/sn-article.tex
+      cited 547   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  Among the $30$ admissible cells of Section r = 0.75,
+      actual cited line(s):
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:161  [tex 549]  manuscript/sn-article.tex
+      cited 549   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  multiplied by the one admissible value of r = 0.5 (Table 7 grid) yes MISMATCH $r$
+      actual cited line(s):
+        L549: \emph{Rate-consistency across the map.} At tolerances $0.10$, $0.15$ and $0.20$ the counts are $13/15/19$ of $24$ in-condition and $38/49/54$ of $96$ out-of-condition for isotropic diffusion, and $10/
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:163  [tex 549]  manuscript/sn-article.tex
+      cited 549   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  and by the four non-admissible values, the r = 1, 1.5, 2, 3 yes MISMATCH latter comprising the boundary $r=1$ together with $r=1.5,2,3$
+      actual cited line(s):
+        L549: \emph{Rate-consistency across the map.} At tolerances $0.10$, $0.15$ and $0.20$ the counts are $13/15/19$ of $24$ in-condition and $38/49/54$ of $96$ out-of-condition for isotropic diffusion, and $10/
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:169  [tex 648]  manuscript/sn-article.tex
+      cited 648   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  The non-admissible contrast $S(1,3)$ r = 1 and r = 3 yes MISMATCH isolates the last of these
+      actual cited line(s):
+        L648: The isotropic severity grows by a factor of about six over a sixteen-fold range of dimension; the anisotropic severity stays between $0.157$ and $0.228$ (Fig.~\ref{fig:severity}, left). The contrast $
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:171  [tex 648]  manuscript/sn-article.tex
+      cited 648   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  the non-admissible one is the one we rely r = 1 and r = 3 yes MISMATCH on
+      actual cited line(s):
+        L648: The isotropic severity grows by a factor of about six over a sixteen-fold range of dimension; the anisotropic severity stays between $0.157$ and $0.228$ (Fig.~\ref{fig:severity}, left). The contrast $
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:173  [tex 685]  manuscript/sn-article.tex
+      cited 685   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  solid for the non-admissible contrast r = 1 and r = 3 yes MISMATCH $S(1,3)$
+      actual cited line(s):
+        L685: \caption{Left: severity $S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1)$ against dimension, solid for the non-admissible contrast $S(1,3)$, which is the result relied on, and dashed for the boundary-spann
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:175  [mkfig5.py:69]  zenodo-v1/mkfig5.py
+      cited 69   file has 43 lines   reason: line 69 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/r2-label-audit-20261203.log:178  [mkfig5.py:1]  zenodo-v1/mkfig5.py
+      cited 1   file has 43 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  Left panel leads with the non-admissible r = 1 and r = 3 yes MISMATCH not rendered) contrast gamma(1)-gamma(3)
+      actual cited line(s):
+        L1: """Figure 5 from regimemap_D_real.csv. Left panel leads with the non-admissible
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:180  [mkfig5.py:83]  zenodo-v1/mkfig5.py
+      cited 83   file has 43 lines   reason: line 83 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/r2-label-audit-20261203.log:186  [rerun_tally.py:168]  scripts/rerun_tally.py
+      cited 168   file has 304 lines   reason: 1 of 2 quotes not on the cited lines
+      quoted:  if r < 1:
+      actual cited line(s):
+        L168:         return "admissible"
+      quote found at: 167
+  logs/r2-label-audit-20261203.log:220  [tex 508]  manuscript/sn-article.tex
+      cited 508   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  The condition $2\lambda>d\sigma^2$ is $r<1$ r = 0.5 column, stated as no MISMATCH aniso d=10, d=40 rows) strictly. The first column is admissible
+      actual cited line(s):
+        L508: \caption{The regime map. Fitted exponent, mean over three objectives, $12$ realizations per cell, $J_\infty=5\times10^4$. The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admi
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:227  [tex 547]  manuscript/sn-article.tex
+      cited 547   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  \emph{Admissibility does not imply r = 0.75 cells (Sec 7.15) yes MISMATCH observability.}
+      actual cited line(s):
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:242  [tex 685]  manuscript/sn-article.tex
+      cited 685   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  solid for the non-admissible contrast r = 1 and r = 3 yes MISMATCH $S(1,3)$
+      actual cited line(s):
+        L685: \caption{Left: severity $S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1)$ against dimension, solid for the non-admissible contrast $S(1,3)$, which is the result relied on, and dashed for the boundary-spann
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:244  [mkfig5.py:69]  zenodo-v1/mkfig5.py
+      cited 69   file has 43 lines   reason: line 69 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/r2-label-audit-20261203.log:246  [mkfig5.py:1]  zenodo-v1/mkfig5.py
+      cited 1   file has 43 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  non-admissible contrast gamma(1)-gamma(3)
+      actual cited line(s):
+        L1: """Figure 5 from regimemap_D_real.csv. Left panel leads with the non-admissible
+      quote found at: nowhere in the file
+  logs/r2-label-audit-20261203.log:247  [mkfig5.py:83]  zenodo-v1/mkfig5.py
+      cited 83   file has 43 lines   reason: line 83 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/r2-label-audit-20261203.log:285  [zenodo-v1/mkfig5.py:78]  zenodo-v1/mkfig5.py
+      cited 78   file has 43 lines   reason: line 78 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/r2-label-audit-20261203.log:291  [tex 80]  manuscript/sn-article.tex
+      cited 80   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  $r$ denotes the dimensionless diffusion-to-drift parameter ratio of \cite[Theorem 3.7]{fkr2024}: $r_{\rm iso}=...$, $r_{\rm aniso}=...$
+      actual cited line(s):
+        L80: Finally, $r$ denotes the dimensionless diffusion-to-drift parameter ratio of \cite[Theorem 3.7]{fkr2024}:
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:43  [tex 38]  manuscript/sn-article.tex
+      cited 38   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  non-admissible                                     (1)
+      actual cited line(s):
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:44  [tex 40]  manuscript/sn-article.tex
+      cited 40   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  admissible, non-admissible                         (2)
+      actual cited line(s):
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:50  [tex 38]  manuscript/sn-article.tex
+      cited 38   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  ABSTRACT (third result)
+      actual cited line(s):
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:51  [tex 40]  manuscript/sn-article.tex
+      cited 40   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  ABSTRACT (fourth result, the last sentence of the abstract)
+      actual cited line(s):
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:82  [tex 38]  manuscript/sn-article.tex
+      cited 38   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  the non-admissible severity r = 1, r = 3 yes MISMATCH no(*) MISMATCH $\hat\gamma(3)-\hat\gamma(1)$
+      actual cited line(s):
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:88  [tex 698]  manuscript/sn-article.tex
+      cited 698   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  admissible cells can fail the operational r = 0.75 (**) yes MISMATCH yes MISMATCH criterion, as three of the thirty in Section~\ref{sec:map} do
+      actual cited line(s):
+        L698: The $r$ experiments remain target-calibrated rather than exact-calibrated, so their effect estimates may contain residual concentration confounding; only the concentration arm was rerun. The boundary 
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:123  [tex 38]  manuscript/sn-article.tex
+      cited 38   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  ONSET severity S(1,3), trend per doubling of d, pooled: isotropic +0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330, +0.0165]
+      actual cited line(s):
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+      quote found at: nowhere in the file
+  logs/r2-label-audit-ext-20261205.log:130  [ledger 8188]  notes/DEFECT_LEDGER.md
+      cited 8188   file has 12289 lines   reason: 1 of 2 quotes not on the cited lines
+      quoted:  The Result 4 replacement count
+      actual cited line(s):
+        L8188:   - K-15 The withdrawals: round 1's Result 4 on the N1 ground; "nine of
+      quote found at: 8159
+  logs/r2-label-audit-ext-20261205.log:184  [mkfig5.py:69, :78 and :83]  zenodo-v1/mkfig5.py
+      cited 69, 78, 83   file has 43 lines   reason: line 69 beyond end of file (43 lines); line 78 beyond end of file (43 lines); line 83 beyond end of file (43 lines)
+      actual cited line(s):
+        (none inside the file)
+  logs/tex52-citations-20261205.log:66  [tex 747 to 748]  manuscript/sn-article.tex
+      cited 747-748   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  arXiv preprint arXiv:2505.08669 (2025)
+      actual cited line(s):
+        L747: 
+        L748: \bibitem{hk2025}
+      quote found at: 745, 746
+  logs/tex52-citations-20261205.log:111  [tex 52]  manuscript/sn-article.tex
+      cited 52   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025} for a modified CBO in which the consensus point is rescaled by a small parameter $\kappa\in(0,1)$, ...
+      actual cited line(s):
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+      quote found at: nowhere in the file
+  logs/tex52-citations-ext-20261205.log:69  [tex 756 to 757]  manuscript/sn-article.tex
+      cited 756-757   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  On the mean-field limit of consensus-based methods
+      actual cited line(s):
+        L756: 
+        L757: \bibitem{beddrich2024}
+      quote found at: 754, 755
+  logs/tex52-citations-ext-20261205.log:131  [tex 52]  manuscript/sn-article.tex
+      cited 52   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025} for a modified CBO in which the consensus point is rescaled by a small parameter $\kappa\in(0,1)$, ...
+      actual cited line(s):
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+      quote found at: nowhere in the file
+  logs/tex545-discovery-20261203.log:70  [tex 392]  manuscript/sn-article.tex
+      cited 392   file has 786 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  Regression fit (tex 392): OLS of the 12 cell means on [1, log2 d, log10(1/tau_0), log2 d x log10(1/tau_0)]
+      actual cited line(s):
+        L392: \emph{The interaction is not resolved once the window is attainable.} Fitting $\hat\gamma=a+b_d\log_2 d+b_\tau\log_{10}(1/\tau_0)+b_{d\tau}\log_2 d\,\log_{10}(1/\tau_0)$ over the non-vacuous window $J
+      quote found at: nowhere in the file
+  logs/tex545-discovery-20261203.log:97  [rerun_analysis.py 1166-1167]  scripts/rerun_analysis.py
+      cited 1166-1167   file has 2101 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  -1.0 - p,  -1.0 - v   (round 2; p is the S-slope, line 725)
+      actual cited line(s):
+        L1166:                         pts.append(-1.0 - p)
+        L1167:                         vecs.append(-1.0 - v)
+      quote found at: nowhere in the file
+  logs/tex545-discovery-20261203.log:137  [tex 545]  manuscript/sn-article.tex
+      cited 545   file has 786 lines   reason: 2 of 2 quotes not on the cited lines
+      quoted:  b_1 ranges from -0.112 to -0.254
+      quoted:  b_2 from -0.028 to -0.124
+      actual cited line(s):
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+      quote found at: nowhere in the file
+  logs/tex545-discovery-20261203.log:217  [reboot.py 224-230]  zenodo-v1/reboot.py
+      cited 224-230   file has 310 lines   reason: 1 of 1 quotes not on the cited lines
+      quoted:  resampled jointly across every cell in a panel
+      actual cited line(s):
+        L224:         X, y = [], []
+        L225:         for t in TAUS_M:
+        L226:             for r in RS_M:
+        L227:                 g = math.log10(0.5 / t)
+        L228:                 h = math.log(r / 0.5) / math.log(2.0)
+        L229:                 X.append([1.0, g, h, g * h])
+        L230:                 y.append(float(np.mean([P[(t, r)][k] for k in ks])))
+      quote found at: nowhere in the file
+----------------------------------------------------------------------------------------------------
+UNRESOLVABLE
+----------------------------------------------------------------------------------------------------
+  logs/gammafit-c5-design-20261205.log:104  [logs/gammafit-selftest-c5-20261205.log 2]  logs/gammafit-selftest-c5-20261205.log   reason: logs/gammafit-selftest-c5-20261205.log not in tree
+  logs/gammafit-r2-precondition-20261205.log:40  [logs/gammafit-real-20261203.log lines 167 to 169]  logs/gammafit-real-20261203.log   reason: logs/gammafit-real-20261203.log not in tree
+  logs/r2-label-audit-ext-20261205.log:212  [regimemap_M_summary.csv (line 8]  regimemap_M_summary.csv   reason: ambiguous name regimemap_M_summary.csv: 3 candidates (round1-zip/cbo-gap/Paper/version_1/Latex/cbo-gap-final/regimemap_M_summary.csv, round1-zip/cbo-gap/regimemap_M_summary.csv, zenodo-v1/regimemap_M_summary.csv)
+  logs/r2-label-audit-ext-20261205.log:213  [regimemap_D_real.csv (line 8]  regimemap_D_real.csv   reason: ambiguous name regimemap_D_real.csv: 3 candidates (round1-zip/cbo-gap/Paper/version_1/Latex/cbo-gap-final/regimemap_D_real.csv, round1-zip/cbo-gap/regimemap_D_real.csv, zenodo-v1/regimemap_D_real.csv)
+  logs/tex545-discovery-20261203.log:2  [sn-article.tex line 545]  sn-article.tex   reason: ambiguous name sn-article.tex: 4 candidates (manuscript/sn-article.tex, round1-zip/cbo-gap/Paper/version_1/Latex/cbo-gap-final/sn-article.tex, round1-zip/cbo-gap/Paper/version_1/Latex/sn-article.tex, zenodo-v1/sn-article.tex)
+----------------------------------------------------------------------------------------------------
+MATCH, TEXT NOT UNIQUE IN FILE  (MATCH, but the quoted text also occurs outside the cited lines)
+----------------------------------------------------------------------------------------------------
+  logs/gammafit-c5-design-20261205.log:31  [logs/gammafit-selftest-20261203.log lines 24 to 26]  logs/gammafit-selftest-20261203.log   cited 24-26
+  logs/r2-label-audit-20261203.log:44  [zenodo-v1/mkfig4.py:39]  zenodo-v1/mkfig4.py   cited 39
+  logs/r2-label-audit-20261203.log:45  [zenodo-v1/mkfig5.py:42]  zenodo-v1/mkfig5.py   cited 42
+  logs/r2-label-audit-20261203.log:182  [rerun_tally.py:31]  scripts/rerun_tally.py   cited 31
+  logs/r2-label-audit-20261203.log:250  [rerun_tally.py:168]  scripts/rerun_tally.py   cited 168
+  logs/r2-label-audit-ext-20261205.log:105  [tex 40]  manuscript/sn-article.tex   cited 40
+  logs/r2-label-audit-ext-20261205.log:127  [ledger 8181 to 8186]  notes/DEFECT_LEDGER.md   cited 8181-8186
+  logs/r2-label-audit-ext-20261205.log:205  [mkfig4.py:39]  zenodo-v1/mkfig4.py   cited 39
+  logs/r2-label-audit-ext-20261205.log:207  [mkfig5.py:42]  zenodo-v1/mkfig5.py   cited 42
+  logs/tex545-discovery-20261203.log:95  [partm.py 212]  round1-zip/cbo-gap/partm.py   cited 212
+----------------------------------------------------------------------------------------------------
+NOQUOTE  (resolved, no quote to compare: actual content for reading)
+----------------------------------------------------------------------------------------------------
+  logs/gammafit-c5-design-20261205.log:52  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/gammafit-c5-design-20261205.log:74  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/gammafit-c5-design-20261205.log:106  [logs/gammafit-selftest-20261203.log (line 43]  logs/gammafit-selftest-20261203.log   cited 43
+        L43:   wall 748.7 s   peak RSS (main process) 49.5 MB
+  logs/gammafit-r2-precondition-20261205.log:2  [scripts/gammafit.py line 656]  scripts/gammafit.py   cited 656
+        L656:         die("R2: RMAP incomplete; nothing computed", 7)
+  logs/gammafit-r2-precondition-20261205.log:11  [gammafit.py with feature_version (3, 8]  scripts/gammafit.py   cited 3, 8
+        L3: gamma-hat itself as the response (ledger N47; R8 SIGN ITEM, DEFICIT
+        L8: Round 1 (tex 540 to 545) regressed the deficit -1 - gamma-hat on the
+  logs/gammafit-r2-precondition-20261205.log:35  [scripts/gammafit.py line 655]  scripts/gammafit.py   cited 655
+        L655:     if pending or have != len(need) or sum(len(c["diffs"]) for c in rc) != 240:
+  logs/gammafit-r2-precondition-20261205.log:69  [costprobe2.py lines 426 to 427]  scripts/costprobe2.py   cited 426-427
+        L426:     "RMAP": {"diffs": DIFF2, "objs": OBJ3, "dims": [10, 40], "rs": [0.5, 1.0, 1.5, 2.0, 3.0],
+        L427:              "taus": [0.5, 0.1, 0.03, 0.01], "M": 12, "jgrid": J10},
+  logs/gammafit-r2-precondition-20261205.log:72  [costprobe2.py line 394]  scripts/costprobe2.py   cited 394
+        L394:     "SIGMA": (288, 3456), "ANISO": (288, 3456), "RMAP": (240, 2880),
+  logs/gammafit-r2-precondition-20261205.log:114  [rerun.py lines 478 to 479]  scripts/rerun.py   cited 478-479
+        L478:         rows = [c["row"] for c in cs]
+        L479:         owner = min(rows, key=rl.ROWS.index)
+  logs/gammafit-r2-precondition-20261205.log:117  [costprobe2.py lines 397 to 399]  scripts/costprobe2.py   cited 397-399
+        L397: ROW_ORDER = ["BETA-ISO", "BETA-ANI", "LAWPANEL", "CONC", "PROBEARM", "ADAPT",
+        L398:              "TAU8", "REFSIZE", "SYNTH", "NAMED", "HORIZON", "GEOM", "SIGMA",
+        L399:              "ANISO", "RMAP", "CLIFF", "ONSET"]
+  logs/gammafit-r2-precondition-20261205.log:118  [rerunlib.py line 170]  scripts/rerunlib.py   cited 170
+        L170: ROWS = list(cp.ROW_ORDER) + EXT_ROWS + ONSETR_ROWS
+  logs/gammafit-r2-precondition-20261205.log:123  [gammafit.py line 647]  scripts/gammafit.py   cited 647
+        L647:     for c in cells:
+  logs/gammafit-r2-precondition-20261205.log:135  [rerun_analysis.py 1149 to 1167]  scripts/rerun_analysis.py   cited 1149-1167
+        L1149: def rmap_panel(ctx, st, row, partner):
+        L1150:     """J3 for RMAP (partner ONSET) and, mirrored (CAL2), RMAP-CAL (partner
+        L1151:     ONSET-CAL)."""
+        L1152:     g = rl.GRID[row]
+        L1153:     cells_u = [(t, r) for t in g["taus"] for r in g["rs"]]
+        L1154:     X = np.array([[1.0, math.log10(0.5 / t), math.log2(r / 0.5),
+        ...
+        L1165:                         p, v = ctx.S(ctx.cell(row, obj=o, d=d, tau=t, r=r), df, w)
+        L1166:                         pts.append(-1.0 - p)
+        L1167:                         vecs.append(-1.0 - v)
+  logs/gammafit-real-20261203.log:2  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+  logs/gammafit-real-rerun-20261205.log:2  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+  logs/gammafit-real-round1-20261203.log:2  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+  logs/gammafit-selftest-20261203.log:2  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+  logs/gammafit-selftest-c5-20261205.log:2  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+  logs/r2-label-audit-20261203.log:24  [scripts/rerunlib.py         (line 430]  scripts/rerunlib.py   cited 430
+        L430:         return float(cp.MODS[c["module"]].sigma_of(diff, c["d"], c["r"], LAM))
+  logs/r2-label-audit-20261203.log:28  [tex 739 to 740]  manuscript/sn-article.tex   cited 739-740
+        L739: \bibitem{fkr2024}
+        L740: Fornasier, M., Klock, T., Riedl, K.: Consensus-based optimization methods converge globally. SIAM J. Optim. \textbf{34}(3), 2973--3004 (2024). \url{https://doi.org/10.1137/22M1527805}. Also available 
+  logs/r2-label-audit-20261203.log:38  [tex 485 to 687]  manuscript/sn-article.tex   cited 485-687
+        L485: \subsection{Inside the parameter condition}\label{sec:sigma}
+        L486: 
+        L487: Sweeping $r$ from $0.1$ to $0.99$ with nominal target concentration held fixed, the regression coefficient of $\hat\gamma$ on $r$ has bootstrap intervals over objectives that exclude an effect of size
+        L488: 
+        L489: The condition is strongly associated with the concentration trajectory. For isotropic diffusion at $d=40$, $\bar\tau/\tau_0$ falls $3.24\to2.05\to0.97$ as $r$ rises $0.1\to0.5\to0.99$, while anisotrop
+        L490: 
+        ...
+        L685: \caption{Left: severity $S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1)$ against dimension, solid for the non-admissible contrast $S(1,3)$, which is the result relied on, and dashed for the boundary-spann
+        L686: \end{figure}
+        L687: 
+  logs/r2-label-audit-20261203.log:39  [tex 507-538]  manuscript/sn-article.tex   cited 507-538
+        L507: \begin{table}[h]
+        L508: \caption{The regime map. Fitted exponent, mean over three objectives, $12$ realizations per cell, $J_\infty=5\times10^4$. The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admi
+        L509: \begin{tabular}{@{}llccccc@{}}
+        L510: \toprule
+        L511: & $\tau_0$ & $r=0.5$ & $r=1.0$ & $r=1.5$ & $r=2.0$ & $r=3.0$\\
+        L512: \midrule
+        ...
+        L536: \botrule
+        L537: \end{tabular}
+        L538: \end{table}
+  logs/r2-label-audit-20261203.log:39  [tex 601-622]  manuscript/sn-article.tex   cited 601-622
+        L601: \begin{table}[h]
+        L602: \caption{Fitted slope, mean over three objectives, $\tau_0=0.1$. The free breakpoint is estimated by profile least squares in $\log r$ with a bootstrap interval over objectives and realizations.}\labe
+        L603: \begin{tabular}{@{}llcccccccc@{}}
+        L604: \toprule
+        L605: & $d$ & $0.75$ & $1.0$ & $1.25$ & $1.5$ & $2.0$ & $3.0$ & $r_{\rm onset}$ & $95\%$ CI\\
+        L606: \midrule
+        ...
+        L620: \botrule
+        L621: \end{tabular}
+        L622: \end{table}
+  logs/r2-label-audit-20261203.log:40  [tex 636-646]  manuscript/sn-article.tex   cited 636-646
+        L636: \begin{table}[h]
+        L637: \caption{Boundary-spanning severity $S(0.75,3)=\hat\gamma(3)-\hat\gamma(0.75)$ at $\tau_0=0.1$. Positive values mean the fitted exponent has flattened toward zero.}\label{tab:severity}
+        L638: \begin{tabular}{@{}lccccc@{}}
+        L639: \toprule
+        L640: & $d=5$ & $d=10$ & $d=20$ & $d=40$ & $d=80$\\
+        L641: \midrule
+        L642: isotropic & $0.096$ & $0.077$ & $0.218$ & $0.412$ & $0.594$\\
+        L643: anisotropic & $0.228$ & $0.157$ & $0.159$ & $0.158$ & $0.221$\\
+        L644: \botrule
+        L645: \end{tabular}
+        L646: \end{table}
+  logs/r2-label-audit-20261203.log:41  [tex 676-680]  manuscript/sn-article.tex   cited 676-680
+        L676: \begin{figure}[h]
+        L677: \centering
+        L678: \includegraphics[width=0.92\textwidth]{fig6.pdf}
+        L679: \caption{The regime map: fitted exponent over $\tau_0$ (rows, top to bottom $0.5$, $0.1$, $0.03$, $0.01$) and $r$ (columns), for both diffusion types at $d=10$ and $d=40$. The dashed vertical line is 
+        L680: \end{figure}
+  logs/r2-label-audit-20261203.log:41  [tex 682-686]  manuscript/sn-article.tex   cited 682-686
+        L682: \begin{figure}[h]
+        L683: \centering
+        L684: \includegraphics[width=\textwidth]{fig7.pdf}
+        L685: \caption{Left: severity $S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1)$ against dimension, solid for the non-admissible contrast $S(1,3)$, which is the result relied on, and dashed for the boundary-spann
+        L686: \end{figure}
+  logs/r2-label-audit-20261203.log:49  [tex 485-687]  manuscript/sn-article.tex   cited 485-687
+        L485: \subsection{Inside the parameter condition}\label{sec:sigma}
+        L486: 
+        L487: Sweeping $r$ from $0.1$ to $0.99$ with nominal target concentration held fixed, the regression coefficient of $\hat\gamma$ on $r$ has bootstrap intervals over objectives that exclude an effect of size
+        L488: 
+        L489: The condition is strongly associated with the concentration trajectory. For isotropic diffusion at $d=40$, $\bar\tau/\tau_0$ falls $3.24\to2.05\to0.97$ as $r$ rises $0.1\to0.5\to0.99$, while anisotrop
+        L490: 
+        ...
+        L685: \caption{Left: severity $S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1)$ against dimension, solid for the non-admissible contrast $S(1,3)$, which is the result relied on, and dashed for the boundary-spann
+        L686: \end{figure}
+        L687: 
+  logs/r2-label-audit-20261203.log:52  [tex 508, 547]  manuscript/sn-article.tex   cited 508, 547
+        L508: \caption{The regime map. Fitted exponent, mean over three objectives, $12$ realizations per cell, $J_\infty=5\times10^4$. The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admi
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+  logs/r2-label-audit-20261203.log:53  [tex 508]  manuscript/sn-article.tex   cited 508
+        L508: \caption{The regime map. Fitted exponent, mean over three objectives, $12$ realizations per cell, $J_\infty=5\times10^4$. The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admi
+  logs/r2-label-audit-20261203.log:54  [tex 679]  manuscript/sn-article.tex   cited 679
+        L679: \caption{The regime map: fitted exponent over $\tau_0$ (rows, top to bottom $0.5$, $0.1$, $0.03$, $0.01$) and $r$ (columns), for both diffusion types at $d=10$ and $d=40$. The dashed vertical line is 
+  logs/r2-label-audit-20261203.log:55  [tex 685]  manuscript/sn-article.tex   cited 685
+        L685: \caption{Left: severity $S(r_1,r_2)=\hat\gamma(r_2)-\hat\gamma(r_1)$ against dimension, solid for the non-admissible contrast $S(1,3)$, which is the result relied on, and dashed for the boundary-spann
+  logs/r2-label-audit-20261203.log:57  [rerun_tally.py lines 31, 33, 168, 287]  scripts/rerun_tally.py   cited 31, 33, 168, 287
+        L31:   fraction. r < 1: "admissible"; r = 1: "boundary"; r > 1: "outside". Cells
+        L33:   Worked example: r=0.99 admissible; r=1.0 boundary; r=1.1 outside;
+        L168:         return "admissible"
+        L287:     hdr("C2  rate verdict, W-full, per row, diffusion and region (r<1 admissible, r=1 boundary, r>1 outside)")
+  logs/r2-label-audit-20261203.log:58  [tex 38, 40]  manuscript/sn-article.tex   cited 38, 40
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+  logs/r2-label-audit-20261203.log:111  [zenodo-v1/regimemap.py 162-167]  zenodo-v1/regimemap.py   cited 162-167
+        L162: def sigma_of(diff, d, r, lam=1.0):
+        L163:     """r = 1 is the boundary of the parameter condition for each diffusion
+        L164:     type: 2 lambda > d sigma^2 isotropic, 2 lambda > sigma^2 anisotropic.
+        L165:     By the trace calculation in the header, matching r also matches the total
+        L166:     injected quadratic variation."""
+        L167:     return math.sqrt(2.0 * lam * r / (d if diff == "isotropic" else 1.0))
+  logs/r2-label-audit-20261203.log:118  [regimemap.py 371]  zenodo-v1/regimemap.py   cited 371
+        L371:                         sg = sigma_of(diff, d, r, args.lam)
+  logs/r2-label-audit-20261203.log:118  [scripts/rerunlib.py 430]  scripts/rerunlib.py   cited 430
+        L430:         return float(cp.MODS[c["module"]].sigma_of(diff, c["d"], c["r"], LAM))
+  logs/r2-label-audit-20261203.log:120  [tex 80-83]  manuscript/sn-article.tex   cited 80-83
+        L80: Finally, $r$ denotes the dimensionless diffusion-to-drift parameter ratio of \cite[Theorem 3.7]{fkr2024}:
+        L81: \[
+        L82: r_{\rm iso}=\frac{d\sigma^2}{2\lambda},\qquad r_{\rm aniso}=\frac{\sigma^2}{2\lambda},
+        L83: \]
+  logs/r2-label-audit-20261203.log:188  [logs/rerun-tally-20261025-0622.log line 269]  logs/rerun-tally-20261025-0622.log   cited 269
+        L269: C2  rate verdict, W-full, per row, diffusion and region (r<1 admissible, r=1 boundary, r>1 outside)
+  logs/r2-label-audit-20261203.log:213  [rerunlib.py 430]  scripts/rerunlib.py   cited 430
+        L430:         return float(cp.MODS[c["module"]].sigma_of(diff, c["d"], c["r"], LAM))
+  logs/r2-label-audit-20261203.log:229  [tex 547]  manuscript/sn-article.tex   cited 547
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+  logs/r2-label-audit-20261203.log:234  [tex 549]  manuscript/sn-article.tex   cited 549
+        L549: \emph{Rate-consistency across the map.} At tolerances $0.10$, $0.15$ and $0.20$ the counts are $13/15/19$ of $24$ in-condition and $38/49/54$ of $96$ out-of-condition for isotropic diffusion, and $10/
+  logs/r2-label-audit-20261203.log:280  [zenodo-v1/mkfig4.py:11]  zenodo-v1/mkfig4.py   cited 11
+        L11: TAUS = [0.5, 0.1, 0.03, 0.01]; RS = [0.5, 1.0, 1.5, 2.0, 3.0]
+  logs/r2-label-audit-20261203.log:294  [tex 82]  manuscript/sn-article.tex   cited 82
+        L82: r_{\rm iso}=\frac{d\sigma^2}{2\lambda},\qquad r_{\rm aniso}=\frac{\sigma^2}{2\lambda},
+  logs/r2-label-audit-ext-20261205.log:3  [tex 38, 40, 698, 707]  manuscript/sn-article.tex   cited 38, 40, 698, 707
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+        L698: The $r$ experiments remain target-calibrated rather than exact-calibrated, so their effect estimates may contain residual concentration confounding; only the concentration arm was rerun. The boundary 
+        L707: A joint sweep of concentration against the parameter-condition ratio moves the exponent on both axes in three of four panels, and leaves their interaction unresolved: the pre-specified rule required t
+  logs/r2-label-audit-ext-20261205.log:3  [tex 508]  manuscript/sn-article.tex   cited 508
+        L508: \caption{The regime map. Fitted exponent, mean over three objectives, $12$ realizations per cell, $J_\infty=5\times10^4$. The condition $2\lambda>d\sigma^2$ is $r<1$ strictly. The first column is admi
+  logs/r2-label-audit-ext-20261205.log:4  [tex 547]  manuscript/sn-article.tex   cited 547
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+  logs/r2-label-audit-ext-20261205.log:25  [ledger 8073 to 8204]  notes/DEFECT_LEDGER.md   cited 8073-8204
+        L8073:   CLAIM SHEET (Claude, 2026-12-03, at Rahul's instruction: the candidate
+        L8074:   claims for the new abstract, each with its rows, source and DTREF and
+        L8075:   C5 status, and the measurement consequence of quoting it; for Rahul to
+        L8076:   choose from). Ledger work: these are descriptions of claims, not
+        L8077:   manuscript sentences. Every number is copied from the named log line
+        L8078:   or ledger entry; none is computed here. "Fires" means the REOPENING
+        ...
+        L8202:   K-5 to K-7), and measuring is then finished. Any of K-3, K-9, K-10,
+        L8203:   K-11, K-12, K-13 reopens DTREF for its row before the abstract may
+        L8204:   quote it; K-12 also needs a new script. The choice is Rahul's.
+  logs/r2-label-audit-ext-20261205.log:45  [tex 698]  manuscript/sn-article.tex   cited 698
+        L698: The $r$ experiments remain target-calibrated rather than exact-calibrated, so their effect estimates may contain residual concentration confounding; only the concentration arm was rerun. The boundary 
+  logs/r2-label-audit-ext-20261205.log:46  [tex 707]  manuscript/sn-article.tex   cited 707
+        L707: A joint sweep of concentration against the parameter-condition ratio moves the exponent on both axes in three of four panels, and leaves their interaction unresolved: the pre-specified rule required t
+  logs/r2-label-audit-ext-20261205.log:52  [tex 698]  manuscript/sn-article.tex   cited 698
+        L698: The $r$ experiments remain target-calibrated rather than exact-calibrated, so their effect estimates may contain residual concentration confounding; only the concentration arm was rerun. The boundary 
+  logs/r2-label-audit-ext-20261205.log:53  [tex 707]  manuscript/sn-article.tex   cited 707
+        L707: A joint sweep of concentration against the parameter-condition ratio moves the exponent on both axes in three of four panels, and leaves their interaction unresolved: the pre-specified rule required t
+  logs/r2-label-audit-ext-20261205.log:65  [zenodo-v1/regimemap.py 160 to 165]  zenodo-v1/regimemap.py   cited 160-165
+        L160: 
+        L161: 
+        L162: def sigma_of(diff, d, r, lam=1.0):
+        L163:     """r = 1 is the boundary of the parameter condition for each diffusion
+        L164:     type: 2 lambda > d sigma^2 isotropic, 2 lambda > sigma^2 anisotropic.
+        L165:     By the trace calculation in the header, matching r also matches the total
+  logs/r2-label-audit-ext-20261205.log:69  [tex 80 to 83]  manuscript/sn-article.tex   cited 80-83
+        L80: Finally, $r$ denotes the dimensionless diffusion-to-drift parameter ratio of \cite[Theorem 3.7]{fkr2024}:
+        L81: \[
+        L82: r_{\rm iso}=\frac{d\sigma^2}{2\lambda},\qquad r_{\rm aniso}=\frac{\sigma^2}{2\lambda},
+        L83: \]
+  logs/r2-label-audit-ext-20261205.log:94  [tex 38]  manuscript/sn-article.tex   cited 38
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+  logs/r2-label-audit-ext-20261205.log:97  [tex 80 to 83]  manuscript/sn-article.tex   cited 80-83
+        L80: Finally, $r$ denotes the dimensionless diffusion-to-drift parameter ratio of \cite[Theorem 3.7]{fkr2024}:
+        L81: \[
+        L82: r_{\rm iso}=\frac{d\sigma^2}{2\lambda},\qquad r_{\rm aniso}=\frac{\sigma^2}{2\lambda},
+        L83: \]
+  logs/r2-label-audit-ext-20261205.log:100  [tex 547]  manuscript/sn-article.tex   cited 547
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+  logs/r2-label-audit-ext-20261205.log:101  [ledger 7970 to 7971]  notes/DEFECT_LEDGER.md   cited 7970-7971
+        L7970:     of existing data can test them. The withdrawn form's ONSET r = 0.75
+        L7971:     cells are inside scope, but testing them would test a withdrawn claim
+  logs/r2-label-audit-ext-20261205.log:102  [tex 698]  manuscript/sn-article.tex   cited 698
+        L698: The $r$ experiments remain target-calibrated rather than exact-calibrated, so their effect estimates may contain residual concentration confounding; only the concentration arm was rerun. The boundary 
+  logs/r2-label-audit-ext-20261205.log:103  [tex 547]  manuscript/sn-article.tex   cited 547
+        L547: \emph{Admissibility does not imply observability.} Among the $30$ admissible cells of Section~\ref{sec:onset}, three fail the operational criterion: anisotropic Ackley at $d=40$ and $d=80$, slopes $-0
+  logs/r2-label-audit-ext-20261205.log:121  [ledger 8073 to 8204]  notes/DEFECT_LEDGER.md   cited 8073-8204
+        L8073:   CLAIM SHEET (Claude, 2026-12-03, at Rahul's instruction: the candidate
+        L8074:   claims for the new abstract, each with its rows, source and DTREF and
+        L8075:   C5 status, and the measurement consequence of quoting it; for Rahul to
+        L8076:   choose from). Ledger work: these are descriptions of claims, not
+        L8077:   manuscript sentences. Every number is copied from the named log line
+        L8078:   or ledger entry; none is computed here. "Fires" means the REOPENING
+        ...
+        L8202:   K-5 to K-7), and measuring is then finished. Any of K-3, K-9, K-10,
+        L8203:   K-11, K-12, K-13 reopens DTREF for its row before the abstract may
+        L8204:   quote it; K-12 also needs a new script. The choice is Rahul's.
+  logs/r2-label-audit-ext-20261205.log:124  [ledger 8138 to 8140]  notes/DEFECT_LEDGER.md   cited 8138-8140
+        L8138:   - K-8 ONSET severity S(1,3), trend per doubling of d, pooled:
+        L8139:     isotropic +0.1292 [+0.1148, +0.1432], anisotropic -0.0078 [-0.0330,
+        L8140:     +0.0165] (D 3803, 3827, L0). DTREF: isotropic STABLE at L1 and L2 (D
+  logs/r2-label-audit-ext-20261205.log:125  [ledger 8216]  notes/DEFECT_LEDGER.md   cited 8216
+        L8216:   - Abstract: K-1, K-2, K-3, K-5, K-6, K-7, K-8, K-9, K-10, K-14, K-15,
+  logs/r2-label-audit-ext-20261205.log:125  [tex 38]  manuscript/sn-article.tex   cited 38
+        L38: Third, outside the parameter condition $2\lambda>d\sigma^2$ the onset is not resolvable from the boundary $r=d\sigma^2/(2\lambda)=1$, nine of ten bootstrap intervals containing it, while the severity 
+  logs/r2-label-audit-ext-20261205.log:129  [tex 40]  manuscript/sn-article.tex   cited 40
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+  logs/r2-label-audit-ext-20261205.log:129  [tex 40]  manuscript/sn-article.tex   cited 40
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+  logs/r2-label-audit-ext-20261205.log:131  [ledger 8159]  notes/DEFECT_LEDGER.md   cited 8159
+        L8159:   - K-11 The Result 4 replacement count (r4count, pending). Decided:
+  logs/r2-label-audit-ext-20261205.log:131  [ledger 8217 to 8218]  notes/DEFECT_LEDGER.md   cited 8217-8218
+        L8217:     K-16. Not K-13 ("a non-finding has no place there"). K-11 stays in
+        L8218:     the body (RESULT 4 PLACEMENT DECIDED).
+  logs/r2-label-audit-ext-20261205.log:134  [tex 40]  manuscript/sn-article.tex   cited 40
+        L40: Fourth, the parameter region in which the theorem applies and the region in which its exponent is visible in a finite run are different sets: admissible cells fail the operational criterion and non-ad
+  logs/r2-label-audit-ext-20261205.log:135  [tex 698]  manuscript/sn-article.tex   cited 698
+        L698: The $r$ experiments remain target-calibrated rather than exact-calibrated, so their effect estimates may contain residual concentration confounding; only the concentration arm was rerun. The boundary 
+  logs/r2-label-audit-ext-20261205.log:137  [ledger 8152 to 8158]  notes/DEFECT_LEDGER.md   cited 8152-8158
+        L8152:   - K-10 ONSET-R crossing: for 26 of 30 units the 95% interval of
+        L8153:     r_delta lies above r = 1 (A 12517 to 12521; 14 isotropic, 12
+        L8154:     anisotropic; 3 not distinguishable from 1, all anisotropic Ackley; 1
+        L8155:     no crossing by 4.8). DTREF: none. C5: none. Fires: YES. Cost: DTREF
+        L8156:     on ONSET-R, all 17 r (the crossing uses every grid point), 24480
+        L8157:     trajectories per level; dt 0.01 basis 383344 s summed shard walls
+        L8158:     (logs/rerun-schedule-onsetr-20261028-2130.log, Rahul's sum).
+  logs/r2-label-audit-ext-20261205.log:140  [ledger 7970 to 7971]  notes/DEFECT_LEDGER.md   cited 7970-7971
+        L7970:     of existing data can test them. The withdrawn form's ONSET r = 0.75
+        L7971:     cells are inside scope, but testing them would test a withdrawn claim
+  logs/r2-label-audit-ext-20261205.log:141  [tex 707]  manuscript/sn-article.tex   cited 707
+        L707: A joint sweep of concentration against the parameter-condition ratio moves the exponent on both axes in three of four panels, and leaves their interaction unresolved: the pre-specified rule required t
+  logs/r2-label-audit-ext-20261205.log:161  [ledger 8970 to 8972]  notes/DEFECT_LEDGER.md   cited 8970-8972
+        L8970:   - Row 3 aniso: "2λ>dσ² holds with margin" is false for the two
+        L8971:     anisotropic Ackley cells named (σ² = 1.5λ, dσ² = 60λ or 120λ). It
+        L8972:     should read 2λ>σ², Riedl Thm 3.6. The same paragraph's "the theorem's
+  logs/r2-label-audit-ext-20261205.log:171  [tex 80 to 83]  manuscript/sn-article.tex   cited 80-83
+        L80: Finally, $r$ denotes the dimensionless diffusion-to-drift parameter ratio of \cite[Theorem 3.7]{fkr2024}:
+        L81: \[
+        L82: r_{\rm iso}=\frac{d\sigma^2}{2\lambda},\qquad r_{\rm aniso}=\frac{\sigma^2}{2\lambda},
+        L83: \]
+  logs/r2-label-audit-ext-20261205.log:185  [ledger 8950, 8952, 8984]  notes/DEFECT_LEDGER.md   cited 8950, 8952, 8984
+        L8950:   | 12 | mkfig5.py:69, Fig 5 left title (rendered) | "severity outside the admissible region" | no | MISMATCH | no | MISMATCH |
+        L8952:   | 14 | mkfig5.py:83, print | "non-admissible contrast primary" | yes | MISMATCH | yes | MISMATCH |
+        L8984:   - O2: mkfig5.py:78 labels Fig 5's right axis r = dσ²/(2λ) for both
+  logs/r2-label-audit-ext-20261205.log:187  [mkfig5.py:38]  zenodo-v1/mkfig5.py   cited 38
+        L38: ax[1].set_xlabel(r'$r=d\sigma^2/(2\lambda)$')
+  logs/r2-label-audit-ext-20261205.log:192  [mkfig5.py:1]  zenodo-v1/mkfig5.py   cited 1
+        L1: """Figure 5 from regimemap_D_real.csv. Left panel leads with the non-admissible
+  logs/r2-label-audit-ext-20261205.log:192  [mkfig4.py:28]  zenodo-v1/mkfig4.py   cited 28
+        L28:     AX[j].axvline(1.5, color='r', ls='--', lw=1.0)
+  logs/r2-label-audit-ext-20261205.log:194  [zenodo-v1/mkfig4.py:28]  zenodo-v1/mkfig4.py   cited 28
+        L28:     AX[j].axvline(1.5, color='r', ls='--', lw=1.0)
+  logs/r2-label-audit-ext-20261205.log:195  [mkfig4.py:25]  zenodo-v1/mkfig4.py   cited 25
+        L25:     AX[j].set_xticks(range(len(RS))); AX[j].set_xticklabels(RS, fontsize=8)
+  logs/r2-label-audit-ext-20261205.log:196  [tex 679]  manuscript/sn-article.tex   cited 679
+        L679: \caption{The regime map: fitted exponent over $\tau_0$ (rows, top to bottom $0.5$, $0.1$, $0.03$, $0.01$) and $r$ (columns), for both diffusion types at $d=10$ and $d=40$. The dashed vertical line is 
+  logs/r2-label-audit-ext-20261205.log:198  [zenodo-v1/mkfig5.py:38]  zenodo-v1/mkfig5.py   cited 38
+        L38: ax[1].set_xlabel(r'$r=d\sigma^2/(2\lambda)$')
+  logs/r2-label-audit-ext-20261205.log:199  [mkfig5.py:33]  zenodo-v1/mkfig5.py   cited 33
+        L33:         a, i = cs('anisotropic', d, r), cs('isotropic', d, r); k = sorted(set(a) & set(i))
+  logs/r2-label-audit-ext-20261205.log:201  [mkfig5.py:21 and 24 to 25]  zenodo-v1/mkfig5.py   cited 21, 24-25
+        L21:     y0 = [drop(dif, d, 0.75) for d in D]
+        L24:     ax[0].plot(D, y0, mk + '--', color=col, lw=1.0, ms=3, alpha=0.75,
+        L25:                label=dif + r', $r{=}0.75{\to}3$')
+  logs/r2-label-audit-ext-20261205.log:206  [tex 678]  manuscript/sn-article.tex   cited 678
+        L678: \includegraphics[width=0.92\textwidth]{fig6.pdf}
+  logs/r2-label-audit-ext-20261205.log:208  [tex 684]  manuscript/sn-article.tex   cited 684
+        L684: \includegraphics[width=\textwidth]{fig7.pdf}
+  logs/r2-label-audit-ext-20261205.log:209  [tex 658 to 672]  manuscript/sn-article.tex   cited 658-672
+        L658: \includegraphics[width=\textwidth]{fig1.pdf}
+        L659: \caption{Left: fraction of $18$ cells rate-consistent against $\tau_0$. Right: mean fitted slope with standard deviation across cells; dashed line the benchmark exponent $-1$, dotted line the toleranc
+        L660: \end{figure}
+        L661: 
+        L662: \begin{figure}[h]
+        L663: \centering
+        ...
+        L670: \centering
+        L671: \includegraphics[width=0.48\textwidth]{fig4.pdf}\hfill
+        L672: \includegraphics[width=0.48\textwidth]{fig5.pdf}
+  logs/tex52-citations-20261205.log:2  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:34  [tex 450]  manuscript/sn-article.tex   cited 450
+        L450: At $\tau_0=0.1$, $T\in\{0.5,1,2\}$ and two initial laws, all $24$ cells are rate-consistent with no trend: Ackley centred gives $-1.024$, $-0.974$, $-1.031$. The constants of Section~\ref{sec4} grow e
+  logs/tex52-citations-20261205.log:35  [tex 54]  manuscript/sn-article.tex   cited 54
+        L54: Our question is therefore not whether the prefactor can be characterized theoretically. It increasingly can. It is which of the parameters governing it are visible in the fitted exponent of a finite r
+  logs/tex52-citations-20261205.log:35  [tex 648]  manuscript/sn-article.tex   cited 648
+        L648: The isotropic severity grows by a factor of about six over a sixteen-fold range of dimension; the anisotropic severity stays between $0.157$ and $0.228$ (Fig.~\ref{fig:severity}, left). The contrast $
+  logs/tex52-citations-20261205.log:39  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:39  [manuscript/sn-article.tex line 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:52  [tex 744 to 758]  manuscript/sn-article.tex   cited 744-758
+        L744: 
+        L745: \bibitem{ghkv2025}
+        L746: Gerber, N., Hoffmann, F., Kim, D., Vaes, U.: Uniform-in-time propagation of chaos for consensus-based optimization. arXiv preprint arXiv:2505.08669 (2025)
+        L747: 
+        L748: \bibitem{hk2025}
+        L749: Huang, H., Kouhkouh, H.: Uniform-in-time mean-field limit estimate for the consensus-based optimization. ESAIM Control Optim. Calc. Var. \textbf{31}, Paper No. 69 (2025)
+        ...
+        L756: 
+        L757: \bibitem{beddrich2024}
+        L758: Beddrich, J., Chenchene, E., Fornasier, M., Huang, H., Wohlmuth, B.: Constrained consensus-based optimization and numerical heuristics for the few particle regime. J. Global Optim. (2026). \url{https:
+  logs/tex52-citations-20261205.log:55  [tex 750 to 751]  manuscript/sn-article.tex   cited 750-751
+        L750: 
+        L751: \bibitem{bez2026}
+  logs/tex52-citations-20261205.log:61  [tex 753 to 754]  manuscript/sn-article.tex   cited 753-754
+        L753: 
+        L754: \bibitem{kwz2024}
+  logs/tex52-citations-20261205.log:74  [tex 756 to 757]  manuscript/sn-article.tex   cited 756-757
+        L756: 
+        L757: \bibitem{beddrich2024}
+  logs/tex52-citations-20261205.log:78  [tex 758]  manuscript/sn-article.tex   cited 758
+        L758: Beddrich, J., Chenchene, E., Fornasier, M., Huang, H., Wohlmuth, B.: Constrained consensus-based optimization and numerical heuristics for the few particle regime. J. Global Optim. (2026). \url{https:
+  logs/tex52-citations-20261205.log:108  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:109  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:131  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:134  [tex 754]  manuscript/sn-article.tex   cited 754
+        L754: \bibitem{kwz2024}
+  logs/tex52-citations-20261205.log:153  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:156  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:158  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-20261205.log:163  [tex 756 to 757]  manuscript/sn-article.tex   cited 756-757
+        L756: 
+        L757: \bibitem{beddrich2024}
+  logs/tex52-citations-20261205.log:167  [tex 758]  manuscript/sn-article.tex   cited 758
+        L758: Beddrich, J., Chenchene, E., Fornasier, M., Huang, H., Wohlmuth, B.: Constrained consensus-based optimization and numerical heuristics for the few particle regime. J. Global Optim. (2026). \url{https:
+  logs/tex52-citations-ext-20261205.log:39  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-ext-20261205.log:51  [tex 750 to 751]  manuscript/sn-article.tex   cited 750-751
+        L750: 
+        L751: \bibitem{bez2026}
+  logs/tex52-citations-ext-20261205.log:62  [tex 744 to 758]  manuscript/sn-article.tex   cited 744-758
+        L744: 
+        L745: \bibitem{ghkv2025}
+        L746: Gerber, N., Hoffmann, F., Kim, D., Vaes, U.: Uniform-in-time propagation of chaos for consensus-based optimization. arXiv preprint arXiv:2505.08669 (2025)
+        L747: 
+        L748: \bibitem{hk2025}
+        L749: Huang, H., Kouhkouh, H.: Uniform-in-time mean-field limit estimate for the consensus-based optimization. ESAIM Control Optim. Calc. Var. \textbf{31}, Paper No. 69 (2025)
+        ...
+        L756: 
+        L757: \bibitem{beddrich2024}
+        L758: Beddrich, J., Chenchene, E., Fornasier, M., Huang, H., Wohlmuth, B.: Constrained consensus-based optimization and numerical heuristics for the few particle regime. J. Global Optim. (2026). \url{https:
+  logs/tex52-citations-ext-20261205.log:128  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-ext-20261205.log:157  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-ext-20261205.log:164  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-ext-20261205.log:189  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-kwz-20261206.log:40  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-kwz-20261206.log:40  [sn-article.tex line 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-kwz-20261206.log:111  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-kwz-20261206.log:172  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex52-citations-kwz-20261206.log:179  [tex 52]  manuscript/sn-article.tex   cited 52
+        L52: The quantitative theory has moved considerably since. Uniform-in-time mean-field estimates were obtained by Huang and Kouhkouh \cite{hk2025}, and by Bayraktar, Ekren and Zhou \cite{bez2026} in a weak 
+  logs/tex545-discovery-20261203.log:25  [manuscript/sn-article.tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:69  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:70  [tex 392]  manuscript/sn-article.tex   cited 392
+        L392: \emph{The interaction is not resolved once the window is attainable.} Fitting $\hat\gamma=a+b_d\log_2 d+b_\tau\log_{10}(1/\tau_0)+b_{d\tau}\log_2 d\,\log_{10}(1/\tau_0)$ over the non-vacuous window $J
+  logs/tex545-discovery-20261203.log:74  [tex 392]  manuscript/sn-article.tex   cited 392
+        L392: \emph{The interaction is not resolved once the window is attainable.} Fitting $\hat\gamma=a+b_d\log_2 d+b_\tau\log_{10}(1/\tau_0)+b_{d\tau}\log_2 d\,\log_{10}(1/\tau_0)$ over the non-vacuous window $J
+  logs/tex545-discovery-20261203.log:76  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+  logs/tex545-discovery-20261203.log:94  [regimemap.py 397]  zenodo-v1/regimemap.py   cited 397
+        L397:                         "{:.6f}".format(-1.0 - o["slope"]),
+  logs/tex545-discovery-20261203.log:99  [reboot.py 84]  round1-zip/cbo-gap/reboot.py   cited 84
+        L84:                     "rep": int(x["rep"]), "slope": float(x["slope"])})
+  logs/tex545-discovery-20261203.log:101  [reboot.py 256]  round1-zip/cbo-gap/reboot.py   cited 256
+        L256:                     y.append(float(np.mean([P[(t, r)][k] for k in keys])))
+  logs/tex545-discovery-20261203.log:101  [partm.py 256]  round1-zip/cbo-gap/partm.py   cited 256
+        L256:             y.append(float(np.mean([cell[k] for k in keys])))
+  logs/tex545-discovery-20261203.log:104  [n30_reconstruct.py 406]  scripts/n30_reconstruct.py   cited 406
+        L406:                          "delta": ends((-1.0 - v[:, j]) if j == 0 else -v[:, j]), "pt": pt[j]})
+  logs/tex545-discovery-20261203.log:104  [tex 392]  manuscript/sn-article.tex   cited 392
+        L392: \emph{The interaction is not resolved once the window is attainable.} Fitting $\hat\gamma=a+b_d\log_2 d+b_\tau\log_{10}(1/\tau_0)+b_{d\tau}\log_2 d\,\log_{10}(1/\tau_0)$ over the non-vacuous window $J
+  logs/tex545-discovery-20261203.log:104  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:107  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:126  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:128  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:129  [reboot.py 271]  zenodo-v1/reboot.py   cited 271
+        L271:         lo_, hi_ = np.percentile(bs, [2.5, 97.5])
+  logs/tex545-discovery-20261203.log:138  [reboot.py prints only b3 (276-277]  zenodo-v1/reboot.py   cited 276-277
+        L276:         print("  %-12s %-4d %+10.4f    [%+0.4f,%+0.4f]        %s" %
+        L277:               (dif, d, b3, lo_, hi_, "YES" if ex else "no"))
+  logs/tex545-discovery-20261203.log:141  [logs_finitej.log 21]  round1-zip/cbo-gap/logs_finitej.log   cited 21
+        L21:   20          1.1246    0.2545    0.7914    1.6261
+  logs/tex545-discovery-20261203.log:141  [logs_reboot.log 35]  round1-zip/cbo-gap/logs_reboot.log   cited 35
+        L35:   40   2.0     -0.0257  [-0.1039,+0.0641]  [-0.1122,+0.0600]   0.0084     incon
+  logs/tex545-discovery-20261203.log:141  [logs_M_full.log 94]  round1-zip/cbo-gap/logs_M_full.log   cited 94
+        L94:   M       10    0.5    0.03    0.0825     [+0.053,+0.112]              DIFFERENT          1.000
+  logs/tex545-discovery-20261203.log:149  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:166  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:172  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:199  [reboot.py 229 and 255]  zenodo-v1/reboot.py   cited 229, 255
+        L229:                 X.append([1.0, g, h, g * h])
+        L255:                     X.append([1.0, g, h, g * h])
+  logs/tex545-discovery-20261203.log:199  [partm.py 257]  round1-zip/cbo-gap/partm.py   cited 257
+        L257:             X.append([1.0, g, h, g * h])
+  logs/tex545-discovery-20261203.log:200  [reboot.py 227, 253]  zenodo-v1/reboot.py   cited 227, 253
+        L227:                 g = math.log10(0.5 / t)
+        L253:                     g = math.log10(0.5 / t)
+  logs/tex545-discovery-20261203.log:200  [partm.py 253]  round1-zip/cbo-gap/partm.py   cited 253
+        L253:             g = math.log10(0.5 / t)
+  logs/tex545-discovery-20261203.log:201  [reboot.py 228, 254]  zenodo-v1/reboot.py   cited 228, 254
+        L228:                 h = math.log(r / 0.5) / math.log(2.0)
+        L254:                     h = math.log(r / 0.5) / math.log(2.0)
+  logs/tex545-discovery-20261203.log:201  [partm.py 254]  round1-zip/cbo-gap/partm.py   cited 254
+        L254:             h = math.log(r / 0.5) / math.log(2.0)
+  logs/tex545-discovery-20261203.log:210  [reboot.py 256]  zenodo-v1/reboot.py   cited 256
+        L256:                     y.append(float(np.mean([P[(t, r)][k] for k in keys])))
+  logs/tex545-discovery-20261203.log:210  [partm.py 256]  round1-zip/cbo-gap/partm.py   cited 256
+        L256:             y.append(float(np.mean([cell[k] for k in keys])))
+  logs/tex545-discovery-20261203.log:211  [reboot.py 249]  zenodo-v1/reboot.py   cited 249
+        L249:             keys = sorted(P[(TAUS_M[0], RS_M[0])].keys())
+  logs/tex545-discovery-20261203.log:212  [partm.py 286]  round1-zip/cbo-gap/partm.py   cited 286
+        L286:             keys = sorted(P[(TAUS_M[0], RS_M[0])].keys())
+  logs/tex545-discovery-20261203.log:214  [reboot.py 257]  zenodo-v1/reboot.py   cited 257
+        L257:             fit = np.linalg.lstsq(np.array(X), np.array(y), rcond=None)[0]
+  logs/tex545-discovery-20261203.log:214  [partm.py 288]  round1-zip/cbo-gap/partm.py   cited 288
+        L288:             fit = np.linalg.lstsq(X, y, rcond=None)[0]
+  logs/tex545-discovery-20261203.log:229  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:229  [round1-zip/cbo-gap/logs_reboot.log 91-94]  round1-zip/cbo-gap/logs_reboot.log   cited 91-94
+        L91:   isotropic    10      -0.0048    [-0.0197,+0.0109]        no
+        L92:   isotropic    40      -0.0180    [-0.0341,-0.0017]        YES
+        L93:   anisotropic  10      +0.0213    [-0.0002,+0.0428]        no
+        L94:   anisotropic  40      +0.0038    [-0.0140,+0.0211]        no
+  logs/tex545-discovery-20261203.log:232  [tex 545]  manuscript/sn-article.tex   cited 545
+        L545: so that both coordinates vanish at the reference cell $(\tau_0,r)=(0.5,0.5)$, a bootstrap paired on the $36$ objective-realization indices and resampled jointly across the panel gives $b_3$ equal to $
+  logs/tex545-discovery-20261203.log:236  [tex 542]  manuscript/sn-article.tex   cited 542
+        L542: \Delta = a + b_1\,g(\tau_0) + b_2\,h(r) + b_3\,g(\tau_0)h(r),
+----------------------------------------------------------------------------------------------------
+NOT EXTRACTED  (a file or alias token with a number near it that yielded no citation; read each line)
+----------------------------------------------------------------------------------------------------
+  logs/dtref-analysis-null-fam-20261128.log:9  candidates: dtref_analysis.py
+        | dtref_analysis.py sha256 db5c7e91f7075c6ff2410b244dbdf4044a66d8c75ca68836f77db06f9386e8c0
+  logs/dtref-analysis-null-nf12000-20261128.log:9  candidates: dtref_analysis.py
+        | dtref_analysis.py sha256 db5c7e91f7075c6ff2410b244dbdf4044a66d8c75ca68836f77db06f9386e8c0
+  logs/dtref-analysis-real-20261202-2.log:9  candidates: dtref_analysis.py
+        | dtref_analysis.py sha256 944cfb20c7675e340aef733a4dc02215d030b6e8d6ec20ae2bf1c00be5dbf9d4
+  logs/dtref-analysis-real-20261202-2.log:20  candidates: logs/dtref-analysis-null-nf12000-20261128.log
+        | null fixture (real run): REREAD from logs/dtref-analysis-null-nf12000-20261128.log (sha256 5b9e60e0...; NF 12000 over normal,t3,lognormal), laws normal,t3 kept, lognormal rows dropped; SPOT REDRAW at 
+  logs/dtref-analysis-real-20261202-2.log:67  candidates: logs/dtref-shape-20261202-2.log, logs/dtref-analysis-null-nf12000-20261128.log
+        | real run: fixture law normal,t3 (N46 SHAPE MEASUREMENT OUTCOME SYMMETRIC, logs/dtref-shape-20261202-2.log); rates reread from logs/dtref-analysis-null-nf12000-20261128.log, setter rows redrawn
+  logs/dtref-analysis-real-20261202-2.log:73  candidates: dtref_analysis.py
+        | R2 PASS  python 3.12.3, numpy 2.5.3; platform log Linux-7.0.0-43-generic-x86_64-with-glibc2.39 / running Linux-7.0.0-43-generic-x86_64-with-glibc2.39; dtref_analysis.py db5c7e91... (9e683c0); five imp
+  logs/dtref-analysis-real-20261202-2.log:235  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-analysis-real-20261202.log:9  candidates: dtref_analysis.py
+        | dtref_analysis.py sha256 e1cb1e4f6132704bb785f4858bf57e11688ea4b5a5fb24e4f3744ce2590c1bbd
+  logs/dtref-analysis-real-20261202.log:67  candidates: logs/dtref-shape-20261202-2.log, logs/dtref-analysis-null-nf12000-20261128.log
+        | real run: fixture NF 12000 laws normal,t3 (N46 SHAPE MEASUREMENT OUTCOME SYMMETRIC, logs/dtref-shape-20261202-2.log); r must equal logs/dtref-analysis-null-nf12000-20261128.log without lognormal
+  logs/dtref-analysis-selftest-20261128.log:9  candidates: dtref_analysis.py
+        | dtref_analysis.py sha256 2af8b40b8ac0e463e700c94b0fb6ab13f396fe94c84df002589fdfcd4231afd3
+  logs/dtref-analysis-selftest-20261128.log:110  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-c3pool-nf12000-20261203.log:9  candidates: dtref_c3pool.py
+        | dtref_c3pool.py   sha256 855454fde7eb0410fc4364b00fc7583772e56fc660d8961e6e1c566670ef9a83
+  logs/dtref-c3pool-nf12000-20261203.log:36  candidates: logs/dtref-analysis-real-20261202-2.log
+        | READING  DTREF-1 pooled c3 verdict lines under POOL3  (logs/dtref-analysis-real-20261202-2.log, sha256 531812edaf1ecc36f9e931e0f90212420129b828f21db49fa7b4acc34d29c38e)
+  logs/dtref-gate-laptop-20261128.log:9  candidates: dtref.py
+        | dtref.py      sha256 9fc0be0b32653f80a834f11dca440f900e906cbc93e793ed4e1567e988cbc02b
+  logs/dtref-gate-laptop-20261128.log:39  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-plan-reopen-20261203.log:9  candidates: dtref.py
+        | dtref.py      sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+  logs/dtref-plan-reopen-20261203.log:36  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-plan-reopen-20261203.log:61  candidates: dtref.py
+        | dtref.py plan done, exit 0  (nothing written)
+  logs/dtref-plan-scope-20261128.log:9  candidates: dtref.py
+        | dtref.py      sha256 9fc0be0b32653f80a834f11dca440f900e906cbc93e793ed4e1567e988cbc02b
+  logs/dtref-plan-scope-20261128.log:34  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-plan-scope-20261128.log:57  candidates: dtref.py
+        | dtref.py plan done, exit 0  (nothing written)
+  logs/dtref-plan-scope-9-20261128.log:9  candidates: dtref.py
+        | dtref.py      sha256 9fc0be0b32653f80a834f11dca440f900e906cbc93e793ed4e1567e988cbc02b
+  logs/dtref-plan-scope-9-20261128.log:34  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-plan-scope-9-20261128.log:65  candidates: dtref.py
+        | dtref.py plan done, exit 0  (nothing written)
+  logs/dtref-plan-scope-k2-20261128.log:9  candidates: dtref.py
+        | dtref.py      sha256 98ae0843dddc97583d525b4f5113e8ac92a8a431dc01d949b2cbf193884de0c5
+  logs/dtref-plan-scope-k2-20261128.log:34  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-plan-scope-k2-20261128.log:57  candidates: dtref.py
+        | dtref.py plan done, exit 0  (nothing written)
+  logs/dtref-precision-20261202.log:9  candidates: dtref_precision.py
+        | dtref_precision.py  sha256 132248c131168e1936c29e7a62519f886985ab7f2a77336d81a25c3dd46987b5
+  logs/dtref-precision-20261202.log:44  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-shape-20261202-2.log:3  candidates: ledger
+        | CBO-GAP dtref_shape  (ledger N46: SHAPE MEASUREMENT, pre-registered 2026-11-30)  writes nothing
+  logs/dtref-shape-20261202-2.log:9  candidates: dtref_shape.py
+        | dtref_shape.py    sha256 e727697de1834f951510320f0c95e35a0285fbf96b0ebcb305dbe44a04c79756
+  logs/dtref-shape-20261202-2.log:39  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref-shape-20261202.log:3  candidates: ledger
+        | CBO-GAP dtref_shape  (ledger N46: SHAPE MEASUREMENT, pre-registered 2026-11-30)  writes nothing
+  logs/dtref-shape-20261202.log:9  candidates: dtref_shape.py
+        | dtref_shape.py    sha256 e727697de1834f951510320f0c95e35a0285fbf96b0ebcb305dbe44a04c79756
+  logs/dtref-shape-selftest-20261130.log:3  candidates: ledger
+        | CBO-GAP dtref_shape  (ledger N46: SHAPE MEASUREMENT, pre-registered 2026-11-30)  writes nothing
+  logs/dtref-shape-selftest-20261130.log:9  candidates: dtref_shape.py
+        | dtref_shape.py    sha256 e727697de1834f951510320f0c95e35a0285fbf96b0ebcb305dbe44a04c79756
+  logs/dtref-shape-selftest-20261203.log:3  candidates: ledger
+        | CBO-GAP dtref_shape  (ledger N46: SHAPE MEASUREMENT, pre-registered 2026-11-30)  writes nothing
+  logs/dtref-shape-selftest-20261203.log:9  candidates: dtref_shape.py
+        | dtref_shape.py    sha256 2badac8474c1a3f7788dec10d141f932ae1f4a297258e600b2a34398dd5da5c4
+  logs/dtref-spread-20261202.log:9  candidates: dtref_spread.py
+        | dtref_spread.py     sha256 32cd1a43f20ed305e8354c64a45e22715561cb9d0bc825a208eae0957875379c
+  logs/dtref-spread-20261202.log:43  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/dtref2-analysis-null-nf12000-20261203.log:3  candidates: ledger
+        | CBO-GAP dtref_analysis2  (ledger N46: DTREF-2, the pre-registered analysis)  writes nothing
+  logs/dtref2-analysis-null-nf12000-20261203.log:9  candidates: dtref_analysis2.py
+        | dtref_analysis2.py sha256 3e57b2a31f60f4908cbb60ca830af961fdeb89f99e449dbb2f171d1867e4b9fe
+  logs/dtref2-analysis-null-nf12000-20261203.log:23  candidates: logs/dtref-plan-reopen-20261203.log
+        | expected DTREF tasks 67104 (logs/dtref-plan-reopen-20261203.log)
+  logs/dtref2-analysis-selftest-20261203.log:3  candidates: ledger
+        | CBO-GAP dtref_analysis2  (ledger N46: DTREF-2, the pre-registered analysis)  writes nothing
+  logs/dtref2-analysis-selftest-20261203.log:9  candidates: dtref_analysis2.py
+        | dtref_analysis2.py sha256 3e57b2a31f60f4908cbb60ca830af961fdeb89f99e449dbb2f171d1867e4b9fe
+  logs/dtref2-analysis-selftest-20261203.log:23  candidates: logs/dtref-plan-reopen-20261203.log
+        | expected DTREF tasks 67104 (logs/dtref-plan-reopen-20261203.log)
+  logs/dtref2-analysis-selftest-20261203.log:219  candidates: rerun_plan.csv
+        | plan rerun-plan-20261028-212945 (2289 cells, rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea)
+  logs/gammafit-c5-design-20261205.log:16  candidates: dtref.py, dtref_analysis.py, dtref_shape.py
+        | 2026-12-05: 101 dtref.py, 102 and 103 dtref_analysis.py, 104 dtref_shape.py, 105
+  logs/gammafit-c5-design-20261205.log:17  candidates: dtref_analysis2.py, dtref_c3pool.py, gammafit.py
+        | dtref_analysis2.py, 106 dtref_c3pool.py, 107 and 108 gammafit.py). 109 appears in no
+  logs/gammafit-c5-design-20261205.log:33  candidates: logs/gammafit-real-round1-20261203.log
+        | logs/gammafit-real-round1-20261203.log     unit rows 29 to 94 (48 rows)
+  logs/gammafit-c5-design-20261205.log:34  candidates: logs/gammafit-real-rerun-20261205.log
+        | logs/gammafit-real-rerun-20261205.log      W-full unit rows 93 to 158 (48 rows; W-ge rows 166
+  logs/gammafit-c5-design-20261205.log:36  candidates: logs/rerun-analysis21-20261030-1446.log
+        | logs/rerun-analysis21-20261030-1446.log    RMAP panel W-full unit rows 9537 to 9619 (36 rows,
+  logs/gammafit-c5-design-20261205.log:38  candidates: ledger
+        | No log measures the null rate of those unit intervals (ledger N47, GAMMAFIT READINGS (5), last
+  logs/gammafit-c5-design-20261205.log:45  candidates: logs/gammafit-real-round1-20261203.log, logs/gammafit-real-rerun-20261205.log
+        | (logs/gammafit-real-round1-20261203.log, logs/gammafit-real-rerun-20261205.log), at Rahul's
+  logs/gammafit-c5-design-20261205.log:104  candidates: scripts/gammafit.py
+        | .venv/bin/python scripts/gammafit.py --selftest --workers 2 > logs/gammafit-selftest-c5-20261205.log 2>&1
+  logs/gammafit-r2-precondition-20261205.log:14  candidates: rerun.py
+        | numpy         2.5.3 (.venv; imported by rerun.py, no array computed)
+  logs/gammafit-r2-precondition-20261205.log:29  candidates: logs/rerun-analysis21-20261030-1446.log
+        | logs/rerun-analysis21-20261030-1446.log
+  logs/gammafit-r2-precondition-20261205.log:32  candidates: logs/gammafit-real-20261203.log
+        | logs/gammafit-real-20261203.log (untracked at HEAD 948cf98); its header line 4 prints
+  logs/gammafit-r2-precondition-20261205.log:35  candidates: notes/DEFECT_LEDGER.md
+        | writes        this file; scripts/gammafit.py line 655; notes/DEFECT_LEDGER.md (N47 GAMMAFIT)
+  logs/gammafit-r2-precondition-20261205.log:44  candidates: gammafit.py
+        | gammafit.py (pre-fix) lines 653 to 656:
+  logs/gammafit-r2-precondition-20261205.log:62  candidates: rerun.py
+        | rerun.py load_plan, one cell per plan row:
+  logs/gammafit-r2-precondition-20261205.log:66  candidates: rerunlib.py
+        | rerunlib.py _cell line 227: "M": int(GRID[row]["M"])
+  logs/gammafit-r2-precondition-20261205.log:67  candidates: rerunlib.py
+        | rerunlib.py cells_of, lines 286 to 292: one cell per (objective, d, r, tau) with
+  logs/gammafit-r2-precondition-20261205.log:154  candidates: rerun_plan.csv
+        | "plan runs/rerun-plan-20261028-212945"; line 51 "plan rerun_plan.csv sha256 5fc3b0b2...")
+  logs/gammafit-r2-precondition-20261205.log:155  candidates: rerun_analysis.py
+        | and the same rerun_analysis.py (log line 4 "rerun_analysis sha256 f5c1dbef...", equal to the
+  logs/gammafit-r2-precondition-20261205.log:172  candidates: scripts/gammafit.py
+        | git diff -U0 scripts/gammafit.py:
+  logs/gammafit-real-20261203.log:40  candidates: round1-zip/cbo-gap/logs_reboot.log
+        | L1 round1-zip/cbo-gap/logs_reboot.log sha256 verified; b3 lines 93, 94, 91, 92
+  logs/gammafit-real-20261203.log:41  candidates: logs/rerun-analysis21-20261030-1446.log
+        | L2 logs/rerun-analysis21-20261030-1446.log sha256 verified; 96 lines, lines 9537 to 9632
+  logs/gammafit-real-20261203.log:42  candidates: /home/rahul/Research/cbo-gap-final/zenodo-v1/regimemap_M_real.csv
+        | R1 read /home/rahul/Research/cbo-gap-final/zenodo-v1/regimemap_M_real.csv  sha256 44d1e67fd77a6362fa4079ee7e0b13d3b83687c15573ecaa9d410fce272a79b5  rows 2880  cells 240 x 12 reps, all finite, part M
+  logs/gammafit-real-20261203.log:45  candidates: regimemap_M_real.csv
+        | R1 round 1 (regimemap_M_real.csv)  gamma-hat = a + b1 g + b2 h + b3 g h, window archived J grid
+  logs/gammafit-real-20261203.log:118  candidates: round1-zip/cbo-gap/logs_reboot.log
+        | R1: gamma-hat fit beside the round-1 deficit fit (L1 round1-zip/cbo-gap/logs_reboot.log)
+  logs/gammafit-real-20261203.log:144  candidates: rerun_plan.csv
+        | R2 plan runs/rerun-plan-20261028-212945  rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea
+  logs/gammafit-real-rerun-20261205.log:40  candidates: round1-zip/cbo-gap/logs_reboot.log
+        | L1 round1-zip/cbo-gap/logs_reboot.log sha256 verified; b3 lines 93, 94, 91, 92
+  logs/gammafit-real-rerun-20261205.log:41  candidates: logs/rerun-analysis21-20261030-1446.log
+        | L2 logs/rerun-analysis21-20261030-1446.log sha256 verified; 96 lines, lines 9537 to 9632
+  logs/gammafit-real-rerun-20261205.log:59  candidates: rerun_plan.csv
+        | R2 plan runs/rerun-plan-20261028-212945  rerun_plan.csv sha256 5fc3b0b2d7070d2934a690cd8d51998b69ab9fe8701dcb165cd29f6bfbb842ea
+  logs/gammafit-real-rerun-20261205.log:236  candidates: logs/rerun-analysis21-20261030-1446.log
+        | R2: gamma-hat fit beside the round-2 deficit fit (L2 logs/rerun-analysis21-20261030-1446.log)
+  logs/gammafit-real-round1-20261203.log:22  candidates: round1-zip/cbo-gap/logs_reboot.log
+        | L1 round1-zip/cbo-gap/logs_reboot.log sha256 verified; b3 lines 93, 94, 91, 92
+  logs/gammafit-real-round1-20261203.log:23  candidates: /home/rahul/Research/cbo-gap-final/zenodo-v1/regimemap_M_real.csv
+        | R1 read /home/rahul/Research/cbo-gap-final/zenodo-v1/regimemap_M_real.csv  sha256 44d1e67fd77a6362fa4079ee7e0b13d3b83687c15573ecaa9d410fce272a79b5  rows 2880  cells 240 x 12 reps, all finite, part M
+  logs/gammafit-real-round1-20261203.log:26  candidates: regimemap_M_real.csv
+        | R1 round 1 (regimemap_M_real.csv)  gamma-hat = a + b1 g + b2 h + b3 g h, window archived J grid
+  logs/gammafit-real-round1-20261203.log:99  candidates: round1-zip/cbo-gap/logs_reboot.log
+        | R1: gamma-hat fit beside the round-1 deficit fit (L1 round1-zip/cbo-gap/logs_reboot.log)
+  logs/r2-label-audit-20261203.log:3  candidates: scripts/rerun_tally.py
+        | Figs 4 and 5 and their scripts, and scripts/rerun_tally.py, against FKR Theorem 3.7 and Riedl Thm 3.6
+  logs/r2-label-audit-20261203.log:22  candidates: zenodo-v1/regimemap.py
+        | zenodo-v1/regimemap.py      (sigma_of, lines 162 to 167)
+  logs/r2-label-audit-20261203.log:23  candidates: scripts/rerun_tally.py
+        | scripts/rerun_tally.py      sha256 0594a212242ebd403dd62786e2bd4e7d06edd5c74e703061990ae8d8b97d5007
+  logs/r2-label-audit-20261203.log:49  candidates: mkfig4.py, mkfig5.py, rerun_tally.py
+        | inadmissible) over tex 485-687, mkfig4.py, mkfig5.py, rerun_tally.py, and pdftotext of
+  logs/r2-label-audit-20261203.log:54  candidates: mkfig4.py
+        | Figure 4: caption (tex 679) none; mkfig4.py none; fig6.pdf text none.
+  logs/r2-label-audit-20261203.log:120  candidates: rerun_tally.py
+        | rerun, whose rows rerun_tally.py labels. tex 80-83 defines r_iso = d sigma^2/(2 lambda),
+  logs/r2-label-audit-20261203.log:137  candidates: CLAUDE.md
+        | so neither owns the J^-1 exponent the paper measures (N1; CLAUDE.md rule 10).
+  logs/r2-label-audit-20261203.log:210  candidates: mkfig5.py
+        | mkfig5.py is in zenodo-v1 and is never edited; a round-2 copy under scripts/ would be needed.
+  logs/r2-label-audit-20261203.log:253  candidates: mkfig5.py, rerun_tally.py
+        | Lines 547, 549, 634, 648, 685, mkfig5.py and rerun_tally.py each cover both diffusions in one
+  logs/r2-label-audit-20261203.log:270  candidates: mkfig5.py, rerun_tally.py
+        | Occurrences of "admiss" in scope: 18 (11 in the tex, 3 in mkfig5.py, 4 in rerun_tally.py);
+  logs/r2-label-audit-20261203.log:274  candidates: mkfig4.py
+        | Tables 9 and 10, Figure 4 caption, mkfig4.py and fig6.pdf: no occurrence.
+  logs/r2-label-audit-ext-20261205.log:21  candidates: zenodo-v1/mkfig4.py
+        | zenodo-v1/mkfig4.py         sha256 6c119fa5e3df8132b36d51039723baa96f96c0da1f11429cd2df551dd8e70261  40 lines
+  logs/r2-label-audit-ext-20261205.log:22  candidates: zenodo-v1/mkfig5.py
+        | zenodo-v1/mkfig5.py         sha256 8afc60203135e9169c7e903d2a4452a89b26afa0407dad391072fb6c82650758  43 lines
+  logs/r2-label-audit-ext-20261205.log:23  candidates: zenodo-v1/regimemap.py
+        | zenodo-v1/regimemap.py      sha256 eb1d704f5cf150a06b82d8eefc672fd62fb3f05aacdc3704a092118da92f14c8
+  logs/r2-label-audit-ext-20261205.log:25  candidates: notes/DEFECT_LEDGER.md
+        | notes/DEFECT_LEDGER.md      CLAIM SHEET, ledger 8073 to 8204; CLAIM LIST DECIDED 8211 to 8251;
+  logs/r2-label-audit-ext-20261205.log:27  candidates: logs/r2-label-audit-20261203.log
+        | logs/r2-label-audit-20261203.log   the base audit (theorem quotes: section 1; verdict rule:
+  logs/r2-label-audit-ext-20261205.log:39  candidates: manuscript/sn-article.tex
+        | Search: case-insensitive "admiss" over manuscript/sn-article.tex. Lines with a hit: 38 40 508 547 549
+  logs/r2-label-audit-ext-20261205.log:47  candidates: sn-article.tex
+        | Location (sn-article.tex): \abstract{ opens at line 32 and closes with "}" at the end of line 40;
+  logs/r2-label-audit-ext-20261205.log:72  candidates: CLAUDE.md
+        | alpha_0 cannot be shown; neither theorem owns the J^-1 exponent (N1; CLAUDE.md rule 10). So
+  logs/r2-label-audit-ext-20261205.log:178  candidates: CLAUDE.md
+        | are never edited (CLAUDE.md rule 1). Neither exists under scripts/ (ls scripts: no mkfig). A
+  logs/r2-label-audit-ext-20261205.log:183  candidates: mkfig5.py, zenodo-v1/mkfig5.py
+        | CORRECTION TO THE BASE AUDIT'S LINE NUMBERS FOR mkfig5.py. zenodo-v1/mkfig5.py has 43 lines (wc
+  logs/r2-label-audit-ext-20261205.log:184  candidates: ledger
+        | -l; ASCII, no CR). The base log and ledger cite mkfig5.py:69, :78 and :83 (base log lines 56, 175,
+  logs/r2-label-audit-ext-20261205.log:189  candidates: mkfig4.py
+        | Each cited number is 40 more than the true line; mkfig4.py has 40 lines, so the base audit
+  logs/r2-label-audit-ext-20261205.log:205  candidates: mkfig4.py
+        | Figure 4  file manuscript/fig6.pdf, written by mkfig4.py (savefig("fig6.pdf"), mkfig4.py:39;
+  logs/r2-label-audit-ext-20261205.log:207  candidates: mkfig5.py
+        | Figure 5  file manuscript/fig7.pdf, written by mkfig5.py (savefig('fig7.pdf'), mkfig5.py:42;
+  logs/r2-label-audit-ext-20261205.log:212  candidates: mkfig4.py, mkfig5.py
+        | Not decided here, recorded only: mkfig4.py reads regimemap_M_summary.csv (line 8) and mkfig5.py
+  logs/tex52-citations-kwz-20261206.log:26  candidates: logs/tex52-citations-ext-20261205.log
+        | file history  kwz2024-arxiv-2409.03518v1.pdf has the sha256 that logs/tex52-citations-ext-20261205.log
+  logs/tex545-discovery-20261203.log:42  candidates: zenodo-v1/reboot.py
+        | 1a zenodo-v1/reboot.py (round 1; sha256 d8834cbb921cb3c7abdb4055243b3f0e5c768ba364b50374c5f3b4ea3af31ffc;
+  logs/tex545-discovery-20261203.log:53  candidates: zenodo-v1/partm.py
+        | 1b zenodo-v1/partm.py (round 1; sha256 1306f97a4e8718c5d49be1f51e1872046e9db0dd8320265f4d474ad1959ba53a;
+  logs/tex545-discovery-20261203.log:61  candidates: scripts/rerun_analysis.py
+        | 1c scripts/rerun_analysis.py (round 2; first commit db25e41 2026-10-16, last a1b0653 2026-10-28)
+  logs/tex545-discovery-20261203.log:69  candidates: scripts/n30_reconstruct.py
+        | 1d scripts/n30_reconstruct.py (round 2; commit 698cf3a 2026-10-15). Not the tex 545 model: it is
+  logs/tex545-discovery-20261203.log:83  candidates: regimemap_M_real.csv, zenodo-v1/regimemap.py
+        | gamma-hat (round 1, the "slope" column of regimemap_M_real.csv) -- zenodo-v1/regimemap.py:
+  logs/tex545-discovery-20261203.log:86  candidates: np.log
+        | 195      A = np.vstack([np.log(J[m]), np.ones(m.sum())]).T
+  logs/tex545-discovery-20261203.log:87  candidates: np.log
+        | 196      return float(np.linalg.lstsq(A, np.log(E[m]), rcond=None)[0][0])
+  logs/tex545-discovery-20261203.log:98  candidates: partm.py, reboot.py
+        | partm.py and reboot.py do NOT read the CSV "delta" column; both recompute -1.0 - slope from the
+  logs/tex545-discovery-20261203.log:99  candidates: partm.py
+        | "slope" column (reboot.py 84; partm.py load() reads "slope").
+  logs/tex545-discovery-20261203.log:111  candidates: zenodo-v1/reboot.py
+        | the console of zenodo-v1/reboot.py (header line 2: "CBO-GAP ... bootstrap re-analysis at 4000
+  logs/tex545-discovery-20261203.log:135  candidates: reboot.py
+        | Seeds: SEED = 20260822 (reboot.py constant block); per job SEED + 500 * len(meta) + w (259).
+  logs/tex545-discovery-20261203.log:138  candidates: partm.py
+        | NO LOG FOUND. reboot.py prints only b3 (276-277). partm.py prints a, b1, b2, b3 (311) but no
+  logs/tex545-discovery-20261203.log:140  candidates: partm.py
+        | trees finds only partm.py itself. grep for "0.254" and "-0.112" in round1-zip logs finds no
+  logs/tex545-discovery-20261203.log:146  candidates: reboot.py
+        | interval for column 3 (b3) only (306 np.percentile(B[:, 3], [2.5, 97.5])). reboot.py bootstraps
+  logs/tex545-discovery-20261203.log:150  candidates: logs/rerun-analysis21-20261030-1446.log
+        | logs/rerun-analysis21-20261030-1446.log (python 3.12.3, numpy 2.5.3, workers 2, B 10000; header
+  logs/tex545-discovery-20261203.log:172  candidates: reboot.py, partm.py
+        | reboot.py and partm.py (round-1 fits; source of tex 545's b3):
+  logs/tex545-discovery-20261203.log:173  candidates: regimemap_M_real.csv
+        | regimemap_M_real.csv (--m default "regimemap_M_real.csv", reboot.py main; partm.py main),
+  logs/tex545-discovery-20261203.log:174  candidates: zenodo-v1/regimemap.py
+        | round-1 output of zenodo-v1/regimemap.py Part M.
+  logs/tex545-discovery-20261203.log:175  candidates: zenodo-v1/regimemap_M_real.csv
+        | zenodo-v1/regimemap_M_real.csv  sha256 44d1e67fd77a6362fa4079ee7e0b13d3b83687c15573ecaa9d410fce272a79b5,
+  logs/tex545-discovery-20261203.log:178  candidates: round1-zip/cbo-gap/regimemap_M_real.csv
+        | round1-zip/cbo-gap/regimemap_M_real.csv  same sha256 (round1-zip.sha256);
+  logs/tex545-discovery-20261203.log:180  candidates: regimemap_D_real.csv
+        | regimemap_D_real.csv (--d) is also loaded but not used by the interaction functions;
+  logs/tex545-discovery-20261203.log:181  candidates: zenodo-v1/regimemap_D_real.csv
+        | zenodo-v1/regimemap_D_real.csv commit 423a4d4 2026-10-08.
+  logs/tex545-discovery-20261203.log:182  candidates: round1-zip/cbo-gap/logs_reboot.log
+        | round1-zip/cbo-gap/logs_reboot.log commit bbb8c5c 2026-10-15 20:39:29 +0530.
+  logs/tex545-discovery-20261203.log:185  candidates: rerun_analysis.py
+        | rerun_analysis.py RMAP (round-2 fit, 1c): round-2 rerun outputs. RMAP "realizations 2880 present
+  logs/tex545-discovery-20261203.log:193  candidates: logs/rerun-analysis21-20261030-1446.log
+        | checked here). logs/rerun-analysis21-20261030-1446.log commit 08edb0a 2026-10-30 17:38:22 +0530.
+  logs/tex545-discovery-20261203.log:201  candidates: math.log, math.log
+        | h            math.log(r / 0.5) / math.log(2.0)        (reboot.py 228, 254; partm.py 254)
+  logs/tex545-discovery-20261203.log:206  candidates: partm.py
+        | reference cell (tau_0, r) = (0.5, 0.5) (partm.py docstring 35: "both coordinates
+  logs/tex545-discovery-20261203.log:211  candidates: partm.py
+        | (partm.py OBJS, REPS = 12), taken from the (0.5, 0.5) cell (reboot.py 249;
+  logs/tex545-discovery-20261203.log:217  candidates: partm.py
+        | (reboot.py 224-230; partm.py docstring "resampled jointly across every cell in
+  logs/tex545-discovery-20261203.log:219  candidates: rerun_analysis.py
+        | rerun_analysis.py rmap_panel (round 2):
+  logs/tex545-discovery-20261203.log:230  candidates: reboot.py, regimemap_M_real.csv
+        | reboot.py run on round-1 regimemap_M_real.csv, Python 3.8.10, NumPy 1.24.4. They are
+----------------------------------------------------------------------------------------------------
+TOTALS
+----------------------------------------------------------------------------------------------------
+  resolved and matching (MATCH)              53   of which text not unique 10
+  resolved but mismatched (MISMATCH)         40
+  unresolvable (UNRESOLVABLE)                 5
+  resolved, nothing to compare (NOQUOTE)    158   (not verified by this script; read the content above)
+  citations                                 256
+  NOT EXTRACTED (log lines)                 138   (156 candidates; not citations, outside the sum and the verdict; every listed line the editing pass uses is checked by hand)
+  short quotes ignored (< 8 chars)           19
+  verdict: NOT CLEAN
+refcheck exit 1
