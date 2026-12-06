@@ -10705,6 +10705,47 @@ instruction of 2026-10-15.
     No object mixes calibrations; ONSET-R supplies none of the five in full.
   - Status: inputs recorded; the calibration choice is Rahul's and is not
     made here. LBL-D4 OPEN.
+  TABLE 10 ESTIMATOR (2026-12-06; Rahul's instruction; PENDING the run).
+  Script scripts/table10est.py, sha256 86b9706f...efae8, commit 113d163;
+  it mirrors scripts/table7means.py. Settles CALIBRATION CHOICE, INPUTS,
+  TABLE 10 ESTIMATOR "NOT DETERMINABLE FROM THE CODE" by running, for BOTH
+  ONSET (probe) and ONSET-CAL (calprec2), no calibration chosen,
+  S(0.75,3) per (row, diffusion, d), W-full, in two orders on the same
+  round-2 realizations:
+    ORDER 2 (round 2; scripts/rerun_analysis.py 1276 to 1281, 951 to
+    956): G = mean over the three objectives of S_o(3) - S_o(0.75), each
+    S_o the mean over that cell's own kept realizations (unpaired);
+    ORDER 1 (round 1; zenodo-v1/reboot.py 154 to 157): R1 = one mean of
+    slope(3) - slope(0.75) over the (objective, rep) keys present at both
+    r in every d of round 1's DIMS_D (parsed from reboot.py 68), the
+    expression of reboot.py 157 reproduced.
+  Both printed as ESTIMATOR log lines. Prints: the d sets of each round
+  (reboot.py 68 and regimemap_D_real.csv; rerunlib.GRID for each row);
+  whether round 1's all-five-d key requirement is EVALUABLE on round-2
+  data per (row, diffusion), and if not, NOT EVALUABLE with the reason
+  and no R1 (no weaker condition substituted); per cell the kept reps,
+  kept counts and dropped reps, and per (row, diffusion) the paired key
+  set Kpair; per row the count of cells, of 10, with |G - R1| > 1e-12,
+  and a relation line (SAME FUNCTION OF DIFFERENT INPUTS (on these key
+  sets) / DIFFERENT FUNCTIONS (...) / ORDER 1 NOT EVALUABLE (...)); the
+  key structure of zenodo-v1/regimemap_D_real.csv (counts only, no slope
+  statistic). Identity checks against A
+  (logs/rerun-analysis21-20261030-1446.log): I1a every S_o(r) and kept
+  count against Phase 1, ONSET 3183 to 3362, ONSET-CAL 10343 to 10522;
+  I1b every per-objective S(0.75,3) and its interval, I1c G and its
+  interval against the severity lines, ONSET 9757 to 9800, ONSET-CAL
+  11385 to 11428. An interval is printed as identity-checked only where
+  I1b or I1c passed, otherwise "NOT USED"; none is formed for ORDER 1.
+  Round-1 lines quoted verbatim after the file sha256 equals both the
+  pinned value and its zenodo-v1.sha256 entry (reboot.py line 42,
+  regimemap.py 48, regimemap_D_real.csv 49 of the manifest). Two pools
+  (phase1 over cells; orders over 20 (row, diffusion, d) tasks), per-
+  worker peak RSS printed. Writes nothing; no manuscript text.
+  Pre-run: ast parse at feature version 3.8 only. Claude's selftest
+  pre-check was refused by the session's permission layer and was not
+  retried; no line of the script has run. Selftest of record and the
+  real run are Rahul's. Record: logs/table10-estimator-20261206.log
+  (selftest: logs/table10-estimator-selftest-20261206.log). OPEN.
 ## Checked and found sound
 
 Theorem 4 (seven steps) and Corollary 5; Lemma 6; Proposition 1 (Levy);
