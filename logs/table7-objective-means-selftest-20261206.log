@@ -1,0 +1,31 @@
+====================================================================================================
+CBO-GAP table7means -- Table 7 objective means, RMAP and RMAP-CAL (N47, TABLE 7 OBJECTIVE MEANS)  SELFTEST
+====================================================================================================
+  table7means sha256 edfb37403e514e8515257c981dc049eabae43e9ab4ea009d03b23d096c715a8a
+  rerun_analysis sha256 f5c1dbef53076a426262748205fc8cdb662b0be82f3e4728feb4e6608fa756d7
+  python 3.12.3   numpy 2.5.3   platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39   workers 2
+  rows ['RMAP', 'RMAP-CAL'] (both calibrations; none chosen)   grid: diffs ['isotropic', 'anisotropic']  objs ['ackley', 'rastrigin', 'sphere']  d [10, 40]  tau_0 [0.5, 0.1, 0.03, 0.01]  r [0.5, 1.0, 1.5, 2.0, 3.0]  reps 12
+  ESTIMATOR (order): s_(o,i) = regimemap.fit_slope on the window, per realization; S_o = mean of s_(o,i) over the n_o kept realizations of objective o; G = (S_ackley + S_rastrigin + S_sphere) / 3, unweighted. Realizations within objective first, then objectives. Secondary P = mean of all kept s_(o,i) pooled over the three objectives (round 1's order).
+  interval of G: two-sided 95% percentile of B 10000 resampled G (unweighted mean over objectives of each objective's resampled S_o); description, no verdict
+  windows: W-full all 120 cells per row (primary, as A); W-ge only where shorter (tau_0 0.03, 0.01)
+  seeds: none drawn on project data; resample indices rerun_analysis.boot_idx, default_rng(SeedSequence(boot key, kind 71)), the streams A used; selftest fixtures SeedSequence((20261206, 110, block, k))
+  identity: I1 S_o and n_o against A (logs/rerun-analysis21-20261030-1446.log, sha256 dbe63057d5a6baa3...); I2 |G - P| <= 1e-12 where n_o are equal
+  archive /home/rahul/Research/cbo-gap-final/zenodo-v1   plan None
+  writes nothing; this console output is the record
+
+----------------------------------------------------------------------------------------------------
+SELFTEST  synthetic values only; no project data read
+----------------------------------------------------------------------------------------------------
+  T1 equal counts, G = P within 1e-12: PASS
+  T2 unequal counts: G -0.7667 (expect -0.7667) P -0.8200 (expect -0.8200), weights differ True: PASS
+A: 359 Phase 1 lines for RMAP, expected 360
+  STOP: A: 359 Phase 1 lines for RMAP, expected 360
+  T3 A reader: 720 lines read back exactly True; one line missing refused True: PASS
+  T4 pool against serial, 40 fixture cells, bitwise: PASS
+  T5 rule V worked examples: True / True / True: PASS
+quote: /tmp/table7means-selftest-qnb7aym5/q.py sha256 880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2 differs from the pinned 0000000000000000000000000000000000000000000000000000000000000000; the relation is NOT DETERMINABLE FROM THE CODE in this run
+  STOP: quote: /tmp/table7means-selftest-qnb7aym5/q.py sha256 880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2 differs from the pinned 0000000000000000000000000000000000000000000000000000000000000000; the relation is NOT DETERMINABLE FROM THE CODE in this run
+  T6 quote reader: wrong sha256 refused True; right sha256 reads lines: PASS
+
+  wall 0.4 s   peak RSS (main process) 53.5 MB
+table7means selftest exit 0

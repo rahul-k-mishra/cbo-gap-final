@@ -10256,6 +10256,24 @@ instruction of 2026-10-15.
     the record): SELFTEST PASS; with the triage test deleted, T1 FAIL.
     Pending (Rahul): selftest of record and the real pass, commands in
     the log, section 5. OPEN until those are committed.
+    COMMITTED (2026-12-06, with TABLE 7 OBJECTIVE MEANS READINGS):
+    logs/refcheck-selftest-20261206-3.log (line 17 "T1 scope ...
+    PASS", line 149 "SELFTEST PASS") and
+    logs/refcheck-head-20261206-2.log (HEAD f9b98315, line 14). Against
+    the pre-stated expectation (exclusion log 111 to 113): the triage
+    log is OUT with the triage reason (line 62), the earlier refcheck
+    logs OUT with the self reason (55, 56, 58, 59, 61), the exclusion
+    log IN (50): as stated. Not stated in advance: the c5739656
+    version's own outputs (refcheck-head-20261206-2.log line 57,
+    refcheck-selftest-20261206-3.log line 60) are OUT under the triage
+    reason, because their header line 7 quotes the triage marker; the
+    NULL RATE line of the exclusion log (100 to 103) names this case.
+    Scope is unchanged (OUT either way); the reason printed for them
+    is the wrong one. logs/refcheck-head-20261206-3.log is NOT
+    committed: its three lines are an argparse error ("refcheck.py:
+    error: unrecognized arguments: --head", line 3) from a flag that
+    does not exist; it is not a result and stays untracked. The
+    condition of this entry is met.
   R8 SIGN AUDIT (2026-12-06; Rahul's instruction, PART 2; read-only;
   record: logs/r8-sign-audit-20261206.log, resolved at 8c230b1). The 25
   signed definitions of the R8 SIGN ITEM (A1 to A13, B1 to B12, lines
@@ -10501,9 +10519,57 @@ instruction of 2026-10-15.
   concatenated slopes) and the regimemap.py lines behind them, verbatim
   after sha256; and rule V's statement per (row, window). Identity
   checks: I1 every S_o against A's Phase 1 strings; I2 G = P where
-  counts are equal. No manuscript text. Readings: not yet received.
-  Record: logs/table7-objective-means-20261206.log (selftest:
-  logs/table7-objective-means-selftest-20261206.log). OPEN.
+  counts are equal. No manuscript text. Record:
+  logs/table7-objective-means-20261206.log (selftest:
+  logs/table7-objective-means-selftest-20261206.log).
+  - READINGS (Rahul's run, 2026-12-06; python 3.12.3, numpy 2.5.3,
+    workers 2, log line 6; both logs committed with this entry). The
+    selftest log prints T1 to T6 PASS (lines 19, 20, 23, 24, 25, 28)
+    and "table7means selftest exit 0" (line 31); its two STOP lines
+    (22, 27) are the planted refusals T3 and T6 test. Real log:
+    line 8: "ESTIMATOR (order): s_(o,i) = regimemap.fit_slope on the
+    window, per realization; S_o = mean of s_(o,i) over the n_o kept
+    realizations of objective o; G = (S_ackley + S_rastrigin +
+    S_sphere) / 3, unweighted. Realizations within objective first,
+    then objectives. Secondary P = mean of all kept s_(o,i) pooled
+    over the three objectives (round 1's order)."
+    lines 553 to 556:
+    "RMAP      W-full (a) J list same as round 1 in every cell; (b)
+    cells with unequal n_o: 0  ->  SAME FUNCTION OF DIFFERENT INPUTS"
+    "RMAP      W-ge   (a) J list differs from round 1; (b) cells with
+    unequal n_o: 0  ->  DIFFERENT FUNCTIONS (J window)"
+    "RMAP-CAL  W-full (a) J list same as round 1 in every cell; (b)
+    cells with unequal n_o: 0  ->  SAME FUNCTION OF DIFFERENT INPUTS"
+    "RMAP-CAL  W-ge   (a) J list differs from round 1; (b) cells with
+    unequal n_o: 0  ->  DIFFERENT FUNCTIONS (J window)"
+    lines 562 to 566: "RMAP      W-full I1 failures 0  I2 failures 0";
+    "RMAP      W-ge   I1 failures 0  I2 failures 0"; "RMAP-CAL  W-full
+    I1 failures 0  I2 failures 0"; "RMAP-CAL  W-ge   I1 failures 0  I2
+    failures 0"; "identity failures total 0".
+    line 561: "objective-mean tasks 240; per-worker peak RSS
+    (objective-mean pool) max 208.6 MB; main 219.6 MB".
+    line 568: "wall 636.0 s"; line 569: "table7means exit 0".
+  - FINDING. Cells with unequal n_o is 0 in every row and window (553
+    to 556), so G equals P (I2 failures 0, 562 to 565) and the
+    averaging order does not differ between rounds. W-full therefore
+    reads SAME FUNCTION OF DIFFERENT INPUTS in both rows; the different
+    inputs, line 552: seeds ("round 1 seeds s = args.seed + k
+    (regimemap.py 334, 375 to 377); round 2
+    SeedSequence(rerunlib.traj_key), kind 81"), round 1 reading slopes
+    at six decimals ("round 1 read slopes at 6 decimals"; '{:.6f}',
+    line 551), and RMAP-CAL beta ("RMAP-CAL's beta from
+    calprec2_beta.csv, round 1's from getbeta (regimemap.py 337 to
+    344)"). W-ge reads DIFFERENT FUNCTIONS by J window in both rows, so
+    W-ge values are not comparable to round 1 and may not be placed
+    beside round-1 numbers.
+  - NOT ESTABLISHED: (1) whether RMAP's beta has the same source as
+    round 1's getbeta; line 552 names the beta source for RMAP-CAL only.
+    Settled under CALIBRATION CHOICE, INPUTS below. (2) The interval of
+    G (line 9; printed per cell, e.g. 507 to 546): it has no identity
+    check against A, because I1 covers only S_o and n_o (line 12).
+    Interval NOT USED.
+  - Status: readings recorded; the entry's run is complete. CLOSED as a
+    record; item (1) is carried to CALIBRATION CHOICE, INPUTS.
 
 ## Checked and found sound
 
