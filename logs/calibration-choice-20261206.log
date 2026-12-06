@@ -1,0 +1,228 @@
+====================================================================================================
+CBO-GAP calibration-choice -- the inputs to the choice between probe beta and calprec2 beta for
+Table 7, Table 9, Table 10, Figure 4 and Figure 5 (ledger N47 CALIBRATION CHOICE, INPUTS)
+====================================================================================================
+  kind          read-only determination by Claude, 2026-12-06, at Rahul's instruction (PART 3);
+                no script was written or run. Read-only shell commands only: sed -n, grep -n,
+                grep -c, cut, sha256sum, git log, git rev-parse. Every file line below was
+                printed by one of them at the commit named in "resolved at".
+  python        not applicable (no Python executed)
+  numpy         not applicable (no NumPy executed)
+  platform      Linux 7.0.0-43-generic x86_64, the laptop
+  workers       not applicable (one shell; no pool)
+  seeds         none
+  peak RSS      not applicable (no trajectories)
+  parameters    none; no value is computed, compared or quoted as a result
+  writes        this file; notes/DEFECT_LEDGER.md (N47 CALIBRATION CHOICE, INPUTS; DEFECT LBL-D4)
+  resolved at   9c6885bd6c03341280d36eb6a05e07890ed08806 (HEAD after git pull --rebase)
+  sha256        manuscript/sn-article.tex 9e8f8da602c76e1a...; scripts/rerun_analysis.py
+                f5c1dbef53076a42... (equal to logs/rerun-analysis21-20261030-1446.log line 4);
+                scripts/rerunlib.py 31f4b3600c7a32c2... (equal to the same log, line 7);
+                zenodo-v1/regimemap.py eb1d704f5cf150a0...; zenodo-v1/reboot.py d8834cbb921cb3c7...;
+                runs/rerun-plan-20261028-212945/rerun_plan.csv 5fc3b0b2d7070d29... (equal to that
+                folder's sha256.txt); runs/rerun-plan-20261028-212945/rerun_plan_params.csv
+                a4a5cf15130eec94...; runs/rerun-plan-20261028-212945/rerun_archive_check.csv
+                956893e8d992d53f... (both equal to sha256.txt)
+  abbreviations A = logs/rerun-analysis21-20261030-1446.log; plan =
+                runs/rerun-plan-20261028-212945/rerun_plan.csv; tex = manuscript/sn-article.tex;
+                T7 = logs/table7-objective-means-20261206.log; FC = logs/figure-coverage-20261206.log.
+                Plan columns (plan line 1): 1 row, 2 owner, 3 rows_sharing, 24 beta_source,
+                28 cal_label, 32 cal_adequacy.
+  scope         Read-only. No decision, no recommendation, no manuscript text, no script changed.
+
+----------------------------------------------------------------------------------------------------
+1  IS manuscript/sn-article.tex 698 STILL TRUE?
+----------------------------------------------------------------------------------------------------
+  1.1 The sentence at HEAD. git log -- manuscript/sn-article.tex lists one commit, 423a4d4
+      ("Initial import"); the file has not changed since. tex 698, first sentence:
+        "The $r$ experiments remain target-calibrated rather than exact-calibrated, so their
+        effect estimates may contain residual concentration confounding; only the concentration
+        arm was rerun."
+      Clauses: (i) "remain target-calibrated rather than exact-calibrated"; (ii) "so their effect
+      estimates may contain residual concentration confounding"; (iii) "only the concentration
+      arm was rerun".
+
+  1.2 The manuscript's own definitions of the two terms.
+      Exact-calibrated, tex 557: "solving for $\beta$ on the reference ensemble itself rather
+      than on a probe makes the achieved fraction exact by construction"; tex 559: "Under this
+      protocol $\beta$ is solved separately on each realization's own reference ensemble, so it
+      is fixed during each trajectory but varies across realizations."
+      Target-calibrated (probe), tex 567: "Every other experiment in Table~\ref{tab:matrix}
+      remains probe-calibrated: the operating-level sweep behind the $\tau_0\ge0.1$ statement,
+      the regime map, the $r$ sweep and the paired diffusion comparison. In all of those,
+      $\tau_0$ is a target and not an achieved value."
+      Round 1's rerun, tex 333: "EXP-CAL & \ref{sec:calib} & exact-calibration rerun of the
+      concentration arm & 144 & 2\,160 & 3.7\\".
+
+  1.3 What the round-2 r rows ran, and their calibration source (plan).
+      plan 1472 (first RMAP line), column 24: "regimemap probe (regimemap.py 337-344)";
+        columns 28 to 38 empty.
+      plan 1664 (first ONSET line), column 24: "regimemap probe (regimemap.py 337-344)".
+      plan 1754 (first RMAP-CAL line), columns 24, 28, 32: "calprec2_beta.csv", "target",
+        "adequate".
+      plan 1756 (RMAP-CAL, ackley, d 10, tau0 0.03, r 0.5), columns 24, 28: "calprec2_beta.csv",
+        "beta, not adequate (C5m FAIL, D1 FAIL)".
+      plan 1946 (first ONSET-CAL line), columns 24, 28, 32: "calprec2_beta.csv", "target",
+        "adequate".
+      plan 1671 (ONSET, ackley, d 10, tau0 0.1, r 1.0): columns 1 to 3 "ONSET,RMAP,RMAP;ONSET";
+      plan 1953 (ONSET-CAL, same cell): "ONSET-CAL,RMAP-CAL,RMAP-CAL;ONSET-CAL". Shared cells are
+        run once under the owner row (FC 69 to 73, 76).
+      grep over the plan (shell output, not a computed result): RMAP-CAL lines carrying "not
+        adequate": 30, at plan 1756 1757 1760 1761 1764 1765 1768 1769 1772 1773 1776 1777 1780
+        1781 1784 1785 1788 1789 1792 1793 1816 1817 1820 1821 1824 1825 1828 1829 1832 1833;
+        ONSET-CAL lines carrying "not adequate": 0; ONSET-CAL lines carrying ",target,": 90.
+      What calprec2 is: scripts/calprec2.py 15 to 19 "fixed beta on independent calibration
+        samples. It then measures the concentration tau(beta) that this beta actually delivers,
+        on large independent reference samples of two fixed sizes, 64M and 256M. The finalize
+        step writes the beta table (calprec2_beta.csv) that the rerun script reads."; 22 to 26
+        '"target": tau(beta) is within 5% of tau0, measured on a reference judged adequate;
+        "beta": it is not, or the reference is not adequate, so it cannot be shown. The cell is
+        then labelled by its beta, never by a target'.
+      The -CAL rows: scripts/rerunlib.py 73 to 80 "CALIBRATED r ROWS ... RMAP-CAL the cells of
+        RMAP; CLIFF-CAL the cells of CLIFF; ONSET-CAL the cells of ONSET; each with the base
+        row's GRID entry, module, diffusions, M and J grid, and with its beta from
+        calprec2_beta.csv (the N41 calibration of the regimemap and cliff cells) instead of the
+        archived probe."
+
+  1.4 Completeness (A).
+      A 16 to 19  "run  runs/rerun-arch-s0of4-a1-kaggle-20261024-020220" .. "s3of4 ... 200233"
+      A 22 to 23  "run  runs/rerun-cal3-s0of2-a1-kaggle-20261027-011714", "... s1of2 ... 043215"
+      A 125  "RMAP      realizations  2880 present  2880  complete"
+      A 127  "ONSET     realizations  2160 present  2160  complete"
+      A 128  "RMAP-CAL  realizations  2880 present  2880  complete"
+      A 130  "ONSET-CAL realizations  2160 present  2160  complete"
+      All four r rows ran to completion; RMAP and ONSET with the archived regimemap probe beta,
+      RMAP-CAL and ONSET-CAL with calprec2_beta.csv.
+
+  1.5 Verdict: PARTLY FALSE.
+      (iii) FAILS. "only the concentration arm was rerun" is false of the data the revision
+        holds: the r experiments were rerun to completion twice (A 125, 127 under the archived
+        probe; A 128, 130 under calprec2), besides the concentration arm. tex 698 carries no
+        qualifier such as "under exact calibration"; read with one, the clause would be a
+        statement about round 1 alone (tex 333), and no round-2 row is exact-calibrated
+        (1.3, 2). The same claim stands at tex 565 "They are not used anywhere else, because
+        nothing else was rerun."
+      (i) HOLDS in its second half for all four rows: none is exact-calibrated in the sense of
+        tex 557, 559; RMAP and ONSET use one beta per cell from the 4000-point probe
+        (section 2), RMAP-CAL and ONSET-CAL one beta per cell from calprec2_beta.csv
+        (scripts/calprec2.py 15). Its first half, "target-calibrated", holds for RMAP and ONSET
+        in tex 567's sense (the round-1 probe, section 2). For RMAP-CAL and ONSET-CAL it is a
+        description of a different protocol from the one tex 567 describes: calprec2 measures
+        the tau(beta) its beta delivers (scripts/calprec2.py 15 to 17), and 30 RMAP-CAL lines
+        are labelled "beta, not adequate", which scripts/calprec2.py 24 to 26 says are
+        "labelled by its beta, never by a target". Recorded; no verdict on wording here.
+      (ii) NOT DETERMINABLE from the records read here: it is a "may" statement about effect
+        estimates, and this log compares no value.
+      tex 567 ("Every other experiment ... remains probe-calibrated: ... the regime map, the $r$
+        sweep") is true of RMAP and ONSET and not a description of RMAP-CAL or ONSET-CAL; which
+        one the revision uses is the open choice this log feeds.
+
+----------------------------------------------------------------------------------------------------
+2  RMAP BETA AGAINST ROUND 1 getbeta
+----------------------------------------------------------------------------------------------------
+  Round 1, zenodo-v1/regimemap.py 337 to 344 (inside main):
+    337  "    def getbeta(name, d, tau):"
+    338  "        k = (name, d, tau)"
+    339  "        if k not in beta:"
+    340  "            rng = np.random.default_rng(4242 + 131 * d + 7 * len(name))"
+    341  "            Xp = rng.standard_normal((4000, d))"
+    342  "            fv = OBJ[name](Xp)"
+    343  "            beta[k] = solve_beta(fv - fv.min(), math.log(tau * 4000))"
+    344  "        return beta[k]"
+  Round 2, scripts/rerunlib.py 418 to 422 (recompute_beta, scripts/rerunlib.py 383 to 387,
+  "The archived beta of a non-calprec2 cell, by the module's own code path"; mod =
+  cp.MODS[m], scripts/rerunlib.py 387):
+    418  "    if m == \"regimemap\":"
+    419  "        rng = np.random.default_rng(4242 + 131 * d + 7 * len(o))"
+    420  "        Xp = rng.standard_normal((4000, d))"
+    421  "        fv = mod.OBJ[o](Xp)"
+    422  "        return float(mod.solve_beta(fv - fv.min(), math.log(c[\"tau\"] * 4000)))"
+  cp.MODS: scripts/costprobe2.py 306 "sys.path.insert(0, ARCH)", 328 to 331 "MODS = {}" ...
+    "MODS[_m] = importlib.import_module(_m)", with the regimemap module pinned by sha256
+    "eb1d704f5cf150a0..." at scripts/costprobe2.py 323 (equal to zenodo-v1/regimemap.py at HEAD).
+  Labels: scripts/rerunlib.py 202 '"RMAP": "regimemap probe (regimemap.py 337-344)",';
+    204 '"ONSET": "regimemap probe (regimemap.py 337-344)",'; scripts/rerunlib.py 65 to 71
+    "RMAP, ONSET  regimemap.py lines 337 to 344 (getbeta, nested in main): ... Only these
+    sampling lines are retyped; every function they call is imported. They are not trusted:
+    rerun.py's A-BETA compares every recomputed beta with the archived CSV's beta column and
+    stops on any mismatch."
+  Check against the archive: scripts/rerunlib.py 485 to 487 (RMAP against
+    "regimemap_M_real.csv", beta column "beta", format "g6"), 488 (ONSET against
+    "regimemap_D_real.csv"); runs/rerun-plan-20261028-212945/rerun_plan_params.csv 19
+    "A-BETA/A-SIGMA,PASS"; runs/rerun-plan-20261028-212945/rerun_archive_check.csv 1760 (first
+    RMAP line) "...,ok,regimemap_M_real.csv: 12 archived row(s) agree".
+  The plan's beta for a non-calprec2 row is set by that path: scripts/rerun.py 449 "beta =
+    rl.recompute_beta(c)", 450 'c["beta"] = beta' (plan 1472 column 24 names the source).
+  VERDICT: SAME SOURCE. The RMAP (and ONSET) beta is round 1's getbeta: the same seed formula,
+    the same 4000 x d standard-normal probe, the same imported OBJ and solve_beta at log(tau x
+    4000), re-run as retyped sampling lines, and checked equal to round 1's archived beta at the
+    archive's printed precision by A-BETA (PASS). This closes T7 NOT ESTABLISHED item (1): for
+    RMAP the inputs of T7 553 differ from round 1 by seeds and six-decimal slopes only (T7 552);
+    beta is not among the differences. RMAP-CAL's beta differs (T7 552, calprec2_beta.csv).
+
+----------------------------------------------------------------------------------------------------
+3  TABLE 10: ROUND-2 POOLED ESTIMATOR AGAINST ROUND 1
+----------------------------------------------------------------------------------------------------
+  Round 2. scripts/rerun_analysis.py 1270 to 1282 (severity loop of the ONSET block):
+    1270 '    for nm, rlo in (("severity S(1,3)", 1.0), ("severity S(0.75,3) boundary-spanning", 0.75)):'
+    1276-1277 'c3_ = ctx.cell(row, obj=o, d=d, tau=t, r=3.0)' / 'c1_ = ctx.cell(row, obj=o, d=d, tau=t, r=rlo)'
+    1278-1279 'p3, v3 = ctx.S(c3_, df, "full")' / 'p1, v1 = ctx.S(c1_, df, "full")'
+    1281 '                    us.append((o, p3 - p1, v3 - v1, [c3_, c1_]))'
+    1282 '                st.family(row, nm, "{} d={}".format(df, d), us, "W-full", True)'
+  ctx.S, scripts/rerun_analysis.py 818 to 831: returns 'd["S"]', and r["S"] is
+    'float(sl.mean())' over the cell's kept realizations (scripts/rerun_analysis.py 713 to 725;
+    kept = realizations with a finite slope in every diffusion of that cell, 704 to 713).
+  Pooled, scripts/rerun_analysis.py 951 to 956 (family): 'pts = np.array([u[1] for u in units])'
+    ... 'self.one(row, quantity, group, "pooled", "mean of {} units".format(len(units)), wlabel,
+    float(np.mean(pts)), ...'; docstring 163 "Pooled estimate = the unweighted mean of the
+    per-unit estimates y_i"; 219 to 221 "S(1, 3) = S(r 3) - S(r 1), sensitivity S(0.75, 3) =
+    S(r 3) - S(r 0.75), per (diffusion, objective, d), pooled per (diffusion, d)".
+    So the round-2 value is (1/3) sum over objectives of [mean of kept slopes at r 3 - mean of
+    kept slopes at r 0.75], each mean over its own cell's kept set; no pairing across r or d.
+  Round 1. zenodo-v1/reboot.py 94 to 98 (cell(): a dict keyed by (objective, rep) over every
+    row matching diffusion, d, r; tau not filtered when tau is None); 146 to 159:
+    154 '            A = dict((d, cell(D, dif, d, lo)) for d in DIMS_D)'
+    155 '            Bc = dict((d, cell(D, dif, d, 3.0)) for d in DIMS_D)'
+    156 '            keys = sorted(set.intersection(*[set(A[d]) & set(Bc[d]) for d in DIMS_D]))'
+    157 '            drops = [-np.mean([A[d][k] - Bc[d][k] for k in keys]) for d in DIMS_D]'
+    So the round-1 value is the mean over (objective, rep) keys present at r_lo and r 3 in every
+    d of [slope(r 3) - slope(r_lo)], pooled over objectives in one mean. Sign: -(A - Bc) = Bc -
+    A = slope(3) - slope(lo), the same orientation as round 2's S(r 3) - S(r_lo).
+  VERDICT: NOT DETERMINABLE FROM THE CODE WITHOUT RUNNING ANYTHING. The two are different
+    functions in form: round 2 is an unweighted mean over objectives of unpaired differences of
+    per-cell means, each cell over its own kept set; round 1 is one mean of paired differences
+    over keys intersected across both r values and all five d. They coincide algebraically
+    only if every objective's key set is the same at r_lo and r 3 in every d and the kept
+    counts are equal across objectives (then the pooled mean of paired differences equals the
+    mean over objectives of the differences of means). Whether that holds on this design is a
+    property of the data (dropped realizations, per cell), which no log read here prints for
+    ONSET or ONSET-CAL in that form; T7 settled the analogous question for Table 7 by running
+    (T7 553 to 556). Inputs differ in any case: seeds and six-decimal slopes (T7 552, same code
+    paths), and for ONSET-CAL the beta (section 1.3). Not checked: whether
+    regimemap_D_real.csv holds one tau only (reboot.py 154 to 155 call cell() without tau).
+  Table 7: not re-derived here; T7 553 to 556 (W-full SAME FUNCTION OF DIFFERENT INPUTS, W-ge
+    DIFFERENT FUNCTIONS, both rows).
+
+----------------------------------------------------------------------------------------------------
+4  WHICH ROUND-2 ROW SUPPLIES EACH OBJECT, BY CALIBRATION
+----------------------------------------------------------------------------------------------------
+  Rows: RMAP and ONSET (probe beta, regimemap.py 337 to 344); RMAP-CAL and ONSET-CAL
+  (calprec2_beta.csv). Coverage: FC 142 to 150 (SUMMARY TABLE), COMPLETE for every object.
+  | object | probe beta row | calprec2 row | round-2 lines that hold it (FC sections 4 and 6) |
+  | Table 7 (tex 507 to 538) | RMAP | RMAP-CAL | objective means: T7 (both rows; W-full primary) |
+  | Figure 4 (fig6.pdf, tex 678) | RMAP | RMAP-CAL | Table 7's means (FC 255: "Figure 4 needs Table 7's means") |
+  | Table 9 (tex 601 to 622) | ONSET (24 cells owned by RMAP) | ONSET-CAL (24 owned by RMAP-CAL) | onsets A 9644 to 9648, 9664 to 9668 / ONSET-CAL A 11272 to 11276, 11292 to 11296; slope columns: objective means printed nowhere (FC 254 to 255) |
+  | Table 10 (tex 636 to 646) | ONSET | ONSET-CAL | S(0.75,3) pooled A 9760 to 9776, 9784 to 9800 / A 11388 to 11404, 11412 to 11428 |
+  | Figure 5 (fig7.pdf, tex 684) | ONSET | ONSET-CAL | left S(1,3) A 9712 to 9728, 9736 to 9752, S(0.75,3) as Table 10 / A 11340 to 11432; right ONSET contrast 3 A 8430 to 8546 / A 10880 to 10996 |
+  The shared cells (d 10, 40; tau0 0.1; r 1.0, 1.5, 2.0, 3.0) are run once under the owner row
+  and serve both rows of the same calibration (plan 1671, 1953; FC 69 to 73, 76). No object mixes
+  the calibrations: every probe-beta object is RMAP or ONSET, every calprec2 object RMAP-CAL
+  or ONSET-CAL. ONSET-R (calprec2) lacks r 0.75, 1.25, 1.5, 3.0 (FC 149) and supplies
+  none of the five in full.
+
+----------------------------------------------------------------------------------------------------
+5  WHAT THIS LOG DOES NOT DO
+----------------------------------------------------------------------------------------------------
+  It chooses no calibration, recommends nothing, writes no manuscript text, changes no script,
+  and computes, compares or quotes as a result no value. The grep counts in 1.3 are counts of
+  plan labels printed by the shell.

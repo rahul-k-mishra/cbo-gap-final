@@ -10628,6 +10628,83 @@ instruction of 2026-10-15.
     (195 lines, refcheck-head-4 line 1963) and NOQUOTE (354).
   - The RULE (2026-12-06, TRIAGE) is unchanged: refcheck is still NOT
     CLEAN at HEAD. OPEN.
+  CALIBRATION CHOICE, INPUTS (2026-12-06; Rahul's instruction, PART 3;
+  read-only; record: logs/calibration-choice-20261206.log, resolved at
+  9c6885b). No decision, no recommendation, no manuscript text, no script
+  changed; no value computed or compared. Abbreviations as in the log
+  (A = logs/rerun-analysis21-20261030-1446.log; plan =
+  runs/rerun-plan-20261028-212945/rerun_plan.csv; T7 =
+  logs/table7-objective-means-20261206.log).
+  - TEX 698 (log section 1). manuscript/sn-article.tex 698 at HEAD
+    (unchanged since 423a4d4): "The $r$ experiments remain
+    target-calibrated rather than exact-calibrated, so their effect
+    estimates may contain residual concentration confounding; only the
+    concentration arm was rerun." Plan: RMAP 1472 and ONSET 1664,
+    beta_source "regimemap probe (regimemap.py 337-344)"; RMAP-CAL 1754
+    and ONSET-CAL 1946, "calprec2_beta.csv", cal_label "target"; RMAP-CAL
+    1756 "beta, not adequate (C5m FAIL, D1 FAIL)" (30 RMAP-CAL lines carry
+    "not adequate", 0 ONSET-CAL lines; grep, log 1.3). A 125 "RMAP
+    realizations  2880 present  2880  complete"; A 127 "ONSET
+    realizations  2160 present  2160  complete"; A 128 "RMAP-CAL
+    realizations  2880 present  2880  complete"; A 130 "ONSET-CAL
+    realizations  2160 present  2160  complete". All four ran to
+    completion. VERDICT: PARTLY FALSE. Clause "only the concentration arm
+    was rerun" FAILS: the r experiments were rerun to completion under the
+    archived probe (A 125, 127) and under calprec2 (A 128, 130); tex 698
+    has no qualifier restricting it to exact calibration. "rather than
+    exact-calibrated" HOLDS for all four rows (none solves beta per
+    realization, tex 557, 559). "target-calibrated" holds for RMAP and
+    ONSET in tex 567's probe sense; for RMAP-CAL and ONSET-CAL it names a
+    different protocol (scripts/calprec2.py 15 to 17 measures the delivered
+    tau(beta); 24 to 26 labels a cell not shown within 5% "by its beta,
+    never by a target"), recorded without verdict. "may contain residual
+    concentration confounding": not determinable from these records.
+  - DEFECT LBL-D4 (a claimed limitation the data no longer support; same
+    class as LBL-D1 to LBL-D3). tex 698, "only the concentration arm was
+    rerun": false of the round-2 data (A 125, 127, 128, 130). The same
+    claim at tex 565 ("They are not used anywhere else, because nothing
+    else was rerun.") and, for the -CAL rows only, tex 567 ("Every other
+    experiment ... remains probe-calibrated: ... the regime map, the $r$
+    sweep"), which is true of RMAP and ONSET. Wording depends on the
+    calibration chosen; not proposed here. OPEN.
+  - RMAP BETA (log section 2). zenodo-v1/regimemap.py 337 to 344 (getbeta:
+    default_rng(4242 + 131 * d + 7 * len(name)), standard_normal((4000,
+    d)), OBJ[name], solve_beta(fv - fv.min(), math.log(tau * 4000)));
+    scripts/rerunlib.py 418 to 422 (the same lines for m "regimemap",
+    with mod.OBJ and mod.solve_beta imported from the archive,
+    scripts/rerunlib.py 387, scripts/costprobe2.py 306, 328 to 331, 323);
+    scripts/rerun.py 449 "beta = rl.recompute_beta(c)"; A-BETA against
+    regimemap_M_real.csv (scripts/rerunlib.py 485 to 487):
+    runs/rerun-plan-20261028-212945/rerun_plan_params.csv 19
+    "A-BETA/A-SIGMA,PASS". VERDICT: SAME SOURCE. This settles TABLE 7
+    OBJECTIVE MEANS NOT ESTABLISHED (1): RMAP's inputs differ from round 1
+    by seeds and six-decimal slopes only (T7 552); RMAP-CAL's also by beta.
+  - TABLE 10 ESTIMATOR (log section 3). Round 2: per objective S(r 3) -
+    S(r_lo), each S the mean of that cell's own kept realization slopes
+    (scripts/rerun_analysis.py 1276 to 1281, 818 to 831, 713, 725); pooled
+    = float(np.mean(pts)) labelled "mean of {} units"
+    (scripts/rerun_analysis.py 951 to 956; docstring 163, 219 to 221).
+    Round 1 (zenodo-v1/reboot.py 154 to 157): one mean over (objective,
+    rep) keys intersected across r_lo, r 3 and all five d of
+    slope(3) - slope(lo); same sign as round 2. VERDICT: NOT DETERMINABLE
+    FROM THE CODE WITHOUT RUNNING ANYTHING. Different functions in form
+    (unpaired per-objective means then unweighted over objectives, against
+    one paired mean over pooled intersected keys); they coincide only if
+    the key sets agree across r and d and kept counts are equal across
+    objectives, a property of the data no committed log prints for ONSET or
+    ONSET-CAL. Inputs differ in any case (seeds, six decimals; beta for
+    ONSET-CAL). Table 7: T7 553 to 556, not re-derived.
+  - SUPPLY BY CALIBRATION (log section 4; coverage
+    logs/figure-coverage-20261206.log 142 to 150).
+    | object | probe beta | calprec2 beta |
+    | Table 7 | RMAP | RMAP-CAL |
+    | Figure 4 | RMAP | RMAP-CAL |
+    | Table 9 | ONSET (24 cells owned by RMAP) | ONSET-CAL (24 owned by RMAP-CAL) |
+    | Table 10 | ONSET | ONSET-CAL |
+    | Figure 5 | ONSET | ONSET-CAL |
+    No object mixes calibrations; ONSET-R supplies none of the five in full.
+  - Status: inputs recorded; the calibration choice is Rahul's and is not
+    made here. LBL-D4 OPEN.
 ## Checked and found sound
 
 Theorem 4 (seven steps) and Corollary 5; Lemma 6; Proposition 1 (Levy);
